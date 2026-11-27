@@ -22,7 +22,7 @@ Nó giống một đồng nghiệp số biết dùng công cụ. Bạn chịu tr
 
 Tài liệu sản phẩm chính thức lấy [OpenAI Codex](https://developers.openai.com/codex) làm chuẩn; cẩm nang này là hướng dẫn mã nguồn mở của cộng đồng, giúp học có hệ thống và bắt tay làm thực tế, không thay thế tài liệu chính thức.
 
-![Minh họa: bạn giao cho Codex một thẻ nhiệm vụ, nó làm việc qua máy tính, tài liệu và terminal rồi đánh dấu từng bước](/illustrations/what-is-codex.webp)
+![Minh họa: bạn giao cho Codex một thẻ nhiệm vụ, nó làm việc qua máy tính, tài liệu và terminal rồi đánh dấu từng bước](/illustrations/vi/what-is-codex.webp)
 
 ## Khác gì so với chat AI thông thường
 

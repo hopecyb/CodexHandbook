@@ -17,7 +17,7 @@ sidebar:
 
 Codex Cloud runs coding tasks in isolated cloud environments. It is useful for long background tasks, parallel attempts, and work started from GitHub, GitLab (Beta), Linear, or Slack. It does not remotely control your computer or automatically see local unpushed files.
 
-![Illustration: a repository in the browser links to isolated cloud containers that run the task, and the result returns as a pull request card with a green check](/illustrations/web-and-cloud.webp)
+![Illustration: a repository in the browser links to isolated cloud containers that run the task, and the result returns as a pull request card with a green check](/illustrations/en/web-and-cloud.webp)
 
 ## Cloud task lifecycle
 

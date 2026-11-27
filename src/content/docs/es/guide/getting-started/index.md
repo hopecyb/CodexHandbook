@@ -22,7 +22,7 @@ Por defecto usa la **App de escritorio**. Si prefieres el terminal o el editor, 
 
 Si lo que más te preocupa es «cómo empezar» y «cómo evitar equivocarte al principio», este capítulo es la entrada más directa.
 
-![Ilustración: cuatro escalones —preparar el equipo, iniciar sesión, crear un proyecto de práctica y terminar la primera tarea— con un asistente al lado](/illustrations/getting-started.webp)
+![Ilustración: cuatro escalones —preparar el equipo, iniciar sesión, crear un proyecto de práctica y terminar la primera tarea— con un asistente al lado](/illustrations/es/getting-started.webp)
 
 ## Qué incluye este capítulo
 

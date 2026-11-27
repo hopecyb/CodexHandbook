@@ -31,7 +31,7 @@ verification:
 
 产品事实应按上面的带日期入口核对；下面的时间线继续只承担主题史与学习导航。
 
-![AI 应用工程路线图：按时间倒序列出 Harness Engineering、Skills、上下文工程、多智能体协作、工具使用、MCP、函数调用、提示词工程和 RAG，日期与下表一致](/illustrations/roadmap-ai-application.webp)
+![AI 应用工程路线图：按时间倒序列出 Harness Engineering、Skills、上下文工程、多智能体协作、工具使用、MCP、函数调用、提示词工程和 RAG，日期与下表一致](/illustrations/zh/roadmap-ai-application.webp)
 
 ## 可核对的事件
 

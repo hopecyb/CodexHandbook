@@ -21,7 +21,7 @@ Si sueles escribir código o editar documentación en el editor, el IDE suele se
 
 Trae directamente el archivo abierto y la selección actuales, así que muchas tareas de «cambio de alcance reducido» son más fáciles de acotar.
 
-![Ilustración: un bloque de código seleccionado en el editor; en el panel lateral, un asistente propone un cambio con un botón de aceptar](/illustrations/ide.webp)
+![Ilustración: un bloque de código seleccionado en el editor; en el panel lateral, un asistente propone un cambio con un botón de aceptar](/illustrations/es/ide.webp)
 
 ## Navegación del capítulo
 

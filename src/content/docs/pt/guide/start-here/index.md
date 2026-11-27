@@ -19,7 +19,7 @@ sidebar:
 
 Este manual é escrito principalmente para **iniciantes em IA**: não pressupõe que você saiba usar terminal, Git ou Agents, mas explica aos poucos as capacidades que você vai encontrar depois.
 
-![Ilustração: no início da trilha, uma placa aponta vários caminhos ao lado de um guia aberto e um pequeno assistente acenando](/illustrations/start-here.webp)
+![Ilustração: no início da trilha, uma placa aponta vários caminhos ao lado de um guia aberto e um pequeno assistente acenando](/illustrations/pt/start-here.webp)
 
 ## Conteúdo
 

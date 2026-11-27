@@ -25,7 +25,7 @@ Si no haces traspaso, la próxima vez que abras es fácil que ocurran tres cosas
 - Codex no sabe qué restricciones siguen vigentes
 - La nueva ronda de conversación dispersa el contexto viejo y vuelves a dar vueltas desde cero
 
-![Ilustración: un agente entrega notas de traspaso y una tarjeta de progreso a otro, con un calendario y un tablero de tareas con marcador detrás](/illustrations/handoff-and-resume.webp)
+![Ilustración: un agente entrega notas de traspaso y una tarjeta de progreso a otro, con un calendario y un tablero de tareas con marcador detrás](/illustrations/es/handoff-and-resume.webp)
 
 ## Qué deja realmente el traspaso
 

@@ -26,7 +26,7 @@ Willst du Codex zuerst nur in Gang bringen, ist **lokal** meist einfacher.
 | Geeignet für | Schnelle Iteration, lokale Dateien, Debugging mit lokalen Secrets | Remote-Repos, lange Aufgaben, standardisierte Umgebung |
 | Achtung | Lokale Berechtigungen und Fehländerungsrisiko | Umgebungskonfiguration, Secret-Injection, Netzwerkrichtlinie |
 
-![Illustration: links die Arbeit mit dem Agenten am eigenen Rechner, rechts isolierte Cloud-Container, die parallel laufen und Ergebnisse zurückschicken](/illustrations/local-vs-cloud.webp)
+![Illustration: links die Arbeit mit dem Agenten am eigenen Rechner, rechts isolierte Cloud-Container, die parallel laufen und Ergebnisse zurückschicken](/illustrations/de/local-vs-cloud.webp)
 
 ## Nutzungserlebnis
 

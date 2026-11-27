@@ -23,7 +23,7 @@ Résultat incorrect : causes fréquentes :
 
 Le dépannage consiste à voir **quelle couche d'information manque**.
 
-![Illustration : deux résultats sur l’établi, l’un rate la cible, l’autre la touche ; entre eux, la fiche de tâche est réglée au tournevis et à la loupe](/illustrations/prompt-debugging.webp)
+![Illustration : deux résultats sur l’établi, l’un rate la cible, l’autre la touche ; entre eux, la fiche de tâche est réglée au tournevis et à la loupe](/illustrations/fr/prompt-debugging.webp)
 
 ## Localiser la couche
 

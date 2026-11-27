@@ -20,7 +20,7 @@ Codex no debería ejecutar operaciones de alto riesgo sin consentimiento. La **A
 
 Si Codex pudiera leer cualquier archivo, conectarse a la red a voluntad y ejecutar cualquier comando, el coste de entender mal una Tarea sería alto.
 
-![Ilustración: cuatro puertas con distintos permisos —leer, escribir, ejecutar comandos, conectarse— y una persona que decide qué llave entregar](/illustrations/permissions-approvals.webp)
+![Ilustración: cuatro puertas con distintos permisos —leer, escribir, ejecutar comandos, conectarse— y una persona que decide qué llave entregar](/illustrations/es/permissions-approvals.webp)
 
 ## Qué te importa
 

@@ -21,7 +21,7 @@ La vérification signifie juger les résultats par rapport à vos exigences — 
 
 La sortie de Codex doit être vérifiable. La vérification n'est pas optionnelle — elle ferme chaque boucle de tâche.
 
-![Illustration : une loupe examine les lignes ajoutées et supprimées d’un diff, à côté d’une liste avec un point signalé et des tests réussis](/illustrations/verification.webp)
+![Illustration : une loupe examine les lignes ajoutées et supprimées d’un diff, à côté d’une liste avec un point signalé et des tests réussis](/illustrations/fr/verification.webp)
 
 ## Ce que la vérification demande
 

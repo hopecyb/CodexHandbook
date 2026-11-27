@@ -27,7 +27,7 @@ legacyVerification:
 - 問題時にどう追跡するか
 - 高リスク拡張をどう承認するか
 
-![イラスト：チームが共有ルールのもとで複数のエージェントと協働し、周囲にはガードレール、レビュー台で人が承認する](/illustrations/team-guardrails.webp)
+![イラスト：チームが共有ルールのもとで複数のエージェントと協働し、周囲にはガードレール、レビュー台で人が承認する](/illustrations/ja/team-guardrails.webp)
 
 ## 本章の内容
 

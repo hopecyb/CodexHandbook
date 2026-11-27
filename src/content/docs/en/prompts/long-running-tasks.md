@@ -31,7 +31,7 @@ Phase 3: Add tests and run …
 Stop after each phase for my confirmation.
 ```
 
-![Illustration: a long winding road with checkpoint flags; a small assistant with a backpack walks on while a person at a checkpoint holds a signpost to steer](/illustrations/long-running-tasks.webp)
+![Illustration: a long winding road with checkpoint flags; a small assistant with a backpack walks on while a person at a checkpoint holds a signpost to steer](/illustrations/en/long-running-tasks.webp)
 
 ## Why long tasks drift
 

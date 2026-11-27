@@ -24,7 +24,7 @@ A **token** is a unit used to measure text the model processes. The **context wi
 
 When a conversation or its files become too large, the system may perform **compaction**: retain a summary and drop details. Afterward, the agent may “forget” earlier constraints.
 
-![Illustration: a long scroll of conversation goes into a press and comes out as a short summary card that fits inside a limited window](/illustrations/tokens-compaction.webp)
+![Illustration: a long scroll of conversation goes into a press and comes out as a short summary card that fits inside a limited window](/illustrations/en/tokens-compaction.webp)
 
 ## Look at the three terms separately
 

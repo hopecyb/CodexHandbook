@@ -17,7 +17,7 @@ Chương này đã loại bỏ tên sự kiện và trường cấu hình minh h
 
 Các tệp đầy đủ nằm tại [`examples/hooks/secret-guard/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/hooks/secret-guard).
 
-![Minh họa: một cổng phát sáng chắn đường gọi công cụ — máy quét cho lệnh an toàn đi làn xanh, rào đỏ chặn lệnh nguy hiểm, bên cạnh là bảng kiểm thử sáng đèn xanh](/illustrations/hooks-guardrail.webp)
+![Minh họa: một cổng phát sáng chắn đường gọi công cụ — máy quét cho lệnh an toàn đi làn xanh, rào đỏ chặn lệnh nguy hiểm, bên cạnh là bảng kiểm thử sáng đèn xanh](/illustrations/vi/hooks-guardrail.webp)
 
 ## Mục tiêu và ranh giới
 

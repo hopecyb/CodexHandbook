@@ -21,7 +21,7 @@ Agent dùng **Công cụ** để đọc tệp, chạy lệnh, tìm trên mạng,
 “Công cụ” ở đây là năng lực Codex thật sự gọi khi thực thi tác vụ. Không phải mọi tác vụ chỉ dựa vào hội thoại.
 Có tác vụ cần đọc tệp, có tác vụ cần chạy lệnh, có tác vụ cần xem trang web, có tác vụ cần nhìn trang thật.
 
-![Minh họa: bộ công cụ trên bàn — terminal, trình duyệt, kính lúp tìm kiếm, hình ảnh, micro và con trỏ — trợ lý nhỏ chọn công cụ phù hợp](/illustrations/tools-overview.webp)
+![Minh họa: bộ công cụ trên bàn — terminal, trình duyệt, kính lúp tìm kiếm, hình ảnh, micro và con trỏ — trợ lý nhỏ chọn công cụ phù hợp](/illustrations/vi/tools-overview.webp)
 
 ## Vì sao cần hiểu công cụ trước
 

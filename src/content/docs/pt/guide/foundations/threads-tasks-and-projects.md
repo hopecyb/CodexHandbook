@@ -30,7 +30,7 @@ Muita gente mistura estes termos — e o problema mais comum fica assim:
 
 O projeto define *onde* ele trabalha; a Thread define *ao longo de qual conversa* ele continua; a tarefa define *o que* você quer que ele faça desta vez. Separar as três camadas deixa muitos hábitos de uso bem mais claros.
 
-![Ilustração: vista em corte de uma grande caixa de projeto com várias pastas de tarefas, cada uma com algumas conversas](/illustrations/threads-tasks-projects.webp)
+![Ilustração: vista em corte de uma grande caixa de projeto com várias pastas de tarefas, cada uma com algumas conversas](/illustrations/pt/threads-tasks-projects.webp)
 
 ## Separe as três camadas primeiro
 

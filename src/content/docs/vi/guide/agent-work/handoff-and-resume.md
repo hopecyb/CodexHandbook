@@ -22,7 +22,7 @@ Nếu không bàn giao, lần sau mở lại dễ xảy ra ba việc:
 - Codex không biết ràng buộc nào vẫn còn hiệu lực
 - Vòng hội thoại mới làm tản ngữ cảnh cũ, lại vòng từ đầu
 
-![Minh họa: một agent trao ghi chú bàn giao và thẻ tiến độ cho agent khác, phía sau là lịch đang lật và bảng công việc có đánh dấu](/illustrations/handoff-and-resume.webp)
+![Minh họa: một agent trao ghi chú bàn giao và thẻ tiến độ cho agent khác, phía sau là lịch đang lật và bảng công việc có đánh dấu](/illustrations/vi/handoff-and-resume.webp)
 
 ## Bàn giao thật sự để lại gì
 

@@ -31,7 +31,7 @@ Fase 3: acrescentar testes e executar…
 No fim de cada fase, pare e espere a minha confirmação.
 ```
 
-![Ilustração: uma longa estrada sinuosa com bandeiras de verificação; um assistente de mochila avança e uma pessoa num ponto de controle orienta a direção](/illustrations/long-running-tasks.webp)
+![Ilustração: uma longa estrada sinuosa com bandeiras de verificação; um assistente de mochila avança e uma pessoa num ponto de controle orienta a direção](/illustrations/pt/long-running-tasks.webp)
 
 ## Por que tarefas longas desviam com facilidade
 

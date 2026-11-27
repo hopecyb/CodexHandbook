@@ -19,7 +19,7 @@ Un **agent** continue d'agir pour atteindre un objectif : comprendre l'objectif 
 
 Une IA conversationnelle ressemble plutôt à quelqu'un qui répond à des questions. Un agent ressemble davantage à une personne à qui l'on confie une tâche et qui avance étape par étape.
 
-![Illustration : à gauche, un simple échange question-réponse ; à droite, un agent en boucle qui lit des fichiers, utilise des outils, vérifie et corrige](/illustrations/agent-basics.webp)
+![Illustration : à gauche, un simple échange question-réponse ; à droite, un agent en boucle qui lit des fichiers, utilise des outils, vérifie et corrige](/illustrations/fr/agent-basics.webp)
 
 ## Agent et conversation ordinaire
 

@@ -28,7 +28,7 @@ Si le résultat sort du périmètre prévu ou manque de qualité :
 
 Souvent, il vaut mieux réduire le périmètre dès le départ : limiter les fichiers modifiables, préciser les interdictions et examiner un plan avant l'exécution.
 
-![Illustration : une flèche de retour entoure des versions successives, une ancienne version reprend sa place, un filet rattrape une page froissée](/illustrations/undo-and-recover.webp)
+![Illustration : une flèche de retour entoure des versions successives, une ancienne version reprend sa place, un filet rattrape une page froissée](/illustrations/fr/undo-and-recover.webp)
 
 ## Distinguer « annuler » et « récupérer »
 

@@ -22,7 +22,7 @@ The default path uses the **desktop app**. If you prefer a terminal or editor, t
 
 If your main questions are “How do I begin?” and “How do I avoid mistakes at the start?”, this chapter is the most direct entry point.
 
-![Illustration: four rising steps—set up the computer, sign in, create a practice project, finish the first task—with a small assistant walking alongside](/illustrations/getting-started.webp)
+![Illustration: four rising steps—set up the computer, sign in, create a practice project, finish the first task—with a small assistant walking alongside](/illustrations/en/getting-started.webp)
 
 ## What this chapter covers
 

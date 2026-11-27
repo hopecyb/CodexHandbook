@@ -23,7 +23,7 @@ Verification means judging results against your requirements—not against the m
 
 Codex output must be checkable. Verification is not optional—it closes every task loop.
 
-![Illustration: a magnifying glass inspects added and removed lines in a diff, next to a checklist with one flagged item and passing tests](/illustrations/verification.webp)
+![Illustration: a magnifying glass inspects added and removed lines in a diff, next to a checklist with one flagged item and passing tests](/illustrations/en/verification.webp)
 
 ## What verification asks
 

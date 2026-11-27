@@ -27,7 +27,7 @@ Questões centrais:
 - Como rastrear quando algo corre mal
 - Como aprovar extensões de alto risco
 
-![Ilustração: uma equipe trabalha com vários agentes sob regras compartilhadas, dentro de proteções, com uma pessoa aprovando na revisão](/illustrations/team-guardrails.webp)
+![Ilustração: uma equipe trabalha com vários agentes sob regras compartilhadas, dentro de proteções, com uma pessoa aprovando na revisão](/illustrations/pt/team-guardrails.webp)
 
 ## Conteúdo deste capítulo
 

@@ -15,7 +15,7 @@ reviewed_at: 2026-11-19
 
 คำถามแรกเมื่อเลือก Hook ไม่ใช่ “เขียนสคริปต์อย่างไร” แต่คือ “จัดการก่อนหรือหลังผลข้างเคียงเกิดขึ้น” หากวาง event ผิดจุด ต่อให้สคริปต์สมบูรณ์ก็อาจทำได้เพียงรายงานภายหลัง
 
-![วงจรชีวิต Codex Hook และ event สำคัญ](/illustrations/flow-hook-lifecycle.webp)
+![วงจรชีวิต Codex Hook และ event สำคัญ](/illustrations/th/flow-hook-lifecycle.webp)
 
 ## รายการ event ปัจจุบัน
 

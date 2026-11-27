@@ -21,7 +21,7 @@ Si vous écrivez habituellement du code ou modifiez des documents dans un édite
 
 Le fichier ouvert et la sélection actuelle peuvent servir de contexte, ce qui aide à limiter la portée des petites modifications.
 
-![Illustration : un bloc de code sélectionné dans l’éditeur ; dans le panneau latéral, un assistant propose une modification avec un bouton d’acceptation](/illustrations/ide.webp)
+![Illustration : un bloc de code sélectionné dans l’éditeur ; dans le panneau latéral, un assistant propose une modification avec un bouton d’acceptation](/illustrations/fr/ide.webp)
 
 ## Navigation du chapitre
 

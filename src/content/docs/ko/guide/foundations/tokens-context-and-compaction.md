@@ -24,7 +24,7 @@ legacyVerification:
 
 대화나 파일이 너무 많으면 시스템이 **압축(compaction)**을 할 수 있습니다. 요약을 남기고 세부 내용을 버립니다. 압축 후 Agent는 초반 제약을 「잊을」 수 있습니다.
 
-![일러스트: 긴 대화 두루마리가 압축기를 거쳐 제한된 창에 쏙 들어가는 짧은 요약 카드가 된다](/illustrations/tokens-compaction.webp)
+![일러스트: 긴 대화 두루마리가 압축기를 거쳐 제한된 창에 쏙 들어가는 짧은 요약 카드가 된다](/illustrations/ko/tokens-compaction.webp)
 
 ## 세 단어를 나누어 보기
 

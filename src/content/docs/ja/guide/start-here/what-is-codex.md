@@ -22,7 +22,7 @@ Codex は OpenAI が提供する **AI プログラミングと作業 Agent** で
 
 公式製品ドキュメントは [OpenAI Codex](https://developers.openai.com/codex) が基準です。このハンドブックはコミュニティのオープンソースガイドで、体系的な学習と実践的な利用を支援しますが、公式ドキュメントの代替ではありません。
 
-![イラスト：タスクカードを Codex に渡すと、PC・ドキュメント・ターミナルを使って一つずつ完了させていく](/illustrations/what-is-codex.webp)
+![イラスト：タスクカードを Codex に渡すと、PC・ドキュメント・ターミナルを使って一つずつ完了させていく](/illustrations/ja/what-is-codex.webp)
 
 ## 普通の AI チャットとの違い
 

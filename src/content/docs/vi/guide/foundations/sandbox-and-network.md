@@ -20,7 +20,7 @@ legacyVerification:
 
 **Sandbox** giới hạn hệ tệp và một phần năng lực hệ thống mà Agent chạm tới được, giảm phạm vi ảnh hưởng của thao tác nhầm. **Truy cập mạng** là một tầng rủi ro riêng: có thể làm lộ thông tin nhạy cảm trong nội dung Prompt, hoặc kéo về dữ liệu không đáng tin.
 
-![Minh họa: agent làm việc trong hộp cát bằng kính, giơ thẻ yêu cầu, người bên ngoài bấm phê duyệt; dây mạng đã được rút và khóa](/illustrations/sandbox-and-approval.webp)
+![Minh họa: agent làm việc trong hộp cát bằng kính, giơ thẻ yêu cầu, người bên ngoài bấm phê duyệt; dây mạng đã được rút và khóa](/illustrations/vi/sandbox-and-approval.webp)
 
 ## Vì sao hai giới hạn này quan trọng
 

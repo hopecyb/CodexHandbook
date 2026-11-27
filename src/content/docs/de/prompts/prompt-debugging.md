@@ -23,7 +23,7 @@ Wenn das Ergebnis nicht passt, oft weil:
 
 Prompt-Debugging heißt: herausfinden, **welche Informationsebene fehlt**.
 
-![Illustration: zwei Ergebnisse auf der Werkbank – eines verfehlt das Ziel, eines trifft – dazwischen wird die Aufgabenkarte mit Schraubendreher und Lupe justiert](/illustrations/prompt-debugging.webp)
+![Illustration: zwei Ergebnisse auf der Werkbank – eines verfehlt das Ziel, eines trifft – dazwischen wird die Aufgabenkarte mit Schraubendreher und Lupe justiert](/illustrations/de/prompt-debugging.webp)
 
 ## Zuerst lokalisieren
 

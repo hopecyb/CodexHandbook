@@ -20,7 +20,7 @@ Um plano é um caminho de execução que pode ser verificado e ajustado. Ele aju
 
 Comece pela [classificação de tarefas](/pt/prompts/ask-for-a-plan/): concluir diretamente, planejar e depois executar dentro da autorização existente, ou apresentar apenas uma proposta nesta vez. Um pedido explícito de “primeiro o plano, sem alterar arquivos” permanece somente de leitura. Um pedido de implementação não deve terminar apenas com o plano.
 
-![Ilustração: um assistente desenha um plano passo a passo num quadro e uma pessoa aponta um passo para ajustar antes de começar](/illustrations/agent-planning.webp)
+![Ilustração: um assistente desenha um plano passo a passo num quadro e uma pessoa aponta um passo para ajustar antes de começar](/illustrations/pt/agent-planning.webp)
 
 ## Um plano suficientemente claro
 

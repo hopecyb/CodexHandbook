@@ -30,7 +30,7 @@ Nhiều người trộn các từ này thành một cục — vấn đề phổ 
 
 Dự án quyết định nó làm việc ở đâu; Thread quyết định nó tiếp tục theo đoạn hội thoại nào; tác vụ quyết định lần này bạn thực sự muốn nó làm gì. Tách ba tầng này ra, nhiều thói quen dùng sẽ rõ hơn nhiều.
 
-![Minh họa: hình cắt lớp một hộp dự án lớn chứa nhiều thư mục nhiệm vụ, mỗi thư mục có vài luồng hội thoại](/illustrations/threads-tasks-projects.webp)
+![Minh họa: hình cắt lớp một hộp dự án lớn chứa nhiều thư mục nhiệm vụ, mỗi thư mục có vài luồng hội thoại](/illustrations/vi/threads-tasks-projects.webp)
 
 ## Tách quan hệ ba tầng trước
 

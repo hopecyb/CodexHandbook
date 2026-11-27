@@ -22,7 +22,7 @@ Sem transferência, ao reabrir da próxima vez acontecem facilmente três coisas
 - O Codex não sabe que restrições ainda valem
 - A nova conversa dispersa o contexto antigo e volta a dar voltas do zero
 
-![Ilustração: um agente entrega notas de passagem e um cartão de progresso a outro, com um calendário e um quadro de tarefas marcado ao fundo](/illustrations/handoff-and-resume.webp)
+![Ilustração: um agente entrega notas de passagem e um cartão de progresso a outro, com um calendário e um quadro de tarefas marcado ao fundo](/illustrations/pt/handoff-and-resume.webp)
 
 ## O que a transferência deixa de facto
 

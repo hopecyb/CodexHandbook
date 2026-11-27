@@ -23,7 +23,7 @@ Verificação é: não olhar o que ele diz — olhar se o resultado realmente at
 
 A saída do Codex precisa ser verificável. verificação não é passo opcional — faz parte do fechamento de cada tarefa.
 
-![Ilustração: uma lupa examina linhas adicionadas e removidas de um diff, ao lado de uma lista com um item sinalizado e testes aprovados](/illustrations/verification.webp)
+![Ilustração: uma lupa examina linhas adicionadas e removidas de um diff, ao lado de uma lista com um item sinalizado e testes aprovados](/illustrations/pt/verification.webp)
 
 ## O que a verificação realmente olha
 

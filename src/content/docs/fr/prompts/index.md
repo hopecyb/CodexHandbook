@@ -15,7 +15,7 @@ reviewed_at: 2026-10-26
 
 La section sur les prompts explique comment formuler une tâche pour que Codex comprenne l’objectif, le contexte, les limites et les critères de fin. Un bon prompt laisse aussi apparaître les incertitudes pendant l’exécution, prévoit les confirmations nécessaires et demande un résultat vérifiable.
 
-![Illustration : quatre pièces de puzzle – objectif, contexte, contraintes et critère de fin – forment une fiche de tâche complète pour l’agent](/illustrations/task-brief.webp)
+![Illustration : quatre pièces de puzzle – objectif, contexte, contraintes et critère de fin – forment une fiche de tâche complète pour l’agent](/illustrations/fr/task-brief.webp)
 
 ## Ordre recommandé
 

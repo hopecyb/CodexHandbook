@@ -31,7 +31,7 @@ Giai đoạn 3: Bổ sung kiểm thử và chạy……
 Mỗi giai đoạn xong thì dừng, chờ tôi xác nhận.
 ```
 
-![Minh họa: con đường dài quanh co có cờ trạm kiểm tra, trợ lý đeo ba lô tiến bước, một người ở trạm giơ biển chỉ hướng](/illustrations/long-running-tasks.webp)
+![Minh họa: con đường dài quanh co có cờ trạm kiểm tra, trợ lý đeo ba lô tiến bước, một người ở trạm giơ biển chỉ hướng](/illustrations/vi/long-running-tasks.webp)
 
 ## Vì sao tác vụ dài dễ lệch hướng
 

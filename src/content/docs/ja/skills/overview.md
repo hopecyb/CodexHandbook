@@ -18,7 +18,7 @@ legacyVerification:
 
 すでに繰り返し現れ、今後も使い続ける作業方法に向いています。
 
-![イラスト：うまくいったワークフローを道具箱に詰め、複製して複数のエージェントに配り再利用する](/illustrations/skills-toolkit.webp)
+![イラスト：うまくいったワークフローを道具箱に詰め、複製して複数のエージェントに配り再利用する](/illustrations/ja/skills-toolkit.webp)
 
 ## コア概念
 

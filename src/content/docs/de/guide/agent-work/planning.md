@@ -20,7 +20,7 @@ Ein Plan beschreibt einen Ausführungsweg, den man prüfen und anpassen kann. Er
 
 Entscheide zunächst anhand der [Aufgabenklassifizierung](/de/prompts/ask-for-a-plan/): direkt erledigen, planen und dann innerhalb der erteilten Befugnis ausführen oder in dieser Runde nur einen Vorschlag liefern. Eine ausdrückliche Bitte um „erst einen Plan, keine Dateiänderungen“ bleibt lesend. Ein Implementierungsauftrag sollte nicht mit dem Plan allein enden.
 
-![Illustration: Ein Assistent skizziert einen Schrittplan am Whiteboard, ein Mensch zeigt vor Arbeitsbeginn auf einen Schritt, der angepasst werden soll](/illustrations/agent-planning.webp)
+![Illustration: Ein Assistent skizziert einen Schrittplan am Whiteboard, ein Mensch zeigt vor Arbeitsbeginn auf einen Schritt, der angepasst werden soll](/illustrations/de/agent-planning.webp)
 
 ## Ein ausreichend genauer Plan
 

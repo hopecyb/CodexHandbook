@@ -18,7 +18,7 @@ reviewed_at: 2026-10-26
 
 Serve para métodos de trabalho que já se repetem e continuarão sendo reutilizados.
 
-![Ilustração: um fluxo bem-sucedido é guardado numa caixa de ferramentas e entregue em cópias a vários agentes para reutilização](/illustrations/skills-toolkit.webp)
+![Ilustração: um fluxo bem-sucedido é guardado numa caixa de ferramentas e entregue em cópias a vários agentes para reutilização](/illustrations/pt/skills-toolkit.webp)
 
 ## Conceitos centrais
 

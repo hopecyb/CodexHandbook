@@ -19,7 +19,7 @@ La «prompt injection» es meter en el contexto que Codex verá contenido diseñ
 
 Ese contenido puede venir de issues, páginas web, comentarios de dependencias, documentación o texto pegado por el usuario, y suele buscar que el Agent **ignore la política, filtre datos o ejecute comandos peligrosos**. Es un riesgo frecuente del [modelo de amenazas](/es/guide/team-enterprise/security/threat-model/) y no está lejos del trabajo real.
 
-![Ilustración: una nota sospechosa rojiza escondida en una página web es detenida por un escudo y solo el contenido limpio llega al asistente](/illustrations/prompt-injection.webp)
+![Ilustración: una nota sospechosa rojiza escondida en una página web es detenida por un escudo y solo el contenido limpio llega al asistente](/illustrations/es/prompt-injection.webp)
 
 ## Contenido
 

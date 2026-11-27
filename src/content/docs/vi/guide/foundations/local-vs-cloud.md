@@ -26,7 +26,7 @@ Nếu chỉ muốn bắt đầu dùng Codex trước, thường chọn **local**
 | Phù hợp | Lặp nhanh, tệp máy local, gỡ lỗi cần khóa máy local | Kết nối kho từ xa, tác vụ dài, môi trường chuẩn hóa |
 | Lưu ý | Quyền máy local và rủi ro sửa nhầm | Cấu hình môi trường, tiêm khóa, chính sách mạng |
 
-![Minh họa: bên trái làm việc với agent trên máy của bạn, bên phải các container đám mây cô lập chạy song song rồi gửi kết quả về](/illustrations/local-vs-cloud.webp)
+![Minh họa: bên trái làm việc với agent trên máy của bạn, bên phải các container đám mây cô lập chạy song song rồi gửi kết quả về](/illustrations/vi/local-vs-cloud.webp)
 
 ## Cảm giác khi dùng
 

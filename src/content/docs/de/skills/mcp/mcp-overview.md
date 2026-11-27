@@ -15,7 +15,7 @@ reviewed_at: 2026-10-26
 
 MCP wandelt den Wunsch eines Modells nach einer externen Funktion in einen strukturierten Werkzeugaufruf um. Es eignet sich zur Einbindung von Drittanbieterdokumentation, Browsern, Figma, Ticketsystemen und internen Diensten.
 
-![Illustration: Der Assistent steckt an einem universellen Hub, dessen Standardkabel zu Datenbank, Kalender, Ticketboard und Cloud-Speicher führen](/illustrations/mcp-overview.webp)
+![Illustration: Der Assistent steckt an einem universellen Hub, dessen Standardkabel zu Datenbank, Kalender, Ticketboard und Cloud-Speicher führen](/illustrations/de/mcp-overview.webp)
 
 ## Aufrufkette
 

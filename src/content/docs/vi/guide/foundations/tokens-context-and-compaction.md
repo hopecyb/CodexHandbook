@@ -24,7 +24,7 @@ Ba từ phổ biến phía sau chính là Token, ngữ cảnh, nén.
 
 Khi hội thoại hoặc tệp quá nhiều, hệ thống có thể làm **nén (compaction)**: giữ tóm tắt, bỏ chi tiết. Sau khi nén, Agent có thể «quên» ràng buộc sớm.
 
-![Minh họa: cuộn hội thoại dài đi qua máy nén và trở thành thẻ tóm tắt ngắn vừa khít trong khung cửa sổ giới hạn](/illustrations/tokens-compaction.webp)
+![Minh họa: cuộn hội thoại dài đi qua máy nén và trở thành thẻ tóm tắt ngắn vừa khít trong khung cửa sổ giới hạn](/illustrations/vi/tokens-compaction.webp)
 
 ## Tách ba từ này
 

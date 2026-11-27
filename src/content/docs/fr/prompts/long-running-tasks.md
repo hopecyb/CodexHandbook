@@ -31,7 +31,7 @@ Phase 3 : tests et exécution…
 À la fin de chaque phase, attends ma confirmation.
 ```
 
-![Illustration : une longue route sinueuse jalonnée de drapeaux ; un assistant avec sac à dos avance, une personne à un point de contrôle indique la direction](/illustrations/long-running-tasks.webp)
+![Illustration : une longue route sinueuse jalonnée de drapeaux ; un assistant avec sac à dos avance, une personne à un point de contrôle indique la direction](/illustrations/fr/long-running-tasks.webp)
 
 ## Pourquoi les longues tâches dérivent
 

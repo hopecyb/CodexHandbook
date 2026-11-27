@@ -38,7 +38,7 @@ Si vous débutez totalement avec le terminal, la CLI ne doit pas forcément êtr
 
 Pour la liste complète, voir la [référence des commandes CLI](/fr/guide/reference/commands/).
 
-![Illustration : un petit assistant assis sur une fenêtre de terminal tape des commandes, reliée à des scripts et des tests](/illustrations/cli.webp)
+![Illustration : un petit assistant assis sur une fenêtre de terminal tape des commandes, reliée à des scripts et des tests](/illustrations/fr/cli.webp)
 
 ## Distinguer d'abord les deux modes
 

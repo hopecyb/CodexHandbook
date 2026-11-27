@@ -20,7 +20,7 @@ legacyVerification:
 
 일반 AI는 질문에 답하는 사람에 가깝고, Agent는 일을 받은 뒤 한 걸음씩 밀어가는 사람에 가깝습니다.
 
-![일러스트: 왼쪽은 묻고 답하는 일반 채팅, 오른쪽은 파일 읽기, 도구 사용, 결과 확인, 수정을 반복하는 에이전트 루프](/illustrations/agent-basics.webp)
+![일러스트: 왼쪽은 묻고 답하는 일반 채팅, 오른쪽은 파일 읽기, 도구 사용, 결과 확인, 수정을 반복하는 에이전트 루프](/illustrations/ko/agent-basics.webp)
 
 ## Agent와 일반 채팅의 차이
 

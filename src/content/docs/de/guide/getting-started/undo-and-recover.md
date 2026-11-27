@@ -28,7 +28,7 @@ Wenn Ergebnis Grenzen überschreitet oder Qualität nicht reicht:
 
 Oft hilft vorher schon: Umfang klein halten — wenige Dateien, Verbote klar, zuerst Plan, dann ausführen.
 
-![Illustration: Ein Rückspulpfeil umkreist Versionsstände, eine ältere Version gleitet zurück, ein Sicherheitsnetz fängt eine zerknüllte Seite auf](/illustrations/undo-and-recover.webp)
+![Illustration: Ein Rückspulpfeil umkreist Versionsstände, eine ältere Version gleitet zurück, ein Sicherheitsnetz fängt eine zerknüllte Seite auf](/illustrations/de/undo-and-recover.webp)
 
 ## „Rückgängig“ und „Wiederherstellen“ unterscheiden
 

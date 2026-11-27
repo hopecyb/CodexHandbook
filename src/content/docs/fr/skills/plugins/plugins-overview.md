@@ -15,7 +15,7 @@ reviewed_at: '2026-10-26'
 
 ChatGPT et Codex utilisent le même catalogue public de Plugins. Un Plugin regroupe des capacités liées dans un flux de travail repérable et installable ; il n’invente pas un nouveau protocole d’appel d’outils.
 
-![Illustration : des paquets d’extension enrubannés circulent sur un rail vers plusieurs postes ; l’un est déballé, un autre retiré proprement](/illustrations/plugins-overview.webp)
+![Illustration : des paquets d’extension enrubannés circulent sur un rail vers plusieurs postes ; l’un est déballé, un autre retiré proprement](/illustrations/fr/plugins-overview.webp)
 
 ## Ce qu’un Plugin peut contenir
 

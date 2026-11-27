@@ -22,7 +22,7 @@ Mặc định đi **Desktop App**. Nếu bạn quen terminal hoặc trình soạ
 
 Nếu bạn muốn giải quyết trước «làm sao bắt đầu» và «làm sao tránh làm sai ngay từ đầu», chương này là lối vào trực tiếp nhất.
 
-![Minh họa: bốn bậc thang — chuẩn bị máy, đăng nhập, tạo dự án luyện tập, hoàn thành nhiệm vụ đầu tiên — có trợ lý nhỏ đi cùng](/illustrations/getting-started.webp)
+![Minh họa: bốn bậc thang — chuẩn bị máy, đăng nhập, tạo dự án luyện tập, hoàn thành nhiệm vụ đầu tiên — có trợ lý nhỏ đi cùng](/illustrations/vi/getting-started.webp)
 
 ## Chương này gồm gì
 

@@ -20,7 +20,7 @@ legacyVerification:
 
 普通の AI は質問に答える人に近く、Agent はタスクを受け取って一歩ずつ進める人に近いです。
 
-![イラスト：左は一問一答のチャット、右はファイルを読み、ツールを使い、結果を確かめ、修正するエージェントのループ](/illustrations/agent-basics.webp)
+![イラスト：左は一問一答のチャット、右はファイルを読み、ツールを使い、結果を確かめ、修正するエージェントのループ](/illustrations/ja/agent-basics.webp)
 
 ## Agent と普通のチャットの違い
 

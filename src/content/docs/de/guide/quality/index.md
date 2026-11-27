@@ -23,7 +23,7 @@ Der häufigste Anfängerfehler beim ersten Codex-Einsatz: **„fertig“ zu glau
 
 Codex-Ausgaben müssen prüfbar sein. Überprüfung ist kein optionaler Schritt — sie gehört zu jedem Aufgabenkreislauf.
 
-![Illustration: Eine Lupe prüft hinzugefügte und entfernte Zeilen eines Diffs, daneben eine Checkliste mit einem markierten Punkt und bestandene Tests](/illustrations/verification.webp)
+![Illustration: Eine Lupe prüft hinzugefügte und entfernte Zeilen eines Diffs, daneben eine Checkliste mit einem markierten Punkt und bestandene Tests](/illustrations/de/verification.webp)
 
 ## Was Überprüfung wirklich prüft
 

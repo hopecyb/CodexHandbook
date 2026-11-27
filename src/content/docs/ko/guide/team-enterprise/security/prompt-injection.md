@@ -20,7 +20,7 @@ legacyVerification:
 
 그 내용은 issue, 웹페이지, 의존성 주석, 문서, 사용자가 붙여 넣은 텍스트에서 올 수 있으며, 목적은 대개 Agent가 **정책을 무시하고, 데이터를 유출하고, 위험한 명령을 실행**하도록 유도하는 것입니다. [위협 모델](/ko/guide/team-enterprise/security/threat-model/)에서 빈도가 높은 위험이며, 실제 업무와 멀리 있지 않습니다.
 
-![일러스트: 웹 페이지에 숨은 붉은 의심 메모가 반투명 방패에 막히고, 깨끗한 내용만 도우미에게 전달된다](/illustrations/prompt-injection.webp)
+![일러스트: 웹 페이지에 숨은 붉은 의심 메모가 반투명 방패에 막히고, 깨끗한 내용만 도우미에게 전달된다](/illustrations/ko/prompt-injection.webp)
 
 ## 내용
 

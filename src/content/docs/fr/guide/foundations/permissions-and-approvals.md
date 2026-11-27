@@ -19,7 +19,7 @@ Codex ne devrait pas effectuer d'opérations risquées sans votre accord. **L'ap
 
 Si Codex pouvait lire n'importe quel fichier, accéder librement au réseau et exécuter toute commande, une mauvaise compréhension de la tâche pourrait coûter cher.
 
-![Illustration : quatre portes aux droits différents – lire, écrire, exécuter des commandes, aller en ligne – une personne choisit quelle clé confier](/illustrations/permissions-approvals.webp)
+![Illustration : quatre portes aux droits différents – lire, écrire, exécuter des commandes, aller en ligne – une personne choisit quelle clé confier](/illustrations/fr/permissions-approvals.webp)
 
 ## Ce qu'il faut prendre en compte
 

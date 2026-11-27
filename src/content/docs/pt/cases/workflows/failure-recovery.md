@@ -12,7 +12,7 @@ legacyVerification: {"status": "verified", "products": "App / CLI / IDE / Cloud"
 
 **Recuperação de falhas** trata de como estabilizar a cena quando a tarefa se desvia ou é interrompida e depois avançar. Este capítulo oferece um ciclo repetível **detectar → conter → recuperar → retrospectiva**, combinável com [desfazer e recuperar](/pt/guide/getting-started/undo-and-recover/) e [gestão de tarefas longas](/pt/cases/workflows/long-running-task-management/).
 
-![Ilustração: uma torre de blocos meio caída é reconstruída com calma seguindo uma lista, e uma seta de reversão devolve um bloco a uma base estável](/illustrations/failure-recovery.webp)
+![Ilustração: uma torre de blocos meio caída é reconstruída com calma seguindo uma lista, e uma seta de reversão devolve um bloco a uma base estável](/illustrations/pt/failure-recovery.webp)
 
 ## Foco desta página
 

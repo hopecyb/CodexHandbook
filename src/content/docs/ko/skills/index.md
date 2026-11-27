@@ -18,7 +18,7 @@ Skills는 안정된 방법, 참고 자료, 템플릿, 스크립트를 재사용 
 
 가치는 Codex에 기능을 하나 더하는 데 그치지 않습니다. 작업 흐름의 입력과 출력, 권한 경계, 테스트 방법을 분명하게 할 수 있습니다.
 
-![일러스트: 여섯 단의 빛나는 계단. 프롬프트 한 장의 메모에서 Skill 폴더, 서브에이전트, MCP 연결, Hook 가드 게이트를 거쳐 팀에 배포되고 정기 실행되는 역량 패키지까지](/illustrations/skills-capability-ladder.webp)
+![일러스트: 여섯 단의 빛나는 계단. 프롬프트 한 장의 메모에서 Skill 폴더, 서브에이전트, MCP 연결, Hook 가드 게이트를 거쳐 팀에 배포되고 정기 실행되는 역량 패키지까지](/illustrations/ko/skills-capability-ladder.webp)
 
 ## 권장 순서
 

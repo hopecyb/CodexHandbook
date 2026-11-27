@@ -20,7 +20,7 @@ legacyVerification:
 
 AI thông thường giống người trả lời câu hỏi; Agent giống người nhận việc rồi làm từng bước.
 
-![Minh họa: bên trái là trò chuyện hỏi–đáp, bên phải là agent lặp lại việc đọc tệp, dùng công cụ, kiểm tra kết quả và chỉnh sửa](/illustrations/agent-basics.webp)
+![Minh họa: bên trái là trò chuyện hỏi–đáp, bên phải là agent lặp lại việc đọc tệp, dùng công cụ, kiểm tra kết quả và chỉnh sửa](/illustrations/vi/agent-basics.webp)
 
 ## Khác biệt giữa Agent và chat thông thường
 

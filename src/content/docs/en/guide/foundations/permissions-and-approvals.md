@@ -20,7 +20,7 @@ Codex should not perform high-risk operations without consent. **Approval** is t
 
 If Codex could read any file, use the network freely, and run arbitrary commands, a misunderstanding of your task could be costly.
 
-![Illustration: four doors with different access—read files, write files, run commands, go online—and a person deciding which key to hand the assistant](/illustrations/permissions-approvals.webp)
+![Illustration: four doors with different access—read files, write files, run commands, go online—and a person deciding which key to hand the assistant](/illustrations/en/permissions-approvals.webp)
 
 ## What you need to consider
 

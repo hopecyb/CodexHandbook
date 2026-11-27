@@ -22,7 +22,7 @@ Cùng là “tệp”, loại khác nhau cần cách giao và nghiệm thu khác
 
 “Sửa mã”, “xử lý bảng”, “tạo ảnh chụp”, “xuất PPT” đều trông như tác vụ tệp, nhưng chỗ dễ sai nhất không giống nhau.
 
-![Minh họa: mã nguồn, hình ảnh, PDF, bảng tính và slide chạy trên băng chuyền qua trợ lý nhỏ kiểm tra từng thứ](/illustrations/files-and-artifacts.webp)
+![Minh họa: mã nguồn, hình ảnh, PDF, bảng tính và slide chạy trên băng chuyền qua trợ lý nhỏ kiểm tra từng thứ](/illustrations/vi/files-and-artifacts.webp)
 
 ## Điều hướng chương
 

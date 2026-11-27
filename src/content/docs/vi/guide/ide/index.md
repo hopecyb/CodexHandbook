@@ -22,7 +22,7 @@ Nếu bạn vốn viết mã hoặc sửa tài liệu trong trình soạn thảo
 
 Nó mang theo trực tiếp tệp đang mở và vùng chọn, nên nhiều tác vụ «sửa phạm vi nhỏ» dễ giữ phạm vi hơn.
 
-![Minh họa: một đoạn mã được chọn trong trình soạn thảo, trợ lý nhỏ ở bảng bên đề xuất sửa tại chỗ kèm nút chấp nhận](/illustrations/ide.webp)
+![Minh họa: một đoạn mã được chọn trong trình soạn thảo, trợ lý nhỏ ở bảng bên đề xuất sửa tại chỗ kèm nút chấp nhận](/illustrations/vi/ide.webp)
 
 ## Điều hướng chương
 

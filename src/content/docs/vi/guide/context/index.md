@@ -16,7 +16,7 @@ Ngữ cảnh là thông tin mô hình «lúc này có thể dùng hiệu quả»
 
 Trong dùng thực tế, nó chính là Codex lần này thật sự thấy gì, tham chiếu được gì, và sẽ dựa vào đó phán đoán gì. Nội dung bạn biết nhưng chưa cung cấp cho nó không tính là ngữ cảnh của tác vụ lần này.
 
-![Minh họa: quy tắc dự án, tệp được chọn và hội thoại đi vào agent theo ba lớp, một phễu lọc bỏ thông tin không liên quan](/illustrations/context-layers.webp)
+![Minh họa: quy tắc dự án, tệp được chọn và hội thoại đi vào agent theo ba lớp, một phễu lọc bỏ thông tin không liên quan](/illustrations/vi/context-layers.webp)
 
 ## Vì sao chương này đặc biệt quan trọng
 

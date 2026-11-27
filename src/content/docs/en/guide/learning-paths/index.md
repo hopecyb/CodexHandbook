@@ -26,7 +26,7 @@ At first, this chapter may look like another layer of navigation. Its purpose is
 
 It does not add new product knowledge. It helps you avoid unnecessary detours.
 
-![Illustration: four paths from the same book—beginner, creator, developer, and team—meet at the summit](/illustrations/learning-paths.webp)
+![Illustration: four paths from the same book—beginner, creator, developer, and team—meet at the summit](/illustrations/en/learning-paths.webp)
 
 ## What this chapter does
 

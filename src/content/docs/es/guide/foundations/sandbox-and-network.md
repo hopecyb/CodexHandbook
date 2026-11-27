@@ -20,7 +20,7 @@ legacyVerification:
 
 El **Sandbox** limita el sistema de archivos y parte de las capacidades del sistema a las que puede llegar el Agent, y reduce la superficie de errores. El **acceso a la red** es otra capa de riesgo: puede filtrar información sensible del Prompt o traer datos no fiables.
 
-![Ilustración: el agente trabaja en un sandbox de cristal y muestra una solicitud mientras una persona fuera pulsa aprobar; el cable de red está desconectado](/illustrations/sandbox-and-approval.webp)
+![Ilustración: el agente trabaja en un sandbox de cristal y muestra una solicitud mientras una persona fuera pulsa aprobar; el cable de red está desconectado](/illustrations/es/sandbox-and-approval.webp)
 
 ## Por qué importan estos dos límites
 

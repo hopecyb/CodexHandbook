@@ -23,7 +23,7 @@ Khi kết quả sai, nguyên nhân thường gặp gồm:
 
 Trọng tâm gỡ lỗi Prompt là tìm xem lớp thông tin nào bị mất.
 
-![Minh họa: hai kết quả trên bàn làm việc — một trượt mục tiêu, một trúng — ở giữa thẻ nhiệm vụ đang được chỉnh bằng tua vít và kính lúp](/illustrations/prompt-debugging.webp)
+![Minh họa: hai kết quả trên bàn làm việc — một trượt mục tiêu, một trúng — ở giữa thẻ nhiệm vụ đang được chỉnh bằng tua vít và kính lúp](/illustrations/vi/prompt-debugging.webp)
 
 ## Định vị vấn đề nằm ở đâu trước
 

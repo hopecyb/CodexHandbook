@@ -22,7 +22,7 @@ It is like a digital colleague who can use tools. You describe the goal, boundar
 
 For official product documentation, see [OpenAI Codex](https://developers.openai.com/codex). This handbook is an open-source community guide for systematic learning and practical use, not a replacement for the official documentation.
 
-![Illustration: you hand Codex a task card, and it works through the laptop, documents, and terminal, checking off each step](/illustrations/what-is-codex.webp)
+![Illustration: you hand Codex a task card, and it works through the laptop, documents, and terminal, checking off each step](/illustrations/en/what-is-codex.webp)
 
 ## How is it different from ordinary AI chat?
 

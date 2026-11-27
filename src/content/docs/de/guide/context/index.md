@@ -20,7 +20,7 @@ Kontext ist die Information, die das Modell «jetzt wirksam nutzen kann». Ohne 
 
 In der Praxis: Was Codex diesmal wirklich sieht, worauf es sich beziehen kann, wonach es urteilt. Was du weißt, aber nicht bereitgestellt hast, zählt nicht als Kontext dieser Aufgabe.
 
-![Illustration: Projektregeln, ausgewählte Dateien und Gespräch fließen in drei Schichten zum Agenten, ein Trichter filtert Irrelevantes heraus](/illustrations/context-layers.webp)
+![Illustration: Projektregeln, ausgewählte Dateien und Gespräch fließen in drei Schichten zum Agenten, ein Trichter filtert Irrelevantes heraus](/illustrations/de/context-layers.webp)
 
 ## Warum dieses Kapitel besonders wichtig ist
 

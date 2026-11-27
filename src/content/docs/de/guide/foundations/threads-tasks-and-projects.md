@@ -30,7 +30,7 @@ Viele vermischen diese Wörter. Typische Folgen:
 
 Das Projekt entscheidet, wo es arbeitet; der Thread, welchem Gespräch es folgt; die Aufgabe, was du diesmal willst. Diese drei Schichten zu trennen macht Nutzungsmuster deutlich klarer.
 
-![Illustration: Schnittansicht einer großen Projektbox mit mehreren Aufgabenordnern, die jeweils einige Gesprächsverläufe enthalten](/illustrations/threads-tasks-projects.webp)
+![Illustration: Schnittansicht einer großen Projektbox mit mehreren Aufgabenordnern, die jeweils einige Gesprächsverläufe enthalten](/illustrations/de/threads-tasks-projects.webp)
 
 ## Die drei Schichten zuerst trennen
 

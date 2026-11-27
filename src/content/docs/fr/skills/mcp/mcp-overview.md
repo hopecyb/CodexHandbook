@@ -15,7 +15,7 @@ reviewed_at: '2026-10-26'
 
 MCP transforme le souhait d'un modèle d'utiliser une capacité externe en appel d'outil structuré. Il convient pour accéder à des documents tiers, à un navigateur, à Figma, à un système de tickets ou à des services internes.
 
-![Illustration : l’assistant se branche sur un hub universel relié par des câbles standard à une base de données, un agenda, un tableau de tickets et un cloud](/illustrations/mcp-overview.webp)
+![Illustration : l’assistant se branche sur un hub universel relié par des câbles standard à une base de données, un agenda, un tableau de tickets et un cloud](/illustrations/fr/mcp-overview.webp)
 
 ## Chaîne d'appel
 

@@ -18,7 +18,7 @@ Los Skills encapsulan métodos estables, material de referencia, plantillas y sc
 
 Su valor no consiste solo en darle otra capacidad a Codex: también proporciona a un flujo de trabajo entradas, salidas, límites de permisos y métodos de prueba claros.
 
-![Ilustración: seis escalones luminosos desde una nota con un prompt hasta una carpeta Skill, subagentes, una conexión MCP, una puerta de guardia Hook y, al final, un paquete de capacidades entregado al equipo y ejecutado de forma programada](/illustrations/skills-capability-ladder.webp)
+![Ilustración: seis escalones luminosos desde una nota con un prompt hasta una carpeta Skill, subagentes, una conexión MCP, una puerta de guardia Hook y, al final, un paquete de capacidades entregado al equipo y ejecutado de forma programada](/illustrations/es/skills-capability-ladder.webp)
 
 ## Orden recomendado
 

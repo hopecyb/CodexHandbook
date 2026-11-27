@@ -26,7 +26,7 @@ Lần đầu xem chương này, bạn có thể nghĩ đây chỉ là thêm mộ
 
 Chương này không thêm kiến thức sản phẩm mới; nó giúp bạn bớt đi đường vòng.
 
-![Minh họa: bốn con đường xuất phát từ cùng một cuốn sách — người mới, nhà sáng tạo, lập trình viên và nhóm — gặp nhau trên đỉnh núi](/illustrations/learning-paths.webp)
+![Minh họa: bốn con đường xuất phát từ cùng một cuốn sách — người mới, nhà sáng tạo, lập trình viên và nhóm — gặp nhau trên đỉnh núi](/illustrations/vi/learning-paths.webp)
 
 ## Chương này làm gì
 

@@ -17,7 +17,7 @@ legacyVerification:
 
 **Fehlerwiederherstellung** beschreibt, wie man nach Drift oder Unterbrechung den Zustand sichert und weitergeht. Dieses Kapitel gibt einen wiederholbaren Ablauf **Erkennen → Schaden begrenzen → Wiederherstellen → Retro**, kombinierbar mit [Rückgängig machen und wiederherstellen](/de/guide/getting-started/undo-and-recover/) sowie [Lange Aufgaben verwalten](/de/cases/workflows/long-running-task-management/).
 
-![Illustration: Ein halb umgestürzter Klotzturm wird von Mensch und Assistent nach Checkliste ruhig wieder aufgebaut, ein Rückkehrpfeil setzt einen Klotz auf eine stabile Basis](/illustrations/failure-recovery.webp)
+![Illustration: Ein halb umgestürzter Klotzturm wird von Mensch und Assistent nach Checkliste ruhig wieder aufgebaut, ein Rückkehrpfeil setzt einen Klotz auf eine stabile Basis](/illustrations/de/failure-recovery.webp)
 
 ## Schwerpunkte dieser Seite
 

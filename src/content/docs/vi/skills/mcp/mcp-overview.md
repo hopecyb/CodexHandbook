@@ -15,7 +15,7 @@ reviewed_at: 2026-10-26
 
 MCP biến mong muốn “mô hình cần dùng một khả năng bên ngoài” thành một lệnh gọi công cụ có cấu trúc. Nó phù hợp để kết nối tài liệu bên thứ ba, trình duyệt, Figma, hệ thống quản lý phiếu công việc hoặc dịch vụ nội bộ.
 
-![Minh họa: trợ lý cắm vào bộ chia chung, các cáp chuẩn nối tới cơ sở dữ liệu, lịch, bảng công việc và ổ đám mây](/illustrations/mcp-overview.webp)
+![Minh họa: trợ lý cắm vào bộ chia chung, các cáp chuẩn nối tới cơ sở dữ liệu, lịch, bảng công việc và ổ đám mây](/illustrations/vi/mcp-overview.webp)
 
 ## Một chuỗi lệnh gọi
 

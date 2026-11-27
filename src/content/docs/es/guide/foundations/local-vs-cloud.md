@@ -26,7 +26,7 @@ Si solo quieres empezar a usar Codex, suele ser más sencillo empezar por **loca
 | Encaja cuando | Iteración rápida, archivos locales, depuración que necesita claves locales | Conectar repositorios remotos, Tareas largas, entornos estandarizados |
 | Atención | Permisos locales y riesgo de ediciones erróneas | Configuración del entorno, inyección de claves, políticas de red |
 
-![Ilustración: a la izquierda, trabajo con el agente en tu equipo; a la derecha, contenedores aislados en la nube que trabajan en paralelo y devuelven resultados](/illustrations/local-vs-cloud.webp)
+![Ilustración: a la izquierda, trabajo con el agente en tu equipo; a la derecha, contenedores aislados en la nube que trabajan en paralelo y devuelven resultados](/illustrations/es/local-vs-cloud.webp)
 
 ## Cómo se siente al usarlo
 

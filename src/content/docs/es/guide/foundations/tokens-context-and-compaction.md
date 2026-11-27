@@ -24,7 +24,7 @@ Un **Token** es la unidad con la que el modelo procesa texto. La **ventana de Co
 
 Cuando hay demasiada conversación o demasiados archivos, el sistema puede hacer **Compactación (compaction)**: conservar un resumen y descartar detalles. Tras compactar, el Agent puede «olvidar» restricciones tempranas.
 
-![Ilustración: un largo rollo de conversación entra en una prensa y sale como una tarjeta de resumen que cabe en una ventana limitada](/illustrations/tokens-compaction.webp)
+![Ilustración: un largo rollo de conversación entra en una prensa y sale como una tarjeta de resumen que cabe en una ventana limitada](/illustrations/es/tokens-compaction.webp)
 
 ## Mira estos tres términos por separado
 

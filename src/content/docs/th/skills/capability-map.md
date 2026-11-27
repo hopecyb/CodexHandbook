@@ -20,7 +20,7 @@ reviewed_at: 2026-11-19
 
 ## สถาปัตยกรรมระบบ
 
-![สถาปัตยกรรมระบบงานที่นำกลับมาใช้ได้ของ Codex](/illustrations/arch-work-system.webp)
+![สถาปัตยกรรมระบบงานที่นำกลับมาใช้ได้ของ Codex](/illustrations/th/arch-work-system.webp)
 
 เมื่ออ่านภาพ ให้จับสามประเด็น:
 

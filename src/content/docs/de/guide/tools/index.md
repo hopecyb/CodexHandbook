@@ -21,7 +21,7 @@ Der Agent liest Dateien, führt Befehle aus, sucht im Netz, öffnet den Browser 
 „Werkzeug“ meint Fähigkeiten, die Codex beim Ausführen wirklich aufruft. Nicht jede Aufgabe endet im Dialog.  
 Manche brauchen Dateien, manche Befehle, manche Webseiten, manche echte Seitenansicht.
 
-![Illustration: ein Werkzeugset auf dem Tisch – Terminal, Browser, Lupe, Bild, Mikrofon und Mauszeiger – ein kleiner Assistent wählt das passende](/illustrations/tools-overview.webp)
+![Illustration: ein Werkzeugset auf dem Tisch – Terminal, Browser, Lupe, Bild, Mikrofon und Mauszeiger – ein kleiner Assistent wählt das passende](/illustrations/de/tools-overview.webp)
 
 ## Warum Werkzeuge zuerst verstehen
 

@@ -21,7 +21,7 @@ El Agent usa **herramientas** para leer archivos, ejecutar comandos, buscar en l
 Aquí «herramienta» son las capacidades que Codex invoca al ejecutar de verdad una tarea. No todas las tareas se completan solo con diálogo.  
 Algunas leen archivos, otras ejecutan comandos, otras consultan páginas web, otras miran la página real.
 
-![Ilustración: herramientas sobre la mesa —terminal, navegador, lupa de búsqueda, imagen, micrófono y puntero— y un asistente que elige la adecuada](/illustrations/tools-overview.webp)
+![Ilustración: herramientas sobre la mesa —terminal, navegador, lupa de búsqueda, imagen, micrófono y puntero— y un asistente que elige la adecuada](/illustrations/es/tools-overview.webp)
 
 ## Por qué conviene conocer primero las herramientas
 

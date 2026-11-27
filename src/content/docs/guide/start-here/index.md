@@ -12,7 +12,7 @@ sidebar:
 
 这份手册主要写给 **AI 初学者**：不假设你会用终端、Git 或 Agent，但会把后面要碰到的能力逐步讲清楚。
 
-![插画：小路起点立着指向多条路线的路标，旁边摊开一本指南，小助手招手迎接读者](/illustrations/start-here.webp)
+![插画：小路起点立着指向多条路线的路标，旁边摊开一本指南，小助手招手迎接读者](/illustrations/zh/start-here.webp)
 
 ## 内容
 

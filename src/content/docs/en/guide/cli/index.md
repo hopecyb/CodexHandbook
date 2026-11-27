@@ -38,7 +38,7 @@ If you are entirely new to terminals, the CLI does not have to be your first sto
 
 For the full command listing, see the [CLI command reference](/en/guide/reference/commands/).
 
-![Illustration: a small assistant sits on a terminal window typing commands, with the terminal connected to scripts and tests](/illustrations/cli.webp)
+![Illustration: a small assistant sits on a terminal window typing commands, with the terminal connected to scripts and tests](/illustrations/en/cli.webp)
 
 ## Distinguish these modes first
 

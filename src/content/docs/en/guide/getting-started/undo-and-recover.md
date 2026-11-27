@@ -28,7 +28,7 @@ When the result is outside the agreed scope or its quality is poor:
 
 Often it helps to keep the scope small in advance: allow only a few files, state what must not change, and review a plan before execution.
 
-![Illustration: a rewind arrow circles a stack of version snapshots, an older version slides back into place, and a safety net catches a crumpled page](/illustrations/undo-and-recover.webp)
+![Illustration: a rewind arrow circles a stack of version snapshots, an older version slides back into place, and a safety net catches a crumpled page](/illustrations/en/undo-and-recover.webp)
 
 ## Distinguish “undo” from “recover”
 

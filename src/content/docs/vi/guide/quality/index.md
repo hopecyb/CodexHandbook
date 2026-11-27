@@ -23,7 +23,7 @@ Kiểm chứng chính là: không nhìn nó nói thế nào — mà nhìn kết 
 
 Đầu ra của Codex phải kiểm tra được. Kiểm chứng không phải bước tùy chọn — mà là một phần của vòng khép kín mỗi tác vụ.
 
-![Minh họa: kính lúp soi các dòng thêm và xóa trong diff, bên cạnh là danh sách kiểm tra có một mục bị đánh dấu và các bài kiểm thử đạt](/illustrations/verification.webp)
+![Minh họa: kính lúp soi các dòng thêm và xóa trong diff, bên cạnh là danh sách kiểm tra có một mục bị đánh dấu và các bài kiểm thử đạt](/illustrations/vi/verification.webp)
 
 ## Kiểm chứng thực sự đang xem gì
 

@@ -27,7 +27,7 @@ Ohne Übergabe passiert beim Wiederöffnen leicht:
 - Codex weiß nicht, welche Constraints noch gelten
 - Ein neuer Dialog verliert den bisherigen Kontext und beginnt wieder von vorn
 
-![Illustration: Ein Agent übergibt Übergabenotizen und eine Fortschrittskarte an einen anderen, dahinter ein Kalender und ein Aufgabenboard mit Lesezeichen](/illustrations/handoff-and-resume.webp)
+![Illustration: Ein Agent übergibt Übergabenotizen und eine Fortschrittskarte an einen anderen, dahinter ein Kalender und ein Aufgabenboard mit Lesezeichen](/illustrations/de/handoff-and-resume.webp)
 
 ## Was Übergabe hinterlässt
 

@@ -18,7 +18,7 @@ Ein **Skill** ist ein Verzeichnis mit `SKILL.md` (optional Skripte und Referenze
 
 Er eignet sich für Methoden, die schon wiederholt vorkamen und weiter wiederverwendet werden sollen.
 
-![Illustration: Ein erfolgreicher Ablauf wird in einen Werkzeugkasten gepackt und als Kopie an mehrere Agenten weitergegeben](/illustrations/skills-toolkit.webp)
+![Illustration: Ein erfolgreicher Ablauf wird in einen Werkzeugkasten gepackt und als Kopie an mehrere Agenten weitergegeben](/illustrations/de/skills-toolkit.webp)
 
 ## Kernkonzepte
 

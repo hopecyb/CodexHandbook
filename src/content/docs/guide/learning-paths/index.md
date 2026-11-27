@@ -20,7 +20,7 @@ sidebar:
 
 这一章不负责补新知识，主要是帮你少走弯路。
 
-![插画：从同一本书出发的四条路——初学者、创作者、开发者和团队，最终在山顶汇合](/illustrations/learning-paths.webp)
+![插画：从同一本书出发的四条路——初学者、创作者、开发者和团队，最终在山顶汇合](/illustrations/zh/learning-paths.webp)
 
 ## 这章在做什么
 

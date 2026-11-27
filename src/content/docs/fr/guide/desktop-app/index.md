@@ -21,7 +21,7 @@ Si la ligne de commande ou les extensions d'éditeur vous sont peu familières, 
 
 Elle ne sert pas seulement à discuter. Elle réunit les projets, les modifications, les approbations et les vérifications dans une même interface visible.
 
-![Illustration : un tableau de bord de bureau avec plusieurs fiches de tâches et anneaux de progression, l’une ouverte sur un diff et un bouton d’approbation](/illustrations/desktop-app.webp)
+![Illustration : un tableau de bord de bureau avec plusieurs fiches de tâches et anneaux de progression, l’une ouverte sur un diff et un bouton d’approbation](/illustrations/fr/desktop-app.webp)
 
 ## Contenu de ce chapitre
 

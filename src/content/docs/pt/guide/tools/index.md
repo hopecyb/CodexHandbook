@@ -21,7 +21,7 @@ O Agent usa **ferramentas** para ler arquivos, correr comandos, pesquisar na red
 Aqui, «ferramenta» é a capacidade que o Codex chama de fato ao executar a tarefa. Nem todas as tarefas se resolvem só com diálogo.
 Umas leem arquivos, outras correm comandos, outras consultam páginas web, outras veem a página real.
 
-![Ilustração: ferramentas sobre a mesa — terminal, navegador, lupa de busca, imagem, microfone e ponteiro — e um assistente escolhendo a certa](/illustrations/tools-overview.webp)
+![Ilustração: ferramentas sobre a mesa — terminal, navegador, lupa de busca, imagem, microfone e ponteiro — e um assistente escolhendo a certa](/illustrations/pt/tools-overview.webp)
 
 ## Porque conhecer as ferramentas primeiro
 

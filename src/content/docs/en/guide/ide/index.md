@@ -22,7 +22,7 @@ If you normally write code or edit documents in an editor, the IDE is often the 
 
 It can use the file you currently have open and your selection as context, which makes many small, focused changes easier to keep within scope.
 
-![Illustration: a selected block of code in the editor, with a small assistant in the side panel proposing an inline change and an accept button](/illustrations/ide.webp)
+![Illustration: a selected block of code in the editor, with a small assistant in the side panel proposing an inline change and an accept button](/illustrations/en/ide.webp)
 
 ## Chapter navigation
 

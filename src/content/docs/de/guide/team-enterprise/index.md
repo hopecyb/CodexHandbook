@@ -27,7 +27,7 @@ Im Mittelpunkt stehen diese Fragen:
 - Wie lassen sich Probleme nachvollziehen?
 - Wie werden Erweiterungen mit hohem Risiko genehmigt?
 
-![Illustration: Ein Team arbeitet mit mehreren Agenten nach gemeinsamen Regeln innerhalb von Leitplanken, an einer Prüfstation zeichnet ein Mensch ab](/illustrations/team-guardrails.webp)
+![Illustration: Ein Team arbeitet mit mehreren Agenten nach gemeinsamen Regeln innerhalb von Leitplanken, an einer Prüfstation zeichnet ein Mensch ab](/illustrations/de/team-guardrails.webp)
 
 ## Inhalt dieses Kapitels
 

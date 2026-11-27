@@ -26,7 +26,7 @@ Al ver este capítulo por primera vez, puede parecer otra capa de índice. En re
 
 No añade conocimientos nuevos sobre el producto; te ayuda a evitar rodeos.
 
-![Ilustración: cuatro caminos que parten del mismo libro —principiante, creador, desarrollador y equipo— se unen en la cima](/illustrations/learning-paths.webp)
+![Ilustración: cuatro caminos que parten del mismo libro —principiante, creador, desarrollador y equipo— se unen en la cima](/illustrations/es/learning-paths.webp)
 
 ## Qué hace este capítulo
 

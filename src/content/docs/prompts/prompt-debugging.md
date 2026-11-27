@@ -17,7 +17,7 @@ description: 结果偏离时如何定位提示问题。
 
 提示词排错的重点，是找出到底是哪一层信息丢了。
 
-![插画：工作台上并排两份产出，左边偏离靶心，右边命中；中间的任务卡正被螺丝刀和放大镜调整](/illustrations/prompt-debugging.webp)
+![插画：工作台上并排两份产出，左边偏离靶心，右边命中；中间的任务卡正被螺丝刀和放大镜调整](/illustrations/zh/prompt-debugging.webp)
 
 ## 先定位问题在哪
 

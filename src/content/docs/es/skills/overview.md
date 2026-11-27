@@ -18,7 +18,7 @@ Un **Skill** es un directorio que contiene `SKILL.md` (y, opcionalmente, scripts
 
 Encaja con métodos de trabajo que ya se han repetido y que seguirán reutilizándose.
 
-![Ilustración: un flujo exitoso se guarda en una caja de herramientas y se reparte en copias a varios agentes para reutilizarlo](/illustrations/skills-toolkit.webp)
+![Ilustración: un flujo exitoso se guarda en una caja de herramientas y se reparte en copias a varios agentes para reutilizarlo](/illustrations/es/skills-toolkit.webp)
 
 ## Conceptos clave
 

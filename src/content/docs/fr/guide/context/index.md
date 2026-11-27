@@ -20,7 +20,7 @@ Le contexte est l'information que le modèle peut **utiliser efficacement mainte
 
 En pratique, il s'agit de ce que Codex a effectivement vu pendant cette tâche, peut consulter et peut utiliser pour décider. Ce que vous savez mais ne lui avez pas fourni ne fait pas partie du contexte de cette tâche.
 
-![Illustration : règles du projet, fichiers choisis et conversation descendent vers l’agent en trois couches, un entonnoir écarte le superflu](/illustrations/context-layers.webp)
+![Illustration : règles du projet, fichiers choisis et conversation descendent vers l’agent en trois couches, un entonnoir écarte le superflu](/illustrations/fr/context-layers.webp)
 
 ## Pourquoi ce chapitre est important
 

@@ -39,7 +39,7 @@ Für Einsteiger ohne Terminalkenntnis ist die CLI kein zwingender erster Schritt
 
 Vollständige Befehlsreferenz: [CLI-Befehlsreferenz](/de/guide/reference/commands/).
 
-![Illustration: Ein kleiner Assistent sitzt auf einem Terminalfenster und tippt Befehle, verbunden mit Skripten und Tests](/illustrations/cli.webp)
+![Illustration: Ein kleiner Assistent sitzt auf einem Terminalfenster und tippt Befehle, verbunden mit Skripten und Tests](/illustrations/de/cli.webp)
 
 ## Was beim ersten Einsatz trennen
 

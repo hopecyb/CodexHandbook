@@ -30,7 +30,7 @@ legacyVerification:
 
 프로젝트는 어디서 일할지, 스레드는 어느 대화를 따라갈지, 작업은 이번에 무엇을 시킬지를 정합니다. 세 층을 나누면 사용 습관이 훨씬 분명해집니다.
 
-![일러스트: 단면도 속 큰 프로젝트 상자에 여러 작업 폴더가 있고, 각 폴더에는 대화 스레드가 몇 개씩 들어 있다](/illustrations/threads-tasks-projects.webp)
+![일러스트: 단면도 속 큰 프로젝트 상자에 여러 작업 폴더가 있고, 각 폴더에는 대화 스레드가 몇 개씩 들어 있다](/illustrations/ko/threads-tasks-projects.webp)
 
 ## 세 층 관계를 먼저 나누기
 

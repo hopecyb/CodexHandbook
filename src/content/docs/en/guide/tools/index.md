@@ -20,7 +20,7 @@ An agent uses **tools** to read files, run commands, search the web, and open a 
 
 Here, “tools” means capabilities Codex actually calls while carrying out a task. Conversation alone cannot complete every task. Some require files, commands, web research, or inspection of a real page.
 
-![Illustration: a set of tools laid out on a table—terminal, browser, search magnifier, image, microphone, and pointer—while a small assistant picks the right one](/illustrations/tools-overview.webp)
+![Illustration: a set of tools laid out on a table—terminal, browser, search magnifier, image, microphone, and pointer—while a small assistant picks the right one](/illustrations/en/tools-overview.webp)
 
 ## Why understand tools first
 

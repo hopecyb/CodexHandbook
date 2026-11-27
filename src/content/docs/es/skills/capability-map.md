@@ -20,7 +20,7 @@ Esta página presenta primero una visión del sistema: los prompts y `AGENTS.md`
 
 ## Arquitectura del sistema
 
-![Arquitectura reutilizable del sistema de trabajo de Codex](/illustrations/arch-work-system.webp)
+![Arquitectura reutilizable del sistema de trabajo de Codex](/illustrations/es/arch-work-system.webp)
 
 Lee el diagrama teniendo presentes tres ideas:
 

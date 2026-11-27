@@ -22,7 +22,7 @@ Unterschiedliche Dateitypen erfordern unterschiedliche Aufgabenbeschreibungen un
 
 „Code ändern“, „Tabelle bearbeiten“, „Screenshot erzeugen“, „PPT exportieren“ wirken alle wie Dateiaufgaben — die typischen Fehlerstellen unterscheiden sich.
 
-![Illustration: Code, Bilder, PDFs, Tabellen und Folien laufen auf einem Band an einem Assistenten vorbei, der jedes Stück prüft](/illustrations/files-and-artifacts.webp)
+![Illustration: Code, Bilder, PDFs, Tabellen und Folien laufen auf einem Band an einem Assistenten vorbei, der jedes Stück prüft](/illustrations/de/files-and-artifacts.webp)
 
 ## Kapitel-Navigation
 

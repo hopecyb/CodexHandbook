@@ -22,7 +22,7 @@ Codex often produces **file changes in the repo** or **new artifacts** (docs, im
 
 “Edit code,” “handle spreadsheets,” “generate screenshots,” and “export slides” all look like file tasks, but failure modes differ.
 
-![Illustration: code, images, PDFs, spreadsheets, and slides ride a conveyor past a small assistant who checks each one](/illustrations/files-and-artifacts.webp)
+![Illustration: code, images, PDFs, spreadsheets, and slides ride a conveyor past a small assistant who checks each one](/illustrations/en/files-and-artifacts.webp)
 
 ## Section navigation
 

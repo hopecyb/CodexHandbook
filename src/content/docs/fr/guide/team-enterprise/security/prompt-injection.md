@@ -19,7 +19,7 @@ legacyVerification:
 
 Cela peut venir d'issues, pages web, commentaires de dépendances, docs ou texte collé — souvent pour faire que l'Agent **ignore les règles, divulgue des données ou exécute des commandes dangereuses**. C'est un risque fréquent du [modèle de menace](/fr/guide/team-enterprise/security/threat-model/) et plus proche du travail réel que beaucoup supposent.
 
-![Illustration : une note suspecte rougeâtre cachée dans une page web est arrêtée par un bouclier, seul le contenu sain atteint l’assistant](/illustrations/prompt-injection.webp)
+![Illustration : une note suspecte rougeâtre cachée dans une page web est arrêtée par un bouclier, seul le contenu sain atteint l’assistant](/illustrations/fr/prompt-injection.webp)
 
 ## Ce que cette page couvre
 

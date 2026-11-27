@@ -23,7 +23,7 @@ When results are wrong, common causes include:
 
 Prompt debugging finds which layer of information was lost.
 
-![Illustration: two outputs side by side on a workbench—one misses the target, one hits it—while the task card between them is adjusted with a screwdriver and magnifier](/illustrations/prompt-debugging.webp)
+![Illustration: two outputs side by side on a workbench—one misses the target, one hits it—while the task card between them is adjusted with a screwdriver and magnifier](/illustrations/en/prompt-debugging.webp)
 
 ## Locate the problem first
 

@@ -22,7 +22,7 @@ Les « fichiers » ne sont pas tous identiques — différents types nécessiten
 
 « Éditer du code », « traiter des tableurs », « générer des captures » et « exporter des slides » ressemblent tous à des tâches de fichiers, mais les modes d'échec diffèrent.
 
-![Illustration : code, images, PDF, tableurs et diapositives défilent sur un tapis devant un petit assistant qui vérifie chaque élément](/illustrations/files-and-artifacts.webp)
+![Illustration : code, images, PDF, tableurs et diapositives défilent sur un tapis devant un petit assistant qui vérifie chaque élément](/illustrations/fr/files-and-artifacts.webp)
 
 ## Navigation de la section
 

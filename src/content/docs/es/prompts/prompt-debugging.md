@@ -23,7 +23,7 @@ Cuando el resultado no encaja, las causas habituales son:
 
 La depuración de prompts consiste en encontrar qué capa de información falta.
 
-![Ilustración: dos resultados en un banco de trabajo, uno falla el blanco y otro acierta, mientras la tarjeta de tarea se ajusta con destornillador y lupa](/illustrations/prompt-debugging.webp)
+![Ilustración: dos resultados en un banco de trabajo, uno falla el blanco y otro acierta, mientras la tarjeta de tarea se ajusta con destornillador y lupa](/illustrations/es/prompt-debugging.webp)
 
 ## Localiza primero dónde está el problema
 

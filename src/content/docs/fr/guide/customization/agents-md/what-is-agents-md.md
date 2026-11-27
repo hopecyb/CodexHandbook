@@ -21,7 +21,7 @@ Considérez `AGENTS.md` comme les instructions pour « comment Codex doit travai
 
 Ce n'est pas un document d'architecture avancé ni un manuel complet pour les nouveaux employés humains ; ce sont des règles de collaboration projet pour Codex.
 
-![Illustration : dans un dépôt en coupe, un guide est à la racine et des notes dans les sous-dossiers ; l’assistant lit le guide puis la note la plus proche](/illustrations/agents-md.webp)
+![Illustration : dans un dépôt en coupe, un guide est à la racine et des notes dans les sous-dossiers ; l’assistant lit le guide puis la note la plus proche](/illustrations/fr/agents-md.webp)
 
 ## Un concept central
 

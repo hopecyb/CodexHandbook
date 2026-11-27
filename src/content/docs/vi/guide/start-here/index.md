@@ -18,7 +18,7 @@ sidebar:
 
 Cẩm nang này chủ yếu viết cho **người mới bắt đầu với AI**: không giả định bạn đã biết dùng terminal, Git hay Agent, nhưng sẽ lần lượt làm rõ các năng lực bạn sẽ gặp sau này.
 
-![Minh họa: biển chỉ đường ở điểm xuất phát trỏ tới nhiều lối đi, cạnh cuốn hướng dẫn mở và một trợ lý nhỏ vẫy chào](/illustrations/start-here.webp)
+![Minh họa: biển chỉ đường ở điểm xuất phát trỏ tới nhiều lối đi, cạnh cuốn hướng dẫn mở và một trợ lý nhỏ vẫy chào](/illustrations/vi/start-here.webp)
 
 ## Nội dung
 

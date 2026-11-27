@@ -14,7 +14,7 @@ sidebar:
 
 **沙箱** 限制 Agent 能触达的文件系统与部分系统能力，降低误操作面。**网络访问** 另算一层风险：可能外泄提示内容中的敏感信息，或拉取不可信数据。
 
-![插画：Agent 在玻璃沙箱里工作，举起请求卡等待批准，人在外面按下确认按钮，网线已拔开上锁](/illustrations/sandbox-and-approval.webp)
+![插画：Agent 在玻璃沙箱里工作，举起请求卡等待批准，人在外面按下确认按钮，网线已拔开上锁](/illustrations/zh/sandbox-and-approval.webp)
 
 ## 为什么这两个限制很重要
 

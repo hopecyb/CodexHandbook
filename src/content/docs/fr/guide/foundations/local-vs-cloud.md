@@ -25,7 +25,7 @@ Si vous voulez juste commencer à utiliser Codex, le **local** est généralemen
 | Idéal pour | Itération rapide, fichiers locaux, débogage avec secrets locaux | Dépôts distants, longues tâches, environnements standardisés |
 | À surveiller | Permissions locales et modifications accidentelles | Configuration d'environnement, injection de secrets, politique réseau |
 
-![Illustration : à gauche, travail avec l’agent sur votre ordinateur ; à droite, des conteneurs cloud isolés en parallèle qui renvoient les résultats](/illustrations/local-vs-cloud.webp)
+![Illustration : à gauche, travail avec l’agent sur votre ordinateur ; à droite, des conteneurs cloud isolés en parallèle qui renvoient les résultats](/illustrations/fr/local-vs-cloud.webp)
 
 ## À quoi ressemble le travail dans chaque environnement
 

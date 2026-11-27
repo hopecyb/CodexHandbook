@@ -22,7 +22,7 @@ Er wirkt eher wie ein digitaler Kollege, der Werkzeuge bedienen kann. Du legst Z
 
 Maßgeblich für das Produkt ist die offizielle Dokumentation unter [OpenAI Codex](https://developers.openai.com/codex). Dieses Handbuch ist ein von der Community erstellter Open-Source-Leitfaden für systematisches Lernen und Praxis — es ersetzt die offizielle Dokumentation nicht.
 
-![Illustration: Sie übergeben Codex eine Aufgabenkarte, und es arbeitet Laptop, Dokumente und Terminal Schritt für Schritt ab](/illustrations/what-is-codex.webp)
+![Illustration: Sie übergeben Codex eine Aufgabenkarte, und es arbeitet Laptop, Dokumente und Terminal Schritt für Schritt ab](/illustrations/de/what-is-codex.webp)
 
 ## Was unterscheidet es von gewöhnlichem KI-Chat
 

@@ -15,7 +15,7 @@ reviewed_at: '2026-10-26'
 
 ChatGPT와 Codex는 같은 공개 Plugin 디렉터리를 사용합니다. Plugin은 관련 기능을 발견하고 설치할 수 있는 워크플로로 묶습니다. 새로운 도구 호출 프로토콜을 만드는 것은 아닙니다.
 
-![일러스트: 리본이 달린 확장 패키지가 레일을 따라 여러 작업대로 설치되고, 하나는 개봉 중, 하나는 깔끔하게 제거된다](/illustrations/plugins-overview.webp)
+![일러스트: 리본이 달린 확장 패키지가 레일을 따라 여러 작업대로 설치되고, 하나는 개봉 중, 하나는 깔끔하게 제거된다](/illustrations/ko/plugins-overview.webp)
 
 ## Plugin에 들어갈 수 있는 것
 

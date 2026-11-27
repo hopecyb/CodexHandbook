@@ -16,7 +16,7 @@ reviewed_at: 2026-10-25
 
 **Failure recovery** covers how to stabilize the situation after a task goes off track or stops mid-way. This chapter gives repeatable **detect → stop loss → recover → postmortem** steps—pair with [Undo and recover](/en/guide/getting-started/undo-and-recover/) and [Long-running task management](/en/cases/workflows/long-running-task-management/).
 
-![Illustration: a half-toppled block tower is calmly rebuilt by a person and an assistant following a checklist, with a rollback arrow returning a block to a stable base](/illustrations/failure-recovery.webp)
+![Illustration: a half-toppled block tower is calmly rebuilt by a person and an assistant following a checklist, with a rollback arrow returning a block to a stable base](/illustrations/en/failure-recovery.webp)
 
 ## What this page covers
 

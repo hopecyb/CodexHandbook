@@ -18,7 +18,7 @@ Có thể hiểu `AGENTS.md` là sổ hướng dẫn “dự án này muốn Cod
 
 Nó không phải tài liệu kiến trúc nâng cao, cũng không phải sổ tay đầy đủ cho nhân viên mới, mà là quy tắc cộng tác dự án cho Codex.
 
-![Minh họa: trong cây thư mục kho mã dạng cắt lớp, gốc có cuốn hướng dẫn, thư mục con có ghi chú; trợ lý đọc hướng dẫn rồi đọc ghi chú gần nhất](/illustrations/agents-md.webp)
+![Minh họa: trong cây thư mục kho mã dạng cắt lớp, gốc có cuốn hướng dẫn, thư mục con có ghi chú; trợ lý đọc hướng dẫn rồi đọc ghi chú gần nhất](/illustrations/vi/agents-md.webp)
 
 ## Một khái niệm cốt lõi
 

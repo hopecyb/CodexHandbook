@@ -18,7 +18,7 @@ reviewed_at: 2026-10-26
 
 Nó phù hợp để chứa những cách làm đã lặp lại và sẽ tiếp tục được tái sử dụng.
 
-![Minh họa: một quy trình thành công được đóng vào hộp công cụ rồi nhân bản giao cho nhiều agent dùng lại](/illustrations/skills-toolkit.webp)
+![Minh họa: một quy trình thành công được đóng vào hộp công cụ rồi nhân bản giao cho nhiều agent dùng lại](/illustrations/vi/skills-toolkit.webp)
 
 ## Khái niệm cốt lõi
 

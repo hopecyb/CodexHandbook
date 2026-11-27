@@ -31,7 +31,7 @@ Phase 3: Tests ergänzen und ausführen……
 Nach jeder Phase stoppen und auf meine Bestätigung warten.
 ```
 
-![Illustration: eine lange, kurvige Straße mit Kontrollpunkt-Fahnen; ein Assistent mit Rucksack geht voran, ein Mensch am Kontrollpunkt weist die Richtung](/illustrations/long-running-tasks.webp)
+![Illustration: eine lange, kurvige Straße mit Kontrollpunkt-Fahnen; ein Assistent mit Rucksack geht voran, ein Mensch am Kontrollpunkt weist die Richtung](/illustrations/de/long-running-tasks.webp)
 
 ## Warum lange Aufgaben leicht abdriften
 

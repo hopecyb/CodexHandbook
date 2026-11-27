@@ -20,7 +20,7 @@ sidebar:
 
 Die **Sandbox** begrenzt Dateisystem und Teile der Systemfähigkeiten, die der Agent erreichen kann, und begrenzt die möglichen Auswirkungen von Fehlbedienung. **Netzwerkzugriff** ist eine weitere Risikoebene: Sensible Informationen aus dem Prompt können abfließen, oder unzuverlässige Daten können hereinkommen.
 
-![Illustration: Der Agent arbeitet in einer Glas-Sandbox und hält eine Anfrage hoch, draußen drückt ein Mensch auf Freigabe; das Netzwerkkabel ist getrennt](/illustrations/sandbox-and-approval.webp)
+![Illustration: Der Agent arbeitet in einer Glas-Sandbox und hält eine Anfrage hoch, draußen drückt ein Mensch auf Freigabe; das Netzwerkkabel ist getrennt](/illustrations/de/sandbox-and-approval.webp)
 
 ## Warum diese beiden Limits wichtig sind
 

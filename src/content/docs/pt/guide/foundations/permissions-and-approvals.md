@@ -20,7 +20,7 @@ O Codex não deve executar operações de alto risco sem consentimento. A **apro
 
 Se o Codex pudesse ler qualquer arquivo, acessar a rede à vontade e rodar comandos à vontade, o custo de entender mal a tarefa seria alto.
 
-![Ilustração: quatro portas com permissões diferentes — ler, escrever, executar comandos, acessar a rede — e uma pessoa escolhendo qual chave entregar](/illustrations/permissions-approvals.webp)
+![Ilustração: quatro portas com permissões diferentes — ler, escrever, executar comandos, acessar a rede — e uma pessoa escolhendo qual chave entregar](/illustrations/pt/permissions-approvals.webp)
 
 ## O que você precisa acompanhar
 

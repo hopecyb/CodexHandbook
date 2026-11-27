@@ -17,7 +17,7 @@ Skills dùng để đóng gói phương pháp ổn định, tài liệu tham chi
 
 Giá trị của Skills không chỉ là giúp Codex làm thêm một việc: chúng còn xác định rõ đầu vào, đầu ra, giới hạn quyền và cách kiểm thử của một quy trình.
 
-![Minh họa: sáu bậc thang phát sáng, từ một ghi chú prompt đến thư mục Skill, subagent, kết nối MCP, cổng bảo vệ Hook, rồi gói năng lực được trao cho nhóm và chạy theo lịch](/illustrations/skills-capability-ladder.webp)
+![Minh họa: sáu bậc thang phát sáng, từ một ghi chú prompt đến thư mục Skill, subagent, kết nối MCP, cổng bảo vệ Hook, rồi gói năng lực được trao cho nhóm và chạy theo lịch](/illustrations/vi/skills-capability-ladder.webp)
 
 ## Thứ tự khuyến nghị
 

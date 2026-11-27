@@ -26,7 +26,7 @@ Beim ersten Blick auf „Lernpfade“ wirkt es wie noch ein Verzeichnis. Eigentl
 
 Dieses Kapitel liefert kein neues Wissen; es hilft, Umwege zu vermeiden.
 
-![Illustration: Vier Wege aus demselben Buch – Einsteiger, Creator, Entwickler und Team – treffen sich auf dem Gipfel](/illustrations/learning-paths.webp)
+![Illustration: Vier Wege aus demselben Buch – Einsteiger, Creator, Entwickler und Team – treffen sich auf dem Gipfel](/illustrations/de/learning-paths.webp)
 
 ## Was dieses Kapitel leistet
 

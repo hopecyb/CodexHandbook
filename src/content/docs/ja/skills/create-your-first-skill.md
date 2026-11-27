@@ -18,7 +18,7 @@ legacyVerification:
 
 15〜30 分で**リポジトリで再利用できる** Skill を作る方が、大量の理論を先に読むより直接的です。境界がはっきりした小さな Skill が良い起点です。
 
-![イラスト：小さなアシスタントが作業台で最初の Skill を組み立てる。指示カードを入れ、虫眼鏡で diff を確認し、チェックリストに印を付け、完成したフォルダーに旗を立てる](/illustrations/skills-first-skill.webp)
+![イラスト：小さなアシスタントが作業台で最初の Skill を組み立てる。指示カードを入れ、虫眼鏡で diff を確認し、チェックリストに印を付け、完成したフォルダーに旗を立てる](/illustrations/ja/skills-first-skill.webp)
 
 ## 向いている人
 

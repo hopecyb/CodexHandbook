@@ -26,7 +26,7 @@ Ce chapitre peut d'abord sembler ajouter un niveau de navigation. Il répond sur
 
 Il n'apporte pas de nouvelles connaissances sur le produit ; il vous aide à éviter les détours.
 
-![Illustration : quatre chemins partant du même livre – débutant, créateur, développeur et équipe – se rejoignent au sommet](/illustrations/learning-paths.webp)
+![Illustration : quatre chemins partant du même livre – débutant, créateur, développeur et équipe – se rejoignent au sommet](/illustrations/fr/learning-paths.webp)
 
 ## Ce que fait ce chapitre
 

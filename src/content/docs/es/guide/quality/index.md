@@ -22,7 +22,7 @@ Verificación significa: no mirar lo que dice, sino si el resultado cumple de ve
 
 La salida de Codex debe ser comprobable. La verificación no es opcional: cierra el ciclo de cada tarea.
 
-![Ilustración: una lupa revisa las líneas añadidas y eliminadas de un diff, junto a una lista de aceptación y tubos de ensayo, con un punto marcado como pendiente](/illustrations/verification.webp)
+![Ilustración: una lupa revisa las líneas añadidas y eliminadas de un diff, junto a una lista de aceptación y tubos de ensayo, con un punto marcado como pendiente](/illustrations/es/verification.webp)
 
 ## Qué mira realmente la verificación
 

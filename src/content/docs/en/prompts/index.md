@@ -15,7 +15,7 @@ reviewed_at: 2026-10-25
 
 The prompts section explains how to state a task so Codex knows its goal, context, boundaries, and completion criteria. A useful prompt also lets uncertainty surface during execution, makes room for necessary confirmation, and asks for a result you can inspect.
 
-![Illustration: four puzzle pieces—goal, context, constraints, and definition of done—snap into one complete task card for the agent](/illustrations/task-brief.webp)
+![Illustration: four puzzle pieces—goal, context, constraints, and definition of done—snap into one complete task card for the agent](/illustrations/en/task-brief.webp)
 
 ## Recommended order
 

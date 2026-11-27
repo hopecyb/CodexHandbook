@@ -20,7 +20,7 @@ legacyVerification:
 
 issue、ウェブ、依存コメント、文書、ユーザー貼り付けテキストなどから来て、Agent に**方針無視、データ漏洩、危険コマンド実行**を誘導する目的が多いです。[脅威モデル](/ja/guide/team-enterprise/security/threat-model/) の高頻度リスクで、実務に近い問題です。
 
-![イラスト：Web ページに隠れた赤みがかった怪しいメモが半透明の盾で止められ、きれいな内容だけがアシスタントに届く](/illustrations/prompt-injection.webp)
+![イラスト：Web ページに隠れた赤みがかった怪しいメモが半透明の盾で止められ、きれいな内容だけがアシスタントに届く](/illustrations/ja/prompt-injection.webp)
 
 ## 内容
 

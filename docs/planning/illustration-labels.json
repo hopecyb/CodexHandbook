@@ -1,0 +1,5016 @@
+{
+  "sandbox-and-approval": {
+    "zh": [
+      "隔离工作区",
+      "越界先请示",
+      "由你批准"
+    ],
+    "zh-tw": [
+      "隔離工作區",
+      "越界先請示",
+      "由你核准"
+    ],
+    "en": [
+      "Isolated workspace",
+      "Ask before crossing",
+      "You approve"
+    ],
+    "de": [
+      "Isolierter Arbeitsbereich",
+      "Vor Grenzübertritt fragen",
+      "Du genehmigst"
+    ],
+    "es": [
+      "Espacio aislado",
+      "Pedir antes de salir",
+      "Tú apruebas"
+    ],
+    "fr": [
+      "Espace isolé",
+      "Demander avant de sortir",
+      "Vous approuvez"
+    ],
+    "ja": [
+      "隔離された作業場",
+      "越える前に確認",
+      "あなたが承認"
+    ],
+    "ko": [
+      "격리된 작업 공간",
+      "넘기 전에 요청",
+      "사용자가 승인"
+    ],
+    "pt": [
+      "Espaço isolado",
+      "Pedir antes de sair",
+      "Você aprova"
+    ],
+    "ru": [
+      "Изолированная среда",
+      "Запрос перед выходом",
+      "Вы одобряете"
+    ],
+    "th": [
+      "พื้นที่ทำงานแยกอิสระ",
+      "ขออนุญาตก่อนข้ามขอบเขต",
+      "คุณเป็นผู้อนุมัติ"
+    ],
+    "vi": [
+      "Không gian cô lập",
+      "Hỏi trước khi vượt rào",
+      "Bạn phê duyệt"
+    ]
+  },
+  "flow-bug-fix": {
+    "zh": [
+      "复现问题",
+      "定位根因",
+      "最小修复",
+      "测试变绿",
+      "回归检查"
+    ],
+    "zh-tw": [
+      "重現問題",
+      "定位根因",
+      "最小修復",
+      "測試轉綠",
+      "回歸檢查"
+    ],
+    "en": [
+      "Reproduce",
+      "Find root cause",
+      "Minimal fix",
+      "Tests pass",
+      "Regression check"
+    ],
+    "de": [
+      "Reproduzieren",
+      "Ursache finden",
+      "Minimaler Fix",
+      "Tests grün",
+      "Regression prüfen"
+    ],
+    "es": [
+      "Reproducir",
+      "Hallar la causa",
+      "Arreglo mínimo",
+      "Pruebas en verde",
+      "Revisar regresiones"
+    ],
+    "fr": [
+      "Reproduire",
+      "Trouver la cause",
+      "Correctif minimal",
+      "Tests au vert",
+      "Vérifier les régressions"
+    ],
+    "ja": [
+      "再現する",
+      "原因を特定",
+      "最小の修正",
+      "テストが成功",
+      "回帰を確認"
+    ],
+    "ko": [
+      "재현",
+      "원인 찾기",
+      "최소 수정",
+      "테스트 통과",
+      "회귀 확인"
+    ],
+    "pt": [
+      "Reproduzir",
+      "Achar a causa",
+      "Correção mínima",
+      "Testes verdes",
+      "Checar regressões"
+    ],
+    "ru": [
+      "Воспроизвести",
+      "Найти причину",
+      "Минимальный фикс",
+      "Тесты зелёные",
+      "Проверить регрессии"
+    ],
+    "th": [
+      "ทำซ้ำปัญหา",
+      "หาสาเหตุหลัก",
+      "แก้ไขน้อยที่สุด",
+      "เทสต์ผ่าน",
+      "ตรวจสอบการถดถอย"
+    ],
+    "vi": [
+      "Tái hiện lỗi",
+      "Tìm nguyên nhân",
+      "Sửa tối thiểu",
+      "Test xanh",
+      "Kiểm tra hồi quy"
+    ]
+  },
+  "skills-capability-ladder": {
+    "zh": [
+      "一条提示",
+      "Skill",
+      "子 Agent",
+      "MCP",
+      "Hooks",
+      "团队插件"
+    ],
+    "zh-tw": [
+      "一則提示",
+      "Skill",
+      "子 Agent",
+      "MCP",
+      "Hooks",
+      "團隊外掛"
+    ],
+    "en": [
+      "One prompt",
+      "Skill",
+      "Subagents",
+      "MCP",
+      "Hooks",
+      "Team plugin"
+    ],
+    "de": [
+      "Ein Prompt",
+      "Skill",
+      "Subagenten",
+      "MCP",
+      "Hooks",
+      "Team-Plugin"
+    ],
+    "es": [
+      "Un prompt",
+      "Skill",
+      "Subagentes",
+      "MCP",
+      "Hooks",
+      "Plugin de equipo"
+    ],
+    "fr": [
+      "Un prompt",
+      "Skill",
+      "Sous-agents",
+      "MCP",
+      "Hooks",
+      "Plugin d'équipe"
+    ],
+    "ja": [
+      "1つの指示",
+      "Skill",
+      "サブエージェント",
+      "MCP",
+      "Hooks",
+      "チーム配布"
+    ],
+    "ko": [
+      "프롬프트 하나",
+      "Skill",
+      "서브에이전트",
+      "MCP",
+      "Hooks",
+      "팀 플러그인"
+    ],
+    "pt": [
+      "Um prompt",
+      "Skill",
+      "Subagentes",
+      "MCP",
+      "Hooks",
+      "Plugin de equipe"
+    ],
+    "ru": [
+      "Один промпт",
+      "Skill",
+      "Субагенты",
+      "MCP",
+      "Hooks",
+      "Плагин команды"
+    ],
+    "th": [
+      "พรอมต์เดียว",
+      "Skill",
+      "ซับเอเจนต์",
+      "MCP",
+      "Hooks",
+      "ปลั๊กอินทีม"
+    ],
+    "vi": [
+      "Một prompt",
+      "Skill",
+      "Subagent",
+      "MCP",
+      "Hooks",
+      "Plugin nhóm"
+    ]
+  },
+  "what-is-codex": {
+    "zh": [
+      "交出任务",
+      "Agent 接手",
+      "调用工具",
+      "步骤打勾"
+    ],
+    "zh-tw": [
+      "交出任務",
+      "Agent 接手",
+      "調用工具",
+      "步驟打勾"
+    ],
+    "en": [
+      "Hand off a task",
+      "Agent takes over",
+      "Uses tools",
+      "Steps checked off"
+    ],
+    "de": [
+      "Aufgabe übergeben",
+      "Agent übernimmt",
+      "Nutzt Werkzeuge",
+      "Schritte abgehakt"
+    ],
+    "es": [
+      "Delegar la tarea",
+      "El Agent la toma",
+      "Usa herramientas",
+      "Pasos completados"
+    ],
+    "fr": [
+      "Confier la tâche",
+      "L'Agent prend le relais",
+      "Utilise des outils",
+      "Étapes cochées"
+    ],
+    "ja": [
+      "タスクを任せる",
+      "Agent が引き受ける",
+      "ツールを使う",
+      "手順を確認"
+    ],
+    "ko": [
+      "작업 맡기기",
+      "Agent가 인계받음",
+      "도구 사용",
+      "단계 완료 체크"
+    ],
+    "pt": [
+      "Delegar a tarefa",
+      "O Agent assume",
+      "Usa ferramentas",
+      "Etapas concluídas"
+    ],
+    "ru": [
+      "Поручить задачу",
+      "Agent берёт в работу",
+      "Использует инструменты",
+      "Шаги отмечены"
+    ],
+    "th": [
+      "มอบหมายงาน",
+      "Agent รับช่วงต่อ",
+      "ใช้เครื่องมือ",
+      "ติ๊กทีละขั้น"
+    ],
+    "vi": [
+      "Giao nhiệm vụ",
+      "Agent tiếp nhận",
+      "Dùng công cụ",
+      "Từng bước hoàn tất"
+    ]
+  },
+  "agent-basics": {
+    "zh": [
+      "提问",
+      "回答",
+      "读取文件",
+      "动手操作",
+      "检查调整"
+    ],
+    "zh-tw": [
+      "提問",
+      "回答",
+      "讀取檔案",
+      "動手操作",
+      "檢查調整"
+    ],
+    "en": [
+      "Ask",
+      "Answer",
+      "Reads files",
+      "Takes action",
+      "Checks and adjusts"
+    ],
+    "de": [
+      "Fragen",
+      "Antworten",
+      "Liest Dateien",
+      "Handelt",
+      "Prüft, passt an"
+    ],
+    "es": [
+      "Preguntar",
+      "Responder",
+      "Lee archivos",
+      "Actúa",
+      "Revisa y ajusta"
+    ],
+    "fr": [
+      "Question",
+      "Réponse",
+      "Lit les fichiers",
+      "Passe à l'action",
+      "Vérifie et ajuste"
+    ],
+    "ja": [
+      "質問する",
+      "回答する",
+      "ファイルを読む",
+      "実際に作業",
+      "確認して調整"
+    ],
+    "ko": [
+      "질문",
+      "답변",
+      "파일 읽기",
+      "직접 실행",
+      "확인 후 조정"
+    ],
+    "pt": [
+      "Perguntar",
+      "Responder",
+      "Lê arquivos",
+      "Executa",
+      "Revisa e ajusta"
+    ],
+    "ru": [
+      "Вопрос",
+      "Ответ",
+      "Читает файлы",
+      "Действует",
+      "Проверяет, правит"
+    ],
+    "th": [
+      "ถาม",
+      "ตอบ",
+      "อ่านไฟล์",
+      "ลงมือทำ",
+      "ตรวจและปรับ"
+    ],
+    "vi": [
+      "Hỏi",
+      "Trả lời",
+      "Đọc tệp",
+      "Hành động",
+      "Kiểm tra, điều chỉnh"
+    ]
+  },
+  "context-layers": {
+    "zh": [
+      "项目规则",
+      "选定文件",
+      "对话记录",
+      "过滤噪音",
+      "聚焦的 Agent"
+    ],
+    "zh-tw": [
+      "專案規則",
+      "選定檔案",
+      "對話紀錄",
+      "過濾雜訊",
+      "聚焦的 Agent"
+    ],
+    "en": [
+      "Project rules",
+      "Chosen files",
+      "Conversation",
+      "Noise filtered",
+      "Focused agent"
+    ],
+    "de": [
+      "Projektregeln",
+      "Gewählte Dateien",
+      "Gespräch",
+      "Rauschen gefiltert",
+      "Fokussierter Agent"
+    ],
+    "es": [
+      "Reglas del proyecto",
+      "Archivos elegidos",
+      "Conversación",
+      "Ruido filtrado",
+      "Agent enfocado"
+    ],
+    "fr": [
+      "Règles du projet",
+      "Fichiers choisis",
+      "Conversation",
+      "Bruit filtré",
+      "Agent concentré"
+    ],
+    "ja": [
+      "プロジェクトルール",
+      "選んだファイル",
+      "会話",
+      "ノイズを除外",
+      "集中した Agent"
+    ],
+    "ko": [
+      "프로젝트 규칙",
+      "선택한 파일",
+      "대화",
+      "잡음 걸러냄",
+      "집중한 Agent"
+    ],
+    "pt": [
+      "Regras do projeto",
+      "Arquivos escolhidos",
+      "Conversa",
+      "Ruído filtrado",
+      "Agent focado"
+    ],
+    "ru": [
+      "Правила проекта",
+      "Выбранные файлы",
+      "Диалог",
+      "Шум отфильтрован",
+      "Сфокусированный Agent"
+    ],
+    "th": [
+      "กฎของโปรเจกต์",
+      "ไฟล์ที่เลือก",
+      "บทสนทนา",
+      "กรองสิ่งรบกวน",
+      "Agent ที่โฟกัส"
+    ],
+    "vi": [
+      "Quy tắc dự án",
+      "Tệp đã chọn",
+      "Hội thoại",
+      "Lọc nhiễu",
+      "Agent tập trung"
+    ]
+  },
+  "local-vs-cloud": {
+    "zh": [
+      "本地工作台",
+      "云端平台",
+      "并行容器",
+      "结果回传"
+    ],
+    "zh-tw": [
+      "本機工作台",
+      "雲端平台",
+      "並行容器",
+      "結果回傳"
+    ],
+    "en": [
+      "Local desk",
+      "Cloud platform",
+      "Parallel containers",
+      "Results return"
+    ],
+    "de": [
+      "Lokaler Arbeitsplatz",
+      "Cloud-Plattform",
+      "Parallele Container",
+      "Ergebnisse zurück"
+    ],
+    "es": [
+      "Escritorio local",
+      "Plataforma en la nube",
+      "Contenedores en paralelo",
+      "Resultados de vuelta"
+    ],
+    "fr": [
+      "Poste local",
+      "Plateforme cloud",
+      "Conteneurs parallèles",
+      "Retour des résultats"
+    ],
+    "ja": [
+      "手元の作業環境",
+      "クラウド基盤",
+      "並列コンテナ",
+      "結果を戻す"
+    ],
+    "ko": [
+      "로컬 작업대",
+      "클라우드 플랫폼",
+      "병렬 컨테이너",
+      "결과 전달"
+    ],
+    "pt": [
+      "Mesa local",
+      "Plataforma na nuvem",
+      "Contêineres paralelos",
+      "Resultados voltam"
+    ],
+    "ru": [
+      "Локальный стол",
+      "Облачная платформа",
+      "Параллельные контейнеры",
+      "Результаты назад"
+    ],
+    "th": [
+      "เครื่องในพื้นที่",
+      "แพลตฟอร์มคลาวด์",
+      "คอนเทนเนอร์ขนาน",
+      "ส่งผลกลับ"
+    ],
+    "vi": [
+      "Máy cục bộ",
+      "Nền tảng đám mây",
+      "Container song song",
+      "Kết quả trả về"
+    ]
+  },
+  "verification": {
+    "zh": [
+      "审阅改动",
+      "核对清单",
+      "运行测试",
+      "确认后接受"
+    ],
+    "zh-tw": [
+      "審閱變更",
+      "核對清單",
+      "執行測試",
+      "確認後接受"
+    ],
+    "en": [
+      "Review the diff",
+      "Check the list",
+      "Run tests",
+      "Then accept"
+    ],
+    "de": [
+      "Diff prüfen",
+      "Liste abgleichen",
+      "Tests ausführen",
+      "Dann übernehmen"
+    ],
+    "es": [
+      "Revisar el diff",
+      "Repasar la lista",
+      "Ejecutar pruebas",
+      "Luego aceptar"
+    ],
+    "fr": [
+      "Relire le diff",
+      "Cocher la liste",
+      "Lancer les tests",
+      "Puis accepter"
+    ],
+    "ja": [
+      "差分を確認",
+      "チェックリスト",
+      "テストを実行",
+      "確認後に採用"
+    ],
+    "ko": [
+      "diff 검토",
+      "체크리스트 확인",
+      "테스트 실행",
+      "확인 후 수락"
+    ],
+    "pt": [
+      "Revisar o diff",
+      "Conferir a lista",
+      "Rodar testes",
+      "Depois aceitar"
+    ],
+    "ru": [
+      "Проверить diff",
+      "Сверить список",
+      "Запустить тесты",
+      "Затем принять"
+    ],
+    "th": [
+      "ตรวจ diff",
+      "เช็กรายการ",
+      "รันเทสต์",
+      "แล้วค่อยรับ"
+    ],
+    "vi": [
+      "Xem lại diff",
+      "Đối chiếu danh sách",
+      "Chạy test",
+      "Rồi mới chấp nhận"
+    ]
+  },
+  "task-brief": {
+    "zh": [
+      "目标",
+      "上下文",
+      "约束",
+      "完成标准",
+      "Agent 开工"
+    ],
+    "zh-tw": [
+      "目標",
+      "上下文",
+      "限制",
+      "完成標準",
+      "Agent 開工"
+    ],
+    "en": [
+      "Goal",
+      "Context",
+      "Constraints",
+      "Done criteria",
+      "Agent starts"
+    ],
+    "de": [
+      "Ziel",
+      "Kontext",
+      "Grenzen",
+      "Fertig-Kriterien",
+      "Agent legt los"
+    ],
+    "es": [
+      "Objetivo",
+      "Contexto",
+      "Límites",
+      "Criterio de hecho",
+      "Agent empieza"
+    ],
+    "fr": [
+      "Objectif",
+      "Contexte",
+      "Contraintes",
+      "Critères de fin",
+      "L'Agent démarre"
+    ],
+    "ja": [
+      "目標",
+      "コンテキスト",
+      "制約",
+      "完了条件",
+      "Agent が着手"
+    ],
+    "ko": [
+      "목표",
+      "컨텍스트",
+      "제약",
+      "완료 기준",
+      "Agent 시작"
+    ],
+    "pt": [
+      "Objetivo",
+      "Contexto",
+      "Restrições",
+      "Critério de pronto",
+      "Agent começa"
+    ],
+    "ru": [
+      "Цель",
+      "Контекст",
+      "Ограничения",
+      "Критерий готовности",
+      "Agent начинает"
+    ],
+    "th": [
+      "เป้าหมาย",
+      "บริบท",
+      "ข้อจำกัด",
+      "เกณฑ์ว่าเสร็จ",
+      "Agent เริ่มงาน"
+    ],
+    "vi": [
+      "Mục tiêu",
+      "Ngữ cảnh",
+      "Ràng buộc",
+      "Tiêu chí hoàn tất",
+      "Agent bắt tay làm"
+    ]
+  },
+  "skills-toolkit": {
+    "zh": [
+      "成熟流程",
+      "打包成 Skill",
+      "复制分发",
+      "多个 Agent 共用"
+    ],
+    "zh-tw": [
+      "成熟流程",
+      "打包成 Skill",
+      "複製分發",
+      "多個 Agent 共用"
+    ],
+    "en": [
+      "Proven workflow",
+      "Pack as Skill",
+      "Copy it",
+      "Shared by agents"
+    ],
+    "de": [
+      "Bewährter Ablauf",
+      "Als Skill packen",
+      "Kopieren",
+      "Von Agents geteilt"
+    ],
+    "es": [
+      "Flujo probado",
+      "Empaquetar en Skill",
+      "Copiarlo",
+      "Lo usan los Agents"
+    ],
+    "fr": [
+      "Flux éprouvé",
+      "Emballer en Skill",
+      "Le copier",
+      "Partagé entre Agents"
+    ],
+    "ja": [
+      "実績ある手順",
+      "Skill にまとめる",
+      "コピーする",
+      "Agent で共有"
+    ],
+    "ko": [
+      "검증된 워크플로",
+      "Skill로 묶기",
+      "복사하기",
+      "여러 Agent가 공유"
+    ],
+    "pt": [
+      "Fluxo validado",
+      "Empacotar em Skill",
+      "Copiar",
+      "Agents compartilham"
+    ],
+    "ru": [
+      "Проверенный процесс",
+      "Упаковать в Skill",
+      "Копировать",
+      "Общий для Agent"
+    ],
+    "th": [
+      "เวิร์กโฟลว์ที่ใช้ได้",
+      "แพ็กเป็น Skill",
+      "คัดลอก",
+      "Agent ใช้ร่วมกัน"
+    ],
+    "vi": [
+      "Quy trình đã chuẩn",
+      "Đóng gói thành Skill",
+      "Sao chép",
+      "Nhiều Agent dùng chung"
+    ]
+  },
+  "cases-deliverables": {
+    "zh": [
+      "周报",
+      "文章",
+      "幻灯片",
+      "网页",
+      "通过检查的代码"
+    ],
+    "zh-tw": [
+      "週報",
+      "文章",
+      "簡報",
+      "網頁",
+      "通過檢查的程式碼"
+    ],
+    "en": [
+      "Weekly report",
+      "Article",
+      "Slides",
+      "Web page",
+      "Checked code"
+    ],
+    "de": [
+      "Wochenbericht",
+      "Artikel",
+      "Folien",
+      "Webseite",
+      "Geprüfter Code"
+    ],
+    "es": [
+      "Informe semanal",
+      "Artículo",
+      "Diapositivas",
+      "Página web",
+      "Código verificado"
+    ],
+    "fr": [
+      "Rapport hebdo",
+      "Article",
+      "Diaporama",
+      "Page web",
+      "Code vérifié"
+    ],
+    "ja": [
+      "週報",
+      "記事",
+      "スライド",
+      "Web ページ",
+      "検証済みコード"
+    ],
+    "ko": [
+      "주간 보고서",
+      "글",
+      "슬라이드",
+      "웹 페이지",
+      "검증된 코드"
+    ],
+    "pt": [
+      "Relatório semanal",
+      "Artigo",
+      "Slides",
+      "Página web",
+      "Código verificado"
+    ],
+    "ru": [
+      "Недельный отчёт",
+      "Статья",
+      "Слайды",
+      "Веб-страница",
+      "Проверенный код"
+    ],
+    "th": [
+      "รายงานประจำสัปดาห์",
+      "บทความ",
+      "สไลด์",
+      "หน้าเว็บ",
+      "โค้ดที่ตรวจแล้ว"
+    ],
+    "vi": [
+      "Báo cáo tuần",
+      "Bài viết",
+      "Slide",
+      "Trang web",
+      "Mã đã kiểm tra"
+    ]
+  },
+  "handoff-and-resume": {
+    "zh": [
+      "整理笔记",
+      "进度卡片",
+      "交接接手",
+      "日后续接"
+    ],
+    "zh-tw": [
+      "整理筆記",
+      "進度卡片",
+      "交接接手",
+      "日後續接"
+    ],
+    "en": [
+      "Organized notes",
+      "Progress card",
+      "Next agent takes over",
+      "Resume later"
+    ],
+    "de": [
+      "Notizen geordnet",
+      "Fortschrittskarte",
+      "Nächster übernimmt",
+      "Später weitermachen"
+    ],
+    "es": [
+      "Notas ordenadas",
+      "Tarjeta de avance",
+      "El siguiente la toma",
+      "Retomar después"
+    ],
+    "fr": [
+      "Notes en ordre",
+      "Fiche d'avancement",
+      "Le suivant reprend",
+      "Reprendre plus tard"
+    ],
+    "ja": [
+      "メモを整理",
+      "進捗カード",
+      "次の担当が引継ぎ",
+      "後で再開"
+    ],
+    "ko": [
+      "정리된 노트",
+      "진행 카드",
+      "다음 Agent가 인계",
+      "나중에 재개"
+    ],
+    "pt": [
+      "Notas organizadas",
+      "Cartão de progresso",
+      "O próximo assume",
+      "Retomar depois"
+    ],
+    "ru": [
+      "Заметки в порядке",
+      "Карточка прогресса",
+      "Следующий принимает",
+      "Продолжить позже"
+    ],
+    "th": [
+      "จดบันทึกเป็นระเบียบ",
+      "การ์ดความคืบหน้า",
+      "ผู้รับช่วงต่อ",
+      "กลับมาทำต่อ"
+    ],
+    "vi": [
+      "Ghi chú gọn gàng",
+      "Thẻ tiến độ",
+      "Người sau tiếp nhận",
+      "Tiếp tục sau"
+    ]
+  },
+  "learning-paths": {
+    "zh": [
+      "从这里开始",
+      "新手",
+      "创作者",
+      "开发者",
+      "团队"
+    ],
+    "zh-tw": [
+      "從這裡開始",
+      "新手",
+      "創作者",
+      "開發者",
+      "團隊"
+    ],
+    "en": [
+      "Start here",
+      "Beginner",
+      "Creator",
+      "Developer",
+      "Team"
+    ],
+    "de": [
+      "Hier starten",
+      "Einsteiger",
+      "Kreative",
+      "Entwickler",
+      "Team"
+    ],
+    "es": [
+      "Empieza aquí",
+      "Principiante",
+      "Creador",
+      "Desarrollador",
+      "Equipo"
+    ],
+    "fr": [
+      "Commencer ici",
+      "Débutant",
+      "Créateur",
+      "Développeur",
+      "Équipe"
+    ],
+    "ja": [
+      "ここから開始",
+      "初心者",
+      "クリエイター",
+      "開発者",
+      "チーム"
+    ],
+    "ko": [
+      "여기서 시작",
+      "입문자",
+      "크리에이터",
+      "개발자",
+      "팀"
+    ],
+    "pt": [
+      "Comece aqui",
+      "Iniciante",
+      "Criador",
+      "Desenvolvedor",
+      "Equipe"
+    ],
+    "ru": [
+      "Начните здесь",
+      "Новичок",
+      "Автор",
+      "Разработчик",
+      "Команда"
+    ],
+    "th": [
+      "เริ่มที่นี่",
+      "มือใหม่",
+      "ครีเอเตอร์",
+      "นักพัฒนา",
+      "ทีม"
+    ],
+    "vi": [
+      "Bắt đầu tại đây",
+      "Người mới",
+      "Người sáng tạo",
+      "Lập trình viên",
+      "Nhóm"
+    ]
+  },
+  "team-guardrails": {
+    "zh": [
+      "人与 Agent 协作",
+      "安全护栏",
+      "共享规则",
+      "人工签收"
+    ],
+    "zh-tw": [
+      "人與 Agent 協作",
+      "安全護欄",
+      "共享規則",
+      "人工簽收"
+    ],
+    "en": [
+      "Team plus agents",
+      "Guardrails",
+      "Shared rules",
+      "Human sign-off"
+    ],
+    "de": [
+      "Team und Agents",
+      "Leitplanken",
+      "Gemeinsame Regeln",
+      "Menschliche Abnahme"
+    ],
+    "es": [
+      "Equipo y Agents",
+      "Barandillas",
+      "Reglas comunes",
+      "Visto bueno humano"
+    ],
+    "fr": [
+      "Équipe et Agents",
+      "Garde-fous",
+      "Règles communes",
+      "Validation humaine"
+    ],
+    "ja": [
+      "チームと Agent",
+      "ガードレール",
+      "共通ルール",
+      "人による承認"
+    ],
+    "ko": [
+      "팀과 Agent",
+      "가드레일",
+      "공유 규칙",
+      "사람이 최종 승인"
+    ],
+    "pt": [
+      "Equipe e Agents",
+      "Proteções",
+      "Regras comuns",
+      "Aprovação humana"
+    ],
+    "ru": [
+      "Команда и Agents",
+      "Ограждения",
+      "Общие правила",
+      "Одобрение человеком"
+    ],
+    "th": [
+      "ทีมกับ Agent",
+      "แนวป้องกัน",
+      "กฎร่วมกัน",
+      "คนเป็นผู้อนุมัติ"
+    ],
+    "vi": [
+      "Nhóm và Agent",
+      "Rào chắn an toàn",
+      "Quy tắc chung",
+      "Người duyệt cuối"
+    ]
+  },
+  "home-weekly-report": {
+    "zh": [
+      "杂乱的表格",
+      "清洗对账",
+      "一页周报"
+    ],
+    "zh-tw": [
+      "雜亂的表格",
+      "清洗對帳",
+      "一頁週報"
+    ],
+    "en": [
+      "Messy sheet",
+      "Clean and reconcile",
+      "One-page report"
+    ],
+    "de": [
+      "Chaotische Tabelle",
+      "Bereinigen, abgleichen",
+      "Ein-Seiten-Bericht"
+    ],
+    "es": [
+      "Hoja desordenada",
+      "Limpiar y conciliar",
+      "Informe de una página"
+    ],
+    "fr": [
+      "Tableur en vrac",
+      "Nettoyer, rapprocher",
+      "Rapport d'une page"
+    ],
+    "ja": [
+      "散らかった表",
+      "整理と突き合わせ",
+      "1枚の週報"
+    ],
+    "ko": [
+      "엉망인 시트",
+      "정리와 대조",
+      "한 장짜리 보고서"
+    ],
+    "pt": [
+      "Planilha bagunçada",
+      "Limpar e conciliar",
+      "Relatório de uma página"
+    ],
+    "ru": [
+      "Хаос в таблице",
+      "Очистить и сверить",
+      "Отчёт на странице"
+    ],
+    "th": [
+      "ตารางยุ่งเหยิง",
+      "ล้างข้อมูลและกระทบยอด",
+      "รายงานหน้าเดียว"
+    ],
+    "vi": [
+      "Bảng tính lộn xộn",
+      "Làm sạch, đối soát",
+      "Báo cáo một trang"
+    ]
+  },
+  "home-bug-fix": {
+    "zh": [
+      "测试失败",
+      "最小修复",
+      "测试通过"
+    ],
+    "zh-tw": [
+      "測試失敗",
+      "最小修復",
+      "測試通過"
+    ],
+    "en": [
+      "Failing test",
+      "Minimal fix",
+      "Test passes"
+    ],
+    "de": [
+      "Test schlägt fehl",
+      "Minimaler Fix",
+      "Test grün"
+    ],
+    "es": [
+      "Prueba fallida",
+      "Arreglo mínimo",
+      "Prueba en verde"
+    ],
+    "fr": [
+      "Test en échec",
+      "Correctif minimal",
+      "Test réussi"
+    ],
+    "ja": [
+      "テスト失敗",
+      "最小の修正",
+      "テスト成功"
+    ],
+    "ko": [
+      "테스트 실패",
+      "최소 수정",
+      "테스트 통과"
+    ],
+    "pt": [
+      "Teste falhando",
+      "Correção mínima",
+      "Teste passa"
+    ],
+    "ru": [
+      "Тест падает",
+      "Минимальный фикс",
+      "Тест проходит"
+    ],
+    "th": [
+      "เทสต์ล้มเหลว",
+      "แก้ไขน้อยที่สุด",
+      "เทสต์ผ่าน"
+    ],
+    "vi": [
+      "Test thất bại",
+      "Sửa tối thiểu",
+      "Test thành công"
+    ]
+  },
+  "home-article": {
+    "zh": [
+      "多份来源",
+      "交叉核对",
+      "带引用的文章"
+    ],
+    "zh-tw": [
+      "多份來源",
+      "交叉核對",
+      "附引用的文章"
+    ],
+    "en": [
+      "Sources",
+      "Cross-check",
+      "Cited article"
+    ],
+    "de": [
+      "Quellen",
+      "Gegenprüfen",
+      "Belegter Artikel"
+    ],
+    "es": [
+      "Fuentes",
+      "Contrastar",
+      "Artículo con citas"
+    ],
+    "fr": [
+      "Sources",
+      "Recouper",
+      "Article sourcé"
+    ],
+    "ja": [
+      "複数の情報源",
+      "突き合わせ",
+      "出典付きの記事"
+    ],
+    "ko": [
+      "여러 출처",
+      "교차 검증",
+      "출처 달린 글"
+    ],
+    "pt": [
+      "Fontes",
+      "Cruzar dados",
+      "Artigo com citações"
+    ],
+    "ru": [
+      "Источники",
+      "Перекрёстная проверка",
+      "Статья со ссылками"
+    ],
+    "th": [
+      "แหล่งข้อมูล",
+      "ตรวจสอบไขว้",
+      "บทความพร้อมอ้างอิง"
+    ],
+    "vi": [
+      "Nguồn tư liệu",
+      "Đối chiếu chéo",
+      "Bài viết có trích dẫn"
+    ]
+  },
+  "home-path-beginner": {
+    "zh": [
+      "一个简单任务",
+      "安全设置",
+      "一步一步来"
+    ],
+    "zh-tw": [
+      "一個簡單任務",
+      "安全設定",
+      "一步一步來"
+    ],
+    "en": [
+      "One simple task",
+      "Safe settings",
+      "Step by step"
+    ],
+    "de": [
+      "Eine einfache Aufgabe",
+      "Sichere Einstellungen",
+      "Schritt für Schritt"
+    ],
+    "es": [
+      "Una tarea simple",
+      "Ajustes seguros",
+      "Paso a paso"
+    ],
+    "fr": [
+      "Une tâche simple",
+      "Réglages sûrs",
+      "Pas à pas"
+    ],
+    "ja": [
+      "簡単な1タスク",
+      "安全な設定",
+      "一歩ずつ"
+    ],
+    "ko": [
+      "간단한 작업 하나",
+      "안전한 설정",
+      "한 걸음씩"
+    ],
+    "pt": [
+      "Uma tarefa simples",
+      "Config. seguras",
+      "Passo a passo"
+    ],
+    "ru": [
+      "Одна простая задача",
+      "Безопасные настройки",
+      "Шаг за шагом"
+    ],
+    "th": [
+      "งานง่ายหนึ่งอย่าง",
+      "ตั้งค่าที่ปลอดภัย",
+      "ทีละขั้น"
+    ],
+    "vi": [
+      "Một việc đơn giản",
+      "Cài đặt an toàn",
+      "Từng bước một"
+    ]
+  },
+  "home-path-creator": {
+    "zh": [
+      "素材笔记",
+      "文章初稿",
+      "整理成幻灯片"
+    ],
+    "zh-tw": [
+      "素材筆記",
+      "文章初稿",
+      "整理成簡報"
+    ],
+    "en": [
+      "Source notes",
+      "Article draft",
+      "Slides arranged"
+    ],
+    "de": [
+      "Quellnotizen",
+      "Artikelentwurf",
+      "Folien erstellt"
+    ],
+    "es": [
+      "Notas de origen",
+      "Borrador del artículo",
+      "Diapositivas listas"
+    ],
+    "fr": [
+      "Notes sources",
+      "Brouillon d'article",
+      "Diaporama prêt"
+    ],
+    "ja": [
+      "素材メモ",
+      "記事の下書き",
+      "スライドに整理"
+    ],
+    "ko": [
+      "자료 노트",
+      "글 초안",
+      "슬라이드로 정리"
+    ],
+    "pt": [
+      "Notas-fonte",
+      "Rascunho do artigo",
+      "Slides prontos"
+    ],
+    "ru": [
+      "Исходные заметки",
+      "Черновик статьи",
+      "Слайды готовы"
+    ],
+    "th": [
+      "โน้ตต้นทาง",
+      "ร่างบทความ",
+      "จัดเป็นสไลด์"
+    ],
+    "vi": [
+      "Ghi chú nguồn",
+      "Bản nháp bài viết",
+      "Sắp xếp thành slide"
+    ]
+  },
+  "home-path-developer": {
+    "zh": [
+      "改代码",
+      "跑测试",
+      "审查差异",
+      "写交接"
+    ],
+    "zh-tw": [
+      "改程式碼",
+      "跑測試",
+      "審查差異",
+      "寫交接"
+    ],
+    "en": [
+      "Edit code",
+      "Run tests",
+      "Review diff",
+      "Hand off"
+    ],
+    "de": [
+      "Code ändern",
+      "Tests laufen lassen",
+      "Diff prüfen",
+      "Übergeben"
+    ],
+    "es": [
+      "Editar código",
+      "Ejecutar pruebas",
+      "Revisar diff",
+      "Dejar traspaso"
+    ],
+    "fr": [
+      "Modifier le code",
+      "Lancer les tests",
+      "Relire le diff",
+      "Passer le relais"
+    ],
+    "ja": [
+      "コードを編集",
+      "テストを実行",
+      "差分を確認",
+      "引き継ぐ"
+    ],
+    "ko": [
+      "코드 수정",
+      "테스트 실행",
+      "diff 검토",
+      "인수인계"
+    ],
+    "pt": [
+      "Editar código",
+      "Rodar testes",
+      "Revisar diff",
+      "Passar o bastão"
+    ],
+    "ru": [
+      "Правка кода",
+      "Запуск тестов",
+      "Обзор diff",
+      "Передача"
+    ],
+    "th": [
+      "แก้โค้ด",
+      "รันเทสต์",
+      "ตรวจ diff",
+      "ส่งต่องาน"
+    ],
+    "vi": [
+      "Sửa code",
+      "Chạy test",
+      "Xem diff",
+      "Bàn giao"
+    ]
+  },
+  "home-path-team": {
+    "zh": [
+      "两周计划",
+      "共享清单",
+      "助手分工",
+      "随时回滚"
+    ],
+    "zh-tw": [
+      "兩週計畫",
+      "共享清單",
+      "助手分工",
+      "隨時回復"
+    ],
+    "en": [
+      "Two-week plan",
+      "Shared checklist",
+      "Assistants help",
+      "Rollback ready"
+    ],
+    "de": [
+      "Zwei-Wochen-Plan",
+      "Gemeinsame Liste",
+      "Assistenten helfen",
+      "Rollback bereit"
+    ],
+    "es": [
+      "Plan de dos semanas",
+      "Lista compartida",
+      "Asistentes ayudan",
+      "Rollback listo"
+    ],
+    "fr": [
+      "Plan de deux semaines",
+      "Liste partagée",
+      "Assistants à l'œuvre",
+      "Retour arrière prêt"
+    ],
+    "ja": [
+      "2週間の計画",
+      "共有チェックリスト",
+      "アシスタントが分担",
+      "いつでも戻せる"
+    ],
+    "ko": [
+      "2주 계획",
+      "공유 체크리스트",
+      "어시스턴트 분담",
+      "롤백 준비"
+    ],
+    "pt": [
+      "Plano de duas semanas",
+      "Lista compartilhada",
+      "Assistentes ajudam",
+      "Rollback pronto"
+    ],
+    "ru": [
+      "План на две недели",
+      "Общий чек-лист",
+      "Помощники в деле",
+      "Откат наготове"
+    ],
+    "th": [
+      "แผนสองสัปดาห์",
+      "เช็กลิสต์ร่วม",
+      "ผู้ช่วยแบ่งงาน",
+      "พร้อมย้อนกลับ"
+    ],
+    "vi": [
+      "Kế hoạch 2 tuần",
+      "Checklist chung",
+      "Trợ lý chia việc",
+      "Sẵn sàng rollback"
+    ]
+  },
+  "start-here": {
+    "zh": [
+      "欢迎上路",
+      "翻开指南",
+      "选择路线",
+      "出发"
+    ],
+    "zh-tw": [
+      "歡迎上路",
+      "翻開指南",
+      "選擇路線",
+      "出發"
+    ],
+    "en": [
+      "Welcome",
+      "Read the guide",
+      "Choose a path",
+      "Set off"
+    ],
+    "de": [
+      "Willkommen",
+      "Leitfaden lesen",
+      "Pfad wählen",
+      "Los geht's"
+    ],
+    "es": [
+      "Bienvenida",
+      "Leer la guía",
+      "Elegir ruta",
+      "En marcha"
+    ],
+    "fr": [
+      "Bienvenue",
+      "Lire le guide",
+      "Choisir un chemin",
+      "En route"
+    ],
+    "ja": [
+      "ようこそ",
+      "ガイドを読む",
+      "道を選ぶ",
+      "出発"
+    ],
+    "ko": [
+      "환영합니다",
+      "가이드 읽기",
+      "경로 선택",
+      "출발"
+    ],
+    "pt": [
+      "Boas-vindas",
+      "Ler o guia",
+      "Escolher caminho",
+      "Partir"
+    ],
+    "ru": [
+      "Добро пожаловать",
+      "Читать гид",
+      "Выбрать путь",
+      "В путь"
+    ],
+    "th": [
+      "ยินดีต้อนรับ",
+      "อ่านคู่มือ",
+      "เลือกเส้นทาง",
+      "ออกเดินทาง"
+    ],
+    "vi": [
+      "Chào mừng",
+      "Đọc hướng dẫn",
+      "Chọn lối đi",
+      "Lên đường"
+    ]
+  },
+  "getting-started": {
+    "zh": [
+      "安装",
+      "登录",
+      "打开项目",
+      "第一个任务"
+    ],
+    "zh-tw": [
+      "安裝",
+      "登入",
+      "開啟專案",
+      "第一個任務"
+    ],
+    "en": [
+      "Install",
+      "Sign in",
+      "Open project",
+      "First task"
+    ],
+    "de": [
+      "Installieren",
+      "Anmelden",
+      "Projekt öffnen",
+      "Erste Aufgabe"
+    ],
+    "es": [
+      "Instalar",
+      "Iniciar sesión",
+      "Abrir proyecto",
+      "Primera tarea"
+    ],
+    "fr": [
+      "Installer",
+      "Se connecter",
+      "Ouvrir le projet",
+      "Première tâche"
+    ],
+    "ja": [
+      "インストール",
+      "サインイン",
+      "プロジェクトを開く",
+      "最初のタスク"
+    ],
+    "ko": [
+      "설치",
+      "로그인",
+      "프로젝트 열기",
+      "첫 작업"
+    ],
+    "pt": [
+      "Instalar",
+      "Entrar",
+      "Abrir projeto",
+      "Primeira tarefa"
+    ],
+    "ru": [
+      "Установка",
+      "Вход",
+      "Открыть проект",
+      "Первая задача"
+    ],
+    "th": [
+      "ติดตั้ง",
+      "ลงชื่อเข้าใช้",
+      "เปิดโปรเจกต์",
+      "งานแรก"
+    ],
+    "vi": [
+      "Cài đặt",
+      "Đăng nhập",
+      "Mở dự án",
+      "Tác vụ đầu tiên"
+    ]
+  },
+  "undo-and-recover": {
+    "zh": [
+      "保存快照",
+      "回退",
+      "恢复旧版",
+      "安全网"
+    ],
+    "zh-tw": [
+      "儲存快照",
+      "回復",
+      "還原舊版",
+      "安全網"
+    ],
+    "en": [
+      "Save snapshots",
+      "Rewind",
+      "Restore",
+      "Safety net"
+    ],
+    "de": [
+      "Snapshots sichern",
+      "Zurückspulen",
+      "Wiederherstellen",
+      "Sicherheitsnetz"
+    ],
+    "es": [
+      "Guardar versiones",
+      "Rebobinar",
+      "Restaurar",
+      "Red de seguridad"
+    ],
+    "fr": [
+      "Garder des versions",
+      "Revenir en arrière",
+      "Restaurer",
+      "Filet de sécurité"
+    ],
+    "ja": [
+      "スナップショット保存",
+      "巻き戻す",
+      "復元する",
+      "セーフティネット"
+    ],
+    "ko": [
+      "스냅샷 저장",
+      "되돌리기",
+      "복원",
+      "안전망"
+    ],
+    "pt": [
+      "Salvar versões",
+      "Voltar atrás",
+      "Restaurar",
+      "Rede de segurança"
+    ],
+    "ru": [
+      "Сохранить версии",
+      "Откатить",
+      "Восстановить",
+      "Страховка"
+    ],
+    "th": [
+      "บันทึกสแนปช็อต",
+      "ย้อนกลับ",
+      "กู้คืน",
+      "ตาข่ายนิรภัย"
+    ],
+    "vi": [
+      "Lưu bản chụp",
+      "Tua lại",
+      "Khôi phục",
+      "Lưới an toàn"
+    ]
+  },
+  "permissions-approvals": {
+    "zh": [
+      "读取文件",
+      "写入文件",
+      "运行命令",
+      "网络访问",
+      "由你决定"
+    ],
+    "zh-tw": [
+      "讀取檔案",
+      "寫入檔案",
+      "執行指令",
+      "網路存取",
+      "由你決定"
+    ],
+    "en": [
+      "Read files",
+      "Write files",
+      "Run commands",
+      "Network access",
+      "You decide"
+    ],
+    "de": [
+      "Dateien lesen",
+      "Dateien schreiben",
+      "Befehle ausführen",
+      "Netzwerkzugriff",
+      "Du entscheidest"
+    ],
+    "es": [
+      "Leer archivos",
+      "Escribir archivos",
+      "Ejecutar comandos",
+      "Acceso a red",
+      "Tú decides"
+    ],
+    "fr": [
+      "Lire des fichiers",
+      "Écrire des fichiers",
+      "Lancer des commandes",
+      "Accès réseau",
+      "Vous décidez"
+    ],
+    "ja": [
+      "ファイル読み取り",
+      "ファイル書き込み",
+      "コマンド実行",
+      "ネットワーク接続",
+      "あなたが決める"
+    ],
+    "ko": [
+      "파일 읽기",
+      "파일 쓰기",
+      "명령 실행",
+      "네트워크 접근",
+      "사용자가 결정"
+    ],
+    "pt": [
+      "Ler arquivos",
+      "Gravar arquivos",
+      "Executar comandos",
+      "Acesso à rede",
+      "Você decide"
+    ],
+    "ru": [
+      "Чтение файлов",
+      "Запись файлов",
+      "Запуск команд",
+      "Доступ к сети",
+      "Решаете вы"
+    ],
+    "th": [
+      "อ่านไฟล์",
+      "เขียนไฟล์",
+      "รันคำสั่ง",
+      "เข้าถึงเครือข่าย",
+      "คุณเป็นผู้ตัดสิน"
+    ],
+    "vi": [
+      "Đọc tệp",
+      "Ghi tệp",
+      "Chạy lệnh",
+      "Truy cập mạng",
+      "Bạn quyết định"
+    ]
+  },
+  "tokens-compaction": {
+    "zh": [
+      "长对话",
+      "压缩",
+      "精简摘要",
+      "装进窗口"
+    ],
+    "zh-tw": [
+      "長對話",
+      "壓縮",
+      "精簡摘要",
+      "裝進視窗"
+    ],
+    "en": [
+      "Long chat",
+      "Compact",
+      "Short summary",
+      "Fits the window"
+    ],
+    "de": [
+      "Langer Chat",
+      "Komprimieren",
+      "Kurzfassung",
+      "Passt ins Fenster"
+    ],
+    "es": [
+      "Chat largo",
+      "Compactar",
+      "Resumen breve",
+      "Cabe en la ventana"
+    ],
+    "fr": [
+      "Long échange",
+      "Compresser",
+      "Résumé court",
+      "Tient dans la fenêtre"
+    ],
+    "ja": [
+      "長い会話",
+      "圧縮",
+      "短い要約",
+      "枠に収まる"
+    ],
+    "ko": [
+      "긴 대화",
+      "압축",
+      "짧은 요약",
+      "창에 쏙 들어감"
+    ],
+    "pt": [
+      "Chat longo",
+      "Compactar",
+      "Resumo curto",
+      "Cabe na janela"
+    ],
+    "ru": [
+      "Длинный чат",
+      "Сжатие",
+      "Краткое резюме",
+      "Влезает в окно"
+    ],
+    "th": [
+      "แชตยาว",
+      "ย่อบริบท",
+      "สรุปสั้น",
+      "พอดีหน้าต่าง"
+    ],
+    "vi": [
+      "Hội thoại dài",
+      "Nén",
+      "Tóm tắt ngắn",
+      "Vừa khung ngữ cảnh"
+    ]
+  },
+  "threads-tasks-projects": {
+    "zh": [
+      "项目",
+      "任务",
+      "线程"
+    ],
+    "zh-tw": [
+      "專案",
+      "任務",
+      "執行緒"
+    ],
+    "en": [
+      "Project",
+      "Tasks",
+      "Threads"
+    ],
+    "de": [
+      "Projekt",
+      "Aufgaben",
+      "Threads"
+    ],
+    "es": [
+      "Proyecto",
+      "Tareas",
+      "Threads"
+    ],
+    "fr": [
+      "Projet",
+      "Tâches",
+      "Threads"
+    ],
+    "ja": [
+      "プロジェクト",
+      "タスク",
+      "スレッド"
+    ],
+    "ko": [
+      "프로젝트",
+      "작업",
+      "스레드"
+    ],
+    "pt": [
+      "Projeto",
+      "Tarefas",
+      "Threads"
+    ],
+    "ru": [
+      "Проект",
+      "Задачи",
+      "Треды"
+    ],
+    "th": [
+      "โปรเจกต์",
+      "งาน",
+      "เธรด"
+    ],
+    "vi": [
+      "Dự án",
+      "Tác vụ",
+      "Thread"
+    ]
+  },
+  "desktop-app": {
+    "zh": [
+      "并行任务",
+      "助手工作中",
+      "审查差异",
+      "审批开关"
+    ],
+    "zh-tw": [
+      "並行任務",
+      "助手工作中",
+      "審查差異",
+      "審批開關"
+    ],
+    "en": [
+      "Parallel tasks",
+      "Assistant at work",
+      "Review diff",
+      "Approval switch"
+    ],
+    "de": [
+      "Parallele Aufgaben",
+      "Assistent arbeitet",
+      "Diff prüfen",
+      "Freigabe-Schalter"
+    ],
+    "es": [
+      "Tareas en paralelo",
+      "Asistente trabajando",
+      "Revisar diff",
+      "Interruptor de aprobación"
+    ],
+    "fr": [
+      "Tâches en parallèle",
+      "Assistant au travail",
+      "Relire le diff",
+      "Interrupteur d'approbation"
+    ],
+    "ja": [
+      "並列タスク",
+      "アシスタント作業中",
+      "差分を確認",
+      "承認スイッチ"
+    ],
+    "ko": [
+      "병렬 작업",
+      "어시스턴트 작업 중",
+      "diff 검토",
+      "승인 스위치"
+    ],
+    "pt": [
+      "Tarefas paralelas",
+      "Assistente trabalhando",
+      "Revisar diff",
+      "Chave de aprovação"
+    ],
+    "ru": [
+      "Параллельные задачи",
+      "Помощник работает",
+      "Обзор diff",
+      "Переключатель подтверждения"
+    ],
+    "th": [
+      "งานคู่ขนาน",
+      "ผู้ช่วยกำลังทำงาน",
+      "ตรวจ diff",
+      "สวิตช์อนุมัติ"
+    ],
+    "vi": [
+      "Tác vụ song song",
+      "Trợ lý đang làm",
+      "Xem diff",
+      "Công tắc phê duyệt"
+    ]
+  },
+  "cli": {
+    "zh": [
+      "终端",
+      "让助手执行",
+      "运行脚本",
+      "跑测试"
+    ],
+    "zh-tw": [
+      "終端機",
+      "讓助手執行",
+      "執行腳本",
+      "跑測試"
+    ],
+    "en": [
+      "Terminal",
+      "Ask the assistant",
+      "Run scripts",
+      "Run tests"
+    ],
+    "de": [
+      "Terminal",
+      "Assistent fragen",
+      "Skripte ausführen",
+      "Tests ausführen"
+    ],
+    "es": [
+      "Terminal",
+      "Pedir al asistente",
+      "Ejecutar scripts",
+      "Ejecutar pruebas"
+    ],
+    "fr": [
+      "Terminal",
+      "Solliciter l'assistant",
+      "Lancer des scripts",
+      "Lancer les tests"
+    ],
+    "ja": [
+      "ターミナル",
+      "アシスタントに依頼",
+      "スクリプト実行",
+      "テスト実行"
+    ],
+    "ko": [
+      "터미널",
+      "어시스턴트에 요청",
+      "스크립트 실행",
+      "테스트 실행"
+    ],
+    "pt": [
+      "Terminal",
+      "Pedir ao assistente",
+      "Rodar scripts",
+      "Rodar testes"
+    ],
+    "ru": [
+      "Терминал",
+      "Попросить помощника",
+      "Запуск скриптов",
+      "Запуск тестов"
+    ],
+    "th": [
+      "เทอร์มินัล",
+      "สั่งผู้ช่วย",
+      "รันสคริปต์",
+      "รันเทสต์"
+    ],
+    "vi": [
+      "Terminal",
+      "Nhờ trợ lý",
+      "Chạy script",
+      "Chạy test"
+    ]
+  },
+  "ide": {
+    "zh": [
+      "文件树",
+      "选中代码",
+      "行内建议",
+      "一键接受"
+    ],
+    "zh-tw": [
+      "檔案樹",
+      "選取程式碼",
+      "行內建議",
+      "一鍵接受"
+    ],
+    "en": [
+      "File tree",
+      "Select code",
+      "Inline suggestion",
+      "Accept"
+    ],
+    "de": [
+      "Dateibaum",
+      "Code markieren",
+      "Inline-Vorschlag",
+      "Annehmen"
+    ],
+    "es": [
+      "Árbol de archivos",
+      "Seleccionar código",
+      "Sugerencia en línea",
+      "Aceptar"
+    ],
+    "fr": [
+      "Arborescence",
+      "Sélectionner du code",
+      "Suggestion en ligne",
+      "Accepter"
+    ],
+    "ja": [
+      "ファイルツリー",
+      "コードを選択",
+      "インライン提案",
+      "承諾する"
+    ],
+    "ko": [
+      "파일 트리",
+      "코드 선택",
+      "인라인 제안",
+      "수락"
+    ],
+    "pt": [
+      "Árvore de arquivos",
+      "Selecionar código",
+      "Sugestão inline",
+      "Aceitar"
+    ],
+    "ru": [
+      "Дерево файлов",
+      "Выделить код",
+      "Правка в строке",
+      "Принять"
+    ],
+    "th": [
+      "แผนผังไฟล์",
+      "เลือกโค้ด",
+      "คำแนะนำในบรรทัด",
+      "ยอมรับ"
+    ],
+    "vi": [
+      "Cây tệp",
+      "Chọn code",
+      "Gợi ý trực tiếp",
+      "Chấp nhận"
+    ]
+  },
+  "web-and-cloud": {
+    "zh": [
+      "网页入口",
+      "代码仓库",
+      "云端沙箱",
+      "拉取请求"
+    ],
+    "zh-tw": [
+      "網頁入口",
+      "程式碼倉庫",
+      "雲端沙箱",
+      "Pull Request"
+    ],
+    "en": [
+      "Browser",
+      "Repository",
+      "Cloud sandboxes",
+      "Pull request"
+    ],
+    "de": [
+      "Browser",
+      "Repository",
+      "Cloud-Sandboxes",
+      "Pull Request"
+    ],
+    "es": [
+      "Navegador",
+      "Repositorio",
+      "Sandboxes en la nube",
+      "Pull request"
+    ],
+    "fr": [
+      "Navigateur",
+      "Dépôt",
+      "Bacs à sable cloud",
+      "Pull request"
+    ],
+    "ja": [
+      "ブラウザ",
+      "リポジトリ",
+      "クラウドの実行環境",
+      "プルリクエスト"
+    ],
+    "ko": [
+      "브라우저",
+      "저장소",
+      "클라우드 샌드박스",
+      "풀 리퀘스트"
+    ],
+    "pt": [
+      "Navegador",
+      "Repositório",
+      "Sandboxes na nuvem",
+      "Pull request"
+    ],
+    "ru": [
+      "Браузер",
+      "Репозиторий",
+      "Облачные песочницы",
+      "Pull request"
+    ],
+    "th": [
+      "เบราว์เซอร์",
+      "รีโพซิทอรี",
+      "แซนด์บ็อกซ์คลาวด์",
+      "Pull request"
+    ],
+    "vi": [
+      "Trình duyệt",
+      "Kho mã",
+      "Sandbox đám mây",
+      "Pull request"
+    ]
+  },
+  "tools-overview": {
+    "zh": [
+      "终端",
+      "浏览器",
+      "搜索",
+      "图片",
+      "语音",
+      "电脑操作"
+    ],
+    "zh-tw": [
+      "終端機",
+      "瀏覽器",
+      "搜尋",
+      "圖片",
+      "語音",
+      "電腦操作"
+    ],
+    "en": [
+      "Terminal",
+      "Browser",
+      "Search",
+      "Images",
+      "Voice",
+      "Computer use"
+    ],
+    "de": [
+      "Terminal",
+      "Browser",
+      "Suche",
+      "Bilder",
+      "Sprache",
+      "Computer-Steuerung"
+    ],
+    "es": [
+      "Terminal",
+      "Navegador",
+      "Búsqueda",
+      "Imágenes",
+      "Voz",
+      "Uso del equipo"
+    ],
+    "fr": [
+      "Terminal",
+      "Navigateur",
+      "Recherche",
+      "Images",
+      "Voix",
+      "Contrôle du poste"
+    ],
+    "ja": [
+      "ターミナル",
+      "ブラウザ",
+      "検索",
+      "画像",
+      "音声",
+      "コンピューター操作"
+    ],
+    "ko": [
+      "터미널",
+      "브라우저",
+      "검색",
+      "이미지",
+      "음성",
+      "컴퓨터 사용"
+    ],
+    "pt": [
+      "Terminal",
+      "Navegador",
+      "Busca",
+      "Imagens",
+      "Voz",
+      "Uso do computador"
+    ],
+    "ru": [
+      "Терминал",
+      "Браузер",
+      "Поиск",
+      "Изображения",
+      "Голос",
+      "Управление ПК"
+    ],
+    "th": [
+      "เทอร์มินัล",
+      "เบราว์เซอร์",
+      "ค้นหา",
+      "รูปภาพ",
+      "เสียง",
+      "ควบคุมคอมพิวเตอร์"
+    ],
+    "vi": [
+      "Terminal",
+      "Trình duyệt",
+      "Tìm kiếm",
+      "Hình ảnh",
+      "Giọng nói",
+      "Điều khiển máy"
+    ]
+  },
+  "files-and-artifacts": {
+    "zh": [
+      "代码",
+      "图片",
+      "PDF",
+      "表格",
+      "幻灯片"
+    ],
+    "zh-tw": [
+      "程式碼",
+      "圖片",
+      "PDF",
+      "試算表",
+      "簡報"
+    ],
+    "en": [
+      "Code",
+      "Images",
+      "PDF",
+      "Spreadsheet",
+      "Slides"
+    ],
+    "de": [
+      "Code",
+      "Bilder",
+      "PDF",
+      "Tabelle",
+      "Folien"
+    ],
+    "es": [
+      "Código",
+      "Imágenes",
+      "PDF",
+      "Hoja de cálculo",
+      "Diapositivas"
+    ],
+    "fr": [
+      "Code",
+      "Images",
+      "PDF",
+      "Tableur",
+      "Diapositives"
+    ],
+    "ja": [
+      "コード",
+      "画像",
+      "PDF",
+      "スプレッドシート",
+      "スライド"
+    ],
+    "ko": [
+      "코드",
+      "이미지",
+      "PDF",
+      "스프레드시트",
+      "슬라이드"
+    ],
+    "pt": [
+      "Código",
+      "Imagens",
+      "PDF",
+      "Planilha",
+      "Slides"
+    ],
+    "ru": [
+      "Код",
+      "Изображения",
+      "PDF",
+      "Таблица",
+      "Слайды"
+    ],
+    "th": [
+      "โค้ด",
+      "รูปภาพ",
+      "PDF",
+      "สเปรดชีต",
+      "สไลด์"
+    ],
+    "vi": [
+      "Mã nguồn",
+      "Hình ảnh",
+      "PDF",
+      "Bảng tính",
+      "Slide"
+    ]
+  },
+  "agent-planning": {
+    "zh": [
+      "起草计划",
+      "步骤清单",
+      "调整一步",
+      "再开工"
+    ],
+    "zh-tw": [
+      "起草計畫",
+      "步驟清單",
+      "調整一步",
+      "再開工"
+    ],
+    "en": [
+      "Draft plan",
+      "Step list",
+      "Adjust a step",
+      "Then execute"
+    ],
+    "de": [
+      "Plan entwerfen",
+      "Schrittliste",
+      "Schritt anpassen",
+      "Dann ausführen"
+    ],
+    "es": [
+      "Borrador del plan",
+      "Lista de pasos",
+      "Ajustar un paso",
+      "Luego ejecutar"
+    ],
+    "fr": [
+      "Esquisser le plan",
+      "Liste d'étapes",
+      "Ajuster une étape",
+      "Puis exécuter"
+    ],
+    "ja": [
+      "計画を立てる",
+      "手順リスト",
+      "手順を調整",
+      "それから実行"
+    ],
+    "ko": [
+      "계획 초안",
+      "단계 목록",
+      "단계 조정",
+      "그다음 실행"
+    ],
+    "pt": [
+      "Rascunhar plano",
+      "Lista de passos",
+      "Ajustar um passo",
+      "Depois executar"
+    ],
+    "ru": [
+      "Набросать план",
+      "Список шагов",
+      "Поправить шаг",
+      "Затем выполнять"
+    ],
+    "th": [
+      "ร่างแผน",
+      "รายการขั้นตอน",
+      "ปรับหนึ่งขั้น",
+      "แล้วค่อยลงมือ"
+    ],
+    "vi": [
+      "Soạn kế hoạch",
+      "Danh sách bước",
+      "Chỉnh một bước",
+      "Rồi mới chạy"
+    ]
+  },
+  "agents-md": {
+    "zh": [
+      "仓库根目录",
+      "根目录 AGENTS.md",
+      "子目录 AGENTS.md",
+      "由近及远读取"
+    ],
+    "zh-tw": [
+      "儲存庫根目錄",
+      "根目錄 AGENTS.md",
+      "子目錄 AGENTS.md",
+      "由近到遠讀取"
+    ],
+    "en": [
+      "Repo root",
+      "Root AGENTS.md",
+      "Folder AGENTS.md",
+      "Read in order"
+    ],
+    "de": [
+      "Repo-Wurzel",
+      "AGENTS.md im Root",
+      "AGENTS.md im Ordner",
+      "In Reihenfolge lesen"
+    ],
+    "es": [
+      "Raíz del repo",
+      "AGENTS.md raíz",
+      "AGENTS.md de carpeta",
+      "Lectura en orden"
+    ],
+    "fr": [
+      "Racine du dépôt",
+      "AGENTS.md racine",
+      "AGENTS.md du dossier",
+      "Lecture dans l'ordre"
+    ],
+    "ja": [
+      "リポジトリのルート",
+      "ルートの AGENTS.md",
+      "フォルダの AGENTS.md",
+      "順に読み込む"
+    ],
+    "ko": [
+      "저장소 루트",
+      "루트 AGENTS.md",
+      "폴더 AGENTS.md",
+      "순서대로 읽기"
+    ],
+    "pt": [
+      "Raiz do repo",
+      "AGENTS.md da raiz",
+      "AGENTS.md da pasta",
+      "Leitura em ordem"
+    ],
+    "ru": [
+      "Корень репозитория",
+      "AGENTS.md в корне",
+      "AGENTS.md в папке",
+      "Чтение по порядку"
+    ],
+    "th": [
+      "รูทของรีโพ",
+      "AGENTS.md ที่รูท",
+      "AGENTS.md ในโฟลเดอร์",
+      "อ่านตามลำดับ"
+    ],
+    "vi": [
+      "Gốc kho mã",
+      "AGENTS.md ở gốc",
+      "AGENTS.md trong thư mục",
+      "Đọc theo thứ tự"
+    ]
+  },
+  "prompt-injection": {
+    "zh": [
+      "外部内容",
+      "藏着的指令",
+      "盾牌过滤",
+      "干净结果"
+    ],
+    "zh-tw": [
+      "外部內容",
+      "藏著的指令",
+      "盾牌過濾",
+      "乾淨結果"
+    ],
+    "en": [
+      "Outside content",
+      "Hidden instruction",
+      "Shield filter",
+      "Clean result"
+    ],
+    "de": [
+      "Externe Inhalte",
+      "Versteckte Anweisung",
+      "Schutzfilter",
+      "Sauberes Ergebnis"
+    ],
+    "es": [
+      "Contenido externo",
+      "Orden oculta",
+      "Filtro escudo",
+      "Resultado limpio"
+    ],
+    "fr": [
+      "Contenu externe",
+      "Consigne cachée",
+      "Filtre bouclier",
+      "Résultat propre"
+    ],
+    "ja": [
+      "外部コンテンツ",
+      "隠れた指示",
+      "シールドで遮断",
+      "安全な結果"
+    ],
+    "ko": [
+      "외부 콘텐츠",
+      "숨은 지시",
+      "방패 필터",
+      "깨끗한 결과"
+    ],
+    "pt": [
+      "Conteúdo externo",
+      "Ordem oculta",
+      "Filtro escudo",
+      "Resultado limpo"
+    ],
+    "ru": [
+      "Внешний контент",
+      "Скрытая команда",
+      "Фильтр-щит",
+      "Чистый результат"
+    ],
+    "th": [
+      "เนื้อหาภายนอก",
+      "คำสั่งแอบแฝง",
+      "ตัวกรองโล่",
+      "ผลลัพธ์ปลอดภัย"
+    ],
+    "vi": [
+      "Nội dung ngoài",
+      "Lệnh ẩn",
+      "Lá chắn lọc",
+      "Kết quả sạch"
+    ]
+  },
+  "mcp-overview": {
+    "zh": [
+      "助手",
+      "MCP 中枢",
+      "数据库",
+      "日历",
+      "工单",
+      "云盘"
+    ],
+    "zh-tw": [
+      "助手",
+      "MCP 中樞",
+      "資料庫",
+      "行事曆",
+      "工單",
+      "雲端硬碟"
+    ],
+    "en": [
+      "Assistant",
+      "MCP hub",
+      "Database",
+      "Calendar",
+      "Tickets",
+      "Cloud drive"
+    ],
+    "de": [
+      "Assistent",
+      "MCP-Hub",
+      "Datenbank",
+      "Kalender",
+      "Tickets",
+      "Cloud-Laufwerk"
+    ],
+    "es": [
+      "Asistente",
+      "Hub MCP",
+      "Base de datos",
+      "Calendario",
+      "Tickets",
+      "Unidad en la nube"
+    ],
+    "fr": [
+      "Assistant",
+      "Hub MCP",
+      "Base de données",
+      "Calendrier",
+      "Tickets",
+      "Cloud"
+    ],
+    "ja": [
+      "アシスタント",
+      "MCP ハブ",
+      "データベース",
+      "カレンダー",
+      "チケット",
+      "クラウド"
+    ],
+    "ko": [
+      "어시스턴트",
+      "MCP 허브",
+      "데이터베이스",
+      "캘린더",
+      "티켓",
+      "클라우드"
+    ],
+    "pt": [
+      "Assistente",
+      "Hub MCP",
+      "Banco de dados",
+      "Calendário",
+      "Tickets",
+      "Nuvem"
+    ],
+    "ru": [
+      "Ассистент",
+      "MCP-хаб",
+      "База данных",
+      "Календарь",
+      "Тикеты",
+      "Облако"
+    ],
+    "th": [
+      "ผู้ช่วย",
+      "ฮับ MCP",
+      "ฐานข้อมูล",
+      "ปฏิทิน",
+      "ตั๋วงาน",
+      "คลาวด์ไดรฟ์"
+    ],
+    "vi": [
+      "Trợ lý",
+      "Hub MCP",
+      "Cơ sở dữ liệu",
+      "Lịch",
+      "Ticket",
+      "Ổ đám mây"
+    ]
+  },
+  "plugins-overview": {
+    "zh": [
+      "插件包",
+      "安装",
+      "干净卸载"
+    ],
+    "zh-tw": [
+      "外掛包",
+      "安裝",
+      "乾淨解除安裝"
+    ],
+    "en": [
+      "Plugin bundle",
+      "Install",
+      "Clean uninstall"
+    ],
+    "de": [
+      "Plugin-Paket",
+      "Installieren",
+      "Sauber entfernen"
+    ],
+    "es": [
+      "Paquete de plugin",
+      "Instalar",
+      "Desinstalar limpio"
+    ],
+    "fr": [
+      "Pack de plugin",
+      "Installer",
+      "Retrait propre"
+    ],
+    "ja": [
+      "プラグイン一式",
+      "インストール",
+      "きれいに削除"
+    ],
+    "ko": [
+      "플러그인 번들",
+      "설치",
+      "깔끔한 제거"
+    ],
+    "pt": [
+      "Pacote de plugin",
+      "Instalar",
+      "Remover limpo"
+    ],
+    "ru": [
+      "Пакет плагина",
+      "Установка",
+      "Чистое удаление"
+    ],
+    "th": [
+      "ชุดปลั๊กอิน",
+      "ติดตั้ง",
+      "ถอนออกสะอาด"
+    ],
+    "vi": [
+      "Gói plugin",
+      "Cài đặt",
+      "Gỡ sạch sẽ"
+    ]
+  },
+  "prompt-debugging": {
+    "zh": [
+      "结果偏了",
+      "仔细检查",
+      "调整提示词",
+      "命中目标"
+    ],
+    "zh-tw": [
+      "結果偏了",
+      "仔細檢查",
+      "調整提示詞",
+      "命中目標"
+    ],
+    "en": [
+      "Off target",
+      "Inspect",
+      "Tweak prompt",
+      "On target"
+    ],
+    "de": [
+      "Daneben",
+      "Prüfen",
+      "Prompt anpassen",
+      "Volltreffer"
+    ],
+    "es": [
+      "Fuera de blanco",
+      "Inspeccionar",
+      "Ajustar prompt",
+      "En el blanco"
+    ],
+    "fr": [
+      "Hors cible",
+      "Examiner",
+      "Ajuster le prompt",
+      "En plein but"
+    ],
+    "ja": [
+      "的外れ",
+      "よく調べる",
+      "指示を調整",
+      "的中"
+    ],
+    "ko": [
+      "빗나감",
+      "살펴보기",
+      "프롬프트 조정",
+      "명중"
+    ],
+    "pt": [
+      "Fora do alvo",
+      "Inspecionar",
+      "Ajustar prompt",
+      "No alvo"
+    ],
+    "ru": [
+      "Мимо цели",
+      "Проверка",
+      "Правка промпта",
+      "В цель"
+    ],
+    "th": [
+      "พลาดเป้า",
+      "ตรวจดู",
+      "ปรับพรอมต์",
+      "ตรงเป้า"
+    ],
+    "vi": [
+      "Lệch đích",
+      "Kiểm tra",
+      "Chỉnh prompt",
+      "Trúng đích"
+    ]
+  },
+  "long-running-tasks": {
+    "zh": [
+      "出发",
+      "检查点",
+      "你来掌舵",
+      "继续推进",
+      "完成"
+    ],
+    "zh-tw": [
+      "出發",
+      "檢查點",
+      "由你掌舵",
+      "持續推進",
+      "完成"
+    ],
+    "en": [
+      "Start",
+      "Checkpoint",
+      "You steer",
+      "Keep going",
+      "Done"
+    ],
+    "de": [
+      "Start",
+      "Checkpoint",
+      "Du lenkst",
+      "Weiter",
+      "Fertig"
+    ],
+    "es": [
+      "Inicio",
+      "Punto de control",
+      "Tú diriges",
+      "Seguir",
+      "Listo"
+    ],
+    "fr": [
+      "Départ",
+      "Point de contrôle",
+      "Vous guidez",
+      "Avancer",
+      "Terminé"
+    ],
+    "ja": [
+      "出発",
+      "チェックポイント",
+      "あなたが舵取り",
+      "前進",
+      "完了"
+    ],
+    "ko": [
+      "시작",
+      "체크포인트",
+      "방향 조정",
+      "계속 진행",
+      "완료"
+    ],
+    "pt": [
+      "Início",
+      "Ponto de controle",
+      "Você guia",
+      "Seguir",
+      "Pronto"
+    ],
+    "ru": [
+      "Старт",
+      "Контрольная точка",
+      "Вы направляете",
+      "Вперёд",
+      "Готово"
+    ],
+    "th": [
+      "เริ่มต้น",
+      "จุดตรวจ",
+      "คุณคอยนำทาง",
+      "ไปต่อ",
+      "เสร็จสิ้น"
+    ],
+    "vi": [
+      "Xuất phát",
+      "Điểm kiểm tra",
+      "Bạn dẫn hướng",
+      "Tiếp tục",
+      "Hoàn tất"
+    ]
+  },
+  "failure-recovery": {
+    "zh": [
+      "出了问题",
+      "对照清单",
+      "回滚",
+      "重新搭建",
+      "恢复稳定"
+    ],
+    "zh-tw": [
+      "出了問題",
+      "對照清單",
+      "回復",
+      "重新搭建",
+      "恢復穩定"
+    ],
+    "en": [
+      "Failure",
+      "Checklist",
+      "Roll back",
+      "Rebuild",
+      "Stable again"
+    ],
+    "de": [
+      "Fehler",
+      "Checkliste",
+      "Zurückrollen",
+      "Neu aufbauen",
+      "Wieder stabil"
+    ],
+    "es": [
+      "Fallo",
+      "Lista de control",
+      "Revertir",
+      "Reconstruir",
+      "Estable de nuevo"
+    ],
+    "fr": [
+      "Échec",
+      "Liste de contrôle",
+      "Annuler",
+      "Reconstruire",
+      "De nouveau stable"
+    ],
+    "ja": [
+      "失敗",
+      "チェックリスト",
+      "ロールバック",
+      "立て直す",
+      "安定に復帰"
+    ],
+    "ko": [
+      "실패",
+      "체크리스트",
+      "롤백",
+      "다시 쌓기",
+      "다시 안정"
+    ],
+    "pt": [
+      "Falha",
+      "Checklist",
+      "Reverter",
+      "Reconstruir",
+      "Estável de novo"
+    ],
+    "ru": [
+      "Сбой",
+      "Чек-лист",
+      "Откат",
+      "Пересборка",
+      "Снова стабильно"
+    ],
+    "th": [
+      "เกิดข้อผิดพลาด",
+      "เช็กลิสต์",
+      "ย้อนกลับ",
+      "สร้างใหม่",
+      "กลับมามั่นคง"
+    ],
+    "vi": [
+      "Sự cố",
+      "Danh sách kiểm",
+      "Hoàn tác",
+      "Dựng lại",
+      "Ổn định lại"
+    ]
+  },
+  "pets-hero": {
+    "zh": [
+      "Codex 窗口",
+      "桌面宠物",
+      "状态指示灯"
+    ],
+    "zh-tw": [
+      "Codex 視窗",
+      "桌面寵物",
+      "狀態指示燈"
+    ],
+    "en": [
+      "Codex window",
+      "Pet companion",
+      "Status light"
+    ],
+    "de": [
+      "Codex-Fenster",
+      "Haustier-Begleiter",
+      "Statuslicht"
+    ],
+    "es": [
+      "Ventana de Codex",
+      "Mascota",
+      "Luz de estado"
+    ],
+    "fr": [
+      "Fenêtre Codex",
+      "Compagnon animal",
+      "Voyant d'état"
+    ],
+    "ja": [
+      "Codex ウィンドウ",
+      "ペット",
+      "ステータスライト"
+    ],
+    "ko": [
+      "Codex 창",
+      "펫 친구",
+      "상태 표시등"
+    ],
+    "pt": [
+      "Janela do Codex",
+      "Pet companheiro",
+      "Luz de status"
+    ],
+    "ru": [
+      "Окно Codex",
+      "Питомец",
+      "Индикатор статуса"
+    ],
+    "th": [
+      "หน้าต่าง Codex",
+      "สัตว์เลี้ยงคู่ใจ",
+      "ไฟสถานะ"
+    ],
+    "vi": [
+      "Cửa sổ Codex",
+      "Thú cưng",
+      "Đèn trạng thái"
+    ]
+  },
+  "pets-anatomy": {
+    "zh": [
+      "宠物资源包",
+      "元数据",
+      "精灵图",
+      "许可证"
+    ],
+    "zh-tw": [
+      "寵物資源包",
+      "中繼資料",
+      "精靈圖",
+      "授權"
+    ],
+    "en": [
+      "Pet bundle",
+      "Metadata",
+      "Sprite sheet",
+      "License"
+    ],
+    "de": [
+      "Haustier-Paket",
+      "Metadaten",
+      "Sprite-Sheet",
+      "Lizenz"
+    ],
+    "es": [
+      "Paquete de mascota",
+      "Metadatos",
+      "Hoja de sprites",
+      "Licencia"
+    ],
+    "fr": [
+      "Pack de familier",
+      "Métadonnées",
+      "Planche de sprites",
+      "Licence"
+    ],
+    "ja": [
+      "ペット一式",
+      "メタデータ",
+      "スプライトシート",
+      "ライセンス"
+    ],
+    "ko": [
+      "펫 번들",
+      "메타데이터",
+      "스프라이트 시트",
+      "라이선스"
+    ],
+    "pt": [
+      "Pacote de pet",
+      "Metadados",
+      "Folha de sprites",
+      "Licença"
+    ],
+    "ru": [
+      "Пакет питомца",
+      "Метаданные",
+      "Спрайт-лист",
+      "Лицензия"
+    ],
+    "th": [
+      "ชุดสัตว์เลี้ยง",
+      "เมทาดาทา",
+      "สไปรต์ชีต",
+      "ใบอนุญาต"
+    ],
+    "vi": [
+      "Gói thú cưng",
+      "Siêu dữ liệu",
+      "Sprite sheet",
+      "Giấy phép"
+    ]
+  },
+  "pets-install": {
+    "zh": [
+      "宠物文件夹",
+      "先检查",
+      "复制到位",
+      "刷新生效"
+    ],
+    "zh-tw": [
+      "寵物資料夾",
+      "先檢查",
+      "複製到位",
+      "重新整理生效"
+    ],
+    "en": [
+      "Pet folder",
+      "Inspect first",
+      "Copy in place",
+      "Refresh"
+    ],
+    "de": [
+      "Haustier-Ordner",
+      "Erst prüfen",
+      "Kopieren",
+      "Aktualisieren"
+    ],
+    "es": [
+      "Carpeta de mascota",
+      "Revisar antes",
+      "Copiar",
+      "Actualizar"
+    ],
+    "fr": [
+      "Dossier de familier",
+      "Vérifier",
+      "Copier",
+      "Actualiser"
+    ],
+    "ja": [
+      "ペットのフォルダ",
+      "まず確認",
+      "所定の場所へ",
+      "更新する"
+    ],
+    "ko": [
+      "펫 폴더",
+      "먼저 점검",
+      "제자리에 복사",
+      "새로고침"
+    ],
+    "pt": [
+      "Pasta do pet",
+      "Inspecionar antes",
+      "Copiar",
+      "Atualizar"
+    ],
+    "ru": [
+      "Папка питомца",
+      "Сначала проверка",
+      "Копирование",
+      "Обновить"
+    ],
+    "th": [
+      "โฟลเดอร์สัตว์เลี้ยง",
+      "ตรวจสอบก่อน",
+      "คัดลอกวาง",
+      "รีเฟรช"
+    ],
+    "vi": [
+      "Thư mục thú cưng",
+      "Kiểm tra trước",
+      "Chép vào chỗ",
+      "Làm mới"
+    ]
+  },
+  "pets-spritesheet": {
+    "zh": [
+      "精灵图",
+      "截取一帧",
+      "帧序列",
+      "播放动画"
+    ],
+    "zh-tw": [
+      "精靈圖",
+      "擷取一格",
+      "影格序列",
+      "播放動畫"
+    ],
+    "en": [
+      "Sprite sheet",
+      "Pick a frame",
+      "Frame strip",
+      "Play animation"
+    ],
+    "de": [
+      "Sprite-Sheet",
+      "Frame wählen",
+      "Bildfolge",
+      "Animation abspielen"
+    ],
+    "es": [
+      "Hoja de sprites",
+      "Elegir cuadro",
+      "Tira de cuadros",
+      "Reproducir"
+    ],
+    "fr": [
+      "Planche de sprites",
+      "Choisir une image",
+      "Suite d'images",
+      "Lire l'animation"
+    ],
+    "ja": [
+      "スプライトシート",
+      "1コマ切り出し",
+      "コマの並び",
+      "アニメ再生"
+    ],
+    "ko": [
+      "스프라이트 시트",
+      "프레임 선택",
+      "프레임 연속",
+      "애니메이션 재생"
+    ],
+    "pt": [
+      "Folha de sprites",
+      "Escolher quadro",
+      "Sequência",
+      "Reproduzir"
+    ],
+    "ru": [
+      "Спрайт-лист",
+      "Выбор кадра",
+      "Лента кадров",
+      "Воспроизведение"
+    ],
+    "th": [
+      "สไปรต์ชีต",
+      "เลือกเฟรม",
+      "แถบเฟรม",
+      "เล่นแอนิเมชัน"
+    ],
+    "vi": [
+      "Sprite sheet",
+      "Chọn khung hình",
+      "Dải khung hình",
+      "Phát hoạt ảnh"
+    ]
+  },
+  "pets-create": {
+    "zh": [
+      "绘制草图",
+      "排好网格",
+      "上色",
+      "透明背景",
+      "打包"
+    ],
+    "zh-tw": [
+      "繪製草圖",
+      "排好網格",
+      "上色",
+      "透明背景",
+      "打包"
+    ],
+    "en": [
+      "Sketch",
+      "Lay out grid",
+      "Colors",
+      "Transparent bg",
+      "Package"
+    ],
+    "de": [
+      "Skizze",
+      "Raster anlegen",
+      "Farben",
+      "Transparenz",
+      "Verpacken"
+    ],
+    "es": [
+      "Boceto",
+      "Trazar cuadrícula",
+      "Colores",
+      "Fondo transparente",
+      "Empaquetar"
+    ],
+    "fr": [
+      "Croquis",
+      "Tracer la grille",
+      "Couleurs",
+      "Fond transparent",
+      "Emballer"
+    ],
+    "ja": [
+      "スケッチ",
+      "グリッド作成",
+      "色付け",
+      "背景を透明に",
+      "パッケージ化"
+    ],
+    "ko": [
+      "스케치",
+      "격자 배치",
+      "색칠",
+      "투명 배경",
+      "패키징"
+    ],
+    "pt": [
+      "Esboço",
+      "Montar grade",
+      "Cores",
+      "Fundo transparente",
+      "Empacotar"
+    ],
+    "ru": [
+      "Эскиз",
+      "Сетка",
+      "Цвета",
+      "Прозрачный фон",
+      "Упаковка"
+    ],
+    "th": [
+      "ร่างภาพ",
+      "จัดตาราง",
+      "ลงสี",
+      "พื้นหลังโปร่งใส",
+      "แพ็กเกจ"
+    ],
+    "vi": [
+      "Phác thảo",
+      "Chia lưới",
+      "Tô màu",
+      "Nền trong suốt",
+      "Đóng gói"
+    ]
+  },
+  "skills-anatomy": {
+    "zh": [
+      "SKILL.md",
+      "参考资料",
+      "模板",
+      "脚本"
+    ],
+    "zh-tw": [
+      "SKILL.md",
+      "參考資料",
+      "範本",
+      "腳本"
+    ],
+    "en": [
+      "SKILL.md",
+      "References",
+      "Templates",
+      "Scripts"
+    ],
+    "de": [
+      "SKILL.md",
+      "Referenzen",
+      "Vorlagen",
+      "Skripte"
+    ],
+    "es": [
+      "SKILL.md",
+      "Referencias",
+      "Plantillas",
+      "Scripts"
+    ],
+    "fr": [
+      "SKILL.md",
+      "Références",
+      "Modèles",
+      "Scripts"
+    ],
+    "ja": [
+      "SKILL.md",
+      "参考資料",
+      "テンプレート",
+      "スクリプト"
+    ],
+    "ko": [
+      "SKILL.md",
+      "참고 자료",
+      "템플릿",
+      "스크립트"
+    ],
+    "pt": [
+      "SKILL.md",
+      "Referências",
+      "Modelos",
+      "Scripts"
+    ],
+    "ru": [
+      "SKILL.md",
+      "Справочники",
+      "Шаблоны",
+      "Скрипты"
+    ],
+    "th": [
+      "SKILL.md",
+      "เอกสารอ้างอิง",
+      "เทมเพลต",
+      "สคริปต์"
+    ],
+    "vi": [
+      "SKILL.md",
+      "Tài liệu tham khảo",
+      "Mẫu",
+      "Script"
+    ]
+  },
+  "skills-first-skill": {
+    "zh": [
+      "写下说明",
+      "检查 diff",
+      "逐项打勾",
+      "可以使用"
+    ],
+    "zh-tw": [
+      "寫下說明",
+      "檢查 diff",
+      "逐項打勾",
+      "可以使用"
+    ],
+    "en": [
+      "Write steps",
+      "Check the diff",
+      "Tick the list",
+      "Ready to use"
+    ],
+    "de": [
+      "Schritte schreiben",
+      "Diff prüfen",
+      "Liste abhaken",
+      "Einsatzbereit"
+    ],
+    "es": [
+      "Escribir pasos",
+      "Revisar el diff",
+      "Marcar la lista",
+      "Listo para usar"
+    ],
+    "fr": [
+      "Rédiger",
+      "Vérifier le diff",
+      "Cocher la liste",
+      "Prêt à l'emploi"
+    ],
+    "ja": [
+      "手順を書く",
+      "diff を確認",
+      "項目をチェック",
+      "使える状態"
+    ],
+    "ko": [
+      "단계 작성",
+      "diff 확인",
+      "목록 체크",
+      "사용 준비 완료"
+    ],
+    "pt": [
+      "Escrever passos",
+      "Checar o diff",
+      "Marcar a lista",
+      "Pronto para usar"
+    ],
+    "ru": [
+      "Описать шаги",
+      "Проверить diff",
+      "Отметить пункты",
+      "Готово к работе"
+    ],
+    "th": [
+      "เขียนขั้นตอน",
+      "ตรวจ diff",
+      "ติ๊กรายการ",
+      "พร้อมใช้งาน"
+    ],
+    "vi": [
+      "Viết các bước",
+      "Kiểm tra diff",
+      "Đánh dấu mục",
+      "Sẵn sàng dùng"
+    ]
+  },
+  "skills-when": {
+    "zh": [
+      "待处理的任务",
+      "重复任务做成 Skill",
+      "一次性任务直接聊"
+    ],
+    "zh-tw": [
+      "待處理的任務",
+      "重複任務做成 Skill",
+      "一次性任務直接聊"
+    ],
+    "en": [
+      "Incoming tasks",
+      "Repeatable: Skill",
+      "One-off: chat"
+    ],
+    "de": [
+      "Eingehende Aufgaben",
+      "Wiederkehrend: Skill",
+      "Einmalig: Chat"
+    ],
+    "es": [
+      "Tareas entrantes",
+      "Repetible: Skill",
+      "Única: chat"
+    ],
+    "fr": [
+      "Tâches entrantes",
+      "Récurrente : Skill",
+      "Ponctuelle : chat"
+    ],
+    "ja": [
+      "届いたタスク",
+      "繰り返し：Skill",
+      "単発：チャット"
+    ],
+    "ko": [
+      "들어온 작업",
+      "반복 작업: Skill",
+      "일회성: 채팅"
+    ],
+    "pt": [
+      "Tarefas recebidas",
+      "Repetível: Skill",
+      "Única: chat"
+    ],
+    "ru": [
+      "Входящие задачи",
+      "Повторяемое: Skill",
+      "Разовое: чат"
+    ],
+    "th": [
+      "งานที่เข้ามา",
+      "งานซ้ำ ๆ: Skill",
+      "งานครั้งเดียว: แชต"
+    ],
+    "vi": [
+      "Công việc đến",
+      "Lặp lại: Skill",
+      "Một lần: chat"
+    ]
+  },
+  "skills-trigger": {
+    "zh": [
+      "指名一个",
+      "显式调用",
+      "读取描述",
+      "自动匹配"
+    ],
+    "zh-tw": [
+      "指名一個",
+      "顯式呼叫",
+      "讀取描述",
+      "自動匹配"
+    ],
+    "en": [
+      "Name one",
+      "Explicit call",
+      "Read descriptions",
+      "Auto match"
+    ],
+    "de": [
+      "Eines nennen",
+      "Expliziter Aufruf",
+      "Beschreibung lesen",
+      "Automatisch passend"
+    ],
+    "es": [
+      "Nombrar una",
+      "Llamada explícita",
+      "Leer descripciones",
+      "Coincidencia auto"
+    ],
+    "fr": [
+      "En nommer une",
+      "Appel explicite",
+      "Lire les descriptions",
+      "Choix automatique"
+    ],
+    "ja": [
+      "指名する",
+      "明示的に呼ぶ",
+      "説明を読む",
+      "自動で選ぶ"
+    ],
+    "ko": [
+      "하나 지정",
+      "명시적 호출",
+      "설명 읽기",
+      "자동 매칭"
+    ],
+    "pt": [
+      "Nomear uma",
+      "Chamada explícita",
+      "Ler descrições",
+      "Escolha automática"
+    ],
+    "ru": [
+      "Назвать одну",
+      "Явный вызов",
+      "Чтение описаний",
+      "Автовыбор"
+    ],
+    "th": [
+      "ระบุชื่อ",
+      "เรียกโดยตรง",
+      "อ่านคำอธิบาย",
+      "จับคู่อัตโนมัติ"
+    ],
+    "vi": [
+      "Gọi đích danh",
+      "Gọi tường minh",
+      "Đọc mô tả",
+      "Tự khớp"
+    ]
+  },
+  "skills-scripts": {
+    "zh": [
+      "重复步骤",
+      "确定性脚本",
+      "测试检查",
+      "修复后重跑"
+    ],
+    "zh-tw": [
+      "重複步驟",
+      "確定性腳本",
+      "測試檢查",
+      "修復後重跑"
+    ],
+    "en": [
+      "Repeated step",
+      "Script",
+      "Test check",
+      "Fix and rerun"
+    ],
+    "de": [
+      "Wiederkehrender Schritt",
+      "Skript",
+      "Testprüfung",
+      "Fix und Neustart"
+    ],
+    "es": [
+      "Paso repetido",
+      "Script",
+      "Pruebas",
+      "Corregir y repetir"
+    ],
+    "fr": [
+      "Étape répétée",
+      "Script",
+      "Tests",
+      "Corriger et relancer"
+    ],
+    "ja": [
+      "繰り返す手順",
+      "スクリプト",
+      "テスト確認",
+      "修正して再実行"
+    ],
+    "ko": [
+      "반복 단계",
+      "스크립트",
+      "테스트 확인",
+      "수정 후 재실행"
+    ],
+    "pt": [
+      "Etapa repetida",
+      "Script",
+      "Testes",
+      "Corrigir e repetir"
+    ],
+    "ru": [
+      "Повторяемый шаг",
+      "Скрипт",
+      "Проверка тестами",
+      "Исправить и повторить"
+    ],
+    "th": [
+      "ขั้นตอนซ้ำ",
+      "สคริปต์",
+      "ตรวจด้วยเทสต์",
+      "แก้แล้วรันใหม่"
+    ],
+    "vi": [
+      "Bước lặp lại",
+      "Script",
+      "Kiểm thử",
+      "Sửa và chạy lại"
+    ]
+  },
+  "skills-security": {
+    "zh": [
+      "检查来源",
+      "权限边界",
+      "升级版本",
+      "回滚旧版"
+    ],
+    "zh-tw": [
+      "檢查來源",
+      "權限邊界",
+      "升級版本",
+      "回滾舊版"
+    ],
+    "en": [
+      "Check source",
+      "Permission gate",
+      "Upgrade",
+      "Roll back"
+    ],
+    "de": [
+      "Quelle prüfen",
+      "Berechtigungsgrenze",
+      "Upgrade",
+      "Zurückrollen"
+    ],
+    "es": [
+      "Revisar origen",
+      "Límite de permisos",
+      "Actualizar",
+      "Revertir"
+    ],
+    "fr": [
+      "Vérifier la source",
+      "Limite d'accès",
+      "Mise à niveau",
+      "Retour arrière"
+    ],
+    "ja": [
+      "提供元を確認",
+      "権限の境界",
+      "アップグレード",
+      "ロールバック"
+    ],
+    "ko": [
+      "출처 확인",
+      "권한 경계",
+      "업그레이드",
+      "롤백"
+    ],
+    "pt": [
+      "Checar origem",
+      "Limite de permissão",
+      "Atualizar",
+      "Reverter"
+    ],
+    "ru": [
+      "Проверка источника",
+      "Границы доступа",
+      "Обновление",
+      "Откат"
+    ],
+    "th": [
+      "ตรวจแหล่งที่มา",
+      "ขอบเขตสิทธิ์",
+      "อัปเกรด",
+      "ย้อนกลับ"
+    ],
+    "vi": [
+      "Kiểm tra nguồn",
+      "Ranh giới quyền",
+      "Nâng cấp",
+      "Hoàn tác"
+    ]
+  },
+  "mcp-connect": {
+    "zh": [
+      "添加服务器",
+      "完成授权",
+      "确认状态",
+      "测试调用"
+    ],
+    "zh-tw": [
+      "新增伺服器",
+      "完成授權",
+      "確認狀態",
+      "測試呼叫"
+    ],
+    "en": [
+      "Add server",
+      "Authorize",
+      "Check status",
+      "Test call"
+    ],
+    "de": [
+      "Server hinzufügen",
+      "Autorisieren",
+      "Status prüfen",
+      "Testaufruf"
+    ],
+    "es": [
+      "Añadir servidor",
+      "Autorizar",
+      "Ver estado",
+      "Llamada de prueba"
+    ],
+    "fr": [
+      "Ajouter le serveur",
+      "Autoriser",
+      "Vérifier l'état",
+      "Appel de test"
+    ],
+    "ja": [
+      "サーバーを追加",
+      "認可する",
+      "状態を確認",
+      "テスト呼び出し"
+    ],
+    "ko": [
+      "서버 추가",
+      "인증",
+      "상태 확인",
+      "테스트 호출"
+    ],
+    "pt": [
+      "Adicionar servidor",
+      "Autorizar",
+      "Ver status",
+      "Chamada de teste"
+    ],
+    "ru": [
+      "Добавить сервер",
+      "Авторизация",
+      "Проверка статуса",
+      "Тестовый вызов"
+    ],
+    "th": [
+      "เพิ่มเซิร์ฟเวอร์",
+      "ให้สิทธิ์",
+      "ตรวจสถานะ",
+      "ทดสอบเรียกใช้"
+    ],
+    "vi": [
+      "Thêm máy chủ",
+      "Cấp quyền",
+      "Kiểm tra trạng thái",
+      "Gọi thử"
+    ]
+  },
+  "mcp-debugging": {
+    "zh": [
+      "配置文件",
+      "传输通道",
+      "身份认证",
+      "工具面板"
+    ],
+    "zh-tw": [
+      "設定檔",
+      "傳輸通道",
+      "身分驗證",
+      "工具面板"
+    ],
+    "en": [
+      "Config",
+      "Transport",
+      "Auth",
+      "Tools"
+    ],
+    "de": [
+      "Konfiguration",
+      "Transport",
+      "Authentifizierung",
+      "Tools"
+    ],
+    "es": [
+      "Configuración",
+      "Transporte",
+      "Autenticación",
+      "Herramientas"
+    ],
+    "fr": [
+      "Config",
+      "Transport",
+      "Authentification",
+      "Outils"
+    ],
+    "ja": [
+      "設定",
+      "トランスポート",
+      "認証",
+      "ツール"
+    ],
+    "ko": [
+      "설정",
+      "전송",
+      "인증",
+      "도구"
+    ],
+    "pt": [
+      "Configuração",
+      "Transporte",
+      "Autenticação",
+      "Ferramentas"
+    ],
+    "ru": [
+      "Конфигурация",
+      "Транспорт",
+      "Аутентификация",
+      "Инструменты"
+    ],
+    "th": [
+      "การตั้งค่า",
+      "การขนส่ง",
+      "การยืนยันตัวตน",
+      "เครื่องมือ"
+    ],
+    "vi": [
+      "Cấu hình",
+      "Đường truyền",
+      "Xác thực",
+      "Công cụ"
+    ]
+  },
+  "hooks-guardrail": {
+    "zh": [
+      "工具调用",
+      "Hook 检查",
+      "放行或拦截",
+      "测试护栏"
+    ],
+    "zh-tw": [
+      "工具呼叫",
+      "Hook 檢查",
+      "放行或攔截",
+      "測試護欄"
+    ],
+    "en": [
+      "Tool call",
+      "Hook check",
+      "Allow or block",
+      "Test guardrail"
+    ],
+    "de": [
+      "Tool-Aufruf",
+      "Hook-Prüfung",
+      "Zulassen oder Blockieren",
+      "Schutz testen"
+    ],
+    "es": [
+      "Llamada",
+      "Revisión del Hook",
+      "Permitir o bloquear",
+      "Probar la barrera"
+    ],
+    "fr": [
+      "Appel d'outil",
+      "Contrôle du Hook",
+      "Autoriser ou bloquer",
+      "Tester le garde-fou"
+    ],
+    "ja": [
+      "ツール呼び出し",
+      "Hook で検査",
+      "許可か阻止",
+      "ガードを検証"
+    ],
+    "ko": [
+      "도구 호출",
+      "Hook 검사",
+      "허용 또는 차단",
+      "가드레일 테스트"
+    ],
+    "pt": [
+      "Chamada de ferramenta",
+      "Checagem do Hook",
+      "Permitir ou bloquear",
+      "Testar a proteção"
+    ],
+    "ru": [
+      "Вызов инструмента",
+      "Проверка Hook",
+      "Пропуск или блок",
+      "Тест защиты"
+    ],
+    "th": [
+      "เรียกใช้เครื่องมือ",
+      "Hook ตรวจสอบ",
+      "อนุญาตหรือบล็อก",
+      "ทดสอบเกราะป้องกัน"
+    ],
+    "vi": [
+      "Gọi công cụ",
+      "Hook kiểm tra",
+      "Cho qua hoặc chặn",
+      "Kiểm thử rào chắn"
+    ]
+  },
+  "automations-schedule": {
+    "zh": [
+      "定时触发",
+      "已验证任务",
+      "结果报告",
+      "人工复核"
+    ],
+    "zh-tw": [
+      "定時觸發",
+      "已驗證任務",
+      "結果報告",
+      "人工複核"
+    ],
+    "en": [
+      "On schedule",
+      "Verified task",
+      "Result report",
+      "Human review"
+    ],
+    "de": [
+      "Nach Zeitplan",
+      "Geprüfte Aufgabe",
+      "Ergebnisbericht",
+      "Menschliche Prüfung"
+    ],
+    "es": [
+      "Programado",
+      "Tarea verificada",
+      "Informe de resultado",
+      "Revisión humana"
+    ],
+    "fr": [
+      "Planifié",
+      "Tâche validée",
+      "Rapport de résultat",
+      "Revue humaine"
+    ],
+    "ja": [
+      "定時で起動",
+      "検証済みタスク",
+      "結果レポート",
+      "人による確認"
+    ],
+    "ko": [
+      "정해진 시간",
+      "검증된 작업",
+      "결과 보고서",
+      "사람이 검토"
+    ],
+    "pt": [
+      "Agendado",
+      "Tarefa validada",
+      "Relatório",
+      "Revisão humana"
+    ],
+    "ru": [
+      "По расписанию",
+      "Проверенная задача",
+      "Отчёт",
+      "Проверка человеком"
+    ],
+    "th": [
+      "ตามกำหนดเวลา",
+      "งานที่ผ่านการตรวจ",
+      "รายงานผล",
+      "คนตรวจทาน"
+    ],
+    "vi": [
+      "Theo lịch",
+      "Tác vụ đã kiểm chứng",
+      "Báo cáo kết quả",
+      "Người duyệt"
+    ]
+  },
+  "roadmap-ai-application": {
+    "zh": [
+      "知识接入",
+      "输入控制",
+      "工具协议",
+      "协同执行",
+      "复用技能",
+      "可验证框架"
+    ],
+    "zh-tw": [
+      "知識接入",
+      "輸入控制",
+      "工具協定",
+      "協同執行",
+      "複用技能",
+      "可驗證框架"
+    ],
+    "en": [
+      "Knowledge",
+      "Input control",
+      "Tool protocol",
+      "Coordination",
+      "Skills",
+      "Harness"
+    ],
+    "de": [
+      "Wissen",
+      "Eingabesteuerung",
+      "Tool-Protokoll",
+      "Koordination",
+      "Skills",
+      "Harness"
+    ],
+    "es": [
+      "Conocimiento",
+      "Control de entrada",
+      "Protocolo",
+      "Coordinación",
+      "Skills",
+      "Arnés"
+    ],
+    "fr": [
+      "Connaissances",
+      "Contrôle d'entrée",
+      "Protocole",
+      "Coordination",
+      "Skills",
+      "Harnais"
+    ],
+    "ja": [
+      "知識の接続",
+      "入力の制御",
+      "ツール規約",
+      "連携実行",
+      "再利用 Skill",
+      "検証ハーネス"
+    ],
+    "ko": [
+      "지식 연결",
+      "입력 제어",
+      "도구 프로토콜",
+      "협업 실행",
+      "Skill 재사용",
+      "검증 하네스"
+    ],
+    "pt": [
+      "Conhecimento",
+      "Controle de entrada",
+      "Protocolo",
+      "Coordenação",
+      "Skills",
+      "Harness"
+    ],
+    "ru": [
+      "Знания",
+      "Контроль ввода",
+      "Протокол",
+      "Координация",
+      "Skills",
+      "Харнесс"
+    ],
+    "th": [
+      "ความรู้",
+      "ควบคุมอินพุต",
+      "โปรโตคอลเครื่องมือ",
+      "ประสานงาน",
+      "Skills",
+      "Harness"
+    ],
+    "vi": [
+      "Tri thức",
+      "Kiểm soát đầu vào",
+      "Giao thức công cụ",
+      "Phối hợp",
+      "Skills",
+      "Harness"
+    ]
+  },
+  "flow-subagents": {
+    "zh": [
+      "主 Agent 定计划",
+      "子 Agent 并行",
+      "写入归属",
+      "证据验收"
+    ],
+    "zh-tw": [
+      "主 Agent 定計畫",
+      "子 Agent 並行",
+      "寫入歸屬",
+      "證據驗收"
+    ],
+    "en": [
+      "Main plan",
+      "Parallel subagents",
+      "Write ownership",
+      "Evidence review"
+    ],
+    "de": [
+      "Hauptplan",
+      "Parallele Subagenten",
+      "Schreibhoheit",
+      "Belege prüfen"
+    ],
+    "es": [
+      "Plan principal",
+      "Subagentes en paralelo",
+      "Dueño de escritura",
+      "Revisar pruebas"
+    ],
+    "fr": [
+      "Plan principal",
+      "Sous-agents en parallèle",
+      "Propriété d'écriture",
+      "Revue des preuves"
+    ],
+    "ja": [
+      "メイン計画",
+      "サブエージェント並列",
+      "書き込みの担当",
+      "証拠を確認"
+    ],
+    "ko": [
+      "메인 계획",
+      "서브에이전트 병렬",
+      "쓰기 소유권",
+      "증거 검토"
+    ],
+    "pt": [
+      "Plano principal",
+      "Subagentes em paralelo",
+      "Dono da escrita",
+      "Revisar evidências"
+    ],
+    "ru": [
+      "План главного",
+      "Параллельные субагенты",
+      "Владение записью",
+      "Проверка доказательств"
+    ],
+    "th": [
+      "แผนหลัก",
+      "ซับเอเจนต์ทำงานขนาน",
+      "สิทธิ์เขียนไฟล์",
+      "ตรวจหลักฐาน"
+    ],
+    "vi": [
+      "Kế hoạch chính",
+      "Subagent song song",
+      "Quyền ghi",
+      "Duyệt bằng chứng"
+    ]
+  },
+  "flow-client-selection": {
+    "zh": [
+      "桌面应用",
+      "终端",
+      "编辑器",
+      "云端"
+    ],
+    "zh-tw": [
+      "桌面應用程式",
+      "終端機",
+      "編輯器",
+      "雲端"
+    ],
+    "en": [
+      "Desktop app",
+      "Terminal",
+      "Editor",
+      "Cloud"
+    ],
+    "de": [
+      "Desktop-App",
+      "Terminal",
+      "Editor",
+      "Cloud"
+    ],
+    "es": [
+      "App de escritorio",
+      "Terminal",
+      "Editor",
+      "Nube"
+    ],
+    "fr": [
+      "App de bureau",
+      "Terminal",
+      "Éditeur",
+      "Cloud"
+    ],
+    "ja": [
+      "デスクトップアプリ",
+      "ターミナル",
+      "エディタ",
+      "クラウド"
+    ],
+    "ko": [
+      "데스크톱 앱",
+      "터미널",
+      "에디터",
+      "클라우드"
+    ],
+    "pt": [
+      "App desktop",
+      "Terminal",
+      "Editor",
+      "Nuvem"
+    ],
+    "ru": [
+      "Приложение",
+      "Терминал",
+      "Редактор",
+      "Облако"
+    ],
+    "th": [
+      "แอปเดสก์ท็อป",
+      "เทอร์มินัล",
+      "เอดิเตอร์",
+      "คลาวด์"
+    ],
+    "vi": [
+      "Ứng dụng desktop",
+      "Terminal",
+      "Trình soạn thảo",
+      "Đám mây"
+    ]
+  },
+  "flow-sandbox-approval": {
+    "zh": [
+      "沙箱内工作",
+      "越界请求",
+      "批准或拒绝",
+      "验证结果"
+    ],
+    "zh-tw": [
+      "沙箱內工作",
+      "越界請求",
+      "核准或拒絕",
+      "驗證結果"
+    ],
+    "en": [
+      "Work in sandbox",
+      "Crossing request",
+      "Approve or decline",
+      "Verify result"
+    ],
+    "de": [
+      "Im Sandbox arbeiten",
+      "Grenzanfrage",
+      "Genehmigen oder ablehnen",
+      "Ergebnis prüfen"
+    ],
+    "es": [
+      "Trabajo en sandbox",
+      "Solicitud de salida",
+      "Aprobar o rechazar",
+      "Verificar resultado"
+    ],
+    "fr": [
+      "Travail en sandbox",
+      "Demande de sortie",
+      "Approuver ou refuser",
+      "Vérifier le résultat"
+    ],
+    "ja": [
+      "サンドボックス内作業",
+      "境界を越える要求",
+      "承認か拒否",
+      "結果を検証"
+    ],
+    "ko": [
+      "샌드박스 작업",
+      "경계 넘기 요청",
+      "승인 또는 거절",
+      "결과 검증"
+    ],
+    "pt": [
+      "Trabalho no sandbox",
+      "Pedido de saída",
+      "Aprovar ou negar",
+      "Verificar resultado"
+    ],
+    "ru": [
+      "Работа в песочнице",
+      "Запрос на выход",
+      "Одобрить или отклонить",
+      "Проверка результата"
+    ],
+    "th": [
+      "ทำงานใน Sandbox",
+      "คำขอข้ามขอบเขต",
+      "อนุมัติหรือปฏิเสธ",
+      "ตรวจผลลัพธ์"
+    ],
+    "vi": [
+      "Làm việc trong sandbox",
+      "Yêu cầu vượt rào",
+      "Duyệt hoặc từ chối",
+      "Kiểm tra kết quả"
+    ]
+  },
+  "flow-task-loop": {
+    "zh": [
+      "任务卡",
+      "探索",
+      "计划",
+      "执行",
+      "验证",
+      "交付"
+    ],
+    "zh-tw": [
+      "任務卡",
+      "探索",
+      "計畫",
+      "執行",
+      "驗證",
+      "交付"
+    ],
+    "en": [
+      "Task card",
+      "Explore",
+      "Plan",
+      "Execute",
+      "Verify",
+      "Deliver"
+    ],
+    "de": [
+      "Aufgabe",
+      "Erkunden",
+      "Planen",
+      "Ausführen",
+      "Prüfen",
+      "Liefern"
+    ],
+    "es": [
+      "Tarea",
+      "Explorar",
+      "Planear",
+      "Ejecutar",
+      "Verificar",
+      "Entregar"
+    ],
+    "fr": [
+      "Tâche",
+      "Explorer",
+      "Planifier",
+      "Exécuter",
+      "Vérifier",
+      "Livrer"
+    ],
+    "ja": [
+      "タスク",
+      "調査",
+      "計画",
+      "実行",
+      "検証",
+      "納品"
+    ],
+    "ko": [
+      "작업",
+      "탐색",
+      "계획",
+      "실행",
+      "검증",
+      "전달"
+    ],
+    "pt": [
+      "Tarefa",
+      "Explorar",
+      "Planejar",
+      "Executar",
+      "Verificar",
+      "Entregar"
+    ],
+    "ru": [
+      "Задача",
+      "Разведка",
+      "План",
+      "Выполнение",
+      "Проверка",
+      "Сдача"
+    ],
+    "th": [
+      "งาน",
+      "สำรวจ",
+      "วางแผน",
+      "ลงมือทำ",
+      "ตรวจสอบ",
+      "ส่งมอบ"
+    ],
+    "vi": [
+      "Tác vụ",
+      "Khám phá",
+      "Lập kế hoạch",
+      "Thực thi",
+      "Kiểm chứng",
+      "Bàn giao"
+    ]
+  },
+  "flow-scheduled-safety": {
+    "zh": [
+      "任务卡与停止条件",
+      "手动试跑",
+      "选择上下文",
+      "备好材料",
+      "无人值守并复核"
+    ],
+    "zh-tw": [
+      "任務卡與停止條件",
+      "手動試跑",
+      "選擇上下文",
+      "備妥素材",
+      "無人值守並複核"
+    ],
+    "en": [
+      "Task and stop rules",
+      "Manual dry run",
+      "Pick context",
+      "Prepare materials",
+      "Unattended, reviewed"
+    ],
+    "de": [
+      "Aufgabe und Stopp",
+      "Manueller Testlauf",
+      "Kontext wählen",
+      "Material bereitstellen",
+      "Unbeaufsichtigt, geprüft"
+    ],
+    "es": [
+      "Tarea y paradas",
+      "Prueba manual",
+      "Elegir contexto",
+      "Preparar material",
+      "Sin supervisión, revisado"
+    ],
+    "fr": [
+      "Tâche et arrêts",
+      "Essai manuel",
+      "Choisir le contexte",
+      "Préparer les ressources",
+      "Autonome, relu"
+    ],
+    "ja": [
+      "タスクと停止条件",
+      "手動で試走",
+      "コンテキスト選択",
+      "素材を準備",
+      "無人実行と確認"
+    ],
+    "ko": [
+      "작업과 중단 조건",
+      "수동 시험 실행",
+      "컨텍스트 선택",
+      "자료 준비",
+      "무인 실행 후 검토"
+    ],
+    "pt": [
+      "Tarefa e parada",
+      "Teste manual",
+      "Escolher contexto",
+      "Preparar materiais",
+      "Sem supervisão, revisado"
+    ],
+    "ru": [
+      "Задача и стоп-условия",
+      "Ручной прогон",
+      "Выбор контекста",
+      "Подготовка материалов",
+      "Автозапуск и проверка"
+    ],
+    "th": [
+      "งานและเงื่อนไขหยุด",
+      "ทดลองรันเอง",
+      "เลือกบริบท",
+      "เตรียมข้อมูล",
+      "รันอัตโนมัติ แล้วตรวจ"
+    ],
+    "vi": [
+      "Tác vụ và điều kiện dừng",
+      "Chạy thử thủ công",
+      "Chọn ngữ cảnh",
+      "Chuẩn bị tài liệu",
+      "Chạy tự động, có duyệt"
+    ]
+  },
+  "arch-work-system": {
+    "zh": [
+      "任务入口",
+      "Agent 执行",
+      "外部工具",
+      "Hooks 护栏",
+      "插件分发"
+    ],
+    "zh-tw": [
+      "任務入口",
+      "Agent 執行",
+      "外部工具",
+      "Hooks 護欄",
+      "外掛發佈"
+    ],
+    "en": [
+      "Entry points",
+      "Agent run",
+      "Tools via MCP",
+      "Hooks guardrails",
+      "Plugin for team"
+    ],
+    "de": [
+      "Einstiegspunkte",
+      "Agent-Lauf",
+      "Tools per MCP",
+      "Hooks als Schutz",
+      "Plugin fürs Team"
+    ],
+    "es": [
+      "Entradas",
+      "Ejecución del Agent",
+      "Herramientas MCP",
+      "Barreras con Hooks",
+      "Plugin de equipo"
+    ],
+    "fr": [
+      "Points d'entrée",
+      "Exécution de l'Agent",
+      "Outils via MCP",
+      "Garde-fous Hooks",
+      "Plugin d'équipe"
+    ],
+    "ja": [
+      "入口",
+      "Agent の実行",
+      "MCP のツール",
+      "Hooks のガード",
+      "チーム配布"
+    ],
+    "ko": [
+      "진입점",
+      "Agent 실행",
+      "MCP 도구",
+      "Hooks 가드레일",
+      "팀 플러그인"
+    ],
+    "pt": [
+      "Pontos de entrada",
+      "Execução do Agent",
+      "Ferramentas MCP",
+      "Proteção com Hooks",
+      "Plugin de equipe"
+    ],
+    "ru": [
+      "Точки входа",
+      "Работа Agent",
+      "Инструменты MCP",
+      "Защита Hooks",
+      "Плагин команды"
+    ],
+    "th": [
+      "จุดเริ่มงาน",
+      "Agent ทำงาน",
+      "เครื่องมือ MCP",
+      "เกราะ Hooks",
+      "ปลั๊กอินทีม"
+    ],
+    "vi": [
+      "Điểm vào",
+      "Agent chạy việc",
+      "Công cụ MCP",
+      "Rào chắn Hooks",
+      "Plugin nhóm"
+    ]
+  },
+  "map-extension-selection": {
+    "zh": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "插件与定时"
+    ],
+    "zh-tw": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "外掛與排程"
+    ],
+    "en": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "Plugin, schedule"
+    ],
+    "de": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "Plugin, Zeitplan"
+    ],
+    "es": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "Plugin, tarea"
+    ],
+    "fr": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "Plugin, planifié"
+    ],
+    "ja": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "Plugin・定期"
+    ],
+    "ko": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "플러그인·예약"
+    ],
+    "pt": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "Plugin, agenda"
+    ],
+    "ru": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "Плагин, расписание"
+    ],
+    "th": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "ปลั๊กอิน, ตั้งเวลา"
+    ],
+    "vi": [
+      "AGENTS.md",
+      "Skill",
+      "MCP",
+      "Hooks",
+      "Subagent",
+      "Plugin, lịch"
+    ]
+  },
+  "flow-hook-lifecycle": {
+    "zh": [
+      "会话开始",
+      "提交提示",
+      "工具执行前",
+      "工具执行后",
+      "上下文压缩",
+      "停止"
+    ],
+    "zh-tw": [
+      "工作階段開始",
+      "提交提示",
+      "工具執行前",
+      "工具執行後",
+      "上下文壓縮",
+      "停止"
+    ],
+    "en": [
+      "Session start",
+      "Prompt",
+      "Before tool",
+      "After tool",
+      "Compaction",
+      "Stop"
+    ],
+    "de": [
+      "Sitzungsstart",
+      "Prompt",
+      "Vor dem Tool",
+      "Nach dem Tool",
+      "Kompaktierung",
+      "Stopp"
+    ],
+    "es": [
+      "Inicio de sesión",
+      "Prompt",
+      "Antes de la herramienta",
+      "Después de la herramienta",
+      "Compactación",
+      "Detener"
+    ],
+    "fr": [
+      "Début de session",
+      "Prompt",
+      "Avant l'outil",
+      "Après l'outil",
+      "Compactage",
+      "Arrêt"
+    ],
+    "ja": [
+      "セッション開始",
+      "プロンプト",
+      "ツール実行前",
+      "ツール実行後",
+      "圧縮",
+      "停止"
+    ],
+    "ko": [
+      "세션 시작",
+      "프롬프트",
+      "도구 실행 전",
+      "도구 실행 후",
+      "압축",
+      "중지"
+    ],
+    "pt": [
+      "Início da sessão",
+      "Prompt",
+      "Antes da ferramenta",
+      "Depois da ferramenta",
+      "Compactação",
+      "Parar"
+    ],
+    "ru": [
+      "Старт сессии",
+      "Промпт",
+      "До инструмента",
+      "После инструмента",
+      "Сжатие",
+      "Стоп"
+    ],
+    "th": [
+      "เริ่มเซสชัน",
+      "พรอมต์",
+      "ก่อนใช้เครื่องมือ",
+      "หลังใช้เครื่องมือ",
+      "บีบอัด",
+      "หยุด"
+    ],
+    "vi": [
+      "Bắt đầu phiên",
+      "Prompt",
+      "Trước công cụ",
+      "Sau công cụ",
+      "Nén ngữ cảnh",
+      "Dừng"
+    ]
+  }
+}

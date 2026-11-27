@@ -19,7 +19,7 @@ reviewed_at: '2026-10-26'
 
 Le **bac à sable** restreint l'accès de l'agent au système de fichiers et à certaines fonctions du système, ce qui réduit la portée d'une erreur. **L'accès réseau** ajoute un autre risque : des informations sensibles présentes dans l'instruction pourraient être exposées, ou des données non fiables pourraient être récupérées.
 
-![Illustration : l’agent travaille dans un bac à sable vitré et présente une demande, une personne dehors appuie sur approuver ; le câble réseau est débranché](/illustrations/sandbox-and-approval.webp)
+![Illustration : l’agent travaille dans un bac à sable vitré et présente une demande, une personne dehors appuie sur approuver ; le câble réseau est débranché](/illustrations/fr/sandbox-and-approval.webp)
 
 ## Pourquoi ces limites comptent
 

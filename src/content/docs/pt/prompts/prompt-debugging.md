@@ -23,7 +23,7 @@ Quando o resultado falha, causas comuns:
 
 O foco da depuração de Prompts é descobrir **qual camada de informação faltou**.
 
-![Ilustração: dois resultados lado a lado na bancada — um erra o alvo, outro acerta — enquanto o cartão de tarefa é ajustado com chave de fenda e lupa](/illustrations/prompt-debugging.webp)
+![Ilustração: dois resultados lado a lado na bancada — um erra o alvo, outro acerta — enquanto o cartão de tarefa é ajustado com chave de fenda e lupa](/illustrations/pt/prompt-debugging.webp)
 
 ## Localize primeiro onde está o problema
 

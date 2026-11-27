@@ -17,7 +17,7 @@ reviewed_at: '2026-10-26'
 
 전체 파일은 [`examples/hooks/secret-guard/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/hooks/secret-guard)에 있습니다.
 
-![일러스트: 도구 호출 경로에 놓인 빛나는 게이트. 스캐너가 안전한 명령은 초록 차선으로 통과시키고 위험한 명령은 빨간 장벽으로 막으며, 옆의 테스트 패널에는 초록 불이 켜져 있다](/illustrations/hooks-guardrail.webp)
+![일러스트: 도구 호출 경로에 놓인 빛나는 게이트. 스캐너가 안전한 명령은 초록 차선으로 통과시키고 위험한 명령은 빨간 장벽으로 막으며, 옆의 테스트 패널에는 초록 불이 켜져 있다](/illustrations/ko/hooks-guardrail.webp)
 
 ## 목표와 한계
 

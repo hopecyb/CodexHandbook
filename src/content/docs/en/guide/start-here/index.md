@@ -18,7 +18,7 @@ reviewed_at: 2026-10-25
 
 This handbook is primarily for **AI beginners**. It does not assume you know the terminal, Git, or agents, but it introduces the capabilities you will encounter step by step.
 
-![Illustration: a trailhead signpost points to several routes beside an open guidebook, with a small assistant waving the reader in](/illustrations/start-here.webp)
+![Illustration: a trailhead signpost points to several routes beside an open guidebook, with a small assistant waving the reader in](/illustrations/en/start-here.webp)
 
 ## What you will learn
 

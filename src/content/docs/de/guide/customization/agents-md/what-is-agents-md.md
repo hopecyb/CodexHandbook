@@ -23,7 +23,7 @@ Stellen Sie sich `AGENTS.md` als Anleitung vor, „wie dieses Projekt mit Codex 
 
 Es ist weder ein High-Level-Architektur-Dokument noch das vollständige Handbuch für menschliche Neueinstellungen, sondern die Projekt-Kollaborationsregeln für Codex.
 
-![Illustration: Im aufgeschnittenen Repository liegt im Stammordner ein Handbuch, in Unterordnern hängen Notizen; der Assistent liest zuerst das Handbuch, dann die nächste Notiz](/illustrations/agents-md.webp)
+![Illustration: Im aufgeschnittenen Repository liegt im Stammordner ein Handbuch, in Unterordnern hängen Notizen; der Assistent liest zuerst das Handbuch, dann die nächste Notiz](/illustrations/de/agents-md.webp)
 
 ## Ein Kernkonzept
 

@@ -15,7 +15,7 @@ reviewed_at: 2026-10-26
 
 A seção de prompts mostra como descrever uma tarefa para que o Codex entenda objetivo, contexto, limites e critérios de conclusão. Um bom prompt também permite expor incertezas durante a execução, pedir confirmação quando necessário e devolver um resultado verificável.
 
-![Ilustração: quatro peças — objetivo, contexto, restrições e critério de pronto — formam um cartão de tarefa completo para o agente](/illustrations/task-brief.webp)
+![Ilustração: quatro peças — objetivo, contexto, restrições e critério de pronto — formam um cartão de tarefa completo para o agente](/illustrations/pt/task-brief.webp)
 
 ## Ordem recomendada
 

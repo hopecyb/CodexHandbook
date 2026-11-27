@@ -27,7 +27,7 @@ legacyVerification:
 - 문제가 나면 어떻게 추적하는가
 - 고위험 확장은 어떻게 승인하는가
 
-![일러스트: 팀이 공유 규칙을 두고 여러 에이전트와 협업하고, 주변에는 가드레일, 검토대에서는 사람이 승인한다](/illustrations/team-guardrails.webp)
+![일러스트: 팀이 공유 규칙을 두고 여러 에이전트와 협업하고, 주변에는 가드레일, 검토대에서는 사람이 승인한다](/illustrations/ko/team-guardrails.webp)
 
 ## 이 장 내용
 

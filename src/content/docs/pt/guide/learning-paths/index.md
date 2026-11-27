@@ -26,7 +26,7 @@ Os percursos de aprendizagem **só organizam a ordem de leitura**; não repetem 
 
 Este capítulo não acrescenta conhecimento novo sobre o produto; ajuda-te a evitar desvios.
 
-![Ilustração: quatro caminhos que saem do mesmo livro — iniciante, criador, desenvolvedor e equipe — se encontram no topo](/illustrations/learning-paths.webp)
+![Ilustração: quatro caminhos que saem do mesmo livro — iniciante, criador, desenvolvedor e equipe — se encontram no topo](/illustrations/pt/learning-paths.webp)
 
 ## O que este capítulo faz
 

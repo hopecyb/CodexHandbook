@@ -18,7 +18,7 @@ Também é uma entrada mais fácil se você não estiver familiarizado com a lin
 
 Não se limita a «poder conversar»: reúne projeto, mudanças, aprovação e verificação numa mesma interface visível.
 
-![Ilustração: um painel de controle no desktop com vários cartões de tarefas e anéis de progresso; um deles mostra um diff lado a lado e um botão de aprovação](/illustrations/desktop-app.webp)
+![Ilustração: um painel de controle no desktop com vários cartões de tarefas e anéis de progresso; um deles mostra um diff lado a lado e um botão de aprovação](/illustrations/pt/desktop-app.webp)
 
 ## Conteúdo deste capítulo
 

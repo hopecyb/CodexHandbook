@@ -27,7 +27,7 @@ Key questions:
 - How to trace incidents
 - How high-risk extensions are approved
 
-![Illustration: a team works with several agents around shared rules, inside guardrails, with a review station where a person signs off](/illustrations/team-guardrails.webp)
+![Illustration: a team works with several agents around shared rules, inside guardrails, with a review station where a person signs off](/illustrations/en/team-guardrails.webp)
 
 ## What this chapter covers
 

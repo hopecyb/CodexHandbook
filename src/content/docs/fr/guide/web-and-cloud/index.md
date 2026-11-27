@@ -17,7 +17,7 @@ legacyVerification:
 
 Codex Cloud exécute les tâches de programmation dans des environnements Cloud isolés. Il convient aux tâches longues en arrière-plan, aux tentatives parallèles et aux travaux lancés depuis GitHub, GitLab (Beta), Linear ou Slack. Il ne contrôle pas votre ordinateur à distance et ne voit pas automatiquement les fichiers locaux qui n'ont pas été poussés.
 
-![Illustration : un dépôt dans le navigateur relié à des conteneurs cloud isolés ; le résultat revient sous forme de pull request validée](/illustrations/web-and-cloud.webp)
+![Illustration : un dépôt dans le navigateur relié à des conteneurs cloud isolés ; le résultat revient sous forme de pull request validée](/illustrations/fr/web-and-cloud.webp)
 
 ## Cycle de vie d'une tâche Cloud
 

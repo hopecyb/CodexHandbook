@@ -21,7 +21,7 @@ Le parcours par défaut utilise l'**application de bureau**. Si vous préférez 
 
 Si vos premières questions sont « Comment commencer ? » et « Comment éviter les erreurs dès le départ ? », ce chapitre est l'entrée la plus directe.
 
-![Illustration : quatre marches – préparer l’ordinateur, se connecter, créer un projet d’essai, terminer la première tâche – avec un petit assistant](/illustrations/getting-started.webp)
+![Illustration : quatre marches – préparer l’ordinateur, se connecter, créer un projet d’essai, terminer la première tâche – avec un petit assistant](/illustrations/fr/getting-started.webp)
 
 ## Contenu de ce chapitre
 

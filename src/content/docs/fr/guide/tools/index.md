@@ -20,7 +20,7 @@ Un agent utilise des **outils** pour lire des fichiers, exécuter des commandes,
 
 Ici, « outils » désigne les capacités réellement appelées par Codex pendant l'exécution. Une conversation seule ne suffit pas à toutes les tâches : certaines exigent de lire des fichiers, lancer des commandes, consulter des pages ou inspecter une véritable interface.
 
-![Illustration : des outils posés sur la table – terminal, navigateur, loupe, image, micro et pointeur – un petit assistant choisit le bon](/illustrations/tools-overview.webp)
+![Illustration : des outils posés sur la table – terminal, navigateur, loupe, image, micro et pointeur – un petit assistant choisit le bon](/illustrations/fr/tools-overview.webp)
 
 ## Pourquoi comprendre les outils d'abord
 

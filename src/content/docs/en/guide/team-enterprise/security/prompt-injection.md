@@ -20,7 +20,7 @@ sidebar:
 
 It may come from issues, web pages, dependency comments, docs, or pasted text—often to make the Agent **ignore policy, leak data, or run dangerous commands**. It is a frequent [threat model](/en/guide/team-enterprise/security/threat-model/) risk and closer to real work than many assume.
 
-![Illustration: a suspicious reddish note hidden in a web page is stopped by a translucent shield, and only clean content reaches the assistant](/illustrations/prompt-injection.webp)
+![Illustration: a suspicious reddish note hidden in a web page is stopped by a translucent shield, and only clean content reaches the assistant](/illustrations/en/prompt-injection.webp)
 
 ## What this page covers
 

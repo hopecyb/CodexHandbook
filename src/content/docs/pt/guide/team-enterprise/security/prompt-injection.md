@@ -20,7 +20,7 @@ A «injeção de Prompt» consiste em inserir conteúdo enganoso no contexto que
 
 Esse conteúdo pode vir de issues, páginas web, comentários de dependências, documentação ou texto colado pelo usuário, e costuma procurar que o Agent **ignore a política, vaze dados ou execute comandos perigosos**. É um risco frequente do [modelo de ameaças](/pt/guide/team-enterprise/security/threat-model/) e não está longe do trabalho real.
 
-![Ilustração: uma nota suspeita avermelhada escondida numa página web é barrada por um escudo, e só o conteúdo limpo chega ao assistente](/illustrations/prompt-injection.webp)
+![Ilustração: uma nota suspeita avermelhada escondida numa página web é barrada por um escudo, e só o conteúdo limpo chega ao assistente](/illustrations/pt/prompt-injection.webp)
 
 ## Conteúdo
 

@@ -20,7 +20,7 @@ Context is the information the model can **effectively use right now**. Poor con
 
 In practice, it means what Codex has actually seen in this task, what it can refer to, and what it can use to make decisions. Information you know but have not supplied is not part of this task's context.
 
-![Illustration: project rules, selected files, and conversation flow down into the agent in three layers while a funnel filters out irrelevant clutter](/illustrations/context-layers.webp)
+![Illustration: project rules, selected files, and conversation flow down into the agent in three layers while a funnel filters out irrelevant clutter](/illustrations/en/context-layers.webp)
 
 ## Why this chapter matters
 

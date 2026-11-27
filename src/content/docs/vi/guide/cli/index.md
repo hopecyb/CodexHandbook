@@ -34,7 +34,7 @@ Với người mới hoàn toàn chưa quen terminal, CLI không phải trạm �
 
 Tham chiếu lệnh đầy đủ: [Tham chiếu lệnh CLI](/vi/guide/reference/commands/).
 
-![Minh họa: trợ lý nhỏ ngồi trên cửa sổ terminal gõ lệnh, terminal nối với script và kiểm thử](/illustrations/cli.webp)
+![Minh họa: trợ lý nhỏ ngồi trên cửa sổ terminal gõ lệnh, terminal nối với script và kiểm thử](/illustrations/vi/cli.webp)
 
 ## Lần đầu dùng — phân rõ gì trước
 

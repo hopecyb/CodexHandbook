@@ -20,7 +20,7 @@ O **Agent** continua trabalhando em torno do objetivo: entender o objetivo → e
 
 A IA comum se parece mais com alguém que responde perguntas; o Agent se parece mais com alguém que, ao receber a tarefa, avança passo a passo.
 
-![Ilustração: à esquerda, um chat de pergunta e resposta; à direita, um agente em ciclo que lê arquivos, usa ferramentas, verifica e corrige](/illustrations/agent-basics.webp)
+![Ilustração: à esquerda, um chat de pergunta e resposta; à direita, um agente em ciclo que lê arquivos, usa ferramentas, verifica e corrige](/illustrations/pt/agent-basics.webp)
 
 ## Diferença entre Agent e chat comum
 

@@ -20,7 +20,7 @@ Codex không nên thực thi thao tác rủi ro cao khi chưa được đồng �
 
 Nếu Codex có thể đọc bất kỳ tệp nào, tùy ý lên mạng, tùy ý chạy lệnh — một khi hiểu sai tác vụ, cái giá sẽ rất cao.
 
-![Minh họa: bốn cánh cửa với quyền khác nhau — đọc tệp, ghi tệp, chạy lệnh, kết nối mạng — và một người chọn chìa khóa giao cho trợ lý](/illustrations/permissions-approvals.webp)
+![Minh họa: bốn cánh cửa với quyền khác nhau — đọc tệp, ghi tệp, chạy lệnh, kết nối mạng — và một người chọn chìa khóa giao cho trợ lý](/illustrations/vi/permissions-approvals.webp)
 
 ## Bạn cần quan tâm
 

@@ -21,7 +21,7 @@ También es una entrada más fácil de usar si no estás familiarizado con la l�
 
 No se limita a «poder chatear»: reúne proyecto, cambios, aprobación y verificación en una misma interfaz visible.
 
-![Ilustración: un centro de control de escritorio con varias tarjetas de tareas y anillos de progreso; una muestra un diff comparado y un interruptor de aprobación](/illustrations/desktop-app.webp)
+![Ilustración: un centro de control de escritorio con varias tarjetas de tareas y anillos de progreso; una muestra un diff comparado y un interruptor de aprobación](/illustrations/es/desktop-app.webp)
 
 ## Contenido de este capítulo
 

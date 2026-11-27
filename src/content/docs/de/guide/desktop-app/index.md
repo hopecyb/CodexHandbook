@@ -23,7 +23,7 @@ Wer die Kommandozeile oder IDE-Erweiterungen noch nicht kennt, findet hier oft d
 
 Sie ist mehr als „nur chatten“: Projekte, Änderungen, Freigaben und Überprüfung liegen in derselben sichtbaren Oberfläche.
 
-![Illustration: eine Desktop-Zentrale mit mehreren Aufgabenkarten und Fortschrittsringen, eine aufgeklappt mit Diff-Ansicht und Freigabeschalter](/illustrations/desktop-app.webp)
+![Illustration: eine Desktop-Zentrale mit mehreren Aufgabenkarten und Fortschrittsringen, eine aufgeklappt mit Diff-Ansicht und Freigabeschalter](/illustrations/de/desktop-app.webp)
 
 ## In diesem Kapitel
 

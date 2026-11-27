@@ -18,7 +18,7 @@ Un **Skill** est un répertoire contenant `SKILL.md` (scripts et références op
 
 Il convient aux méthodes déjà répétées et qui le seront encore.
 
-![Illustration : un workflow réussi est rangé dans une boîte à outils, puis copié et remis à plusieurs agents pour être réutilisé](/illustrations/skills-toolkit.webp)
+![Illustration : un workflow réussi est rangé dans une boîte à outils, puis copié et remis à plusieurs agents pour être réutilisé](/illustrations/fr/skills-toolkit.webp)
 
 ## Concepts clés
 

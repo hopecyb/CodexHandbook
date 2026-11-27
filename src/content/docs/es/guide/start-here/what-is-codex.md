@@ -22,7 +22,7 @@ Se parece más a un colega digital que usa herramientas. Tú defines el objetivo
 
 La documentación oficial del producto es [OpenAI Codex](https://developers.openai.com/codex). Este manual es una guía comunitaria de código abierto para aprender de forma sistemática y poner manos a la obra; no sustituye la documentación oficial.
 
-![Ilustración: entregas a Codex una tarjeta de tarea y este avanza por el portátil, los documentos y la terminal marcando cada paso](/illustrations/what-is-codex.webp)
+![Ilustración: entregas a Codex una tarjeta de tarea y este avanza por el portátil, los documentos y la terminal marcando cada paso](/illustrations/es/what-is-codex.webp)
 
 ## En qué se diferencia de un chat de IA normal
 

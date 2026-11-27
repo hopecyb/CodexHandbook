@@ -28,7 +28,7 @@ Khi kết quả vượt phạm vi hoặc chất lượng không ổn:
 
 Nhiều khi thu hẹp phạm vi trước sẽ đỡ hơn — ví dụ chỉ đụng ít tệp, viết rõ mục cấm, xem kế hoạch rồi mới thực thi.
 
-![Minh họa: mũi tên tua lại quanh chồng bản lưu, một phiên bản cũ trượt về chỗ, lưới an toàn đỡ lấy trang giấy bị vò](/illustrations/undo-and-recover.webp)
+![Minh họa: mũi tên tua lại quanh chồng bản lưu, một phiên bản cũ trượt về chỗ, lưới an toàn đỡ lấy trang giấy bị vò](/illustrations/vi/undo-and-recover.webp)
 
 ## Phân biệt «hoàn tác» và «khôi phục»
 

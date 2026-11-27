@@ -9,7 +9,7 @@ description: 在 ChatGPT 中按时间或受支持的 App 事件运行已经验�
 
 Automations 可以按时间运行，也可以在符合资格的账号中由受支持的 App 事件触发。它适合定期报告、持续跟进和限定事件流；它仍不等于任意 webhook 或通用 CI 自动化。
 
-![插画：大钟和日历上方的循环传送带，已验证的任务卡按时间运行并产出报告，人工审核者看完报告点赞，也可以随时按下暂停](/illustrations/automations-schedule.webp)
+![插画：大钟和日历上方的循环传送带，已验证的任务卡按时间运行并产出报告，人工审核者看完报告点赞，也可以随时按下暂停](/illustrations/zh/automations-schedule.webp)
 
 ## 先判断是否适合
 

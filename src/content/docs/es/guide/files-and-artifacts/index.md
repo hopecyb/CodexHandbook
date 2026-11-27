@@ -22,7 +22,7 @@ Aunque todos sean «archivos», cada tipo pide una forma distinta de encargar la
 
 «Cambiar código», «tratar una tabla», «generar capturas» o «exportar un PPT» parecen tareas de archivo, pero los puntos donde más se falla no son los mismos.
 
-![Ilustración: código, imágenes, PDF, hojas de cálculo y diapositivas pasan por una cinta ante un asistente que revisa cada uno](/illustrations/files-and-artifacts.webp)
+![Ilustración: código, imágenes, PDF, hojas de cálculo y diapositivas pasan por una cinta ante un asistente que revisa cada uno](/illustrations/es/files-and-artifacts.webp)
 
 ## Navegación del capítulo
 

@@ -28,7 +28,7 @@ Quando o resultado ultrapassa o alcance ou a qualidade não serve:
 
 Muitas vezes, reduzir o alcance de antemão economiza esforço — por exemplo mexer em poucos arquivos, escrever o que é proibido, ver o plano antes de executar.
 
-![Ilustração: uma seta de voltar circunda versões salvas, uma versão anterior volta ao lugar e uma rede de segurança apara uma página amassada](/illustrations/undo-and-recover.webp)
+![Ilustração: uma seta de voltar circunda versões salvas, uma versão anterior volta ao lugar e uma rede de segurança apara uma página amassada](/illustrations/pt/undo-and-recover.webp)
 
 ## Separar «desfazer» e «recuperar»
 

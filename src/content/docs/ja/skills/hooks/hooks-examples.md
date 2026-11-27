@@ -17,7 +17,7 @@ reviewed_at: "2026-10-26"
 
 ファイル一式は [`examples/hooks/secret-guard/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/hooks/secret-guard) にあります。
 
-![イラスト：ツール呼び出しの経路に置かれた光るゲート。スキャナーが安全なコマンドを緑のレーンで通し、危険なコマンドは赤いバリアで止める。横のテストパネルは緑のランプ](/illustrations/hooks-guardrail.webp)
+![イラスト：ツール呼び出しの経路に置かれた光るゲート。スキャナーが安全なコマンドを緑のレーンで通し、危険なコマンドは赤いバリアで止める。横のテストパネルは緑のランプ](/illustrations/ja/hooks-guardrail.webp)
 
 ## 目的と限界
 

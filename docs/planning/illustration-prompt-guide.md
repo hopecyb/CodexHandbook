@@ -2,6 +2,20 @@
 
 记录本站「无文字概念插画」的画风、提示词写法和生成流程，供后续补图或重画时复用。完整提示词存放在 [illustrations-prompts.json](illustrations-prompts.json)（键名即图片文件名），资产与页面的对应关系见 [visual-assets-manifest.md](visual-assets-manifest.md)。
 
+## 2026-11 带文字多语言版（现行）
+
+所有概念插画改为「无字底图 + 脚本叠字」：AI 只画图，文字由程序叠加，12 种语言画面完全一致，只有标签不同，避免 AI 渲染多语言文字出错。
+
+- 提示词：[illustrations-labeled-prompts.json](illustrations-labeled-prompts.json)。画面按 N 个等宽列排布，艺术内容只占上方 72%，下方 28% 留空。
+- 标签文案：[illustration-labels.json](illustration-labels.json)，每张图 12 种语言（zh、zh-tw、en、de、es、fr、ja、ko、pt、ru、th、vi），每种语言的标签数 = 列数。
+- 生成底图：`codex-img --batch docs/planning/illustrations-labeled-prompts.json -d temp/labeled-src --aspect 16:9 -j 6 --style "<统一画风>"`
+- 叠字出图：`node scripts/render-labeled-illustrations.mjs`，输出 `public/illustrations/<语言>/<图名>.webp`。同一张图的所有语言使用同一字号。
+- 文章引用：`/illustrations/<语言>/<图名>.webp`（中文页用 `zh`）。
+- 改文案只需改 JSON 后重跑叠字脚本，不用重画；改画面才需 `--force` 重画底图。
+- 旧的无字图（`public/illustrations/<图名>.webp`）已不再被文章引用。
+
+下面「适用范围」及以后的内容描述的是旧的无字方案，保留作画风与提示词参考。
+
 ## 适用范围
 
 - 适用：概念、流程、比喻类插画，所有语言共用同一张图。

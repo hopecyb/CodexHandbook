@@ -24,7 +24,7 @@ legacyVerification:
 
 会話やファイルが多すぎると、システムは **圧縮（compaction）** を行う場合があります。要約を残し、詳細を捨てます。圧縮後、Agent は初期の制約を「忘れる」ことがあります。
 
-![イラスト：長い会話の巻物がプレス機を通り、限られた枠に収まる短い要約カードになる](/illustrations/tokens-compaction.webp)
+![イラスト：長い会話の巻物がプレス機を通り、限られた枠に収まる短い要約カードになる](/illustrations/ja/tokens-compaction.webp)
 
 ## 3 つの言葉を分けて見る
 

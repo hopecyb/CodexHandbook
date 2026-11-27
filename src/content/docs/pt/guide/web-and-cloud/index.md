@@ -17,7 +17,7 @@ sidebar:
 
 O Codex Cloud executa tarefas de programação em ambientes de nuvem isolados. É adequado para tarefas longas em segundo plano, tentativas paralelas e trabalho iniciado a partir do GitHub, GitLab (Beta), Linear ou Slack. Não controla remotamente o seu computador nem vê automaticamente os arquivos locais que ainda não foram enviados para o repositório remoto.
 
-![Ilustração: um repositório no navegador se conecta a contêineres isolados na nuvem; o resultado volta como um pull request com marca verde](/illustrations/web-and-cloud.webp)
+![Ilustração: um repositório no navegador se conecta a contêineres isolados na nuvem; o resultado volta como um pull request com marca verde](/illustrations/pt/web-and-cloud.webp)
 
 ## Etapas de uma tarefa Cloud
 

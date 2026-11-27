@@ -17,7 +17,7 @@ Este capítulo removeu os nomes de eventos e campos de configuração ilustrativ
 
 Os arquivos completos estão em [`examples/hooks/secret-guard/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/hooks/secret-guard).
 
-![Ilustração: um portão luminoso no caminho de uma chamada de ferramenta — um scanner deixa comandos seguros passarem por uma faixa verde e uma barreira vermelha barra um perigoso, com um painel de testes verde ao lado](/illustrations/hooks-guardrail.webp)
+![Ilustração: um portão luminoso no caminho de uma chamada de ferramenta — um scanner deixa comandos seguros passarem por uma faixa verde e uma barreira vermelha barra um perigoso, com um painel de testes verde ao lado](/illustrations/pt/hooks-guardrail.webp)
 
 ## Objetivo e limites
 

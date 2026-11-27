@@ -22,7 +22,7 @@ Mesmo sendo todos ficheiros, cada tipo exige instruções e métodos de aceitaç
 
 «Alterar código», «tratar tabelas», «gerar capturas de tela», «exportar PPT» parecem todos tarefas de ficheiros, mas os pontos onde mais se erra não são os mesmos.
 
-![Ilustração: código, imagens, PDFs, planilhas e slides passam numa esteira diante de um assistente que confere cada um](/illustrations/files-and-artifacts.webp)
+![Ilustração: código, imagens, PDFs, planilhas e slides passam numa esteira diante de um assistente que confere cada um](/illustrations/pt/files-and-artifacts.webp)
 
 ## Navegação do capítulo
 

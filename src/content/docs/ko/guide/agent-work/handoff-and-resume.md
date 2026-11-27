@@ -26,7 +26,7 @@ legacyVerification:
 - Codex가 어떤 제약이 아직 유효한지 모름
 - 새 대화가 옛 컨텍스트를 흩뜨려 처음부터 빙빙 돎
 
-![일러스트: 한 에이전트가 인수인계 노트와 진행 카드를 다른 에이전트에게 건넨다. 뒤에는 넘어가는 달력과 책갈피 꽂힌 작업 보드](/illustrations/handoff-and-resume.webp)
+![일러스트: 한 에이전트가 인수인계 노트와 진행 카드를 다른 에이전트에게 건넨다. 뒤에는 넘어가는 달력과 책갈피 꽂힌 작업 보드](/illustrations/ko/handoff-and-resume.webp)
 
 ## 인수인계가 남기는 것
 

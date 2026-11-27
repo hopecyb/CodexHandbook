@@ -22,7 +22,7 @@ It is also an approachable entry point if you are not familiar with the command 
 
 It does more than let you chat. It brings projects, changes, approvals, and verification into one visible interface.
 
-![Illustration: a desktop control center with several task cards and progress rings side by side, one expanded to show a side-by-side diff and an approval toggle](/illustrations/desktop-app.webp)
+![Illustration: a desktop control center with several task cards and progress rings side by side, one expanded to show a side-by-side diff and an approval toggle](/illustrations/en/desktop-app.webp)
 
 ## What this chapter covers
 

@@ -22,7 +22,7 @@ Standardweg: **Desktop-App**. Wenn du eher Terminal oder Editor gewohnt bist, ge
 
 Wenn deine Hauptfrage „Wie starte ich?“ und „Wie vermeide ich frühe Fehler?“ ist, ist dieses Kapitel der direkteste Einstieg.
 
-![Illustration: vier ansteigende Stufen – Rechner einrichten, anmelden, Übungsprojekt anlegen, erste Aufgabe erledigen – ein kleiner Assistent geht mit](/illustrations/getting-started.webp)
+![Illustration: vier ansteigende Stufen – Rechner einrichten, anmelden, Übungsprojekt anlegen, erste Aufgabe erledigen – ein kleiner Assistent geht mit](/illustrations/de/getting-started.webp)
 
 ## Was dieses Kapitel enthält
 

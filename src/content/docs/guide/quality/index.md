@@ -16,7 +16,7 @@ sidebar:
 
 Codex 的输出必须可检查。验证不是可选步骤，而是每次任务闭环的一部分。
 
-![插画：用放大镜检查 diff 的增删行，旁边是验收清单和测试试管，一项被标记为待处理](/illustrations/verification.webp)
+![插画：用放大镜检查 diff 的增删行，旁边是验收清单和测试试管，一项被标记为待处理](/illustrations/zh/verification.webp)
 
 ## 验证到底在看什么
 

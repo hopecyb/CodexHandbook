@@ -28,7 +28,7 @@ Cuando el resultado se sale del alcance o la calidad no sirve:
 
 Muchas veces, reducir el alcance de antemano ahorra trabajo: tocar pocos archivos, escribir prohibiciones claras, ver el plan antes de ejecutar.
 
-![Ilustración: una flecha de retroceso rodea instantáneas de versiones, una versión anterior vuelve a su sitio y una red atrapa una página arrugada](/illustrations/undo-and-recover.webp)
+![Ilustración: una flecha de retroceso rodea instantáneas de versiones, una versión anterior vuelve a su sitio y una red atrapa una página arrugada](/illustrations/es/undo-and-recover.webp)
 
 ## Distinguir «deshacer» y «recuperar»
 

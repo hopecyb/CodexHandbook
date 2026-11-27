@@ -16,7 +16,7 @@ O Contexto é a informação que o modelo «consegue utilizar de forma eficaz ne
 
 No uso real, é o que o Codex está mesmo a ver agora, o que pode usar como referência e o que usa para decidir. O que você sabe mas não lhe forneceu nesta tarefa **não** conta como contexto desta ocasião.
 
-![Ilustração: regras do projeto, arquivos selecionados e conversa chegam ao agente em três camadas enquanto um funil filtra o irrelevante](/illustrations/context-layers.webp)
+![Ilustração: regras do projeto, arquivos selecionados e conversa chegam ao agente em três camadas enquanto um funil filtra o irrelevante](/illustrations/pt/context-layers.webp)
 
 ## Por que este capítulo importa especialmente
 

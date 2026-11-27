@@ -19,7 +19,7 @@ reviewed_at: 2026-10-25
 
 Empieza por la [clasificación de tareas](/es/prompts/ask-for-a-plan/): completar directamente, planificar y ejecutar dentro de la autorización existente, o limitarte a proponer una solución esta vez. Una petición explícita de «primero un plan, sin modificar archivos» debe seguir siendo de solo lectura. Si se pide implementar, no basta con entregar un plan.
 
-![Ilustración: un asistente dibuja un plan por pasos en una pizarra y una persona señala un paso para ajustarlo antes de empezar](/illustrations/agent-planning.webp)
+![Ilustración: un asistente dibuja un plan por pasos en una pizarra y una persona señala un paso para ajustarlo antes de empezar](/illustrations/es/agent-planning.webp)
 
 ## Un plan suficientemente preciso
 

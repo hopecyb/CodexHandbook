@@ -24,7 +24,7 @@ Por trás disso aparecem três termos comuns: Token, contexto e Compactação.
 
 Quando a conversa ou os arquivos crescem demais, o sistema pode fazer **Compactação (compaction)**: manter um resumo e descartar detalhes. Depois da Compactação, o Agent pode «esquecer» restrições iniciais.
 
-![Ilustração: um longo rolo de conversa passa por uma prensa e sai como um cartão de resumo que cabe numa janela limitada](/illustrations/tokens-compaction.webp)
+![Ilustração: um longo rolo de conversa passa por uma prensa e sai como um cartão de resumo que cabe numa janela limitada](/illustrations/pt/tokens-compaction.webp)
 
 ## Separe estes três termos
 

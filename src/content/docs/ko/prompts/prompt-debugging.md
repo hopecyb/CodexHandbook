@@ -23,7 +23,7 @@ legacyVerification:
 
 프롬프트 디버깅의 핵심은, 어느 층의 정보가 빠졌는지 찾는 것입니다.
 
-![일러스트: 작업대 위 두 결과물 중 왼쪽은 과녁을 벗어나고 오른쪽은 명중하며, 가운데 작업 카드를 드라이버와 돋보기로 조정한다](/illustrations/prompt-debugging.webp)
+![일러스트: 작업대 위 두 결과물 중 왼쪽은 과녁을 벗어나고 오른쪽은 명중하며, 가운데 작업 카드를 드라이버와 돋보기로 조정한다](/illustrations/ko/prompt-debugging.webp)
 
 ## 먼저 문제가 어디에 있는지 찾기
 

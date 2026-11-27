@@ -38,7 +38,7 @@ Para un principiante que no domina la terminal, la CLI no es una primera parada 
 
 La referencia completa de comandos está en [Referencia de comandos CLI](/es/guide/reference/commands/).
 
-![Ilustración: un pequeño asistente sentado sobre una ventana de terminal escribe comandos, conectada a scripts y pruebas](/illustrations/cli.webp)
+![Ilustración: un pequeño asistente sentado sobre una ventana de terminal escribe comandos, conectada a scripts y pruebas](/illustrations/es/cli.webp)
 
 ## Qué distinguir en el primer uso
 

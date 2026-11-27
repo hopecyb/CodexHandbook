@@ -20,7 +20,7 @@ sidebar:
 
 Nó có thể đến từ issue, trang web, chú thích dependency, tài liệu hoặc văn bản dán — thường nhằm để Agent **bỏ qua chính sách, lộ dữ liệu hoặc chạy lệnh nguy hiểm**. Đây là rủi ro thường gặp của [mô hình mối đe dọa](/vi/guide/team-enterprise/security/threat-model/) và gần công việc thật hơn nhiều người nghĩ.
 
-![Minh họa: ghi chú đáng ngờ màu đỏ giấu trong trang web bị lá chắn mờ chặn lại, chỉ nội dung sạch mới đến được trợ lý](/illustrations/prompt-injection.webp)
+![Minh họa: ghi chú đáng ngờ màu đỏ giấu trong trang web bị lá chắn mờ chặn lại, chỉ nội dung sạch mới đến được trợ lý](/illustrations/vi/prompt-injection.webp)
 
 ## Trang này sẽ nói gì
 

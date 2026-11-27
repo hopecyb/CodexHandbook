@@ -18,7 +18,7 @@ legacyVerification:
 
 이미 반복되었고 앞으로도 계속 쓸 작업 방식을 담기에 적합합니다.
 
-![일러스트: 성공한 워크플로를 도구 상자에 담아 여러 에이전트에게 복제해 나눠 주고 재사용한다](/illustrations/skills-toolkit.webp)
+![일러스트: 성공한 워크플로를 도구 상자에 담아 여러 에이전트에게 복제해 나눠 주고 재사용한다](/illustrations/ko/skills-toolkit.webp)
 
 ## 핵심 개념
 

@@ -25,7 +25,7 @@ Sans passation, rouvrir la tâche peut provoquer trois problèmes :
 - Codex ignore quelles contraintes restent valables.
 - La nouvelle conversation disperse l’ancien contexte et recommence les mêmes détours.
 
-![Illustration : un agent remet ses notes de passation et une fiche d’avancement à un autre, avec un calendrier et un tableau de tâches marqué derrière](/illustrations/handoff-and-resume.webp)
+![Illustration : un agent remet ses notes de passation et une fiche d’avancement à un autre, avec un calendrier et un tableau de tâches marqué derrière](/illustrations/fr/handoff-and-resume.webp)
 
 ## Que conserve exactement une passation ?
 

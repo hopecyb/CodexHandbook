@@ -15,7 +15,7 @@ reviewed_at: 2026-10-26
 
 ChatGPT und Codex verwenden dieselbe öffentliche Plugin-Sammlung. Ein Plugin bündelt zusammengehörige Funktionen in einem auffindbaren und installierbaren Workflow, statt ein neues Werkzeugaufrufprotokoll zu erfinden.
 
-![Illustration: Erweiterungspakete mit Schleife fahren auf einer Schiene zu mehreren Arbeitsplätzen; eines wird ausgepackt, eines sauber entfernt](/illustrations/plugins-overview.webp)
+![Illustration: Erweiterungspakete mit Schleife fahren auf einer Schiene zu mehreren Arbeitsplätzen; eines wird ausgepackt, eines sauber entfernt](/illustrations/de/plugins-overview.webp)
 
 ## Mögliche Bestandteile eines Plugins
 

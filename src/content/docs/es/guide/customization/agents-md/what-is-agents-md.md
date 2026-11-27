@@ -21,7 +21,7 @@ Puedes entender `AGENTS.md` como el manual de «cómo espera este proyecto que C
 
 No es documentación avanzada de arquitectura ni el manual completo para un empleado nuevo humano; son reglas de colaboración del proyecto para Codex.
 
-![Ilustración: en un árbol de repositorio en corte, hay una guía en la raíz y notas en subcarpetas; el asistente lee la guía y luego la nota más cercana](/illustrations/agents-md.webp)
+![Ilustración: en un árbol de repositorio en corte, hay una guía en la raíz y notas en subcarpetas; el asistente lee la guía y luego la nota más cercana](/illustrations/es/agents-md.webp)
 
 ## Un concepto central
 

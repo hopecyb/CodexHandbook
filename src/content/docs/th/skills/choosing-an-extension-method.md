@@ -29,7 +29,7 @@ reviewed_at: 2026-11-19
 
 ## แผนผังการเลือก
 
-![แผนผังเลือกวิธีขยาย Codex](/illustrations/map-extension-selection.webp)
+![แผนผังเลือกวิธีขยาย Codex](/illustrations/th/map-extension-selection.webp)
 
 นี่ไม่ใช่ decision tree แบบเลือกได้อย่างเดียว workflow ที่สมบูรณ์อาจใช้ `AGENTS.md`, Skill และ MCP พร้อมกัน แผนผังนี้มีไว้ป้องกันไม่ให้กลไกหนึ่งรับหน้าที่ที่ไม่ถนัด
 

@@ -22,7 +22,7 @@ Arbeitest du ohnehin im Editor an Code oder Dokumenten, ist die IDE oft der nat�
 
 Sie nimmt geöffnete Dateien und die Auswahl direkt mit — deshalb lassen sich viele „kleine Änderungs“-Aufgaben leichter eingrenzen.
 
-![Illustration: markierter Code im Editor, ein kleiner Assistent in der Seitenleiste schlägt eine Änderung vor, daneben eine Übernehmen-Schaltfläche](/illustrations/ide.webp)
+![Illustration: markierter Code im Editor, ein kleiner Assistent in der Seitenleiste schlägt eine Änderung vor, daneben eine Übernehmen-Schaltfläche](/illustrations/de/ide.webp)
 
 ## Kapitelnavigation
 

@@ -20,7 +20,7 @@ Un plan est un parcours d’exécution que l’on peut vérifier et ajuster. Il 
 
 Commencez par la [classification des tâches](/fr/prompts/ask-for-a-plan/) : terminer directement, planifier puis exécuter dans le cadre autorisé, ou ne produire qu’une proposition pour cette fois. Une demande explicite de « proposer d’abord, sans modifier les fichiers » reste en lecture seule. Une demande d’implémentation ne doit pas se terminer avec un plan seulement.
 
-![Illustration : un assistant trace un plan étape par étape au tableau, une personne désigne une étape à ajuster avant de commencer](/illustrations/agent-planning.webp)
+![Illustration : un assistant trace un plan étape par étape au tableau, une personne désigne une étape à ajuster avant de commencer](/illustrations/fr/agent-planning.webp)
 
 ## Un plan suffisamment précis
 

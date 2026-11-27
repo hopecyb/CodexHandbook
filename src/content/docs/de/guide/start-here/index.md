@@ -19,7 +19,7 @@ sidebar:
 
 Dieses Handbuch richtet sich vor allem an **KI-Anfänger**: Wir setzen nicht voraus, dass du Terminal, Git oder Agent beherrschst — die Fähigkeiten, die du später brauchst, werden Schritt für Schritt erklärt.
 
-![Illustration: Ein Wegweiser am Startpunkt zeigt auf mehrere Routen, daneben ein offener Leitfaden und ein winkender Assistent](/illustrations/start-here.webp)
+![Illustration: Ein Wegweiser am Startpunkt zeigt auf mehrere Routen, daneben ein offener Leitfaden und ein winkender Assistent](/illustrations/de/start-here.webp)
 
 ## Inhalt
 

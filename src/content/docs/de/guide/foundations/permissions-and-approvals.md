@@ -20,7 +20,7 @@ Codex sollte riskante Operationen nicht ohne Zustimmung ausführen. **Freigabe**
 
 Könnte Codex beliebige Dateien lesen, ungehindert online gehen und beliebig Befehle ausführen, wäre der Preis bei falschem Aufgabenverständnis hoch.
 
-![Illustration: vier Türen mit unterschiedlichen Rechten – Dateien lesen, schreiben, Befehle ausführen, online gehen – ein Mensch wählt den Schlüssel](/illustrations/permissions-approvals.webp)
+![Illustration: vier Türen mit unterschiedlichen Rechten – Dateien lesen, schreiben, Befehle ausführen, online gehen – ein Mensch wählt den Schlüssel](/illustrations/de/permissions-approvals.webp)
 
 ## Worauf du achten solltest
 

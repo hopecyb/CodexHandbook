@@ -30,7 +30,7 @@ People often blur these terms together, then wonder:
 
 The project determines where Codex works, the thread determines which conversation it continues, and the task defines what you want done now. Keeping the three separate makes many habits easier to understand.
 
-![Illustration: a cutaway view of a large project box holding several task folders, each containing a few conversation threads](/illustrations/threads-tasks-projects.webp)
+![Illustration: a cutaway view of a large project box holding several task folders, each containing a few conversation threads](/illustrations/en/threads-tasks-projects.webp)
 
 ## Separate the three levels
 

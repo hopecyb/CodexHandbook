@@ -15,7 +15,7 @@ legacyVerification:
 ---
 La **reprise après échec** couvre comment stabiliser la situation après qu'une tâche a dévié ou s'est interrompue. Ce chapitre propose des étapes reproductibles **détecter → limiter les dégâts → récupérer → tirer les leçons**, à associer à [Annuler et récupérer](/fr/guide/getting-started/undo-and-recover/) et à la [Gestion des tâches longues](/fr/cases/workflows/long-running-task-management/).
 
-![Illustration : une tour de blocs à moitié effondrée est reconstruite calmement selon une liste, une flèche de retour replace un bloc sur une base stable](/illustrations/failure-recovery.webp)
+![Illustration : une tour de blocs à moitié effondrée est reconstruite calmement selon une liste, une flèche de retour replace un bloc sur une base stable](/illustrations/fr/failure-recovery.webp)
 
 ## Ce que couvre cette page
 

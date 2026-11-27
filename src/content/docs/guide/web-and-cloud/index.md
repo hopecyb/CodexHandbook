@@ -11,7 +11,7 @@ sidebar:
 
 Codex Cloud 在隔离的云环境中执行编码任务，适合后台长任务、并行尝试和从 GitHub、GitLab（Beta）、Linear 或 Slack 发起的工作。它不是“远程控制你的电脑”。从 Web 选择远程仓库创建任务时，不会自动读取本机未推送文件；从 IDE 委托到 Cloud 时，handoff 可以携带当前对话中的本地源码改动，因此提交前应先检查 diff、未跟踪文件和 secrets。
 
-![插画：浏览器里的仓库连到云端隔离容器执行任务，结果以带绿勾的 Pull Request 卡片返回](/illustrations/web-and-cloud.webp)
+![插画：浏览器里的仓库连到云端隔离容器执行任务，结果以带绿勾的 Pull Request 卡片返回](/illustrations/zh/web-and-cloud.webp)
 
 ## 一次 Cloud 任务经过什么
 

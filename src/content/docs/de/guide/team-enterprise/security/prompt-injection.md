@@ -20,7 +20,7 @@ sidebar:
 
 Herkunft kann Issue, Webseite, Dependency-Kommentar, Doku oder Nutzer-Paste sein — Ziel oft: Agent **Policy ignorieren, Daten leaken oder gefährliche Befehle ausführen** lassen. Hochfrequentes Risiko im [Bedrohungsmodell](/de/guide/team-enterprise/security/threat-model/), nah an realer Arbeit.
 
-![Illustration: Eine verdächtige rötliche Notiz in einer Webseite wird von einem Schild abgefangen, nur saubere Inhalte erreichen den Assistenten](/illustrations/prompt-injection.webp)
+![Illustration: Eine verdächtige rötliche Notiz in einer Webseite wird von einem Schild abgefangen, nur saubere Inhalte erreichen den Assistenten](/illustrations/de/prompt-injection.webp)
 
 ## Inhalt
 

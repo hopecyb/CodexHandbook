@@ -31,7 +31,7 @@ legacyVerification:
 각 단계가 끝나면 멈추고 제 확인을 기다리세요.
 ```
 
-![일러스트: 체크포인트 깃발이 꽂힌 긴 굽은 길을 배낭 멘 도우미가 걸어가고, 체크포인트의 사람이 이정표로 방향을 잡아 준다](/illustrations/long-running-tasks.webp)
+![일러스트: 체크포인트 깃발이 꽂힌 긴 굽은 길을 배낭 멘 도우미가 걸어가고, 체크포인트의 사람이 이정표로 방향을 잡아 준다](/illustrations/ko/long-running-tasks.webp)
 
 ## 왜 장시간 작업이 특히 이탈하기 쉬운가
 

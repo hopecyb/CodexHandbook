@@ -15,7 +15,7 @@ reviewed_at: 2026-10-26
 
 O MCP transforma a intenção de um modelo usar uma capacidade externa numa chamada de ferramenta estruturada. Serve para ligar documentação de terceiros, navegadores, Figma, sistemas de tickets ou serviços internos.
 
-![Ilustração: o assistente se conecta a um hub universal com cabos padrão ligados a banco de dados, calendário, quadro de chamados e nuvem](/illustrations/mcp-overview.webp)
+![Ilustração: o assistente se conecta a um hub universal com cabos padrão ligados a banco de dados, calendário, quadro de chamados e nuvem](/illustrations/pt/mcp-overview.webp)
 
 ## Uma cadeia de chamadas
 

@@ -25,7 +25,7 @@ Without a handoff, reopening the task can cause three problems:
 - Codex does not know which constraints still apply.
 - The new conversation scatters the old context and repeats earlier detours.
 
-![Illustration: one agent hands handoff notes and a progress card to another, with a turning calendar and a bookmarked task board behind them](/illustrations/handoff-and-resume.webp)
+![Illustration: one agent hands handoff notes and a progress card to another, with a turning calendar and a bookmarked task board behind them](/illustrations/en/handoff-and-resume.webp)
 
 ## What a handoff preserves
 

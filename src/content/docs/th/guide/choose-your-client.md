@@ -18,7 +18,7 @@ sidebar:
 
 เมื่อเลือกช่องทางเข้าใช้ Codex ครั้งแรก ไม่ต้องเทียบฟีเจอร์นับสิบรายการ ให้ตอบคำถามเดียวก่อนว่า **งานครั้งนี้เกิดขึ้นที่ไหนเป็นหลัก**
 
-![แผนภาพเลือกไคลเอนต์ Codex: เริ่มจากตำแหน่งที่ทำงาน แล้วเลือก Desktop App, CLI, ส่วนขยาย IDE หรือ Cloud](/illustrations/flow-client-selection.webp)
+![แผนภาพเลือกไคลเอนต์ Codex: เริ่มจากตำแหน่งที่ทำงาน แล้วเลือก Desktop App, CLI, ส่วนขยาย IDE หรือ Cloud](/illustrations/th/flow-client-selection.webp)
 
 ## เลือกได้ภายใน 30 วินาที
 

@@ -18,7 +18,7 @@ Với ai chưa quen dòng lệnh hay plugin IDE, đây cũng là lối vào dễ
 
 Nó không chỉ «chat được», mà còn đưa dự án, thay đổi, phê duyệt và kiểm chứng vào cùng một giao diện nhìn thấy được.
 
-![Minh họa: bảng điều khiển trên máy tính với nhiều thẻ nhiệm vụ và vòng tiến độ, một thẻ mở ra hiển thị diff song song và công tắc phê duyệt](/illustrations/desktop-app.webp)
+![Minh họa: bảng điều khiển trên máy tính với nhiều thẻ nhiệm vụ và vòng tiến độ, một thẻ mở ra hiển thị diff song song và công tắc phê duyệt](/illustrations/vi/desktop-app.webp)
 
 ## Nội dung chương này
 

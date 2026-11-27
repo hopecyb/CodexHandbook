@@ -26,7 +26,7 @@ Las preguntas centrales son:
 - Cómo rastrear problemas
 - Cómo aprobar extensiones de alto riesgo
 
-![Ilustración: un equipo trabaja con varios agentes según reglas compartidas, dentro de barreras de seguridad, con una persona que aprueba en revisión](/illustrations/team-guardrails.webp)
+![Ilustración: un equipo trabaja con varios agentes según reglas compartidas, dentro de barreras de seguridad, con una persona que aprueba en revisión](/illustrations/es/team-guardrails.webp)
 
 ## Contenido del capítulo
 

@@ -20,7 +20,7 @@ An **agent** keeps working toward a goal: understand the goal → choose a tool 
 
 An ordinary AI is more like someone who answers questions. An agent is more like someone who takes on a task and works through it step by step.
 
-![Illustration: on the left, a plain question-and-answer chat; on the right, an agent loop that reads files, uses tools, checks results, and revises output](/illustrations/agent-basics.webp)
+![Illustration: on the left, a plain question-and-answer chat; on the right, an agent loop that reads files, uses tools, checks results, and revises output](/illustrations/en/agent-basics.webp)
 
 ## Agent versus ordinary chat
 

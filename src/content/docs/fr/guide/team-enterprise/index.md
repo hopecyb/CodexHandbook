@@ -26,7 +26,7 @@ Questions clés :
 - Comment tracer les incidents
 - Comment les extensions à haut risque sont approuvées
 
-![Illustration : une équipe travaille avec plusieurs agents autour de règles communes, protégée par des garde-fous, une personne valide à la relecture](/illustrations/team-guardrails.webp)
+![Illustration : une équipe travaille avec plusieurs agents autour de règles communes, protégée par des garde-fous, une personne valide à la relecture](/illustrations/fr/team-guardrails.webp)
 
 ## Ce que ce chapitre couvre
 

@@ -15,7 +15,7 @@ legacyVerification:
 ---
 **Recuperación ante fallos** trata de cómo contener la situación cuando una tarea se desvía o se interrumpe, y luego seguir adelante. Este capítulo ofrece un ciclo repetible **detectar → contener → recuperar → retrospectiva**, combinable con [Deshacer y recuperar](/es/guide/getting-started/undo-and-recover/) y [Gestión de tareas largas](/es/cases/workflows/long-running-task-management/).
 
-![Ilustración: una torre de bloques medio caída se reconstruye con calma siguiendo una lista, y una flecha de reversión devuelve un bloque a una base estable](/illustrations/failure-recovery.webp)
+![Ilustración: una torre de bloques medio caída se reconstruye con calma siguiendo una lista, y una flecha de reversión devuelve un bloque a una base estable](/illustrations/es/failure-recovery.webp)
 
 ## Enfoque de esta página
 

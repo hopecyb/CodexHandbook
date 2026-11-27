@@ -31,7 +31,7 @@ Fase 3: añadir tests y ejecutar……
 Al final de cada fase, para y espera mi confirmación.
 ```
 
-![Ilustración: un largo camino sinuoso con banderas de control; un asistente con mochila avanza y una persona en un punto de control orienta la dirección](/illustrations/long-running-tasks.webp)
+![Ilustración: un largo camino sinuoso con banderas de control; un asistente con mochila avanza y una persona en un punto de control orienta la dirección](/illustrations/es/long-running-tasks.webp)
 
 ## Por qué las tareas largas se desvían con facilidad
 

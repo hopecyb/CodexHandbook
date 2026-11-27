@@ -29,7 +29,7 @@ Ces notions sont souvent confondues. On se demande alors :
 
 Le projet détermine où Codex travaille, la conversation détermine quel échange il poursuit, et la tâche précise ce que vous lui demandez maintenant. Distinguer ces trois niveaux facilite bien des décisions.
 
-![Illustration : vue en coupe d’une grande boîte projet contenant plusieurs dossiers de tâches, chacun avec quelques fils de conversation](/illustrations/threads-tasks-projects.webp)
+![Illustration : vue en coupe d’une grande boîte projet contenant plusieurs dossiers de tâches, chacun avec quelques fils de conversation](/illustrations/fr/threads-tasks-projects.webp)
 
 ## Distinguer les trois niveaux
 

@@ -22,7 +22,7 @@ Think of `AGENTS.md` as instructions for “how Codex should work with this proj
 
 It is not an advanced architecture document or a complete handbook for new human hires; it is project collaboration rules for Codex.
 
-![Illustration: in a cutaway repository tree, a guidebook sits at the root and notes are pinned in subfolders; the assistant reads the guidebook, then the nearest note](/illustrations/agents-md.webp)
+![Illustration: in a cutaway repository tree, a guidebook sits at the root and notes are pinned in subfolders; the assistant reads the guidebook, then the nearest note](/illustrations/en/agents-md.webp)
 
 ## One Core Concept
 

@@ -22,7 +22,7 @@ O padrão é o **App desktop**. Se você prefere terminal ou editor, as páginas
 
 Se o que mais importa agora é «como começar» e «como evitar errar de cara», este capítulo é a entrada mais direta.
 
-![Ilustração: quatro degraus — preparar o computador, entrar, criar um projeto de prática e concluir a primeira tarefa — com um assistente ao lado](/illustrations/getting-started.webp)
+![Ilustração: quatro degraus — preparar o computador, entrar, criar um projeto de prática e concluir a primeira tarefa — com um assistente ao lado](/illustrations/pt/getting-started.webp)
 
 ## O que este capítulo inclui
 

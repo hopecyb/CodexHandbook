@@ -22,7 +22,7 @@ Se costuma escrever código ou editar documentação no editor, o IDE costuma se
 
 Traz diretamente o ficheiro aberto e a seleção atuais, por isso muitas tarefas de «mudança de alcance reduzido» são mais fáceis de delimitar.
 
-![Ilustração: um trecho de código selecionado no editor; no painel lateral, um assistente sugere uma alteração com um botão de aceitar](/illustrations/ide.webp)
+![Ilustração: um trecho de código selecionado no editor; no painel lateral, um assistente sugere uma alteração com um botão de aceitar](/illustrations/pt/ide.webp)
 
 ## Navegação do capítulo
 

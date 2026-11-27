@@ -14,7 +14,7 @@ sidebar:
 
 放到实际使用里，它指的就是 Codex 当前真的看到了什么、能参考什么、会据此做判断什么。你知道但没提供给它的内容，不算这次任务的上下文。
 
-![插画：项目规则、选中的文件和对话三层信息汇入 Agent，无关杂物被漏斗过滤到一边](/illustrations/context-layers.webp)
+![插画：项目规则、选中的文件和对话三层信息汇入 Agent，无关杂物被漏斗过滤到一边](/illustrations/zh/context-layers.webp)
 
 ## 这章为什么特别重要
 

@@ -30,7 +30,7 @@ Mucha gente mezcla estos términos, y entonces aparecen problemas típicos:
 
 El proyecto decide dónde trabaja; el hilo, a lo largo de qué conversación sigue; la Tarea, qué quieres que haga esta vez. Separar estas tres capas aclara mucho los hábitos de uso.
 
-![Ilustración: vista en corte de una gran caja de proyecto con varias carpetas de tareas, cada una con algunos hilos de conversación](/illustrations/threads-tasks-projects.webp)
+![Ilustración: vista en corte de una gran caja de proyecto con varias carpetas de tareas, cada una con algunos hilos de conversación](/illustrations/es/threads-tasks-projects.webp)
 
 ## Separa primero las tres capas
 

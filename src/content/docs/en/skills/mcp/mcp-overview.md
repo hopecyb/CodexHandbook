@@ -15,7 +15,7 @@ reviewed_at: "2026-10-25"
 
 MCP turns “the model wants an external capability” into a structured tool call. It connects third-party documentation, browsers, Figma, issue trackers, and internal services.
 
-![Illustration: the assistant plugs into a universal hub whose standard cables connect to a database, a calendar, a ticket board, and a cloud drive](/illustrations/mcp-overview.webp)
+![Illustration: the assistant plugs into a universal hub whose standard cables connect to a database, a calendar, a ticket board, and a cloud drive](/illustrations/en/mcp-overview.webp)
 
 ## Call chain
 

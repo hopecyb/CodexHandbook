@@ -22,7 +22,7 @@ Il ressemble à un collègue numérique capable d'utiliser des outils. Vous déf
 
 Pour la documentation officielle du produit, consultez [OpenAI Codex](https://developers.openai.com/codex). Ce manuel est un guide communautaire open source pour apprendre et pratiquer, pas un remplacement de la documentation officielle.
 
-![Illustration : vous remettez une fiche de tâche à Codex, qui avance entre ordinateur, documents et terminal en cochant chaque étape](/illustrations/what-is-codex.webp)
+![Illustration : vous remettez une fiche de tâche à Codex, qui avance entre ordinateur, documents et terminal en cochant chaque étape](/illustrations/fr/what-is-codex.webp)
 
 ## Quelle différence avec une conversation IA ordinaire ?
 

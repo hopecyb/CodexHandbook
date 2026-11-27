@@ -18,7 +18,7 @@ reviewed_at: 2026-10-26
 
 Ce manuel s'adresse surtout aux **débutants en IA**. Il ne suppose pas que vous connaissiez le terminal, Git ou les agents ; il introduit progressivement les capacités que vous rencontrerez.
 
-![Illustration : au départ du sentier, un panneau indique plusieurs itinéraires près d’un guide ouvert, un petit assistant accueille le lecteur](/illustrations/start-here.webp)
+![Illustration : au départ du sentier, un panneau indique plusieurs itinéraires près d’un guide ouvert, un petit assistant accueille le lecteur](/illustrations/fr/start-here.webp)
 
 ## Ce que vous apprendrez
 

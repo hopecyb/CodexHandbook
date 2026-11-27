@@ -22,7 +22,7 @@ Ele se parece mais com um colega digital que usa ferramentas. Você define o obj
 
 A documentação oficial do produto é a [OpenAI Codex](https://developers.openai.com/codex); este manual é um guia comunitário open source para aprender de forma sistemática e começar na prática. Não substitui a documentação oficial.
 
-![Ilustração: você entrega ao Codex um cartão de tarefa e ele avança pelo notebook, documentos e terminal, marcando cada etapa](/illustrations/what-is-codex.webp)
+![Ilustração: você entrega ao Codex um cartão de tarefa e ele avança pelo notebook, documentos e terminal, marcando cada etapa](/illustrations/pt/what-is-codex.webp)
 
 ## Em que difere de um chat de IA comum
 

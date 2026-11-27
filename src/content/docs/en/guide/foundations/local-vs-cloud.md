@@ -26,7 +26,7 @@ If you just want to start using Codex, **local** is usually the easier first cho
 | Best for | Fast iteration, local files, debugging with local secrets | Remote repos, long tasks, standardized environments |
 | Watch for | Local permissions and accidental edits | Environment setup, secret injection, network policy |
 
-![Illustration: on the left, working with the agent on your own computer; on the right, isolated cloud containers run in parallel and send results back](/illustrations/local-vs-cloud.webp)
+![Illustration: on the left, working with the agent on your own computer; on the right, isolated cloud containers run in parallel and send results back](/illustrations/en/local-vs-cloud.webp)
 
 ## How they feel
 

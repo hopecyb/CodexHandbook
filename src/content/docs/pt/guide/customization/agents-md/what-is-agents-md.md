@@ -18,7 +18,7 @@ Pode entender `AGENTS.md` como o manual de «como este projeto espera que o Code
 
 Não é documentação avançada de arquitetura, nem o manual completo para um novo colega humano — são as regras de colaboração do projeto para o Codex.
 
-![Ilustração: num repositório em corte, há um guia na raiz e notas nas subpastas; o assistente lê o guia e depois a nota mais próxima](/illustrations/agents-md.webp)
+![Ilustração: num repositório em corte, há um guia na raiz e notas nas subpastas; o assistente lê o guia e depois a nota mais próxima](/illustrations/pt/agents-md.webp)
 
 ## Um conceito central
 

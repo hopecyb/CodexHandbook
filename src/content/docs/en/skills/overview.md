@@ -18,7 +18,7 @@ A **Skill** is a directory containing `SKILL.md` (plus optional scripts and refe
 
 It fits workflows that have already repeated and will likely repeat again.
 
-![Illustration: a successful workflow is packed into a toolbox, then copied and handed to several agents to reuse](/illustrations/skills-toolkit.webp)
+![Illustration: a successful workflow is packed into a toolbox, then copied and handed to several agents to reuse](/illustrations/en/skills-toolkit.webp)
 
 ## Core concepts
 

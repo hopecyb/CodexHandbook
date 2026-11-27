@@ -20,7 +20,7 @@ Un **Agent** avanza de forma continua hacia un objetivo: entenderlo → elegir H
 
 La IA normal se parece más a alguien que responde preguntas; un Agent, a alguien que, al recibir una Tarea, la lleva paso a paso.
 
-![Ilustración: a la izquierda, un chat de pregunta y respuesta; a la derecha, un agente en bucle que lee archivos, usa herramientas, revisa y corrige](/illustrations/agent-basics.webp)
+![Ilustración: a la izquierda, un chat de pregunta y respuesta; a la derecha, un agente en bucle que lee archivos, usa herramientas, revisa y corrige](/illustrations/es/agent-basics.webp)
 
 ## Diferencia entre Agent y un chat normal
 

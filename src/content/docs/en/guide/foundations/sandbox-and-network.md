@@ -20,7 +20,7 @@ reviewed_at: 2026-10-25
 
 The **sandbox** limits which parts of the filesystem and certain system capabilities the agent can access, reducing the scope of mistakes. **Network access** creates another risk: sensitive information in the prompt could be exposed, or untrusted data could be retrieved.
 
-![Illustration: the agent works inside a glass sandbox and holds up a request card while a person outside presses approve; the network cable is unplugged and locked](/illustrations/sandbox-and-approval.webp)
+![Illustration: the agent works inside a glass sandbox and holds up a request card while a person outside presses approve; the network cable is unplugged and locked](/illustrations/en/sandbox-and-approval.webp)
 
 ## Why these limits matter
 

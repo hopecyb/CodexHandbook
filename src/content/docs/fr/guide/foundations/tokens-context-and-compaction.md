@@ -23,7 +23,7 @@ Un **token** est une unité servant à mesurer le texte traité par le modèle. 
 
 Quand une conversation ou ses fichiers deviennent trop volumineux, le système peut effectuer une **compaction** : garder un résumé et perdre des détails. L'agent peut alors « oublier » des contraintes formulées plus tôt.
 
-![Illustration : un long rouleau de conversation passe dans une presse et ressort en courte fiche de synthèse qui tient dans une fenêtre limitée](/illustrations/tokens-compaction.webp)
+![Illustration : un long rouleau de conversation passe dans une presse et ressort en courte fiche de synthèse qui tient dans une fenêtre limitée](/illustrations/fr/tokens-compaction.webp)
 
 ## Distinguer les trois notions
 

@@ -15,7 +15,7 @@ reviewed_at: 2026-10-25
 
 MCP convierte «el modelo quiere usar una capacidad externa» en una llamada estructurada a una herramienta. Sirve para conectar documentación de terceros, navegadores, Figma, gestores de incidencias y servicios internos.
 
-![Ilustración: el asistente se conecta a un concentrador universal con cables estándar hacia una base de datos, un calendario, un tablero de tickets y una nube](/illustrations/mcp-overview.webp)
+![Ilustración: el asistente se conecta a un concentrador universal con cables estándar hacia una base de datos, un calendario, un tablero de tickets y una nube](/illustrations/es/mcp-overview.webp)
 
 ## Cadena de llamada
 

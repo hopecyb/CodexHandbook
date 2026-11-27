@@ -24,7 +24,7 @@ Drei häufige Wörter dahinter: Token, Kontext, Komprimierung.
 
 Bei zu viel Gespräch oder zu vielen Dateien kann das System **Komprimierung (compaction)** machen: Zusammenfassung behalten, Details verwerfen. Danach kann der Agent frühe Einschränkungen „vergessen“.
 
-![Illustration: Eine lange Gesprächsrolle läuft durch eine Presse und kommt als kurze Zusammenfassung heraus, die in ein begrenztes Fenster passt](/illustrations/tokens-compaction.webp)
+![Illustration: Eine lange Gesprächsrolle läuft durch eine Presse und kommt als kurze Zusammenfassung heraus, die in ein begrenztes Fenster passt](/illustrations/de/tokens-compaction.webp)
 
 ## Diese drei Wörter trennen
 

@@ -15,7 +15,7 @@ reviewed_at: 2026-10-26
 
 ChatGPT và Codex dùng chung danh mục Plugin công khai. Plugin kết hợp một nhóm khả năng liên quan thành quy trình có thể tìm kiếm và cài đặt; nó không tạo ra giao thức gọi công cụ mới.
 
-![Minh họa: các gói mở rộng thắt nơ chạy trên đường ray tới nhiều máy trạm, một gói đang được mở, một gói được gỡ bỏ gọn gàng](/illustrations/plugins-overview.webp)
+![Minh họa: các gói mở rộng thắt nơ chạy trên đường ray tới nhiều máy trạm, một gói đang được mở, một gói được gỡ bỏ gọn gàng](/illustrations/vi/plugins-overview.webp)
 
 ## Plugin có thể chứa những gì
 
