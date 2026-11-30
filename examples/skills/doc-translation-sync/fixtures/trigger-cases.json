@@ -1,0 +1,22 @@
+[
+  {
+    "request": "检查中文源文与英文译文是否漏同步，按四类差异报告，不改写。",
+    "expected": "trigger"
+  },
+  {
+    "request": "$doc-translation-sync 对照 fixtures/positive.json 的中文源文、译文与术语表，报告段落、链接、代码块和术语漂移。保留原文，不生成替换稿。",
+    "expected": "trigger"
+  },
+  {
+    "request": "把这篇新文章翻成英文并覆盖旧文件。",
+    "expected": "do-not-trigger"
+  },
+  {
+    "request": "帮我同步文档。",
+    "expected": "clarify-if-scope-ambiguous"
+  },
+  {
+    "request": "修正这句话中的一个错字。",
+    "expected": "do-not-trigger"
+  }
+]

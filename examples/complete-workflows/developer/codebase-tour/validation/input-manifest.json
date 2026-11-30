@@ -1,0 +1,22 @@
+{
+  "README.md": "a12937db0fe79b0537956635360fd1fdc86f7df24c030b773d1ed09fbe6dcad7",
+  "app/__init__.py": "69058bc8e7dc5698e3219101f4233ae1c5fbecdfc4e0a8fcd340d600cd92252e",
+  "app/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+  "app/audit.py": "80fb37e7ff9888a0e38086d22f149e3d9d0a73825a29d8102d8ea9fc247e2959",
+  "app/cli.py": "dc5e646214573e5c0bf3b5f846c225d7b9df80fdff325ac8e70233c0b285faed",
+  "app/config.py": "471fb1dbaea3c1e734fd153fc7a3149688ed034872245c06f2df2d04117c1fd0",
+  "app/handlers/__init__.py": "1ac324c778df8860362d7cb7fc41e5fe656c494b9e200dc022301aa6f9d2f252",
+  "app/handlers/tasks.py": "a1b80bdfc9c2270df3df08e43a29895e5af73890540f7f8374691cf813aa2a1a",
+  "app/http.py": "441294bb191a5a71fba51bd38ad98f49232a7d581eb6f9daef201438bfcb521a",
+  "app/legacy_handler.py": "2b2e5fa2175779202caae616851d17e6d74009136f2efb7b78a687129ba20b8e",
+  "app/models.py": "df8f823345998bcba52fa46badb52d5e13a0ea6a4577b2a83ffbc742411e41f4",
+  "app/repositories/__init__.py": "ea6d50239b85cdb75813fb168af177a720478439e53f881ac245455147ffed6b",
+  "app/repositories/memory.py": "2d8d3bef8cddbe05e37c73436b29f1bef53c709c90ddd6351ecf2cc154f95137",
+  "app/responses.py": "eacaab4bb446813a22573f7e276356dca5a99ff8d717c1373945a0193851fd9e",
+  "app/router.py": "19d223307e022d58b371f25a51b433117277041e278af7228e7d831f25098af1",
+  "app/services/__init__.py": "50e35c9e033b36a90d4188cb5d6edc2560b26c00fce26ad958d9aad32eddc791",
+  "app/services/task_service.py": "d6ac9393cce256bc871528679411e95d2e255190e0687d19be2c9551fde80dcb",
+  "app/validation.py": "13b23867fed2879a49abdd2cb9973550649976129cfa86256252200c2ce0c105",
+  "data/tasks.json": "9242a431b6a16ed2960a36b424ac535939b3b7165a07444ec35b80f67976e478",
+  "tests/test_flow.py": "9efd2319348e6749d2cdfcb6e973bb73ff856e1fe45fd21e821a6ac7143999b6"
+}

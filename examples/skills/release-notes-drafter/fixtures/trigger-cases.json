@@ -1,0 +1,22 @@
+[
+  {
+    "request": "根据这四条 PR 记录写发版说明，内部测试调整另列。",
+    "expected": "trigger"
+  },
+  {
+    "request": "$release-notes-drafter 读取 fixtures/positive.json，按用户可见、内部、待确认三组起草 synthetic-0.2.0 发版说明，保留 PR 编号，不发布。",
+    "expected": "trigger"
+  },
+  {
+    "request": "把草稿发布到正式发布页。",
+    "expected": "do-not-trigger"
+  },
+  {
+    "request": "写一份更新介绍。",
+    "expected": "clarify-if-scope-ambiguous"
+  },
+  {
+    "request": "修正这句话中的一个错字。",
+    "expected": "do-not-trigger"
+  }
+]

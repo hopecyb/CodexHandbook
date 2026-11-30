@@ -1,44 +1,29 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "CLI / IDE"
-  basis: "This entry page maintains only path selection and a stable engineering loop. The expected failing and passing commands were run in the current repository."
-  checkedAt: "2026-08-25"
-title: 'Fix a bug: where to start'
-description: Choose the bug-fix path that matches your situation and continue to the complete runnable case.
+title: 'Fix a Bug: Where to Start'
+description: Choose an entry point for diagnosis, reproduction, or pre-merge review; the complete repair case is maintained on the verified bug-fix page.
+contentType: case
+editorialStatus: review
+verification:
+  kind: editorial
+  checkedAt: "2026-11-30"
+  summary: Consolidated this page into a navigation entry point and checked the canonical case path; this page neither duplicates runnable materials nor claims to have reverified the canonical case.
 locale: en
 source_locale: zh-CN
-source_revision: "b62a6dc"
-translation_status: reviewed
-translated_at: 2026-08-26
-reviewed_at: "2026-11-30"
+source_revision: '677624e'
+translation_status: draft
+translated_at: 2026-11-30
 ---
 
-This is a short entry page. The complete steps, runnable code, red/green test evidence, and phase-specific prompts are maintained in [Verified bug fixing](/en/cases/use-cases/software-development/fix-a-bug-with-verification/) so the two pages do not drift.
+This is a short entry point. **The canonical complete case is [Fix a bug with verification](/en/cases/use-cases/software-development/fix-a-bug-with-verification/)**: the task brief, starter code, staged prompts, red/green tests, and failure recovery are all maintained there. This page does not duplicate steps or test counts.
 
-## Identify the missing step
+## Choose an entry point for your current situation
 
-| Current situation | Start here |
+| Your situation | Next step |
 |---|---|
-| You only know the result is wrong; there is no stable reproduction | [Diagnose before fixing](/en/cases/workflows/diagnose-before-fixing/) |
-| A test fails reliably | [Verified bug fixing](/en/cases/use-cases/software-development/fix-a-bug-with-verification/) |
-| You do not know the module | [Understand a codebase](/en/cases/understand-a-codebase/) |
+| You only know that “the result is wrong,” without a reliable reproduction | [Diagnose before fixing](/en/cases/workflows/diagnose-before-fixing/) |
+| You can reproduce the issue and are ready to locate and fix it | [Fix a bug with verification: the canonical complete case](/en/cases/use-cases/software-development/fix-a-bug-with-verification/) |
+| You are unfamiliar with the relevant modules | [Understand a codebase](/en/cases/understand-a-codebase/) |
+| Tests fail intermittently and results are unstable | [Run tests](/en/guide/quality/run-tests/) |
 | The fix is complete and ready to merge | [Review a PR](/en/cases/review-a-pr/) |
-| The test itself is unstable | Read [Run tests](/en/guide/quality/run-tests/) first; a flaky test is not repair evidence |
 
-## Minimal evidence loop
-
-Keep this evidence chain in any language or framework:
-
-1. Reproduce the original failure reliably with an explicit command.
-2. Save the failing assertion, error output, and input conditions.
-3. Explain the root cause before making the smallest repair.
-4. Make the original failing test and new boundary tests pass.
-5. Run broader regression checks.
-6. Read the diff manually and reject unrelated changes.
-
-Step 4 without step 1 does not prove that the test covers the original issue. A green full suite without diff review also does not prove that the change scope is correct.
-
-## Practice directly
-
-Get the code from the [shopping-cart exercise](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) and follow the [full case](/en/cases/use-cases/software-development/fix-a-bug-with-verification/) to copy `starter/` to `work/`. From the exercise root, run `node --test work/cart.test.js` against the same copy before and after the repair: expect 2 passes and 1 failure initially, then 3 passes after editing only `work/cart.js`. Use `solution/` for comparison afterwards.
+In the complete case, preserve the originals and use the same working copy to reproduce the failure, make the smallest fix, and verify recovery. If you have not reproduced a failing test, check the inputs and tests first; one passing run is not evidence of a fix.

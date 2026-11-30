@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 800 440" aria-labelledby="title desc">
+<title id="title">2026 年 1—6 月总浏览次数（合成数据）</title>
+<desc id="desc">纵轴从零开始，上限 2400 次；横轴为月份，柱顶标注原值。</desc>
+<rect width="800" height="440" fill="white"/>
+<g font-family="system-ui, sans-serif" font-size="16" fill="#172554">
+<text x="60" y="25">总浏览次数（次）</text>
+<path d="M60 360.0 H760" stroke="#cbd5e1"/>
+<text x="10" y="365.0">0</text>
+<path d="M60 285.0 H760" stroke="#cbd5e1"/>
+<text x="10" y="290.0">600</text>
+<path d="M60 210.0 H760" stroke="#cbd5e1"/>
+<text x="10" y="215.0">1200</text>
+<path d="M60 135.0 H760" stroke="#cbd5e1"/>
+<text x="10" y="140.0">1800</text>
+<path d="M60 60.0 H760" stroke="#cbd5e1"/>
+<text x="10" y="65.0">2400</text>
+<rect data-month="2026-01" data-value="1200" x="85" y="210.0" width="60" height="150.0" fill="#2563eb"/>
+<text x="85" y="200.0">1200</text>
+<text x="80" y="390">2026-01</text>
+<rect data-month="2026-02" data-value="1500" x="195" y="172.5" width="60" height="187.5" fill="#2563eb"/>
+<text x="195" y="162.5">1500</text>
+<text x="190" y="390">2026-02</text>
+<rect data-month="2026-03" data-value="1350" x="305" y="191.25" width="60" height="168.75" fill="#2563eb"/>
+<text x="305" y="181.25">1350</text>
+<text x="300" y="390">2026-03</text>
+<rect data-month="2026-04" data-value="1800" x="415" y="135.0" width="60" height="225.0" fill="#2563eb"/>
+<text x="415" y="125.0">1800</text>
+<text x="410" y="390">2026-04</text>
+<rect data-month="2026-05" data-value="1650" x="525" y="153.75" width="60" height="206.25" fill="#2563eb"/>
+<text x="525" y="143.75">1650</text>
+<text x="520" y="390">2026-05</text>
+<rect data-month="2026-06" data-value="2100" x="635" y="97.5" width="60" height="262.5" fill="#2563eb"/>
+<text x="635" y="87.5">2100</text>
+<text x="630" y="390">2026-06</text>
+<text x="60" y="425">完整自然月；非去重人数，不推断增长原因。</text>
+</g></svg>

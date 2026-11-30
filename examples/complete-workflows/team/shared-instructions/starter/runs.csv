@@ -1,0 +1,5 @@
+run_id,task_id,billing_route,elapsed_seconds,human_review_minutes,human_rework_minutes,result,retry_of
+S01,T01,subscription,600,2,4,failed,
+S02,T01,subscription,300,2,3,failed,S01
+S03,T02,subscription,240,3,0,accepted,
+S04,T03,unknown,180,1,2,paused,

@@ -1,171 +1,103 @@
 ---
-title: Referência de erros e avisos
-description: Índice de aprendizagem de mensagens de erro habituais, códigos de saída e causas de falha — aponta a páginas de diagnóstico; não substitui o suporte oficial.
-locale: pt
-source_locale: zh-CN
-source_revision: "955c0a6"
-translation_status: reviewed
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+title: Referência de erros e mensagens
+description: Encaminhe falhas comuns com uma reprodução mínima, critérios de diagnóstico e correções de variável única, sem manter uma tabela de códigos de erro não confirmados.
+contentType: reference
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: Foram lidas as páginas internas de resolução de problemas e executados localmente codex --help, codex exec --help e codex --version (0.162.1); não foram reproduzidos incidentes de autenticação, rede, Cloud ou MCP, e os nomes dos sintomas não são tratados como mensagens de erro literais fixas.
+  evidence:
+    - label: Resolução de problemas da CLI
+      href: /guide/cli/troubleshooting/
+    - label: Modo não interativo
+      href: /guide/cli/non-interactive-mode/
+    - label: Resolução de problemas de MCP
+      href: /skills/mcp/debugging-mcp/
 sidebar:
   order: 100
-legacyVerification:
-  status: verified
-  products: App / CLI / IDE / Cloud
-  basis: Esta página posiciona-se como «índice de desvio de erros», não como dicionário completo; o método de classificação são cinco classes —autenticação, Permissão, ambiente, rede, lógica da Tarefa— contrastadas com os capítulos atuais de CLI, Cloud, Permissões e configuração, sem depender de uma tabela fixa de códigos de erro.
-  checkedAt: '2026-07-26'
+locale: pt
+source_locale: zh-CN
+source_revision: 'a2ed8d4'
+translation_status: draft
+translated_at: 2026-11-30
 ---
 
-Perante um erro, muita gente fica a olhar essa linha em inglês e tenta adivinhar. Classificar o problema primeiro costuma ser mais efetivo.
+Esta página ajuda a escolher a próxima verificação a partir de um registro de falha. Exceto pelas mensagens de terminal explicitamente identificadas, as tabelas contêm **categorias de sintomas, não textos literais de erro cuja ocorrência seja garantida**. Não deduza delas códigos de saída fixos ou significados de erros do servidor.
 
-Ao ver um erro, julga primeiro se parece um problema de **autenticação, permissão, ambiente, rede ou lógica da tarefa**. Esta página resume o sentido de mensagens frequentes e o passo seguinte; não é um dicionário completo de erros. O comportamento mais recente é definido pela documentação oficial e pela saída do cliente.
+## Preserve primeiro uma reprodução mínima
 
-## Como ler um erro ao vê-lo
+Registre cliente, versão, sistema, diretório de trabalho, entrada, erro literal e resultado esperado. Mantenha apenas a tarefa mínima que reproduz o problema; remova credenciais e conteúdo privado dos logs.
 
-Perante um erro, faz primeiro estes três passos:
+Pode começar localmente por verificações de ajuda que não chamam o modelo:
 
-1. Olha a que classe pertence a palavra-chave: autenticação, permissão, ambiente, rede, contexto
-2. Olha em que fase ocorre: arranque, instalação, execução, push, saída
-3. Salta para a página temática correspondente a diagnosticar
+```sh
+codex --version
+codex --help
+codex exec --help
+```
 
-Costuma ser mais rápido do que adivinhar a causa.
+Estas três instruções foram realmente executadas durante esta edição: a versão mostrou `codex-cli 0.162.1`, as duas ajudas mostraram o uso, e todos os códigos de saída foram 0. O Sandbox também emitiu um aviso de que não foi possível criar aliases de PATH; a ajuda funcionar não comprova que instalação, login e tarefas de modelo estejam todos normais. As reproduções abaixo são **procedimentos de verificação sugeridos; nenhum incidente foi provocado numa conta real**.
 
-Índice global: [Diagnóstico](/pt/guide/reference/troubleshooting/)
+## Instalação, diretório, argumentos e configuração
 
-## Autenticação e conta
+| Mensagem ou sintoma | Reprodução mínima / entrada de verificação | Critério de diagnóstico | Correção e nova verificação |
+|---|---|---|---|
+| `command not found: codex` | Abra um terminal novo e execute `codex --help` | O shell ainda não encontrou o comando; não é uma falha de tarefa do modelo | Confira o método de instalação e o `PATH` em [Instalar a CLI](/pt/guide/getting-started/install-cli/) e repita o mesmo comando de ajuda |
+| A ajuda funciona, mas arquivos não são encontrados ou o projeto errado é alterado | Numa cópia de exercício, confira o diretório atual e o caminho relativo de um arquivo conhecido | O diretório de inicialização é mesmo o projeto de destino? O arquivo existe? | Entre no diretório correto; a ajuda local confirma que `-C` / `--cd <DIR>` define a raiz de trabalho. Veja [Problemas na CLI](/pt/guide/cli/troubleshooting/) |
+| Um argumento não é reconhecido | Compare o comando original com `codex --help` e `codex exec --help` | A qual ponto de acesso pertence o argumento? A versão local o lista? | Mantenha apenas argumentos listados na ajuda local; não os copie de outras ferramentas ou versões. Veja [Modo não interativo](/pt/guide/cli/non-interactive-mode/) |
+| A inicialização ou o carregamento falha após mudar a configuração | Preserve uma cópia anterior e compare apenas a alteração de configuração mais recente | A hierarquia do arquivo, a sintaxe e as opções suportadas pela versão atual coincidem? | Reverta essa alteração isolada e adicione as opções uma a uma conforme [Noções básicas de configuração](/pt/guide/customization/configuration/config-basics/); não apague todo o diretório de configuração |
 
-| Mensagem ou fenómeno | Possível causa | Passo seguinte |
-|---|---|---|
-| Authentication failed / 401 | Token caducado, sem iniciar sessão | [Iniciar sessão e autenticação](/pt/guide/getting-started/sign-in-and-authentication/) |
-| Organization policy | A organização desativa a função ou o modelo | Contacta o administrador; olha o plano em [Conta e acesso](/pt/guide/getting-started/account-plans-and-access/) |
-| Rate limit / 429 | Demasiados pedidos ou quota | Tenta de novo mais tarde; olha o uso do plano |
+A estrutura mínima de comando confirmada pela ajuda local é a seguinte; **foram conferidos apenas os argumentos, sem executar a tarefa de modelo abaixo**. Use-a depois de confirmar que o diretório atual é uma cópia de exercício:
 
-## Mal-entendidos frequentes
+```sh
+codex exec --cd . --sandbox read-only "Leia README.md, resuma a sua finalidade e cite trechos originais; não altere arquivos nem acesse a rede."
+```
 
-### 1. Um erro longo não implica que o problema seja mais complexo
+“Não alterar” em linguagem natural é uma restrição da tarefa; `--sandbox read-only` é uma limitação de execução. Nenhuma das duas equivale a cortar toda a comunicação com o serviço do modelo. Veja os limites de rede em [Sandbox e rede](/pt/guide/foundations/sandbox-and-network/).
 
-Muitos erros longos só empilham contexto; o útil costuma ser esse pequeno troço de palavras-chave.
+## Autenticação, uso e permissões
 
-### 2. Um código de saída diferente de zero não implica que o modelo «não saiba fazê-lo»
+| Mensagem ou sintoma | Reprodução mínima / entrada de verificação | Critério de diagnóstico | Correção e nova verificação |
+|---|---|---|---|
+| O login ou a autenticação falha | Confira `codex login status` conforme a página interna de autenticação e registre a mensagem sem dados sensíveis | O comando está instalado? A identidade atual corresponde ao ponto de acesso desejado? | Siga [Login e autenticação](/pt/guide/getting-started/sign-in-and-authentication/); não coloque tokens nos logs |
+| Continua sem acesso após o login ou surge um limite de uso | Consulte conta, espaço de trabalho, plano e mensagem de uso atuais | É um problema de acesso ou cota, e não de instalação? | Siga a página da conta e as políticas do administrador; veja [Conta e acesso](/pt/guide/getting-started/account-plans-and-access/), sem reinstalar repetidamente |
+| Uma gravação ou chamada de ferramenta é negada | Na cópia, preserve a etapa negada, o caminho de destino e a descrição das permissões atuais, sem ampliar o teste | Trata-se de limite de arquivos, aprovação negada ou política da organização? | Restrinja a ação aos caminhos permitidos ou interrompa-a; veja [Permissões e aprovações](/pt/guide/foundations/permissions-and-approvals/) e [Aprovações e Sandbox da CLI](/pt/guide/cli/approvals-and-sandbox/) |
+| O acesso à rede falha | Registre o domínio necessário à ação que falhou e a etapa em que ocorreu, sem testar sites irrelevantes | Permissão de escrita não significa permissão de rede; também é preciso distinguir ambiente local, Cloud e serviços externos | Consulte [Sandbox e rede](/pt/guide/foundations/sandbox-and-network/) ou [Acesso à internet no Cloud](/pt/guide/web-and-cloud/internet-access/); não desative todos os limites |
 
-Pode ser só:
+A referência para `codex login status` é a página interna de autenticação; ele não foi executado nesta edição e nenhuma credencial foi lida. Confira os códigos de estado retornados pelo serviço junto com o corpo da resposta na documentação oficial; esta página não atribui uma causa única a um número.
 
-- Sem permissão
-- Sem rede
-- Formato de saída que não cumpre o requisito
-- A tarefa em si disparou uma condição de falha
+## Cloud, extensões e resultados das tarefas
 
-### 3. 401 / 403 / 429 não são a mesma coisa
+| Mensagem ou sintoma | Reprodução mínima / entrada de verificação | Critério de diagnóstico | Correção e nova verificação |
+|---|---|---|---|
+| O Cloud não acessa o repositório | Escolha um destino ao qual deveria ter acesso e registre os logs da autorização do repositório sem dados sensíveis | Falhou a conexão com o repositório ou a preparação do ambiente? | Confira a autorização em [Conectar o GitHub](/pt/guide/web-and-cloud/connect-github/), depois consulte [Problemas no Cloud](/pt/guide/web-and-cloud/troubleshooting/) |
+| Faltam variáveis ou dependências no Cloud | Compare os nomes das variáveis necessárias, a etapa de configuração e os logs, sem exibir os valores | Há inconsistência no nome, no escopo ou na preparação do ambiente? | Corrija um item conforme [Secrets e variáveis](/pt/guide/web-and-cloud/secrets-and-variables/) e repita a mesma tarefa |
+| A criação de PR ou o push falha | Preserve a branch de destino e a mensagem original de recusa, sem repetir o push | Pode envolver permissões do repositório, proteção de branches ou exigências do processo | Confira [Criar Pull Request](/pt/guide/web-and-cloud/create-pull-requests/); não altere regras de proteção para eliminar o erro |
+| O MCP não inicia, faltam ferramentas ou ocorre timeout | Mantenha apenas um servidor sob investigação por vez e registre o caminho do comando, os logs de inicialização e a etapa da conexão | Distinga configuração, transporte, autenticação e execução de ferramentas | Verifique por camadas conforme [Problemas de MCP](/pt/skills/mcp/debugging-mcp/); dependência ausente e timeout de ferramenta não são a mesma falha |
+| O contexto fica confuso ou omite restrições | Abra uma nova tarefa com uma entrada e um objetivo claro | A nova tarefa ainda falha? O contexto antigo contém conflitos? | Faça uma transferência curta; veja [Manter o foco](/pt/guide/context/keep-context-focused/) e [Compactação](/pt/guide/context/compaction/) |
+| exec termina com código diferente de zero, ou a resposta diz que houve sucesso mas o resultado é inadequado | Salve comando, estado de saída, logs e artefatos reais; confira com uma verificação independente | Distinga falha do processo de falha na aceitação do conteúdo; não avalie apenas a resposta final | Veja [Modo não interativo](/pt/guide/cli/non-interactive-mode/) e [Verificação e revisão humana](/pt/guide/foundations/verification-and-human-review/); corrija apenas um item localizado por evidências |
 
-Diferem muito:
+## Exemplo de registro completo e reformulação de erros
 
-- `401` costuma ser «não autenticado bem»
-- `403` costuma ser «sei quem és, mas não te deixo fazê-lo»
-- `429` costuma ser «vais demasiado depressa; volta mais tarde»
+O modelo de relatório abaixo é sintético; não é um log de incidente real desta edição:
 
-### 4. A última linha nem sempre é a mais importante
+```text
+Ponto de acesso e versão: CLI; preencher a saída real de codex --version
+Sistema e diretório: preencher o sistema; o diretório atual é a cópia de exercício
+Entrada mínima: README.md; apenas resumir a finalidade, sem gravar arquivos
+Comando: colar o comando realmente executado, sem credenciais
+Esperado: citar trechos originais de README.md
+Real: colar erro literal, estado de saída e etapa; se não iniciou, escrever que não iniciou
+Mudança recente: apenas o diretório de inicialização foi alterado
+Nova verificação: repetir na cópia correta; registrar o resultado, sem escrever “deve passar”
+```
 
-Às vezes a última linha só é o «resumo final da falha»; a informação útil está umas linhas mais acima, por exemplo:
+Exemplo incorreto: “Ao ver uma falha de permissão, mude para permissões totais, depois troque o modelo, reinstale e limpe a configuração.” Reformulação: “Preserve o erro, confirme primeiro o alvo negado e a política em vigor; ajuste apenas o escopo da tarefa e repita a mesma entrada mínima.”
 
-- Que passo o disparou
-- Que ficheiro, comando ou Ferramenta falhou
-- Se há uma indicação mais direta da causa original
+## Aceitação e recuperação após a correção
 
-## CLI e comandos
-
-| Mensagem ou fenómeno | Possível causa | Passo seguinte |
-|---|---|---|
-| command not found: codex | Não instalado ou PATH | [Instalar CLI](/pt/guide/getting-started/install-cli/) |
-| Config parse error | Sintaxe TOML/YAML | [Configuração do CLI](/pt/guide/cli/configuration/) |
-| Permission denied (write) | Sandbox ou aprovação rejeitada | [Aprovações e Sandbox](/pt/guide/cli/approvals-and-sandbox/) |
-| Código de saída diferente de zero (exec) | Falha de tarefa ou critério de finalização não cumprido | Olha logs de stderr; endurece o prompt |
-
-## Classifica primeiro
-
-Se não souberes por onde começar, divide o erro em 5 classes:
-
-| Classe | Olha primeiro |
-|---|---|
-| Autenticação | Conta, token, estado de início de sessão |
-| permissão | aprovação, Sandbox, permissões do repo |
-| Ambiente | Instalação, PATH, configuração, dependências |
-| Rede | Saída, proxy, alcançabilidade de serviços remotos |
-| Lógica da tarefa | prompt, ficheiros de entrada, requisitos de saída |
-
-Se chegares a classificá-lo assim, a direção de diagnóstico desvia-se menos.
-
-## Como usá-lo
-
-Usa-o como tabela de triagem de erros, não como dicionário completo:
-
-- Vês a palavra-chave
-- Encontras a classe correspondente
-- Vais à página de diagnóstico mais concreta
-
-Se ainda não perceberes, reformula o erro como uma pergunta mais direta:
-
-- Não iniciei sessão bem?
-- Sem permissão?
-- Este comando nem sequer está instalado?
-- A rede não chega?
-- O requisito que dei ao Codex não estava claro?
-
-Se ainda não souberes aonde olhar, usa esta página para classificar o problema numa categoria ampla.
-
-## permissões e Sandbox
-
-| Mensagem ou fenómeno | Possível causa | Passo seguinte |
-|---|---|---|
-| User rejected tool call | Tu ou a política rejeitastes a operação | Confirma se deveria Aprovar-se; ou muda a tarefa |
-| Sandbox violation | Caminho de escrita ou comando fora de alcance | [Sandbox e rede](/pt/guide/foundations/sandbox-and-network/) |
-| Network access denied | Saída à rede proibida | Cloud: [Acesso à Internet](/pt/guide/web-and-cloud/internet-access/) |
-
-## Cloud e GitHub
-
-| Mensagem ou fenómeno | Possível causa | Passo seguinte |
-|---|---|---|
-| Repository access denied | Alcance OAuth insuficiente | [Ligar o GitHub](/pt/guide/web-and-cloud/connect-github/) |
-| Clone failed | Nome do repo, permissão, rede | [Diagnóstico Cloud](/pt/guide/web-and-cloud/troubleshooting/) |
-| Secret not found | Nome incorreto ou alcance | [Secrets e variáveis](/pt/guide/web-and-cloud/secrets-and-variables/) |
-| Push rejected | Proteção de branches | [Criar PR](/pt/guide/web-and-cloud/create-pull-requests/) |
-
-## MCP e extensões
-
-| Mensagem ou fenómeno | Possível causa | Passo seguinte |
-|---|---|---|
-| MCP server failed to start | Caminho do comando, dependências que faltam | [Ligar MCP](/pt/skills/mcp/connect-an-mcp-server/) |
-| Tool timeout | API externa lenta ou caída | Retry; olhar logs de MCP |
-| Unknown tool | Configuração e versão do servidor inconsistentes | Reiniciar a sessão; atualizar a configuração |
-
-## contexto e modelo
-
-| Mensagem ou fenómeno | Possível causa | Passo seguinte |
-|---|---|---|
-| Context length exceeded | Conversação ou ficheiros @ demasiado grandes | [Compactação](/pt/guide/context/compaction/) · reduzir o alcance |
-| Model not available | Região ou plano não o suportam | [Modelos e raciocínio](/pt/guide/foundations/models-and-reasoning/) |
-
-## Como usar esta página
-
-1. **Copia a frase-chave** para a pesquisa do cliente ou deste manual
-2. Salta pela tabela à página temática e executa a lista de verificação
-3. Se continuar sem resolver: conserva o log completo e olha [Recursos oficiais](/pt/guide/reference/official-resources/)
-
-## Ao reportar um problema, isto ajuda mais
-
-- Tipo e versão do cliente (App / CLI / IDE / Cloud)
-- Sistema operativo
-- Texto completo do erro com os dados sensíveis removidos
-- Se é não interativo, se é CI
-
-## Ordem de depuração
-
-1. Captura ou copia o erro completo; não só a última frase
-2. Classifica primeiro; não adivinhes detalhes técnicos de golpe
-3. Lembra o que acabaste de mudar
-4. Muda só uma variável e tenta de novo uma vez
-5. Se continuar a falhar, pergunta ou consulta o oficial com a informação completa
-
-Assim evitas misturar várias alterações, e fica mais fácil para outras pessoas ajudar-te a localizar o problema.
-
-## Fontes de referência
-- Documentação de suporte OpenAI Codex
+1. Repita a entrada mínima original nas mesmas condições e confira o resultado esperado, não apenas o desaparecimento do erro.
+2. Registre a única mudança, o comando, o estado de saída, os artefatos e os itens não verificados. Marque como “não executadas” as verificações que não foram feitas.
+3. Se não funcionar, restaure a configuração ou a cópia de exercício que acabou de alterar, sem sobrescrever trabalho preexistente do usuário; para recuperar arquivos, veja [Desfazer e recuperar](/pt/guide/getting-started/undo-and-recover/).
+4. Se a causa continuar desconhecida, leve o registro sem dados sensíveis aos [recursos oficiais](/pt/guide/reference/official-resources/) ou volte ao [encaminhamento por sintomas](/pt/guide/reference/troubleshooting/).

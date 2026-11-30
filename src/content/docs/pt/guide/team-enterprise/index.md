@@ -1,102 +1,104 @@
 ---
 legacyVerification:
   status: "verified"
-  products: "Edição organizacional / funcionalidades de equipe (conforme o plano)"
-  basis: "A documentação atual do centro de ajuda e de plugins/apps da OpenAI continua a sublinhar que a adoção de equipe de Codex/ChatGPT exige acesso por papéis, ativação de plugins, aprovação de ações, limites de dados e responsabilidades de auditoria. Esta página é só navegação do capítulo, focada no modelo de governança e na ordem de leitura, sem amarrar caminhos concretos do backoffice."
+  products: "Versão para organizações / recursos de equipe (conforme o plano)"
+  basis: "A central de ajuda atual da OpenAI e a documentação de Plugins/aplicativos continuam a destacar que a adoção de Codex/ChatGPT em equipe exige recursos de governança, como acesso por função, ativação de Plugins, aprovação de ações, limites de dados e responsabilidade pela auditoria. Esta página serve apenas como navegação do capítulo de equipes e empresas, com foco no modelo de governança e na ordem de leitura, sem depender de caminhos específicos no painel administrativo."
   checkedAt: "2026-07-26"
-title: Equipe e empresa
-description: Adoção, normas, administração e governança de segurança para escalar o Codex sem perder o controle.
+title: Equipes e empresas
+description: Adoção, padrões, administração e governança de segurança para ampliar o uso do Codex sem perder o controle.
 sidebar:
   order: 70
 locale: pt
 source_locale: zh-CN
-source_revision: "b44c5d1"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '62b8606'
+translation_status: draft
+translated_at: 2026-11-30
 ---
 
-O capítulo **Equipe e empresa** destina-se a responsáveis de engenharia, plataformas e segurança: passar o Codex de «útil para uma pessoa» a «gerenciável, auditável e passível de análise posterior pela equipe». Em leitura conjunta com [Percursos · Equipe](/pt/guide/learning-paths/team/), este capítulo inclina-se mais para governança e implementação.
+O capítulo **Equipes e empresas** destina-se a responsáveis de engenharia e equipes de plataforma e segurança. O foco é passar do uso individual do Codex a um uso em equipe que possa ser gerido, auditado e revisto. Em conjunto com o [percurso de aprendizagem · Equipes](/pt/guide/learning-paths/team/), este capítulo aprofunda a governança e a adoção prática.
 
-Se ainda usas sozinho ou estás a aprender o básico, podes deixar este capítulo para depois. Aqui o foco é: com muita gente a usar, como clarificar limites, processos e responsabilidades.
+Se ainda usa o Codex individualmente ou está a conhecer as funções básicas, pode deixar este capítulo para depois. Aqui discutimos sobretudo como organizar limites, processos e responsabilidades quando muitas pessoas usam a ferramenta em conjunto.
 
-Questões centrais:
+As principais questões são:
 
 - Quem pode usar
-- Até onde pode ir
-- Como rastrear quando algo corre mal
+- Até onde pode atuar
+- Como rastrear problemas
 - Como aprovar extensões de alto risco
 
-![Ilustração: uma equipe trabalha com vários agentes sob regras compartilhadas, dentro de proteções, com uma pessoa aprovando na revisão](/illustrations/pt/team-guardrails.webp)
+![Ilustração: uma equipe e vários Agents colaboram em torno de regras compartilhadas, com barreiras de proteção ao redor e uma pessoa assinando a aprovação na mesa de revisão](/illustrations/pt/team-guardrails.webp)
 
 ## Conteúdo deste capítulo
 
-- Percurso do piloto em equipe pequena à adoção organizacional
+- [Manutenção de instruções compartilhadas e Skills](/pt/guide/team-enterprise/shared-instructions-maintenance/): revisão, versões, descontinuação, retirada e inspeção trimestral.
+- [Limites de custo e uso](/pt/guide/team-enterprise/cost-and-usage-guardrails/): orçamento por tarefa, condições de parada e relatório semanal da equipe.
+
+- Percurso do piloto em uma pequena equipe à adoção na organização
 - Segurança, conformidade e riscos de extensões (Plugin/MCP)
 - Referências cruzadas a outros capítulos deste manual
 
-## Quem deve ler o quê
+## Para quem é indicado
 
-| Papel | Ler primeiro |
+| Função | Leitura inicial recomendada |
 |---|---|
 | EM / responsável | [Modelo de ameaças](/pt/guide/team-enterprise/security/threat-model/) · [Uso aceitável](/pt/guide/team-enterprise/governance/acceptable-use/) |
 | Engenharia de plataforma | [Regras de equipe](/pt/guide/customization/rules/team-rules/) · [Hooks](/pt/skills/hooks/hooks-overview/) |
 | Segurança | [Riscos de Plugin e MCP](/pt/guide/team-enterprise/security/plugin-and-mcp-risk/) · [Injeção de Prompt](/pt/guide/team-enterprise/security/prompt-injection/) |
 
-## Modelo de governança (conceito)
+## Modelo de governança (conceitual)
 
 ```text
-Política (gestão organizacional, AUP)
+Políticas (geridas pela organização, AUP)
     ↓
-Normas (AGENTS.md, lista de extensões aprovadas)
+Padrões (AGENTS.md, lista de extensões aprovadas)
     ↓
 Execução (regras, Sandbox, Hooks, CI)
     ↓
-Observação (auditoria, métricas, retrospectiva)
+Observação (auditoria, métricas, retrospectivas)
 ```
 
-## Navegação do capítulo (início)
+## Navegação do capítulo (primeiros passos)
 
-| Tema | Páginas |
+| Tema | Página |
 |---|---|
-| Segurança | [Modelo de ameaças](/pt/guide/team-enterprise/security/threat-model/) · [Riscos Plugin/MCP](/pt/guide/team-enterprise/security/plugin-and-mcp-risk/) · [Injeção de Prompt](/pt/guide/team-enterprise/security/prompt-injection/) |
+| Segurança | [Modelo de ameaças](/pt/guide/team-enterprise/security/threat-model/) · [Riscos de Plugin/MCP](/pt/guide/team-enterprise/security/plugin-and-mcp-risk/) · [Injeção de Prompt](/pt/guide/team-enterprise/security/prompt-injection/) |
 | Governança | [Política de uso aceitável](/pt/guide/team-enterprise/governance/acceptable-use/) |
 
-O roteiro acrescentará adoption, administration, deployment-patterns, etc. — ver [chapter-outline](https://github.com/hopecyb/CodexHandbook/blob/main/docs/planning/chapter-outline.md) (documento de planejamento no repositório).
+O roteiro acrescentará tópicos como adoption, administration e deployment-patterns; veja [chapter-outline](https://github.com/hopecyb/CodexHandbook/blob/main/docs/planning/chapter-outline.md) (documento de planejamento do repositório).
 
-## Relação com a configuração personalizada
+## Relação com a personalização
 
-- Camada de gestão organizacional em [Precedência de AGENTS.md](/pt/guide/customization/agents-md/scope-and-precedence/)
-- [Política de regras de equipe](/pt/guide/customization/rules/team-rules/)
+- Camada gerida pela organização em [Prioridade do AGENTS.md](/pt/guide/customization/agents-md/scope-and-precedence/)
+- [Políticas de regras de equipe](/pt/guide/customization/rules/team-rules/)
 
-## Erros frequentes
+## Erros comuns
 
-- Comprar licenças sem formação nem normas
-- Aliviar o Sandbox pessoal e torná-lo o padrão da organização
-- Aprovar todos os Plugins da comunidade sem lista
+- Comprar apenas licenças, sem formação nem padrões
+- Tratar permissões mais amplas do Sandbox individual como padrão da organização
+- Aprovar todos os Plugins da comunidade sem uma lista de controle
 
-## Lista de aceitação
+## Lista de verificação para aceitação
 
-- [ ] Existe AUP escrita ou política equivalente
-- [ ] Extensões de alto risco têm fluxo de aprovação
-- [ ] Contatos de incidente claros (segurança / plataforma)
+- [ ] Existe uma AUP escrita ou política equivalente
+- [ ] Extensões de alto risco têm um processo de aprovação
+- [ ] Os contatos para incidentes estão definidos (segurança/plataforma)
 
-## Mal-entendidos frequentes
+## Equívocos comuns
 
-### 1. Uso sozinho — preciso de ler este capítulo?
+### 1. Uso sozinho; preciso ler este capítulo agora?
 
-Não necessariamente a fundo agora.
-Mas convém saber: quando o Codex passa de ferramenta individual a sistema de equipe, o problema deixa de ser só «como escrever o Prompt».
+Não é necessário aprofundar a leitura já.  
+Mas vale saber que, quando o Codex passa de ferramenta individual a sistema de equipe, as questões vão além de como escrever Prompts.
 
-### 2. Porque se fala tanto de auditoria, governança e políticas?
+### 2. Por que se fala tanto de auditoria, governança e políticas?
 
-Em contexto de equipe, o risco maior é muita gente usar durante muito tempo e os limites ficarem cada vez mais difusos.
+Em equipe, o risco maior é que os limites fiquem cada vez menos claros quando muitas pessoas usam a ferramenta juntas por muito tempo.
 
-### 3. Para formar o conceito na primeira leitura, por onde começar?
+### 3. Quero apenas entender os conceitos; por onde começo?
 
-Podes começar por:
+Pode começar por:
 
 - [Riscos de Plugin e MCP](/pt/guide/team-enterprise/security/plugin-and-mcp-risk/)
 - [Política de uso aceitável](/pt/guide/team-enterprise/governance/acceptable-use/)
 
-Se o foco atual é o arranque individual, deixa este capítulo para depois; volta quando fores fazer adoção em equipe, gestão de permissões ou controle de risco.
+Se a sua prioridade é começar a usar individualmente, deixe este capítulo para depois; volte quando iniciar a adoção em equipe, a gestão de permissões ou o controle de riscos.

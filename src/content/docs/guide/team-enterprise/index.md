@@ -25,6 +25,9 @@ sidebar:
 
 ## 本章内容
 
+- [共享指令与 Skill 的维护](/guide/team-enterprise/shared-instructions-maintenance/)：评审、版本、废弃回收与季度体检。
+- [成本与用量护栏](/guide/team-enterprise/cost-and-usage-guardrails/)：任务预算、停止条件与团队周报。
+
 - 小团队试点到组织推广的路径
 - 安全、合规与扩展（Plugin/MCP）风险
 - 与本手册其他章节的交叉引用

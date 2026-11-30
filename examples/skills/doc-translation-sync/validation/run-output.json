@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30",
+  "environment": "Python 3.12.11 / Darwin arm64",
+  "fixture_sha256": {
+    "fixtures/negative.json": "583c434ecad55453299956683c8a002af43b5528cf70d91763b9233898c8cd88",
+    "fixtures/positive.json": "28587497f18910e98f41b6a4250737a409bfb0f4df94e545a3e9969ceeadb081",
+    "fixtures/trigger-cases.json": "477d8b3c43bbc4e7c619c77522b4c824574741ab6c53468a31a0f2da6a9fabf6"
+  },
+  "runs": [
+    {
+      "command": "python3 scripts/inspect.py",
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"aligned-structure\",\n  \"findings\": [],\n  \"boundary\": \"仅比较约定 Markdown 子集；结构一致不代表译文正确。\",\n  \"rewritten\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 validation/test_checks.py",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_aligned_structure (__main__.Checks.test_aligned_structure) ... ok\ntest_duplicate_link_count_matters (__main__.Checks.test_duplicate_link_count_matters) ... ok\ntest_four_drift_rules (__main__.Checks.test_four_drift_rules) ... ok\ntest_package_structure (__main__.Checks.test_package_structure) ... ok\ntest_read_only_and_repeatable (__main__.Checks.test_read_only_and_repeatable) ... ok\ntest_trigger_fixture_is_design_only (__main__.Checks.test_trigger_fixture_is_design_only) ... ok\ntest_unclosed_fence_is_incomplete (__main__.Checks.test_unclosed_fence_is_incomplete) ... ok\ntest_wrong_meaning_can_pass_structure (__main__.Checks.test_wrong_meaning_can_pass_structure) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.209s\n\nOK\n"
+    },
+    {
+      "command": "python3 /Users/hope/.codex/skills/.system/skill-creator/scripts/quick_validate.py .",
+      "exit": 0,
+      "stdout": "Skill is valid!\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/inspect.py --input fixtures/negative.json",
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"drift\",\n  \"findings\": [\n    {\n      \"pair\": \"guide\",\n      \"rule\": \"paragraph-count\",\n      \"source\": 2,\n      \"translation\": 1\n    },\n    {\n      \"pair\": \"guide\",\n      \"rule\": \"link-targets\",\n      \"source\": [\n        [\n          \"/skills/overview/\",\n          1\n        ]\n      ],\n      \"translation\": [\n        [\n          \"/missing/\",\n          1\n        ]\n      ]\n    },\n    {\n      \"pair\": \"guide\",\n      \"rule\": \"code-blocks\",\n      \"source\": [\n        \"```sh\\npython3 check.py\\n```\"\n      ],\n      \"translation\": [\n        \"```sh\\npython3 other.py\\n```\"\n      ]\n    },\n    {\n      \"pair\": \"guide\",\n      \"rule\": \"term-missing\",\n      \"term\": \"技能\",\n      \"expected\": \"skill\"\n    }\n  ],\n  \"boundary\": \"仅比较约定 Markdown 子集；结构一致不代表译文正确。\",\n  \"rewritten\": false\n}\n",
+      "stderr": ""
+    }
+  ]
+}

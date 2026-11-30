@@ -1,0 +1,22 @@
+[
+  {
+    "request": "升级 sample-kit 前，列引用位置、验证步骤与回退点，不执行安装。",
+    "expected": "trigger"
+  },
+  {
+    "request": "$dependency-upgrade-planner 读取 fixtures/positive.json，为 sample-kit 从 ^1.2.0 到 2.0.0 写升级计划。只分析给定快照，不联网、不安装。",
+    "expected": "trigger"
+  },
+  {
+    "request": "给列表页增加一个筛选按钮。",
+    "expected": "do-not-trigger"
+  },
+  {
+    "request": "帮我处理依赖。",
+    "expected": "clarify-if-scope-ambiguous"
+  },
+  {
+    "request": "修正这句话中的一个错字。",
+    "expected": "do-not-trigger"
+  }
+]

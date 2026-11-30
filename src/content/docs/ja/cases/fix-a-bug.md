@@ -1,44 +1,29 @@
 ---
 title: Bug 修正：どこから始めるか
-description: 現在の問題に合う Bug 修正経路を選び、実行可能な資料を使う完全な事例へ進みます。
+description: 診断、再現、マージ前レビューの入口を選びます。完全な修正ケースは「検証付き Bug 修正」で一元管理しています。
+contentType: case
+editorialStatus: review
+verification:
+  kind: editorial
+  checkedAt: "2026-11-30"
+  summary: ナビゲーションの入口に整理し、正本となるケースのパスを確認しました。本ページでは実行用教材を重複管理せず、正本のケースを再検証したとも主張しません。
 locale: ja
 source_locale: zh-CN
-source_revision: "b62a6dc"
-translation_status: reviewed
-translated_at: 2026-08-26
-reviewed_at: "2026-11-30"
-legacyVerification:
-  status: verified
-  products: CLI / IDE
-  basis: このページは入口として経路選択と安定したエンジニアリング閉ループだけを扱います。サンプルの予期された失敗と成功コマンドは、現在のリポジトリで実行して確認済みです。
-  checkedAt: '2026-08-25'
+source_revision: '677624e'
+translation_status: draft
+translated_at: 2026-11-30
 ---
 
-これは短い入口ページです。完全な手順、実行可能なコード、RED / GREEN のテスト証拠、段階ごとのプロンプトは [検証付き Bug 修正](/ja/cases/use-cases/software-development/fix-a-bug-with-verification/) にまとめています。2 つのページで内容が重複し、後から不整合が生じるのを防ぐためです。
+このページは短い案内です。**正本となる完全なケースは[検証付き Bug 修正](/ja/cases/use-cases/software-development/fix-a-bug-with-verification/)**です。タスクの概要、開始時のコード、段階別プロンプト、失敗・成功のテスト、失敗からの復旧は、すべてそちらで一元管理しています。本ページでは手順やテストの数値を重複して掲載しません。
 
-## まず、今足りない手順を判断する
+## 現在の状態に合わせて入口を選ぶ
 
-| 現在の状況 | ここから始める |
+| 現在の状況 | 次のステップ |
 |---|---|
-| 「結果がおかしい」だけで、安定した再現がない | [先に診断してから修正する](/ja/cases/workflows/diagnose-before-fixing/) |
-| 安定した失敗テストがある | [検証付き Bug 修正](/ja/cases/use-cases/software-development/fix-a-bug-with-verification/) |
+| 「結果がおかしい」だけで、安定して再現できていない | [修正の前に診断する](/ja/cases/workflows/diagnose-before-fixing/) |
+| 再現できており、原因の特定と修正に進む | [検証付き Bug 修正：正本となる完全なケース](/ja/cases/use-cases/software-development/fix-a-bug-with-verification/) |
 | 関連モジュールに詳しくない | [コードベースを理解する](/ja/cases/understand-a-codebase/) |
-| 修正が終わり、マージの準備ができた | [PR をレビューする](/ja/cases/review-a-pr/) |
-| テスト自体が不安定 | 先に [テストを実行する](/ja/guide/quality/run-tests/) を読み、flaky test を修正の証拠にしない |
+| テストがときどき失敗し、結果が安定しない | [テストを実行する](/ja/guide/quality/run-tests/) |
+| 修正が完了し、マージの準備をしている | [PR をレビューする](/ja/cases/review-a-pr/) |
 
-## 最小の閉ループ
-
-言語やフレームワークに関係なく、次の証拠チェーンを維持します。
-
-1. 明確なコマンドで元の問題を安定して再現する。
-2. 失敗したアサーション、エラー出力、入力条件を保存する。
-3. 先に根本原因を説明し、その後に最小修正を行う。
-4. 元の失敗テストと追加した境界テストを通過させる。
-5. より広い範囲の回帰チェックを実行する。
-6. 人が diff を読み、無関係な変更がないことを確認する。
-
-手順 4 だけで手順 1 がなければ、テストが元の問題を対象にしている証明にはなりません。「全テストが GREEN」だけで diff レビューがなければ、変更範囲が正しい証明にもなりません。
-
-## すぐに練習できる
-
-[買い物かごの演習ディレクトリ](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)からコードを入手し、[詳しい手順](/ja/cases/use-cases/software-development/fix-a-bug-with-verification/)に沿って `starter/` を `work/` にコピーします。演習ルートから `node --test work/cart.test.js` を使って同じコピーをテストしてください。最初は 2 件成功・1 件失敗、`work/cart.js` だけを修正した後は 3 件すべて成功が期待値です。`solution/` は最後の答え合わせにのみ使います。
+完全なケースに進んだら、原本を残し、同じ作業用コピーで失敗を再現して、最小限の修正と復旧の検証を行ってください。失敗を再現できなければ、まず入力とテストを確認します。一度の成功を修正の証拠にしないでください。

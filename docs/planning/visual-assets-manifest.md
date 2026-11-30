@@ -96,3 +96,25 @@
 | [第 10 图](/cases/use-cases/research-and-learning/#feedback-evidence) | 同一个人可以写多条反馈；只出现一次的意见也要留得住、查得到。 | `feedback-evidence` |
 | [第 11 图](/cases/build-a-website/#keyboard-event) | 盯住焦点框再按下一键。示意图不是实测截图，具体落点以练习页为准。 | `keyboard-event` |
 | [第 12 图](/guide/quality/definition-of-done/#delivery-verdict) | 先用原话核对待发的那一行，再选你的决定。 | `delivery-verdict` |
+
+## 2026-11-30 案例、团队、参考与 Skill 示例配图（15 张）
+
+无字底图，12 个语言目录共用同一批文件（`public/illustrations/<语言>/<名>.webp`）；各语言只翻译替代文字。底图由 `codex-img` 按统一画风生成，提示词随文章工作包记录，状态均为 `integrated`。
+
+| 页面 | 表达的概念 | 资产 |
+|---|---|---|
+| [自动化日报](/cases/automate-a-daily-report/) | 先验证记录，再汇总日报 | `a1-daily-report-gate` |
+| [理解代码库](/cases/understand-a-codebase/) | 沿真实调用追踪，区分活动路径与旁支 | `a1-codebase-path` |
+| [协调多 Agent](/cases/coordinate-multiple-agents/) | 独立文件边界与汇总验收 | `a2-parallel-lanes` |
+| [审查 PR](/cases/review-a-pr/) | 区分真缺陷、缺测试与风格噪声 | `a2-review-triage` |
+| [月度数据到图表](/cases/turn-data-into-charts/) | 图表忠于原值与零基线 | `b-chart-zero-baseline` |
+| [批量整理文档](/cases/batch-clean-documents/) | 先预览、保留原件、可撤销 | `b-document-preview-gate` |
+| [决策备忘录](/cases/decision-memo-from-options/) | 推荐保留反对证据与验证条件 | `b-balanced-evidence` |
+| [共享规则维护](/guide/team-enterprise/shared-instructions-maintenance/) | 规则精简、专项外移与废弃归档 | `c-shared-rules-pruning` |
+| [成本与用量护栏](/guide/team-enterprise/cost-and-usage-guardrails/) | 预算到线即停，保存成果等待复核 | `c-task-budget-stop` |
+| [常见问题](/guide/reference/faq/) | 按症状分流检查 | `e-faq-routing` |
+| [从其他工具迁移](/guide/reference/migrate-from-other-tools/) | 逐条检查迁移规则，凭据留在原处 | `e-migration-checkpoint` |
+| [依赖升级规划](/skills/examples/dependency-upgrade-planner/) | 升级前检查影响面并保留回退点 | `f-dependency-upgrade-plan` |
+| [发版说明起草](/skills/examples/release-notes-drafter/) | 区分用户可见、内部与待确认变更 | `f-release-notes-sort` |
+| [轻量安全巡检](/skills/examples/security-review-lite/) | 有限范围巡检，不代表完整审计 | `f-security-review-scope` |
+| [译文漂移检查](/skills/examples/doc-translation-sync/) | 对照漂移，只报告不改写 | `f-translation-drift` |

@@ -1,52 +1,54 @@
 ---
+legacyVerification:
+  status: "verified"
+  products: "組織向けプラン / チーム機能（プランによる）"
+  basis: "OpenAI の現在のヘルプセンターと Plugin・アプリのドキュメントでは、チームへの Codex/ChatGPT 導入に、ロール別アクセス、Plugin の有効化、操作の承認、データ境界、監査責任などのガバナンス機能が必要であることが引き続き強調されています。本ページはチームとエンタープライズ章の案内に限定し、ガバナンスモデルと読む順序を中心に扱い、特定の管理画面の経路には依存しません。"
+  checkedAt: "2026-07-26"
 title: チームとエンタープライズ
-description: 採用、標準、管理、セキュリティガバナンス——Codex を大規模に導入しつつ制御を失わない。
+description: 導入、標準、管理、セキュリティガバナンスを整え、制御を保ちながら Codex の利用を拡大します。
 sidebar:
   order: 70
 locale: ja
 source_locale: zh-CN
-source_revision: "b44c5d1"
-translation_status: stale
-translated_at: "2026-08-26"
-reviewed_at: "2026-10-26"
-legacyVerification:
-  status: verified
-  products: 組織版 / チーム機能（プランによる）
-  basis: OpenAI 現行ヘルプセンターと Plugin/アプリ文書は、チームでの Codex/ChatGPT の導入にロールアクセス、Plugin 有効化、動作承認、データ境界、監査責任などのガバナンス層が必要と継続強調。本章ナビとガバナンスモデル、読書順に焦点。具体管理画面パスにバインドしない。
-  checkedAt: "2026-07-26"
+source_revision: '62b8606'
+translation_status: draft
+translated_at: 2026-11-30
 ---
 
-**チームとエンタープライズ**章はエンジニアリング責任者、プラットフォーム、セキュリティチーム向けです。Codex を個人で使える状態から、チームで管理・監査・振り返り可能な状態へ進めることを主眼に置きます。[学習パス · チーム](/ja/guide/learning-paths/team/) と併読すると、本章はガバナンスと導入に重点を置いていますです。
+**チームとエンタープライズ**の章は、エンジニアリング責任者、プラットフォーム・セキュリティチーム向けです。Codex を個人が使える状態から、チームで管理・監査・振り返りができる状態に進めることを重視します。[学習パス · チーム](/ja/guide/learning-paths/team/)と併せて読む場合、この章ではガバナンスと導入実務を中心に扱います。
 
-まだ個人利用、または基礎に慣れている段階なら後回しでよいです。多人数利用時の境界、プロセス、責任の整理が主題です。
+現在は個人で使っている方や、基本的な使い方を学んでいる方は、後回しにして構いません。ここでは、多人数で利用するときの境界、手順、責任の整理を主に扱います。
 
-主な問い：
+主に扱うのは次の問題です。
 
 - 誰が使えるか
-- どこまでできるか
-- 問題時にどう追跡するか
-- 高リスク拡張をどう承認するか
+- どの範囲まで操作できるか
+- 問題が起きたときにどう追跡するか
+- 高リスクの拡張をどう承認するか
 
-![イラスト：チームが共有ルールのもとで複数のエージェントと協働し、周囲にはガードレール、レビュー台で人が承認する](/illustrations/ja/team-guardrails.webp)
+![チームと複数の Agent が共有ルールを囲んで協働し、周囲にはガードレールがあり、審査台では人が署名して確認しているイラスト](/illustrations/ja/team-guardrails.webp)
 
-## 本章の内容
+## この章の内容
 
-- 小チーム試行から組織展開への道
-- セキュリティ、コンプライアンス、拡張（Plugin/MCP）リスク
-- 本ハンドブック他章との相互参照
+- [共有指示と Skill のメンテナンス](/ja/guide/team-enterprise/shared-instructions-maintenance/)：レビュー、バージョン、廃止・回収、四半期の点検。
+- [コストと使用量のガードレール](/ja/guide/team-enterprise/cost-and-usage-guardrails/)：タスクの予算、停止条件、チームの週報。
 
-## 読者向け
+- 小規模チームの試行から組織全体への展開までの道筋
+- セキュリティ、コンプライアンス、拡張（Plugin/MCP）のリスク
+- 本ハンドブックの他の章への相互参照
 
-| 役割 | 先に読むページ |
+## 想定読者
+
+| ロール | 最初に読むページ |
 |---|---|
-| EM / 責任者 | [脅威モデル](/ja/guide/team-enterprise/security/threat-model/) · [許容利用](/ja/guide/team-enterprise/governance/acceptable-use/) |
+| EM / 責任者 | [脅威モデル](/ja/guide/team-enterprise/security/threat-model/) · [許容される利用](/ja/guide/team-enterprise/governance/acceptable-use/) |
 | プラットフォームエンジニア | [チームルール](/ja/guide/customization/rules/team-rules/) · [Hooks](/ja/skills/hooks/hooks-overview/) |
-| セキュリティ | [Plugin と MCP リスク](/ja/guide/team-enterprise/security/plugin-and-mcp-risk/) · [Prompt 注入](/ja/guide/team-enterprise/security/prompt-injection/) |
+| セキュリティ担当 | [Plugin と MCP のリスク](/ja/guide/team-enterprise/security/plugin-and-mcp-risk/) · [プロンプトインジェクション](/ja/guide/team-enterprise/security/prompt-injection/) |
 
 ## ガバナンスモデル（概念）
 
 ```text
-方針（組織マネージド、AUP）
+ポリシー（組織管理、AUP）
     ↓
 標準（AGENTS.md、承認済み拡張リスト）
     ↓
@@ -55,45 +57,48 @@ legacyVerification:
 観測（監査、指標、振り返り）
 ```
 
-## 本章ナビ（入門）
+## この章の案内（最初の一歩）
 
 | テーマ | ページ |
 |---|---|
-| セキュリティ | [脅威モデル](/ja/guide/team-enterprise/security/threat-model/) · [Plugin/MCP リスク](/ja/guide/team-enterprise/security/plugin-and-mcp-risk/) · [Prompt 注入](/ja/guide/team-enterprise/security/prompt-injection/) |
-| ガバナンス | [許容利用ポリシー](/ja/guide/team-enterprise/governance/acceptable-use/) |
+| セキュリティ | [脅威モデル](/ja/guide/team-enterprise/security/threat-model/) · [Plugin/MCP のリスク](/ja/guide/team-enterprise/security/plugin-and-mcp-risk/) · [プロンプトインジェクション](/ja/guide/team-enterprise/security/prompt-injection/) |
+| ガバナンス | [許容される利用のポリシー](/ja/guide/team-enterprise/governance/acceptable-use/) |
 
-adoption、administration、deployment-patterns などは [chapter-outline](https://github.com/hopecyb/CodexHandbook/blob/main/docs/planning/chapter-outline.md)（リポジトリ計画文書）で補充予定。
+ロードマップでは adoption、administration、deployment-patterns などの詳細を追加する予定です。[chapter-outline](https://github.com/hopecyb/CodexHandbook/blob/main/docs/planning/chapter-outline.md)（リポジトリの計画文書）を参照してください。
 
-## カスタマイズとの関係
+## パーソナライズ設定との関係
 
-- [AGENTS.md 優先順位](/ja/guide/customization/agents-md/scope-and-precedence/) の組織マネージド層
-- [チームルール方針](/ja/guide/customization/rules/team-rules/)
+- [AGENTS.md の優先順位](/ja/guide/customization/agents-md/scope-and-precedence/)における組織管理層
+- [チームルールのポリシー](/ja/guide/customization/rules/team-rules/)
 
-## よくあるミス
+## よくある誤り
 
-- シートだけ購入し研修と標準なし
-- 個人サンドボックス緩和を組織デフォルトとみなす
-- すべてのコミュニティ Plugin をリストなしで承認
+- シートを購入するだけで、研修や標準を用意しない
+- 個人用に緩和したサンドボックス設定を組織の既定値にする
+- 管理リストを用意せず、すべてのコミュニティ Plugin を承認する
 
 ## 受け入れチェックリスト
 
-- [ ] 書面 AUP または同等ポリシーがある
-- [ ] 高リスク拡張に承認フローがある
-- [ ] インシデント連絡先（セキュリティ／プラットフォーム）が明確
+- [ ] 書面の AUP または同等のポリシーがある
+- [ ] 高リスクの拡張に承認手順がある
+- [ ] インシデントの連絡先（セキュリティ / プラットフォーム）が明確である
 
 ## よくある誤解
 
-### 1. 一人で使っている今、読む必要がある？
+### 1. 今は一人で使っていますが、この章も必要ですか？
 
-必ず今深読する必要はありません。Codex が個人ツールからチームシステムになると、prompt の書き方以外の問題が出ます。
+今すぐ詳しく読む必要はありません。  
+ただし、Codex が個人のツールからチームのシステムになると、課題はプロンプトの書き方だけではなくなることを知っておくと役立ちます。
 
-### 2. なぜ監査、ガバナンス、ポリシーばかり？
+### 2. 監査、ガバナンス、ポリシーの話が多いのはなぜですか？
 
-チーム環境では、長期多人数利用で境界が曖昧になるリスクが大きいからです。
+チームでは、多人数が長期にわたって使ううちに境界が曖昧になっていくことが、より大きなリスクになるためです。
 
-### 3. 概念だけ知りたいなら何から？
+### 3. 最初は概念だけ把握したい場合、何から読めばよいですか？
 
-- [Plugin と MCP リスク](/ja/guide/team-enterprise/security/plugin-and-mcp-risk/)
-- [許容利用ポリシー](/ja/guide/team-enterprise/governance/acceptable-use/)
+まずは次を読んでください。
 
-個人入門が主なら後回し。チーム展開、権限管理、リスク制御のときに戻ってください。
+- [Plugin と MCP のリスク](/ja/guide/team-enterprise/security/plugin-and-mcp-risk/)
+- [許容される利用のポリシー](/ja/guide/team-enterprise/governance/acceptable-use/)
+
+今は個人で使い始めることが主な関心なら、この章は後回しにし、チームへの展開、権限管理、リスク管理を始めるときに戻ってきてください。

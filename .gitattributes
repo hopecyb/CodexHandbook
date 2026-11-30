@@ -1,0 +1,4 @@
+# Python csv writer output; keep CRLF bytes so fixtures match their recorded checks
+examples/complete-workflows/creator/batch-clean-documents/solution/reference/fields.csv -text
+examples/complete-workflows/creator/decision-memo-from-options/solution/matrix.csv -text
+examples/complete-workflows/creator/turn-data-into-charts/solution/chart-data.csv -text

@@ -1,40 +1,29 @@
 ---
-legacyVerification: {"status": "verified", "products": "CLI / IDE", "basis": "Trang vào này chỉ duy trì phần chọn đường dẫn và vòng kỹ thuật ổn định. Các lệnh dự kiến thất bại và pass đã được chạy trong kho hiện tại.", "checkedAt": "2026-08-25"}
-title: Sửa bug — bắt đầu từ đâu
-description: Chọn cách tiếp cận phù hợp với lỗi hiện tại và chuyển đến bài thực hành đầy đủ có tài liệu chạy được.
+title: "Sửa Bug: bắt đầu từ đâu"
+description: "Chọn điểm vào để chẩn đoán, tái hiện hoặc rà soát trước khi hợp nhất; tình huống sửa lỗi đầy đủ được duy trì tập trung tại trang sửa Bug có kiểm chứng."
+contentType: case
+editorialStatus: review
+verification:
+  kind: editorial
+  checkedAt: "2026-11-30"
+  summary: "Đã thu gọn thành trang điều hướng và đối chiếu đường dẫn tới tình huống chuẩn; trang này không duy trì thêm tài liệu chạy được hoặc tuyên bố đã kiểm chứng lại tình huống chuẩn."
 locale: vi
 source_locale: zh-CN
-source_revision: "b62a6dc"
-translation_status: reviewed
-translated_at: 2026-08-26
-reviewed_at: "2026-11-30"
+source_revision: '677624e'
+translation_status: draft
+translated_at: 2026-11-30
 ---
 
-Đây là trang vào ngắn. Các bước đầy đủ, mã có thể chạy, bằng chứng test đỏ/xanh và prompt theo từng giai đoạn được duy trì tập trung trong [Sửa bug có kiểm chứng](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/) để hai trang không lệch nhau theo thời gian.
+Đây là trang dẫn nhập ngắn. **Tình huống đầy đủ chính thức nằm ở [Sửa Bug có kiểm chứng](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/)**: đề bài, mã khởi đầu, prompt theo từng giai đoạn, kiểm thử đỏ/xanh và khôi phục khi thất bại đều được duy trì tập trung tại đó. Trang này không lặp lại các bước và số liệu kiểm thử.
 
-## Xác định bước còn thiếu
+## Chọn điểm vào theo trạng thái hiện tại
 
-| Tình huống hiện tại | Bắt đầu tại đây |
+| Tình trạng hiện tại của bạn | Bước tiếp theo |
 |---|---|
-| Bạn chỉ biết kết quả sai, chưa có cách tái hiện ổn định | [Chẩn đoán trước khi sửa](/vi/cases/workflows/diagnose-before-fixing/) |
-| Đã có một test thất bại ổn định | [Sửa bug có kiểm chứng](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/) |
-| Bạn chưa quen module liên quan | [Hiểu codebase](/vi/cases/understand-a-codebase/) |
-| Bản sửa đã xong và chuẩn bị merge | [Review PR](/vi/cases/review-a-pr/) |
-| Chính test không ổn định | Đọc [Chạy test](/vi/guide/quality/run-tests/) trước; flaky test không phải bằng chứng sửa lỗi |
+| Chỉ biết “kết quả sai”, chưa tái hiện ổn định | [Chẩn đoán trước khi sửa](/vi/cases/workflows/diagnose-before-fixing/) |
+| Đã tái hiện được, chuẩn bị định vị và sửa lỗi | [Sửa Bug có kiểm chứng: tình huống đầy đủ chính thức](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/) |
+| Chưa quen mô-đun liên quan | [Hiểu cơ sở mã](/vi/cases/understand-a-codebase/) |
+| Kiểm thử thỉnh thoảng thất bại, kết quả không ổn định | [Chạy kiểm thử](/vi/guide/quality/run-tests/) |
+| Đã sửa xong, chuẩn bị hợp nhất | [Rà soát PR](/vi/cases/review-a-pr/) |
 
-## Vòng bằng chứng tối thiểu
-
-Trong bất kỳ ngôn ngữ hay framework nào, hãy giữ chuỗi bằng chứng này:
-
-1. Tái hiện lỗi gốc một cách ổn định bằng một lệnh rõ ràng.
-2. Lưu assertion thất bại, output lỗi và điều kiện đầu vào.
-3. Giải thích nguyên nhân gốc trước khi thực hiện bản sửa nhỏ nhất.
-4. Làm cho test thất bại ban đầu và các test biên mới đều pass.
-5. Chạy các kiểm tra hồi quy rộng hơn.
-6. Đọc diff thủ công và loại bỏ thay đổi không liên quan.
-
-Chỉ có bước 4 mà thiếu bước 1 thì chưa chứng minh được test thật sự bao phủ lỗi gốc. Toàn bộ test xanh nhưng không review diff cũng chưa chứng minh được phạm vi thay đổi là đúng.
-
-## Thực hành trực tiếp
-
-Lấy mã từ [bài tập giỏ hàng](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) và theo [hướng dẫn đầy đủ](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/) để sao chép `starter/` thành `work/`. Từ thư mục gốc của bài tập, chạy `node --test work/cart.test.js` trên cùng bản sao trước và sau khi sửa: ban đầu 2 phép thử đạt và 1 thất bại; sau khi chỉ sửa `work/cart.js` thì cả 3 phải đạt. Cuối cùng mới xem `solution/` để đối chiếu.
+Khi vào tình huống đầy đủ, hãy giữ nguyên bản gốc, tái hiện thất bại, thực hiện sửa đổi tối thiểu rồi kiểm chứng việc khôi phục trong cùng một bản sao làm việc. Nếu chưa tái hiện được trạng thái đỏ, hãy đối chiếu đầu vào và kiểm thử trước; đừng coi một lần xanh là bằng chứng đã sửa lỗi.

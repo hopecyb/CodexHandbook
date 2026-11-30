@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30",
+  "environment": "Python 3.12.11 / Darwin arm64",
+  "fixture_sha256": {
+    "fixtures/negative.json": "4e2e094aaeb3e88cc1fc4d45dac783efbe1f0026b8ca5b85d8e8cbc96879a583",
+    "fixtures/positive.json": "a387dabf5c252af94acdd5c5a27c999beeef29afc5343f1a529d484a2b240fb4",
+    "fixtures/trigger-cases.json": "252be108e8ec0e81d47048726e0e52709270084c1b13a290c5be12fefa9b14a0"
+  },
+  "runs": [
+    {
+      "command": "python3 scripts/inspect.py",
+      "exit": 0,
+      "stdout": "{\n  \"release\": \"synthetic-0.2.0\",\n  \"groups\": {\n    \"user\": [\n      {\n        \"source\": \"PR-101\",\n        \"type\": \"added\",\n        \"summary\": \"新增 CSV 导出入口，仅支持当前列表。\"\n      },\n      {\n        \"source\": \"PR-102\",\n        \"type\": \"fixed\",\n        \"summary\": \"修复空列表导出时报错的问题。\"\n      }\n    ],\n    \"internal\": [\n      {\n        \"source\": \"PR-103\",\n        \"type\": \"changed\",\n        \"summary\": \"调整测试目录，不改变用户入口。\"\n      }\n    ],\n    \"unconfirmed\": [\n      {\n        \"source\": \"PR-104\",\n        \"type\": \"changed\",\n        \"summary\": \"重整缓存逻辑；用户影响待确认。\"\n      }\n    ]\n  },\n  \"status\": \"draft-not-published\",\n  \"boundary\": \"原样保留输入摘要，不推断收益、上线状态或兼容性；仍需人工事实复核。\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 validation/test_checks.py",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_duplicate_id_rejected (__main__.Checks.test_duplicate_id_rejected) ... ok\ntest_invalid_visibility_rejected (__main__.Checks.test_invalid_visibility_rejected) ... ok\ntest_package_structure (__main__.Checks.test_package_structure) ... ok\ntest_read_only_and_repeatable (__main__.Checks.test_read_only_and_repeatable) ... ok\ntest_semantic_exaggeration_is_not_detected (__main__.Checks.test_semantic_exaggeration_is_not_detected) ... ok\ntest_separate_visibility_and_preserve_sources (__main__.Checks.test_separate_visibility_and_preserve_sources) ... ok\ntest_summary_is_not_invented (__main__.Checks.test_summary_is_not_invented) ... ok\ntest_trigger_fixture_is_design_only (__main__.Checks.test_trigger_fixture_is_design_only) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.207s\n\nOK\n"
+    },
+    {
+      "command": "python3 /Users/hope/.codex/skills/.system/skill-creator/scripts/quick_validate.py .",
+      "exit": 0,
+      "stdout": "Skill is valid!\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/inspect.py --input fixtures/negative.json",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "ERROR: invalid visibility\n"
+    }
+  ]
+}

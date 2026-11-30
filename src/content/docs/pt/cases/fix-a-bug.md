@@ -1,40 +1,29 @@
 ---
-title: "Corrigir um bug: por onde começar"
-description: Escolha o caminho adequado ao problema e siga para o caso completo com materiais executáveis.
+title: Corrigir um Bug — por onde começar
+description: Escolha o ponto de entrada para diagnóstico, reprodução ou revisão antes da integração; o caso completo é mantido na página de correção de Bug com verificação.
+contentType: case
+editorialStatus: review
+verification:
+  kind: editorial
+  checkedAt: "2026-11-30"
+  summary: A página foi reduzida a um ponto de navegação e o caminho do caso de referência foi conferido; não duplica materiais executáveis nem afirma ter verificado novamente esse caso.
 locale: pt
 source_locale: zh-CN
-source_revision: "b62a6dc"
-translation_status: reviewed
-reviewed_at: "2026-11-30"
-translated_at: 2026-09-20
-legacyVerification: {"status": "verified", "products": "CLI / IDE", "basis": "Esta página de entrada mantém apenas a escolha do caminho e um ciclo estável de engenharia. Os comandos de falha esperada e de sucesso do exemplo foram executados e verificados neste repositório.", "checkedAt": "2026-08-25"}
+source_revision: '677624e'
+translation_status: draft
+translated_at: 2026-11-30
 ---
 
-Esta é uma página inicial curta. As etapas completas, o código executável, as evidências dos testes antes e depois da correção e os prompts de cada fase ficam em [Corrigir um bug com verificação](/pt/cases/use-cases/software-development/fix-a-bug-with-verification/). Assim, evitamos que duas páginas repitam o mesmo conteúdo e acabem divergindo.
+Esta é uma página de entrada breve. **O caso completo de referência está em [corrigir um Bug com verificação](/pt/cases/use-cases/software-development/fix-a-bug-with-verification/)**: briefing, código inicial, prompts por etapa, testes vermelhos e verdes e recuperação de falhas são mantidos ali. Esta página não repete os passos nem os números dos testes.
 
-## Descubra qual etapa falta
+## Escolha o ponto de entrada conforme a situação atual
 
-| Situação atual | Comece por aqui |
+| Sua situação atual | Próximo passo |
 |---|---|
-| Você sabe que o resultado está errado, mas ainda não consegue reproduzir o problema de forma estável | [Diagnosticar antes de corrigir](/pt/cases/workflows/diagnose-before-fixing/) |
-| Já existe um teste que falha de modo consistente | [Corrigir um bug com verificação](/pt/cases/use-cases/software-development/fix-a-bug-with-verification/) |
-| O módulo envolvido ainda é desconhecido | [Entender a base de código](/pt/cases/understand-a-codebase/) |
-| A correção está pronta para ser mesclada | [Revisar um PR](/pt/cases/review-a-pr/) |
-| O próprio teste é instável | Leia primeiro [Executar testes](/pt/guide/quality/run-tests/) e não trate um teste instável como evidência da correção |
+| Sabe apenas que “o resultado está errado”, sem reprodução estável | [Diagnosticar antes de corrigir](/pt/cases/workflows/diagnose-before-fixing/) |
+| Já consegue reproduzir e vai localizar e corrigir | [Corrigir um Bug com verificação — caso completo de referência](/pt/cases/use-cases/software-development/fix-a-bug-with-verification/) |
+| Não conhece o módulo envolvido | [Entender uma base de código](/pt/cases/understand-a-codebase/) |
+| Os testes falham ocasionalmente, com resultados instáveis | [Executar testes](/pt/guide/quality/run-tests/) |
+| A correção está pronta para integração | [Revisar um PR](/pt/cases/review-a-pr/) |
 
-## Ciclo mínimo de verificação
-
-Independentemente da linguagem ou do framework, preserve esta sequência de evidências:
-
-1. Reproduza o problema original de forma estável com um comando claro.
-2. Guarde a asserção que falhou, a saída do erro e as condições de entrada.
-3. Explique a causa raiz antes de fazer a menor correção possível.
-4. Faça passar o teste que falhava e novos testes de casos limites.
-5. Execute verificações de regressão mais amplas.
-6. Leia o diff manualmente para confirmar que não há alterações sem relação com o problema.
-
-Cumprir o passo 4 sem o passo 1 não prova que o teste cobria o problema original. Da mesma forma, uma suíte inteira verde sem revisão do diff não prova que o escopo da alteração está correto.
-
-## Exercício pronto para executar
-
-Obtenha o código do [exercício do carrinho](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) e siga o [caso completo](/pt/cases/use-cases/software-development/fix-a-bug-with-verification/) para copiar `starter/` para `work/`. Na raiz do exercício, teste a mesma cópia com `node --test work/cart.test.js`: no início, 2 testes devem passar e 1 falhar; depois de alterar apenas `work/cart.js`, os 3 devem passar. Consulte `solution/` apenas no fim, para comparar.
+No caso completo, preserve o original e use a mesma cópia de trabalho para reproduzir a falha, aplicar a correção mínima e verificar a recuperação. Sem reproduzir o teste vermelho, confira primeiro a entrada e os testes; um único resultado verde não é evidência de correção.

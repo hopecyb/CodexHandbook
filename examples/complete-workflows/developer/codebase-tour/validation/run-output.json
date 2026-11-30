@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-11-30",
+  "environment": "Darwin / arm64; Python 3.12.11",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "app"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/developer/codebase-tour/starter/mini-service",
+      "stdin": "{\"method\":\"GET\",\"path\":\"/tasks\",\"query\":{\"owner\":\"team-a\"}}\n",
+      "stdout": "{\"body\": {\"items\": [{\"id\": \"T01\", \"title\": \"检查灯塔\"}, {\"id\": \"T04\", \"title\": \"整理索引\"}]}, \"headers\": {\"content-type\": \"application/json\"}, \"status\": 200}\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/developer/codebase-tour/starter/mini-service",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "test_bad_request_shape (test_flow.RequestFlowTests.test_bad_request_shape) ... ok\ntest_extra_query (test_flow.RequestFlowTests.test_extra_query) ... ok\ntest_main_path (test_flow.RequestFlowTests.test_main_path) ... ok\ntest_malformed_json (test_flow.RequestFlowTests.test_malformed_json) ... ok\ntest_missing_owner (test_flow.RequestFlowTests.test_missing_owner) ... ok\ntest_other_owner (test_flow.RequestFlowTests.test_other_owner) ... ok\ntest_route_and_method (test_flow.RequestFlowTests.test_route_and_method) ... ok\ntest_unknown_owner (test_flow.RequestFlowTests.test_unknown_owner) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.261s\n\nOK\n",
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "validation/check.py"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/developer/codebase-tour",
+      "stdin": null,
+      "stdout": "result: PASS (20 files; 3 anchors; 32 citations in range; 8 tests; source hashes unchanged)\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "validation/check.py",
+        "--map",
+        "solution/wrong-map.md"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/developer/codebase-tour",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "result: FAIL: map lacks required anchor: app/__main__.py:3\n",
+      "exit": 1
+    },
+    {
+      "command": [
+        "python3",
+        "validation/check.py",
+        "--map",
+        "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a1-check-55ga4dt_/map.md"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/developer/codebase-tour",
+      "stdin": null,
+      "stdout": "result: PASS (20 files; 3 anchors; 32 citations in range; 8 tests; source hashes unchanged)\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "validation/check.py",
+        "--map",
+        "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a1-check-55ga4dt_/map.md"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/developer/codebase-tour",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "result: FAIL: citation out of range: app/router.py:999\n",
+      "exit": 1
+    }
+  ]
+}

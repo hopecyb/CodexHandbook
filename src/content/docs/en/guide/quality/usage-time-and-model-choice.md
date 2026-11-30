@@ -1,6 +1,6 @@
 ---
-title: Usage, time, and model choice
-description: Track subscription allowance, API costs, waiting, and rework separately. Compare models on the same tasks without treating consumption as a measure of quality.
+title: Usage, Time, and Model Choice
+description: Track subscription allowance, API costs, waiting, and rework separately; choose models using comparable tasks rather than treating consumption as quality.
 contentType: guide
 audiences: [beginner, creator, developer, team]
 level: intermediate
@@ -9,74 +9,73 @@ editorialStatus: review
 verification:
   kind: source-checked
   checkedAt: "2026-09-18"
-  summary: Official usage, API pricing, and reasoning billing explanations were checked. The templates and estimate are teaching examples; there are no measured claims about model speed, cost, or time saved.
+  summary: Checked official usage, API pricing, and reasoning billing documentation; the recording templates and estimates are teaching designs, with no measurements of model speed, costs, or savings percentages.
   evidence:
     - label: Official Codex usage and pricing
       href: https://learn.chatgpt.com/docs/pricing
     - label: Official API pricing
       href: https://developers.openai.com/api/docs/pricing
-    - label: Reasoning model guide
+    - label: Reasoning model documentation
       href: https://developers.openai.com/api/docs/guides/reasoning
 assets:
   - path: /downloads/usage-log/usage-log-1.0.0.zip
-    purpose: Templates for run costs and duration, allowance snapshots, and source notes
+    purpose: Two recording templates for run costs and time and allowance snapshots, plus source notes
     license: CC0-1.0
     version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: '8b68d92'
-translation_status: reviewed
-reviewed_at: 2026-10-25
-translated_at: 2026-10-24
+source_revision: 'b859055'
+translation_status: draft
+translated_at: 2026-11-30
 ---
 
-First decide what you are recording: the allowance left on an account, the cost of an API call, time spent waiting, or time spent reviewing and reworking. These have different units and cannot stand in for one another.
+First clarify what you are recording: remaining account allowance, the cost of one API call, time spent waiting, or human rework. These use different units and cannot substitute for one another.
 
-[Download the log templates](/downloads/usage-log/usage-log-1.0.0.zip) · [Instructions (Chinese)](/downloads/usage-log/README.md)
+[Download the recording templates](/downloads/usage-log/usage-log-1.0.0.zip) · [Instructions](/downloads/usage-log/README.md)
 
-These are shared source materials. The CSV field names are English; the accompanying instructions are in Chinese.
+## Keep four separate records
 
-## Track four separate measures
-
-| Measure | What to record | Common misreading |
+| Metric | Recording basis | Common misreading |
 |---|---|---|
-| Subscription allowance | The window, remaining percentage, and reset time shown in the current interface | Converting a remaining percentage directly into dollars or a fixed number of tasks |
-| API cost | Actual usage for the call, model, applicable prices, and the bill | Using subscription pricing as an API rate, or treating an estimate as an actual charge |
-| Waiting time | Start, end, queueing, and retries for the same task | Recording only the final successful run and omitting time lost to failures |
-| Human effort | Review and rework time, measured separately | Counting all model waiting time as human labor saved |
+| Subscription allowance | Window, remaining percentage, and reset time shown in the current interface | Converting the remaining percentage directly into dollars or a fixed task count |
+| API costs | Actual usage, model, and applicable prices for the run; reconcile against the bill | Substituting subscription prices for API rates, or treating an estimate as an actual charge |
+| Waiting time | Start, end, queuing, and retries for the same task | Recording only the final successful round and omitting time spent on failures |
+| Human effort | Time review and rework separately | Counting all model waiting time as saved human effort |
 
-The [official pricing explanation](https://learn.chatgpt.com/docs/pricing) says task usage depends on the model, context, reasoning, tools, and caching. Message-count estimates are not fixed limits. Check the usage dashboard for your current allowance; in a CLI session, use `/status`. API-key usage is billed at API rates.
+Official pricing documentation states that task usage depends on the model, context, reasoning, tools, and caching; estimated message counts are not fixed limits. Use the usage dashboard for your current allowance; in a CLI session, use `/status`. API key usage is billed at API rates. [Official documentation](https://learn.chatgpt.com/docs/pricing)
 
-An allowance snapshot may include other tasks or a window reset. A 5% decrease between two snapshots does not prove this task always uses 5%, and it cannot support a promise about how many more runs someone can make.
+Allowance snapshots may include other tasks and window resets. Do not claim that a task always consumes 5% because the balance dropped by 5%, much less promise readers a remaining number of runs on that basis.
 
-## Confirm the billing basis before estimating API cost
+## Confirm the billing basis before estimating API costs
 
-Look up the applicable price by model, input/cached/output category, and service conditions. Then calculate using actual usage, adding any other billed items separately. This handbook does not maintain a second fixed price list. See [API pricing](https://developers.openai.com/api/docs/pricing).
+Look up the applicable price by model, input/cached/output category, and service conditions, then calculate using actual usage. Add any other billable items separately. This page does not maintain another fixed model price table. [API pricing](https://developers.openai.com/api/docs/pricing)
 
-Reasoning tokens are billed as output tokens. Check whether a usage field already includes the reasoning portion before adding values, to avoid counting it twice. Check which reasoning settings a model supports in the [reasoning model guide](https://developers.openai.com/api/docs/guides/reasoning).
+Reasoning tokens are billed as output tokens. Check whether the reported field already includes reasoning to avoid counting it twice. Also verify which reasoning levels the particular model supports. [Reasoning model documentation](https://developers.openai.com/api/docs/guides/reasoning)
 
-Teaching example: suppose a call uses 10,000 input and 2,000 output tokens, with no cached tokens or other charges. At **fictional** rates of $2 per million input tokens and $10 per million output tokens, the estimate is $0.04. This illustrates unit conversion; it is neither a quote for a model nor a real bill.
+Teaching calculation: assume 10,000 input tokens and 2,000 output tokens, with no caching or other charges. At **fictional** rates of $2 per million input tokens and $10 per million output tokens, the estimate is $0.04. This only demonstrates unit conversion; it is not a model quote or a real bill.
 
-## Compare settings using the same set of tasks
+## Compare settings using the same tasks
 
-Choose tasks with clear acceptance criteria and establish a baseline using settings currently available to you. Hold inputs, tool permissions, project instructions, and evaluation methods constant. Change only one major factor at a time: the model or the reasoning setting.
+Choose a set of tasks with explicit acceptance criteria and establish a baseline using currently available settings. Keep inputs, tool permissions, project instructions, and evaluation methods the same. Change only one major factor—model or reasoning setting—at a time.
 
-Compare correctness, boundaries, evidence, and rework item by item, not just response time. If a lighter setting does not reliably meet acceptance criteria, determine whether the failure comes from missing material, unclear scope, or insufficient reasoning before increasing the setting. A higher setting does not replace source checks or tests.
+Compare correctness, boundaries, evidence, and rework item by item, not just response speed. If lighter settings do not consistently meet acceptance criteria, determine whether the failure comes from missing information, unclear scope, or insufficient reasoning before increasing the settings. Higher settings do not replace source checks and tests.
 
-This is an evaluation method recommended by the handbook, not a measured claim that one model always wins. Use the [three prompt comparisons](/en/prompts/comparison-lab/) and [workflow evaluation samples](/en/guide/quality/workflow-evaluation/) to record your own observations.
+This is the handbook's evaluation advice, not a measured finding that one model always wins. Use the [three prompt comparison sets](/en/prompts/comparison-lab/) and [workflow evaluation samples](/en/guide/quality/workflow-evaluation/) to record your own observations.
 
-## Record the sampling conditions
+## Record sampling conditions
 
-The [run log](/downloads/usage-log/runs.csv) records the input hash, actual model label, client, reasoning setting, billing route, time, retries, result, and evidence of cost. The [allowance snapshot log](/downloads/usage-log/allowance-snapshots.csv) separately records the window and reset time.
+The [run log](/downloads/usage-log/runs.csv) records input hashes, actual model labels, clients, reasoning settings, billing routes, time, retries, results, and cost evidence. The [allowance snapshot log](/downloads/usage-log/allowance-snapshots.csv) records windows and reset times separately.
 
-Keep failures and interruptions. Record human review and rework separately. Leave unknown fields blank and explain why; entering zero would falsely imply no usage. Use account aliases, and keep keys, account details, and private logs out of public materials.
+Retain failures and interruptions, and record human review and rework separately. Leave unknown fields blank and explain them; do not enter zero to imply no consumption. Use account aliases, and exclude keys, account identifiers, and private logs from public materials.
 
-The current downloadable sheets contain no measured runs. Without a matching human baseline, do not calculate a percentage of time saved. Without repeated samples, do not claim a stable speed advantage. Shorter model waiting time may still be a poor trade if it causes more rework.
+The downloadable tables currently contain no measured runs. Do not calculate savings without a matching human baseline, or claim a consistent speed advantage without repeated samples. Even shorter model waits may not be worthwhile if they create more rework.
 
-## What to do when nearing a limit
+## What to do when approaching a limit
 
-Save the work completed, open items, and a way to resume. Check whether the task is stuck in repeated retries or reading irrelevant material. Narrow nonessential scope according to the goal, while keeping quality and safety acceptance checks. Do not skip critical checks just to finish before an allowance runs out.
+Save current artifacts, unresolved items, and a resumption entry point first. Check whether the task is stuck in repeated retries or reading irrelevant material. Reduce nonessential scope in line with the goal while retaining quality and safety acceptance checks; do not omit critical checks to finish before the allowance runs out.
 
-If you need to continue, check your current allowance and billing route before choosing how. This article does not switch to API billing, buy credits, or change account settings. Teams can use the [two-week pilot path](/en/guide/learning-paths/team/) to record why a setting was chosen and when to revert.
+If you need to continue, check your current allowance and billing route before choosing how. This page does not automatically switch to API billing, purchase allowance, or change account settings. Teams can use the [two-week pilot path](/en/guide/learning-paths/team/) to record adoption reasons and rollback conditions.
 
-For current model options, surface differences, and task recommendations: [Model selection: find a starting point](/en/guide/reference/model-selection/).
+For current models, differences between entry points, and task suggestions, see [Model selection: find a starting point for your task](/en/guide/reference/model-selection/).
+
+For team execution, continue with [cost and usage guardrails](/en/guide/team-enterprise/cost-and-usage-guardrails/) to connect logs to task budgets, stop conditions, and weekly report decisions. Review rule-related issues through [shared instructions maintenance](/en/guide/team-enterprise/shared-instructions-maintenance/).

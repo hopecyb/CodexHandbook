@@ -1,102 +1,104 @@
 ---
 legacyVerification:
   status: "verified"
-  products: "Organization / team features (plan-dependent)"
-  basis: "OpenAI Help Center and plugin/app docs still emphasize role access, plugin enablement, action approval, data boundaries, and audit responsibility for team Codex/ChatGPT rollout. This page is chapter navigation focused on governance model and reading order—not specific admin UI paths."
+  products: "Organization / team features (depending on plan)"
+  basis: "Current OpenAI Help Center and Plugin/app documentation continues to emphasize governance capabilities for team adoption of Codex/ChatGPT, including role-based access, Plugin enablement, action approvals, data boundaries, and audit responsibilities. This page only navigates the team and enterprise chapter, focusing on the governance model and reading order without depending on specific administration paths."
   checkedAt: "2026-07-26"
-reviewed_at: 2026-10-25
-title: Team & Enterprise
-description: Adoption, standards, governance, and security for scaling Codex without losing control.
+title: Teams and Enterprise
+description: Adoption, standards, administration, and security governance for scaling Codex without losing control.
 sidebar:
   order: 70
 locale: en
 source_locale: zh-CN
-source_revision: 'b44c5d1'
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '62b8606'
+translation_status: draft
+translated_at: 2026-11-30
 ---
 
-The **Team & Enterprise** chapter is for engineering leads, platform, and security teams—moving Codex from individual productivity to something teams can manage, audit, and learn from. Pair with [Learning path · Team](/en/guide/learning-paths/team/); this chapter leans governance and rollout.
+The **Teams and enterprise** chapter is for engineering leads, platform teams, and security teams. It focuses on moving Codex from individual usefulness to team-level manageability, auditability, and review. Read alongside [Learning paths · Team](/en/guide/learning-paths/team/); this chapter emphasizes governance and implementation.
 
-If you are still solo or learning basics, you can read this later. It focuses on boundaries, process, and accountability when many people use Codex together.
+If you currently use Codex on your own or are still learning the basics, you can leave this chapter until later. It mainly covers how to clarify boundaries, processes, and responsibilities when many people use it together.
 
-Key questions:
+The main questions are:
 
 - Who can use it
-- What scope is allowed
-- How to trace incidents
+- What scope of action is allowed
+- How problems can be traced
 - How high-risk extensions are approved
 
-![Illustration: a team works with several agents around shared rules, inside guardrails, with a review station where a person signs off](/illustrations/en/team-guardrails.webp)
+![Illustration: a team and multiple Agents collaborate around shared rules inside guardrails, with a human signing off at a review desk](/illustrations/en/team-guardrails.webp)
 
-## What this chapter covers
+## Chapter contents
 
-- Path from small-team pilot to org rollout
-- Security, compliance, and extension (Plugin/MCP) risk
-- Cross-links to other handbook sections
+- [Maintaining shared instructions and Skills](/en/guide/team-enterprise/shared-instructions-maintenance/): review, versioning, deprecation and retirement, and quarterly health checks.
+- [Cost and usage guardrails](/en/guide/team-enterprise/cost-and-usage-guardrails/): task budgets, stop conditions, and team weekly reports.
 
-## Who should read
+- A path from a small team pilot to organization-wide rollout
+- Security, compliance, and extension (Plugin/MCP) risks
+- Cross-references to other handbook chapters
 
-| Role | Start with |
+## Who should read this
+
+| Role | Suggested starting points |
 |---|---|
 | EM / lead | [Threat model](/en/guide/team-enterprise/security/threat-model/) · [Acceptable use](/en/guide/team-enterprise/governance/acceptable-use/) |
 | Platform engineering | [Team rules](/en/guide/customization/rules/team-rules/) · [Hooks](/en/skills/hooks/hooks-overview/) |
-| Security | [Plugin and MCP risk](/en/guide/team-enterprise/security/plugin-and-mcp-risk/) · [Prompt injection](/en/guide/team-enterprise/security/prompt-injection/) |
+| Security | [Plugin and MCP risks](/en/guide/team-enterprise/security/plugin-and-mcp-risk/) · [Prompt injection](/en/guide/team-enterprise/security/prompt-injection/) |
 
 ## Governance model (conceptual)
 
 ```text
-Policy (org-managed, AUP)
+Policy (organization-managed controls, AUP)
     ↓
 Standards (AGENTS.md, approved extension list)
     ↓
-Enforcement (rules, sandbox, Hooks, CI)
+Execution (rules, sandbox, Hooks, CI)
     ↓
-Observation (audit, metrics, retrospectives)
+Observation (audits, metrics, retrospectives)
 ```
 
-## Chapter navigation (starter)
+## Chapter navigation (getting started)
 
 | Topic | Pages |
 |---|---|
-| Security | [Threat model](/en/guide/team-enterprise/security/threat-model/) · [Plugin/MCP risk](/en/guide/team-enterprise/security/plugin-and-mcp-risk/) · [Prompt injection](/en/guide/team-enterprise/security/prompt-injection/) |
+| Security | [Threat model](/en/guide/team-enterprise/security/threat-model/) · [Plugin/MCP risks](/en/guide/team-enterprise/security/plugin-and-mcp-risk/) · [Prompt injection](/en/guide/team-enterprise/security/prompt-injection/) |
 | Governance | [Acceptable use policy](/en/guide/team-enterprise/governance/acceptable-use/) |
 
-The roadmap will add adoption, administration, deployment patterns, and related topics; see the [chapter outline](https://github.com/hopecyb/CodexHandbook/blob/main/docs/planning/chapter-outline.md) (repository planning document).
+The roadmap will add adoption, administration, deployment-patterns, and other details. See [chapter-outline](https://github.com/hopecyb/CodexHandbook/blob/main/docs/planning/chapter-outline.md) (repository planning document).
 
 ## Relationship to customization
 
-- Org-managed layer in [AGENTS.md precedence](/en/guide/customization/agents-md/scope-and-precedence/)
-- [Team rules policy](/en/guide/customization/rules/team-rules/)
+- The organization-managed layer in [AGENTS.md precedence](/en/guide/customization/agents-md/scope-and-precedence/)
+- [Team rule policies](/en/guide/customization/rules/team-rules/)
 
 ## Common mistakes
 
-- Buy seats without training and standards
-- Personal relaxed sandbox becomes org default
-- Approve all community Plugins without a list
+- Buying seats without training or standards
+- Treating a relaxed personal sandbox as the organization default
+- Approving all community Plugins without an inventory
 
 ## Acceptance checklist
 
-- [ ] Written AUP or equivalent policy
-- [ ] Approval process for high-risk extensions
-- [ ] Clear incident contacts (security/platform)
+- [ ] A written AUP or equivalent policy exists
+- [ ] High-risk extensions have an approval process
+- [ ] Incident contacts are clear (security/platform)
 
 ## Common misconceptions
 
-### 1. Solo user—need this chapter now?
+### 1. Do I need this chapter if I work alone?
 
-Not necessarily deep reading yet.
-But know: once Codex is a team system, problems are not only “how to prompt.”
+You do not necessarily need to study it now.  
+But keep in mind that once Codex becomes a team system rather than an individual tool, writing prompts is no longer the only concern.
 
-### 2. Why so much audit, governance, policy?
+### 2. Why does this chapter keep discussing audits, governance, and policies?
 
-At team scale, boundaries blur over time—that is the risk.
+In a team environment, the greater risk is that boundaries gradually become blurred as many people use the system together over time.
 
-### 3. First conceptual pass—read what?
+### 3. Where should I start if I only want the concepts?
 
 Start with:
 
-- [Plugin and MCP risk](/en/guide/team-enterprise/security/plugin-and-mcp-risk/)
+- [Plugin and MCP risks](/en/guide/team-enterprise/security/plugin-and-mcp-risk/)
 - [Acceptable use policy](/en/guide/team-enterprise/governance/acceptable-use/)
 
-If you care about personal onboarding first, defer this chapter until team rollout, permissions, or risk control.
+If your priority is getting started individually, leave this chapter until later and return when you begin team rollout, permission management, or risk control.

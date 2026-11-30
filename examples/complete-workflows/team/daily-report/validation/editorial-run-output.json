@@ -1,0 +1,86 @@
+[
+  {
+    "command": [
+      "python3",
+      "examples/complete-workflows/team/daily-report/validation/check-pages.py",
+      "--root",
+      "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a1-check-55ga4dt_/rollback-copy"
+    ],
+    "cwd": "<repo>",
+    "stdin": null,
+    "stdout": "pages: FAIL (original thin cases or incomplete edit)\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "command": [
+      "python3",
+      "examples/complete-workflows/team/daily-report/validation/check-pages.py",
+      "--root",
+      "."
+    ],
+    "cwd": "<repo>",
+    "stdin": null,
+    "stdout": "pages: PASS (2 complete cases)\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "command": [
+      "<repo>/examples/complete-workflows/team/daily-report/validation/ROLLBACK.sh",
+      "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a1-check-55ga4dt_/rollback-copy"
+    ],
+    "cwd": "<repo>",
+    "stdin": null,
+    "stdout": "rollback: restored 2 original pages\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "command": [
+      "python3",
+      "examples/complete-workflows/team/daily-report/validation/check-pages.py",
+      "--root",
+      "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a1-check-55ga4dt_/rollback-copy"
+    ],
+    "cwd": "<repo>",
+    "stdin": null,
+    "stdout": "pages: FAIL (original thin cases or incomplete edit)\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "command": [
+      "<repo>/examples/complete-workflows/team/daily-report/validation/ROLLBACK.sh"
+    ],
+    "cwd": "<repo>",
+    "stdin": null,
+    "stdout": "",
+    "stderr": "usage: ROLLBACK.sh COPY_ROOT\n",
+    "exit": 2
+  },
+  {
+    "command": [
+      "validation/ROLLBACK.sh",
+      "/private/tmp/a1-rollback-copy"
+    ],
+    "cwd": "<repo>/examples/complete-workflows/team/daily-report",
+    "stdin": null,
+    "stdout": "rollback: restored 2 original pages\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "command": [
+      "python3",
+      "examples/complete-workflows/team/daily-report/validation/check-pages.py",
+      "--root",
+      "/private/tmp/a1-rollback-copy"
+    ],
+    "cwd": "<repo>",
+    "stdin": null,
+    "stdout": "pages: FAIL (original thin cases or incomplete edit)\n",
+    "stderr": "",
+    "exit": 1
+  }
+]

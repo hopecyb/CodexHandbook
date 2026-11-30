@@ -72,3 +72,5 @@ assets:
 需要继续运行时，核对自己的当前额度与计费路线再选择。本文不会自动切换API计费、购买额度或调整账号设置。团队选择可结合[两周试点路径](/guide/learning-paths/team/)记录采用理由和回退条件。
 
 查看当前型号、入口差异和任务建议：[模型选择：按任务找到起点](/guide/reference/model-selection/)。
+
+团队执行可接着阅读[成本与用量护栏](/guide/team-enterprise/cost-and-usage-guardrails/)，把日志接到任务预算、停止条件和周报决定；规则问题按[共享指令维护](/guide/team-enterprise/shared-instructions-maintenance/)评审处理。

@@ -60,6 +60,14 @@ examples/
 | `case.translation-drift` | [team/translation-drift](complete-workflows/team/translation-drift/README.md) | 从一份中文和两份旧译文开始，分开检验路径、下载地址与复核状态 |
 | `case.pdf-change-review` | [creator/pdf-change-review](complete-workflows/creator/pdf-change-review/README.md) | 对照两份两页 PDF，区分日期改变、句子换页与扫描缺字 |
 | `case.keyboard-event` | [web/keyboard-event](complete-workflows/web/keyboard-event/README.md) | 用同一组按键比较活动页的故障版与修复版，不提交报名 |
+| `case.turn-data-into-charts` | [creator/turn-data-into-charts](complete-workflows/creator/turn-data-into-charts/README.md) | 月度合成数据到零基线图表与一句话结论，独立核对脚本与失败样本 |
+| `case.batch-clean-documents` | [creator/batch-clean-documents](complete-workflows/creator/batch-clean-documents/README.md) | 批量整理合成文档：先预览、不覆盖原件、可撤销 |
+| `case.decision-memo-from-options` | [creator/decision-memo-from-options](complete-workflows/creator/decision-memo-from-options/README.md) | 三个合成方案写成保留反对证据的决策备忘录 |
+| `case.codebase-tour` | [developer/codebase-tour](complete-workflows/developer/codebase-tour/README.md) | 20 个文件的合成项目，核对请求主路径地图的引用 |
+| `case.multi-agent-split` | [developer/multi-agent-split](complete-workflows/developer/multi-agent-split/README.md) | 三个文件边界拆分、汇总，含同文件冲突与回滚 |
+| `case.pr-review-lab` | [developer/pr-review-lab](complete-workflows/developer/pr-review-lab/README.md) | 合成 PR 补丁中的真缺陷、缺测试与风格噪声分级审查 |
+| `case.daily-report` | [team/daily-report](complete-workflows/team/daily-report/README.md) | 离线快照生成日报，约定 0/1/2 退出码，含失败样本 |
+| `case.shared-instructions` | [team/shared-instructions](complete-workflows/team/shared-instructions/README.md) | 臃肿共享规则的精简、处置登记与 CHANGELOG 模板 |
 
 ## 扩展能力示例
 
@@ -73,6 +81,14 @@ examples/
 | `skill.evidence-research` | [skills/evidence-research](skills/evidence-research/README.md) | 来源状态、冲突与缺失；八项结构回归通过，研究语义仍需人工核对 |
 
 | `skill.quiet-link-monitor` | [skills/quiet-link-monitor](skills/quiet-link-monitor/README.md) | 重复静默、故障恢复、三次异常暂停；八项本地测试通过，无消息投递 |
+
+| `skill.dependency-upgrade-planner` | [skills/dependency-upgrade-planner](skills/dependency-upgrade-planner/README.md) | 只读升级计划与回退点；八项回归通过 |
+
+| `skill.release-notes-drafter` | [skills/release-notes-drafter](skills/release-notes-drafter/README.md) | 区分用户可见与内部变更的发版说明草稿；八项回归通过 |
+
+| `skill.security-review-lite` | [skills/security-review-lite](skills/security-review-lite/README.md) | 轻量静态巡检，非完整安全审计；八项回归通过 |
+
+| `skill.doc-translation-sync` | [skills/doc-translation-sync](skills/doc-translation-sync/README.md) | 中文源文与译文漂移只读报告；八项回归通过 |
 
 ## 贡献
 

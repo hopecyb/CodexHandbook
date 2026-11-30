@@ -1,0 +1,12 @@
+Found 11 broken internal link(s) or image reference(s):
+  src/content/docs/cases/automate-a-daily-report.md:34 -> /illustrations/zh/a1-daily-report-gate.webp
+  src/content/docs/cases/batch-clean-documents.md:27 -> /illustrations/zh/b-document-preview-gate.webp
+  src/content/docs/cases/coordinate-multiple-agents.md:27 -> /illustrations/zh/a2-parallel-lanes.webp
+  src/content/docs/cases/decision-memo-from-options.md:27 -> /illustrations/zh/b-balanced-evidence.webp
+  src/content/docs/cases/review-a-pr.md:27 -> /illustrations/zh/a2-review-triage.webp
+  src/content/docs/cases/turn-data-into-charts.md:27 -> /illustrations/zh/b-chart-zero-baseline.webp
+  src/content/docs/cases/understand-a-codebase.md:34 -> /illustrations/zh/a1-codebase-path.webp
+  src/content/docs/guide/reference/faq.md:25 -> /illustrations/zh/e-faq-routing.webp
+  src/content/docs/guide/reference/migrate-from-other-tools.md:31 -> /illustrations/zh/e-migration-checkpoint.webp
+  src/content/docs/guide/team-enterprise/cost-and-usage-guardrails.md:31 -> /illustrations/zh/c-task-budget-stop.webp
+  src/content/docs/guide/team-enterprise/shared-instructions-maintenance.md:25 -> /illustrations/zh/c-shared-rules-pruning.webp

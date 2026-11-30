@@ -1,0 +1,482 @@
+# 实跑记录：2026-11-30
+
+环境：macOS-27.2.1-arm64-arm-64bit; v24.14.1
+Python 3.12.11; git version 2.54.0 (Apple Git-157)
+作者固定样本自检；未启动多 Agent、Codex 客户端或远程 CI。
+命令在练习根执行：python3 validation/check.py；退出 0。
+输入 SHA-256：validation/input-manifest.json；原件前后哈希一致。
+临时副本已自动清理，随包目标快照仍保持修改后内容。
+
+changed field: normalize / summarize / format contracts
+MODIFIED_FILE: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/solution/normalize.mjs
+DIFF_FILE: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch
+VERIFICATION: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/VERIFICATION.txt
+ROLLBACK: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/ROLLBACK.sh
+
+## BASELINE
+cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work
+command: node --test --test-reporter=tap format.test.mjs integration.test.mjs normalize.test.mjs summarize.test.mjs
+input: bundled fixed fixture; see input-manifest.json
+exit: 1
+stdout:
+TAP version 13
+# Subtest: format contract
+not ok 1 - format contract
+  ---
+  duration_ms: 0.750708
+  type: 'test'
+  location: '/private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work/format.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'b: 1\na: 2'
+    - 'a: 2\nb: 1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    a: 2
+    b: 1
+  actual: |-
+    b: 1
+    a: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work/format.test.mjs:5:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: pipeline
+not ok 2 - pipeline
+  ---
+  duration_ms: 0.693375
+  type: 'test'
+  location: '/private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work/integration.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'B: 1\na: 1\nb: 1\n: 1'
+    - 'a: 1\nb: 2'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    a: 1
+    b: 2
+  actual: |-
+    B: 1
+    a: 1
+    b: 1
+    : 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work/integration.test.mjs:7:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: normalize contract
+not ok 3 - normalize contract
+  ---
+  duration_ms: 1.218375
+  type: 'test'
+  location: '/private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work/normalize.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'A',
+    +   '',
+    -   'a',
+        'b',
+        'a'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'a'
+    1: 'b'
+    2: 'a'
+  actual:
+    0: 'A'
+    1: ''
+    2: 'b'
+    3: 'a'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work/normalize.test.mjs:5:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: summarize contract
+not ok 4 - summarize contract
+  ---
+  duration_ms: 1.068917
+  type: 'test'
+  location: '/private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work/summarize.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   a: 1,
+    -   a: 2,
+        b: 1
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    a: 2
+    b: 1
+  actual:
+    a: 1
+    b: 1
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work/summarize.test.mjs:5:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44.55775
+
+stderr:
+
+## PATCH_CHECK
+cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work
+command: git apply --check /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch
+input: bundled fixed fixture; see input-manifest.json
+exit: 0
+stdout:
+
+stderr:
+
+## PATCH_APPLY
+cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work
+command: git apply /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch
+input: bundled fixed fixture; see input-manifest.json
+exit: 0
+stdout:
+
+stderr:
+
+## MODIFIED
+cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work
+command: node --test --test-reporter=tap format.test.mjs integration.test.mjs normalize.test.mjs summarize.test.mjs
+input: bundled fixed fixture; see input-manifest.json
+exit: 0
+stdout:
+TAP version 13
+# Subtest: format contract
+ok 1 - format contract
+  ---
+  duration_ms: 0.346208
+  type: 'test'
+  ...
+# Subtest: pipeline
+ok 2 - pipeline
+  ---
+  duration_ms: 0.374875
+  type: 'test'
+  ...
+# Subtest: normalize contract
+ok 3 - normalize contract
+  ---
+  duration_ms: 0.5145
+  type: 'test'
+  ...
+# Subtest: summarize contract
+ok 4 - summarize contract
+  ---
+  duration_ms: 0.536625
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43.135042
+
+stderr:
+
+## ROLLBACK
+cwd: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split
+command: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/ROLLBACK.sh /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback
+input: bundled fixed fixture; see input-manifest.json
+exit: 0
+stdout:
+rollback: restored starter files
+
+stderr:
+
+## RESTORED_BEHAVIOR
+cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback
+command: node --test --test-reporter=tap format.test.mjs integration.test.mjs normalize.test.mjs summarize.test.mjs
+input: bundled fixed fixture; see input-manifest.json
+exit: 1
+stdout:
+TAP version 13
+# Subtest: format contract
+not ok 1 - format contract
+  ---
+  duration_ms: 0.71975
+  type: 'test'
+  location: '/private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback/format.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'b: 1\na: 2'
+    - 'a: 2\nb: 1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    a: 2
+    b: 1
+  actual: |-
+    b: 1
+    a: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback/format.test.mjs:5:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: pipeline
+not ok 2 - pipeline
+  ---
+  duration_ms: 0.708708
+  type: 'test'
+  location: '/private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback/integration.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'B: 1\na: 1\nb: 1\n: 1'
+    - 'a: 1\nb: 2'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    a: 1
+    b: 2
+  actual: |-
+    B: 1
+    a: 1
+    b: 1
+    : 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback/integration.test.mjs:7:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: normalize contract
+not ok 3 - normalize contract
+  ---
+  duration_ms: 1.043708
+  type: 'test'
+  location: '/private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback/normalize.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'A',
+    +   '',
+    -   'a',
+        'b',
+        'a'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'a'
+    1: 'b'
+    2: 'a'
+  actual:
+    0: 'A'
+    1: ''
+    2: 'b'
+    3: 'a'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback/normalize.test.mjs:5:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: summarize contract
+not ok 4 - summarize contract
+  ---
+  duration_ms: 1.062334
+  type: 'test'
+  location: '/private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback/summarize.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   a: 1,
+    -   a: 2,
+        b: 1
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    a: 2
+    b: 1
+  actual:
+    a: 1
+    b: 1
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback/summarize.test.mjs:5:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43.02675
+
+stderr:
+
+## CONFLICT_A_CHECK
+cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/collision
+command: git apply --check /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch
+input: bundled fixed fixture; see input-manifest.json
+exit: 0
+stdout:
+
+stderr:
+
+## CONFLICT_A
+cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/collision
+command: git apply /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch
+input: bundled fixed fixture; see input-manifest.json
+exit: 0
+stdout:
+
+stderr:
+
+## CONFLICT_B_ON_BASELINE
+cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback
+command: git apply --check /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-b.patch
+input: bundled fixed fixture; see input-manifest.json
+exit: 0
+stdout:
+
+stderr:
+
+## CONFLICT_B_REJECTED
+cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/collision
+command: git apply --check /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-b.patch
+input: bundled fixed fixture; see input-manifest.json
+exit: 1
+stdout:
+
+stderr:
+error: patch failed: normalize.mjs:1
+error: normalize.mjs: patch does not apply
+
+## RECOVERY_A
+cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/recovered
+command: git apply /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch
+input: bundled fixed fixture; see input-manifest.json
+exit: 0
+stdout:
+
+stderr:
+
+## RECOVERED_BEHAVIOR
+cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/recovered
+command: node --test --test-reporter=tap format.test.mjs integration.test.mjs normalize.test.mjs summarize.test.mjs
+input: bundled fixed fixture; see input-manifest.json
+exit: 0
+stdout:
+TAP version 13
+# Subtest: format contract
+ok 1 - format contract
+  ---
+  duration_ms: 0.357125
+  type: 'test'
+  ...
+# Subtest: pipeline
+ok 2 - pipeline
+  ---
+  duration_ms: 0.3655
+  type: 'test'
+  ...
+# Subtest: normalize contract
+ok 3 - normalize contract
+  ---
+  duration_ms: 0.5335
+  type: 'test'
+  ...
+# Subtest: summarize contract
+ok 4 - summarize contract
+  ---
+  duration_ms: 0.550583
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 42.370167
+
+stderr:
+
+恢复状态：逆补丁后的文件逐项 SHA-256 等于 starter；恢复后的测试结果等于基线。
+未验证：真实模型分派与审查质量、远程 CI、Windows、生产输入；人工仍需阅读文稿和评分。

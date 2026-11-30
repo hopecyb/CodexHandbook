@@ -1,0 +1,4 @@
+option,cost_cny,setup_days,csv_export,eligible,evidence
+A,600,2,yes,yes,A-1;A-2;A-3
+B,1800,5,yes,yes,B-1;B-2;B-3
+C,3600,10,yes,no,C-1;C-2;C-3

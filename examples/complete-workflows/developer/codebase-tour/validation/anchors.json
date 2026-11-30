@@ -1,0 +1,17 @@
+[
+  {
+    "file": "app/__main__.py",
+    "line": 3,
+    "snippet": "raise SystemExit(main())"
+  },
+  {
+    "file": "app/router.py",
+    "line": 10,
+    "snippet": "return list_tasks(request)"
+  },
+  {
+    "file": "app/services/task_service.py",
+    "line": 6,
+    "snippet": "visible = [task for task in tasks if task[\"owner\"] == owner and not task[\"archived\"]]"
+  }
+]

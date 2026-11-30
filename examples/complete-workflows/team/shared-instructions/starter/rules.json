@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R01",
+    "action": "keep",
+    "owner": "维护者角色",
+    "replacement": "所有修改验证",
+    "review_on": "2027-02-28"
+  },
+  {
+    "id": "R02",
+    "action": "active",
+    "owner": "维护者角色",
+    "replacement": "旧命令",
+    "review_on": "2027-02-28"
+  },
+  {
+    "id": "R03",
+    "action": "active",
+    "owner": "维护者角色",
+    "replacement": "跳过检查",
+    "review_on": "2027-02-28"
+  },
+  {
+    "id": "R04",
+    "action": "remove",
+    "owner": "维护者角色",
+    "replacement": "以完成标准代替空话",
+    "review_on": "2027-02-28"
+  },
+  {
+    "id": "R05",
+    "action": "move",
+    "owner": "发布流程维护者",
+    "replacement": "release-review.md：仅发布审查时读取",
+    "review_on": "2027-02-28"
+  },
+  {
+    "id": "R06",
+    "action": "retire",
+    "owner": "维护者角色",
+    "replacement": "暂停旧导出流程，按新任务重新确认",
+    "review_on": "2027-02-28"
+  }
+]

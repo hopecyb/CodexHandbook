@@ -1,0 +1,29 @@
+{
+  "release": "synthetic-0.2.0",
+  "entries": [
+    {
+      "id": "PR-101",
+      "type": "added",
+      "visibility": "user",
+      "summary": "新增 CSV 导出入口，仅支持当前列表。"
+    },
+    {
+      "id": "PR-102",
+      "type": "fixed",
+      "visibility": "user",
+      "summary": "修复空列表导出时报错的问题。"
+    },
+    {
+      "id": "PR-103",
+      "type": "changed",
+      "visibility": "internal",
+      "summary": "调整测试目录，不改变用户入口。"
+    },
+    {
+      "id": "PR-104",
+      "type": "changed",
+      "visibility": "unknown",
+      "summary": "重整缓存逻辑；用户影响待确认。"
+    }
+  ]
+}

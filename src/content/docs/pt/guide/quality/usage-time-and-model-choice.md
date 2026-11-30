@@ -1,85 +1,81 @@
 ---
-title: Uso, tempo e escolha do modelo
-description: Registre separadamente limite da assinatura, custo da API, espera e retrabalho. Compare modelos com as mesmas tarefas sem confundir consumo com qualidade.
+title: Uso, tempo e escolha de modelo
+description: Registre separadamente a cota da assinatura, os custos de API, a espera e o retrabalho; escolha modelos com tarefas comparáveis, sem tratar consumo como qualidade.
 contentType: guide
-audiences:
-- beginner
-- creator
-- developer
-- team
+audiences: [beginner, creator, developer, team]
 level: intermediate
-outputs:
-- csv
+outputs: [csv]
 editorialStatus: review
 verification:
   kind: source-checked
-  checkedAt: '2026-09-18'
-  summary: Foram conferidas as explicações oficiais sobre uso, preços da API e cobrança do raciocínio. Os modelos de registro e a estimativa são didáticos; não há medições de velocidade, custo ou economia de tempo de modelos.
+  checkedAt: "2026-09-18"
+  summary: Foram conferidas as informações oficiais de uso, preços de API e cobrança de raciocínio; os modelos de registro e as estimativas são exemplos didáticos, sem medições reais de velocidade, custo ou percentagem de economia dos modelos.
   evidence:
-  - label: Uso e preços oficiais do Codex
-    href: https://learn.chatgpt.com/docs/pricing
-  - label: Preços oficiais da API
-    href: https://developers.openai.com/api/docs/pricing
-  - label: Guia de modelos de raciocínio
-    href: https://developers.openai.com/api/docs/guides/reasoning
+    - label: Uso e preços oficiais do Codex
+      href: https://learn.chatgpt.com/docs/pricing
+    - label: Preços oficiais de API
+      href: https://developers.openai.com/api/docs/pricing
+    - label: Documentação de modelos de raciocínio
+      href: https://developers.openai.com/api/docs/guides/reasoning
 assets:
-- path: /downloads/usage-log/usage-log-1.0.0.zip
-  purpose: Modelos para custos e duração das execuções, capturas de limite e notas sobre fontes
-  license: CC0-1.0
-  version: 1.0.0
+  - path: /downloads/usage-log/usage-log-1.0.0.zip
+    purpose: Dois modelos de registro, para custos e duração das execuções e para instantâneos da cota, com explicação das fontes
+    license: CC0-1.0
+    version: 1.0.0
 locale: pt
 source_locale: zh-CN
-source_revision: "8b68d92"
-translation_status: reviewed
-translated_at: 2026-10-25
-reviewed_at: '2026-10-26'
+source_revision: 'b859055'
+translation_status: draft
+translated_at: 2026-11-30
 ---
 
-Primeiro esclareça o que está medindo: o limite restante na conta, o custo de uma chamada à API, o tempo de espera ou o trabalho humano de revisão e correção. Essas grandezas têm unidades diferentes e não podem substituir umas às outras.
+Primeiro, esclareça o que está registrando: a cota restante da conta, o custo de uma chamada de API, o tempo de espera ou o trabalho humano de correção. Essas grandezas têm unidades diferentes e não se substituem.
 
-[Baixar os modelos de registro](/downloads/usage-log/usage-log-1.0.0.zip) · [Instruções de preenchimento](/downloads/usage-log/README.md)
+[Baixar modelos de registro](/downloads/usage-log/usage-log-1.0.0.zip) · [Instruções de preenchimento](/downloads/usage-log/README.md)
 
-## Mantenha quatro contas separadas
+## Mantenha quatro registros separados
 
-| Medida | Base do registro | Interpretação equivocada comum |
+| Indicador | Base do registro | Interpretação equivocada comum |
 |---|---|---|
-| Limite da assinatura | Janela, percentual restante e horário de redefinição exibidos na interface atual | Converter diretamente o percentual restante em dólares ou em número fixo de tarefas |
-| Custo da API | Uso real da chamada, modelo e preço aplicável; conferir a fatura | Usar o preço da assinatura como tarifa da API ou tratar estimativa como cobrança efetiva |
-| Tempo de espera | Início, fim, fila e tentativas da mesma tarefa | Registrar só a última execução bem-sucedida e ignorar o tempo perdido em falhas |
-| Esforço humano | Medir revisão e retrabalho separadamente | Contar toda a espera do modelo como tempo de trabalho humano poupado |
+| Cota da assinatura | Janela, percentagem restante e horário de reposição exibidos na interface atual | Converter diretamente a percentagem restante em dólares ou num número fixo de tarefas |
+| Custos de API | Uso real da chamada, modelo e preço aplicável; conferir a fatura | Substituir a tarifa de API pelo preço da assinatura ou tratar uma estimativa como cobrança efetiva |
+| Tempo de espera | Início, fim, fila e novas tentativas da mesma tarefa | Registrar apenas a última tentativa bem-sucedida, omitindo o tempo das falhas |
+| Trabalho humano | Cronometrar revisão e retrabalho separadamente | Contar toda a espera pelo modelo como trabalho humano poupado |
 
-A [explicação oficial de preços](https://learn.chatgpt.com/docs/pricing) diz que o uso por tarefa depende do modelo, contexto, raciocínio, ferramentas e cache. Estimativas de quantidade de mensagens não são limites fixos. Confira seu limite atual no painel de uso; em uma sessão CLI, use `/status`. O uso por chave de API é cobrado pelas tarifas da API.
+A documentação oficial de preços informa que o consumo de uma tarefa depende do modelo, contexto, raciocínio, ferramentas e cache; estimativas de número de mensagens não são limites fixos. A cota atual é a exibida no painel de uso; em sessões CLI, consulte `/status`. O uso com API key é cobrado pelas tarifas de API. [Explicação oficial](https://learn.chatgpt.com/docs/pricing)
 
-Uma captura do limite pode incluir outras tarefas ou a redefinição de uma janela. Uma queda de 5% entre duas capturas não prova que esta tarefa sempre consome 5%, nem permite prometer quantas execuções ainda restam.
+Os instantâneos da cota podem incluir outras tarefas e reposições da janela. Não conclua que uma tarefa consome sempre 5% porque a cota caiu 5% entre duas observações, nem prometa aos leitores um número de execuções restantes com base nisso.
 
-## Confirme a base de cobrança antes de estimar o custo da API
+## Antes de estimar custos de API, confirme a base de cobrança
 
-Consulte o preço aplicável por modelo, categoria de tokens de entrada, cache e saída e condições do serviço. Calcule com o uso real e inclua outros itens cobráveis separadamente. Este manual não mantém outra tabela fixa de preços de modelos. Veja os [preços da API](https://developers.openai.com/api/docs/pricing).
+Consulte o preço correspondente ao modelo, às categorias de entrada/cache/saída e às condições de serviço; depois calcule com o uso real. Some separadamente outros itens cobrados, quando houver. Esta página não mantém uma tabela paralela de preços fixos por modelo. [Preços de API](https://developers.openai.com/api/docs/pricing)
 
-Tokens de raciocínio são cobrados como tokens de saída. Confira se um campo de uso já inclui essa parcela antes de somá-la, para não contar duas vezes. Verifique também quais níveis de raciocínio o modelo admite no [guia de modelos de raciocínio](https://developers.openai.com/api/docs/guides/reasoning).
+Tokens de raciocínio são cobrados como tokens de saída. Confira se o campo contabilizado já inclui o raciocínio, para não somá-lo duas vezes. Verifique também quais níveis opcionais de raciocínio o modelo correspondente suporta. [Documentação de modelos de raciocínio](https://developers.openai.com/api/docs/guides/reasoning)
 
-Exemplo didático: suponha 10.000 tokens de entrada e 2.000 de saída, sem cache ou outras cobranças. Com tarifas **fictícias** de US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de tokens de saída, a estimativa é US$ 0,04. Isso apenas demonstra a conversão de unidades; não é preço de nenhum modelo nem fatura real.
+Exercício didático: suponha 10.000 tokens de entrada e 2.000 de saída, sem cache nem outros custos, e tarifas **fictícias** de 2 dólares por milhão de tokens de entrada e 10 dólares por milhão de saída. A estimativa seria 0,04 dólares. Isso apenas demonstra a conversão de unidades; não corresponde ao preço de nenhum modelo nem a uma fatura real.
 
-## Compare configurações usando as mesmas tarefas
+## Compare configurações com o mesmo conjunto de tarefas
 
-Escolha tarefas com critérios de aceitação claros e crie uma referência com as configurações disponíveis. Mantenha iguais entradas, permissões das ferramentas, instruções do projeto e método de avaliação. Altere apenas um fator principal por vez: o modelo ou a configuração de raciocínio.
+Escolha primeiro tarefas com critérios de aceitação claros e estabeleça uma referência com as configurações disponíveis. Mantenha iguais as entradas, as permissões de ferramentas, as instruções do projeto e o método de avaliação. A cada comparação, altere apenas um fator principal: o modelo ou a configuração de raciocínio.
 
-Compare correção, limites, evidências e retrabalho item por item, não só a velocidade de resposta. Se uma configuração mais leve não atender aos critérios de forma consistente, descubra se a causa é material ausente, escopo pouco claro ou raciocínio insuficiente antes de aumentar a configuração. Um nível mais alto não substitui a conferência de fontes nem os testes.
+Compare correção, limites, evidências e retrabalho item a item, não apenas a rapidez da resposta. Se uma configuração mais leve não cumprir os critérios de modo consistente, identifique se a falha vem de informações ausentes, escopo pouco claro ou raciocínio insuficiente antes de decidir aumentá-la. Uma configuração mais elevada não substitui a conferência de fontes e os testes.
 
-Esta é uma recomendação de avaliação do manual, não um resultado medido que prove que algum modelo sempre vence. Use as [três comparações de prompts](/pt/prompts/comparison-lab/) e as [amostras de avaliação de fluxos de trabalho](/pt/guide/quality/workflow-evaluation/) para registrar suas observações.
+Esta é uma recomendação de avaliação do manual, não uma conclusão experimental de superioridade de determinado modelo. Use diretamente os [materiais de comparação de três conjuntos de prompts](/pt/prompts/comparison-lab/) e as [amostras de avaliação de workflows](/pt/guide/quality/workflow-evaluation/) para registrar as suas observações.
 
-## Registre as condições da amostra
+## Registre as condições da amostragem
 
-A [tabela de execuções](/downloads/usage-log/runs.csv) registra o hash da entrada, o rótulo real do modelo, o cliente, a configuração de raciocínio, a modalidade de cobrança, os tempos, as tentativas, o resultado e a evidência de custo. A [tabela de capturas do limite](/downloads/usage-log/allowance-snapshots.csv) registra separadamente a janela e o horário de redefinição.
+A [tabela de execuções](/downloads/usage-log/runs.csv) registra hash da entrada, rótulo real do modelo, cliente, configuração de raciocínio, modalidade de cobrança, tempos, novas tentativas, resultados e evidências de custo. A [tabela de instantâneos da cota](/downloads/usage-log/allowance-snapshots.csv) registra separadamente a janela e o horário de reposição.
 
-Guarde falhas e interrupções. Registre revisão humana e retrabalho separadamente. Deixe os campos desconhecidos em branco e explique por quê; preencher com zero simularia ausência de consumo. Use apelidos de conta e não inclua chaves, dados da conta ou logs privados em materiais públicos.
+Mantenha falhas e interrupções no registro; separe revisão humana e retrabalho. Deixe campos desconhecidos em branco com uma explicação, em vez de preencher 0 como se não houvesse consumo. Use um alias para a conta; materiais públicos não devem incluir chaves, contas ou logs privados.
 
-As tabelas para download ainda não contêm execuções medidas. Sem uma referência humana comparável, não calcule percentual de tempo poupado. Sem amostras repetidas, não afirme uma vantagem estável de velocidade. Uma espera menor do modelo pode não compensar se houver mais retrabalho.
+As tabelas disponíveis para download ainda não contêm nenhuma linha de medição real. Sem uma referência humana comparável, não calcule percentagens de economia; sem amostras repetidas, não alegue vantagem consistente de velocidade. Mesmo com menor espera pelo modelo, mais retrabalho pode tornar a adoção pouco vantajosa.
 
-## O que fazer ao se aproximar de um limite
+## Como agir ao se aproximar dos limites
 
-Salve os resultados atuais, as pendências e o ponto de retomada. Verifique se a tarefa está presa em tentativas repetidas ou lendo material irrelevante. Reduza o escopo não essencial de acordo com o objetivo, preservando os critérios de qualidade e segurança. Não pule verificações importantes apenas para terminar antes de esgotar o limite.
+Primeiro, salve os resultados atuais, as pendências e o ponto de retomada. Verifique se a tarefa entrou num ciclo de novas tentativas ou está lendo material irrelevante. Reduza o escopo não essencial conforme o objetivo, mantendo os critérios de qualidade e segurança; não elimine verificações importantes para terminar antes de esgotar a cota.
 
-Se precisar continuar, confira seu limite atual e a modalidade de cobrança antes de decidir. Este artigo não muda automaticamente para cobrança de API, não compra créditos nem altera as configurações da conta. Equipes podem usar o [piloto de duas semanas](/pt/guide/learning-paths/team/) para documentar os motivos da escolha e as condições de retorno.
+Se precisar continuar, confira a sua cota atual e a modalidade de cobrança antes de escolher. Esta página não muda automaticamente para cobrança de API, compra cota nem ajusta configurações da conta. Nas decisões de equipe, use o [roteiro de piloto de duas semanas](/pt/guide/learning-paths/team/) para registrar os motivos da adoção e as condições de reversão.
 
-Consulte os modelos atuais, as diferenças entre interfaces e as recomendações por tarefa: [Escolher modelos: um ponto de partida por tarefa](/pt/guide/reference/model-selection/).
+Veja os modelos atuais, as diferenças entre pontos de acesso e as recomendações por tarefa em [Escolha de modelo: encontre um ponto de partida pela tarefa](/pt/guide/reference/model-selection/).
+
+Para execução em equipe, continue em [Limites de custo e uso](/pt/guide/team-enterprise/cost-and-usage-guardrails/) e ligue os registros aos orçamentos das tarefas, às condições de parada e às decisões do relatório semanal; encaminhe questões sobre regras para revisão em [Manutenção de instruções compartilhadas](/pt/guide/team-enterprise/shared-instructions-maintenance/).

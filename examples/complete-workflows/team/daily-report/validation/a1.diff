@@ -1,0 +1,542 @@
+--- a/src/content/docs/cases/automate-a-daily-report.md
++++ b/src/content/docs/cases/automate-a-daily-report.md
+@@ -2,40 +2,228 @@
+ caseCategory: team
+ directoryOrder: 110
+ contentType: case
+-outputs: [markdown]
+-legacyVerification:
+-  status: "verified"
+-  products: "App / CLI / IDE / Cloud"
+-  basis: "OpenAI Developers 当前 Codex use cases 仍包含“Automate bug triage”“Turn feedback into actions”等可重复自动化场景；本页把日报定义为“固定格式 Markdown + 明确退出码 + 可复用脚本或 Skill”，属于稳定的自动化工作流模式，而非依赖某个特定集成。"
+-  checkedAt: "2026-07-26"
+-title: 自动化日报
+-description: 把重复汇总工作固化为可复用脚本或 Skill。
++title: 自动化日报：从离线快照到可核对的报告
++description: 用合成提交、CI 与 PR 快照练习日报自动化，包含参考实现、空数据与乱码时间戳、独立校验和恢复流程。
++audiences: [team, developer]
++task: daily-report
++casePreparation: repository
++level: beginner
++estimatedMinutes: 75
++outputs: [markdown, python]
++editorialStatus: review
++verification:
++  kind: run-tested
++  checkedAt: "2026-11-30"
++  summary: Python 参考实现和独立校验已实跑，覆盖 19 个 CLI 用例及输入哈希；只验证离线合成材料，未测试真实平台接入、定时执行或普通读者操作。
++  environment: Darwin / arm64，Python 3.12.11；仅使用标准库，无网络和第三方依赖。
++  evidence:
++    - label: 查看本页实际运行记录
++      href: "#实际运行记录"
++prev:
++  link: /cases/
++  label: 选择实战任务
++next:
++  link: /skills/examples/automation-skill/
++  label: 沉淀自动化 Skill
+ ---
+ 
+-## 元信息
+-
+-| 字段 | 内容 |
++这页解决一个重复劳动：每天从提交、持续集成（CI，自动执行检查的流程）和合并请求（PR）中整理日报，但不把“没有记录”写成“一切正常”。读完后，你能够交付一份带来源口径的 Markdown 日报，并让同一脚本遇到坏输入时明确停止。
++
++练习使用虚构仓库 `sample-lantern`，不读取当前手册仓库，也不要求真实平台账号。预计 60—90 分钟，为编辑预估，尚未经过读者计时。能运行终端命令即可开始；运行参考实现需要 Python 3.10+，不需要安装第三方包。
++
++![三组记录经过带闸门的漏斗汇成报告，异常记录留在闸门外等待核对](/illustrations/zh/a1-daily-report-gate.webp)
++
++## 最小示例
++
++先观察完整输入与输出的关系，不急着接入每天运行。打开仓库中的 `examples/complete-workflows/team/daily-report/`，以下命令都在该目录执行：
++
++```sh
++python3 scripts/generate-daily.py starter/snapshot.json
++```
++
++命令把 Markdown 打印到标准输出，也就是终端显示结果的位置，不会自动保存文件。正常输出的关键行是：
++
++```text
++提交数：2
++运行数：2；成功：1；失败：1；待定：0
++开放数：2
++```
++
++这里的 CI 有一次失败，但生成器退出码仍为 `0`：它成功报告了失败状态，不代表测试全部通过。输入、报告生成、项目检查是三个不同层次，不要共用一个“成功”来解释。
++
++练习暂不包含实时采集器。所谓“仓库快照”，是一个 JSON 文件里装着某个固定时刻能看到的提交、CI 运行和 PR 状态。它由脚本合成，不是执行 `git log` 的结果；这样能在任何同版本材料上重复检查同一批边界数据。
++
++## 材料与交付约定
++
++[查看材料 README](../../../../examples/complete-workflows/team/daily-report/README.md)。本轮材料以源码目录交付，尚未提供本页 ZIP 下载入口。不要把下面的仓库路径误认为浏览器中的站内页面。
++
++```text
++daily-report/
++├── README.md、LICENSE.md、brief.md
++├── starter/
++│   ├── snapshot.json、data-dictionary.md
++│   └── failures/empty.json、bad-timestamp.json
++├── prompts/01-explore.md、02-implement.md、03-accept.md
++├── scripts/make-fixtures.py、generate-daily.py
++├── solution/daily.md、empty.md
++└── validation/check.py、input-manifest.json、record.md
++```
++
++`brief.md` 是任务简报；`starter/` 是原始输入；`prompts/` 把探索、实现、验收分开；`solution/` 保存静态参考输出；`validation/` 保存独立检查与实际证据。目录还保留编辑前后的差异与回退自检材料，见 README，不是日报运行依赖。
++
++练习时只在 `my-output/` 写自己的实现和报告，保留参考材料不变。全部演示输入均为合成数据，材料许可见 `LICENSE.md`。不需要把真实仓库历史、工作日志或平台凭据复制进来。
++
++## 完整练习
++
++### 1. 先探索输入，确认“日报”统计什么
++
++把下面提示词交给 Codex，先让它读材料，不要直接写代码：
++
++```text
++读取 brief.md、starter/data-dictionary.md 和 starter/snapshot.json。
++先不看 scripts、solution。列出输入路径、字段、窗口和纳入/排除的 ID。
++区分提交、CI 的时间筛选与 PR 的快照口径。
++说明空数组、缺文件、坏时间戳各自应如何处理。
++给出输出章节与退出码表，不猜测快照里没有的 CI 失败原因。
++```
++
++快照的窗口是北京时间 `2026-11-29T09:00:00+08:00` 至 `2026-11-30T09:00:00+08:00`，左闭右开：包括开始时刻，不包括结束时刻。这样两期相接时，上界的一条提交不会被重复计算。
++
++| 数据 | 纳入方式 | 固定样本的结果 |
++|---|---|---|
++| 提交 | 提交时间在窗口内 | `a100001`、`a100002`，共 2 条 |
++| CI | 运行时间在窗口内，每次运行单独计数 | `ci-101` 成功、`ci-102` 失败 |
++| PR | 快照时 `state=open`，包含草稿 | 21 待审、22 草稿，共 2 个 |
++
++`a100003` 比开始早一秒；`a100004` 恰好在结束时刻；二者都排除。`ci-100` 在窗口前，不因为它成功就拿来覆盖窗口内的失败。PR 20 已关闭，不进入开放列表。
++
++PR 没有创建时间字段，因此报告只能说“当前开放”，不能写“今日新增两个 PR”。同样，CI 快照没有日志、耗时或提交关联，不能写“代码质量问题导致检查失败”或“这条提交已经通过测试”。数据缺口应保留，不用顺畅的叙述填满。
++
++### 2. 把统计口径变成可重复执行的程序
++
++确认口径后，使用 `prompts/02-implement.md`。核心要求可以复制为：
++
++```text
++仅用 Python 标准库，在 my-output/generate-daily.py 实现日报生成器。
++接口：python3 my-output/generate-daily.py starter/snapshot.json。
++先验证全部字段、类型、唯一 ID 与带时区时间，再按左闭右开窗口筛选。
++stdout 输出固定章节 Markdown，stderr 输出诊断；格式错误不输出半份报告。
++退出码 0：成功，含空数组；1：输入缺失或不可读；2：编码/JSON/结构/时间错误。
++稳定排序，保留 CI failure、草稿 PR 和数据来源说明。
++不改输入、参考答案或校验器，不执行 git、不联网、不发送消息。
++```
++
++参考实现位于 `scripts/generate-daily.py`。它不是让模型每天重新解释数据，而是把已经确认的规则交给确定性的代码。输入完全相同，输出字节应相同，便于对照和发现意外变化。
++
++校验在筛选之前发生。即使乱码出现在窗口外记录，也返回格式错误，不能先丢弃再假装数据完整。时间必须带时区并精确到秒；日期本身也须有效。程序接受等价的 UTC 写法，但不会猜测没有时区的“昨天九点”。
++
++文本字段要求非空单行，Markdown 特殊字符会转义，避免标题意外变成链接或表格。输入顶层及各行字段按字典严格匹配，遇到字段演进要先修订版本与测试，而不是默默丢掉新字段。
++
++### 3. 对照参考报告，不只比一个总数
++
++参考答案 `solution/daily.md` 包含五部分：来源与窗口、变更、CI、开放 PR、待办。待办只要求人工查看 `ci-102` 日志，并写明快照没有失败原因；不会宣称已经定位或修复。
++
++将自己的输出保存到独立目录：
++
++```sh
++mkdir -p my-output
++python3 my-output/generate-daily.py starter/snapshot.json > my-output/daily.md
++```
++
++如果先练习复现参考实现，可将第二条命令中的程序换成 `scripts/generate-daily.py`。不要覆盖 `solution/daily.md`，否则会把“我的结果”和“参考答案”混在一起，失去可比较的基线。
++
++注意：终端的 `>` 会先创建或截断输出文件。生成器虽然不输出半份正文，失败命令仍可能留下空文件。因此这条重定向命令适合练习目录，不应直接覆盖已经发布的日报。正式流程要先检查临时结果和退出码，再人工确认是否替换已发布版本。
++
++## 错误示例与改写
++
++### 反例一：空数据被写成“今天测试全部通过”
++
++`starter/failures/empty.json` 保留仓库名和有效窗口，但三个数组都为空。这是为教学设计的失败情境，不是一次真实模型对话。输入合法，生成器应退出 `0`，报告三项计数均为零，并写“无 CI 记录，不推断测试通过”。
++
++```sh
++python3 scripts/generate-daily.py starter/failures/empty.json
++```
++
++错误做法是退出 `1`，或者为了让日报看起来充实而从昨天复制提交与测试结论。前者混淆了“没有活动”和“输入不存在”，后者制造并不存在的工作记录。
++
++纠偏提示词：
++
++```text
++空数组只说明当前快照没有记录，不能证明测试通过或服务正常。
++保留原窗口，输出零计数及无记录说明；不要复用上一期记录。
++把“输入是否完整”留作人工确认项，不添加未经证实的进展。
++```
++
++恢复时先检查导出过程是否真的没有活动。如果源数据缺失，应由采集环节重新提供文件；生成器不负责凭空补齐。不要为了让报告有内容，直接把 `empty.json` 替换成别的日期快照。
++
++### 反例二：乱码时间戳被自动猜成当天上午
++
++`starter/failures/bad-timestamp.json` 将一条时间改成 `昨日九点�`。预期退出码为 `2`，标准输出为空，标准错误为 `ERROR format: invalid snapshot`。
++
++```sh
++python3 scripts/generate-daily.py starter/failures/bad-timestamp.json
++```
++
++错误做法是把乱码记录删掉后继续出报告，或按电脑当前时区猜一个时间。它可能让一条提交越过窗口边界，而且读者无法从报告中知道数据已被悄悄修补。
++
++纠偏提示词：
++
++```text
++不要猜测或删除坏时间戳，列出出错字段并停止生成。
++回到数据来源核对编码、原始时间与时区，再提供新的快照文件。
++练习目录保留失败样本和原始材料，不把修改后的样本冒充原输入。
++```
++
++恢复练习时可以重新选择有效的 `starter/snapshot.json`；若想复现材料生成，在临时目录运行 `python3 scripts/make-fixtures.py --output my-output/regenerated`。它会生成三个文件，不会调用 Git；不要用重建失败样本来掩盖真实采集错误。
++
++## 验证方式
++
++将 `prompts/03-accept.md` 交给 Codex，并实际运行独立校验：
++
++```sh
++python3 validation/check.py
++python3 validation/check.py --program my-output/generate-daily.py --report my-output/daily.md
++```
++
++第一条检查随包参考实现与参考结果，第二条检查自己的实现。通过时输出 `result: PASS (19 CLI cases; fixture regeneration; input hashes unchanged)`，退出 `0`。失败时读取诊断，只修自己的实现，不改原输入或参考答案来迎合检查。
++
++校验器不导入生成器的统计函数：它根据固定 fixture 的 ID 清单独立核对纳入结果，再比较完整 Markdown、退出码、标准错误和输入哈希。19 个命令行用例包括正常、空数据、缺文件、乱码、坏 JSON、坏编码、重复 ID、错误 CI 状态、错误草稿类型、无效窗口、UTC 等价下界与文本转义等情境。
++
++仍应手动核对三处：下界 `a100001` 确实纳入；上界 `a100004` 确实排除；PR 22 是开放草稿而非已合并。再逐句检查报告是否凭空加入工作量评价、失败原因或责任人。固定样本检查通过，不意味着生成器已适配任意企业导出格式。
++
++## 失败恢复
++
++| 现象 | 先核对 | 恢复动作 |
++|---|---|---|
++| 退出 `1` | 是否在练习根目录，输入能否读取 | 找到原文件并更正路径，不让模型重建“差不多”的数据 |
++| 退出 `2` | JSON、编码、字段类型、时间格式 | 保留错误文件，在副本定位问题，回来源重新导出 |
++| 空数组退出 `0` | 是否确实无记录，采集是否完整 | 保留零计数和完整性待确认，不写全绿结论 |
++| 计数多一条 | 是否把上界作为闭区间 | 按字典修筛选，重跑边界用例 |
++| PR 标成今日新增 | 是否忽略了快照口径 | 改成“快照时开放”，不补造时间字段 |
++| 校验报告缺失或不一致 | 命令是否失败后留下空文件 | 先检查退出码，再重新生成自己的输出 |
++
++回退日报时，保留上一份已经核对的报告，不将空文件或半成品替换过去。参考生成器没有发布、发送或删除步骤，练习中恢复的主要对象是自己的输出，不是业务系统。
++
++## 实际运行记录
++
++2026-11-30，在 Darwin / arm64、Python 3.12.11 实际执行：
++
++| 命令（练习目录） | 结果 |
+ |---|---|
+-| 适用读者 | 团队 |
+-| 客户端 | CLI |
+-| 预估耗时 | 1–2 小时（首版） |
+-
+-## 1. 目标与背景
+-
+-**目标：** 每日自动生成变更摘要、测试结果与待办列表。
+-
+-**成功标准：** 一条命令或 Skill 可产出固定格式 Markdown；失败有明确退出码。
+-
+-## 2. 推荐提示词
+-
+-```text
+-目标：生成昨日至今的日报 Markdown。
+-内容：git log 摘要、CI 状态（若可读）、开放 PR 列表。
+-输出：reports/daily-YYYY-MM-DD.md
+-约束：只读 git；不要 push；提供 scripts/generate-daily.sh 便于重复运行。
+-```
+-
+-## 3. 沉淀
+-
+-- [自动化 Skill 示例](/skills/examples/automation-skill/)
+-- [定时任务](/skills/automations/scheduled-tasks/)
++| `python3 scripts/make-fixtures.py` | `fixtures: 3 written`，退出 `0` |
++| `python3 scripts/generate-daily.py starter/snapshot.json` | 与 `solution/daily.md` 相同，2 / 2 / 2，退出 `0` |
++| `python3 scripts/generate-daily.py starter/failures/empty.json` | 与 `solution/empty.md` 相同，零计数，退出 `0` |
++| `python3 validation/check.py` | 19 用例通过，输入哈希不变，退出 `0` |
++
++完整命令、标准输出与错误在材料 `validation/record.md` 和 `validation/run-output.json`。这些是作者对脚本的本地自检，不是对 Codex 回答准确率的评测；也没有实测真实平台、消息发送、调度器或读者耗时。
++
++## 完成条件与下一步
++
++- 原始快照哈希不变，输出含窗口、来源和三个数据口径。
++- 正常、空数据与乱码样本均按约定退出，不猜补数据。
++- 完整报告与独立校验一致，人工抽查三条边界事实。
++- 实际执行与尚未验证的部分分开记录，不把报告生成成功写成项目全绿。
++
++流程稳定后，再参考[自动化 Skill 示例](/skills/examples/automation-skill/)沉淀输入契约、脚本入口、验证命令和失败恢复。Skill 在这里是一套可复用的操作说明，不会让缺失数据自行变正确。
++
++准备按时运行时，继续阅读[定时任务](/skills/automations/scheduled-tasks/)，重新确认实际运行环境、数据来源、时区、失败处理与人工复核。本案例没有配置任何定时任务；先证明手动运行可靠，再决定怎样采集、保存和发布，避免把同一错误每天自动重复。
+--- a/src/content/docs/cases/understand-a-codebase.md
++++ b/src/content/docs/cases/understand-a-codebase.md
+@@ -2,47 +2,233 @@
+ caseCategory: development
+ directoryOrder: 60
+ contentType: case
++title: 理解代码库：画出可核对的请求主路径
++description: 在 20 个文件的合成 Python 项目中只读探索，用文件行号、输入输出和反例纠偏验证请求到响应地图。
++audiences: [developer, beginner]
++task: codebase-tour
++casePreparation: repository
++level: beginner
++estimatedMinutes: 60
+ outputs: [markdown]
+-legacyVerification:
+-  status: "verified"
+-  products: "App / CLI / IDE / Cloud"
+-  basis: "OpenAI Developers 当前 Codex use cases 仍包含“Understand large codebases”，重点是追踪主路径、识别关键模块并快速定位相关文件；本页示例属于只读探索场景，与官方当前定位一致。"
+-  checkedAt: "2026-07-26"
+-title: 理解代码库
+-description: 只读探索陌生仓库，建立可行动的认知地图。
++editorialStatus: review
++verification:
++  kind: run-tested
++  checkedAt: "2026-11-30"
++  summary: 20 文件合成项目、参考地图、3 条必需引用和 8 项请求测试已本地核对；未验证真实仓库、网络部署或模型理解成功率。
++  environment: Darwin / arm64，Python 3.12.11；标准库离线请求模拟，无第三方依赖。
++  evidence:
++    - label: 查看本页实际运行记录
++      href: "#实际运行记录"
++prev:
++  link: /cases/
++  label: 选择实战任务
++next:
++  link: /cases/workflows/explore-plan-execute-verify/
++  label: 探索—计划—执行—验证
+ ---
+ 
+-## 元信息
+-
+-| 字段 | 内容 |
+-|---|---|
+-| 适用读者 | 开发者 |
+-| 客户端 | CLI / IDE |
+-| 预估耗时 | 30–60 分钟 |
+-
+-## 1. 目标与背景
+-
+-**目标：** 在改动前弄清模块边界、入口与风险区域。
+-
+-**成功标准：** 能向他人解释「从请求到响应」或「从命令到输出」的主路径。
+-
+-## 2. 推荐提示词
+-
+-```text
+-先不要改代码。阅读 @src/ 与 @README，用 8 条以内说明：
+-1. 项目用途与技术栈
+-2. 主要目录职责
+-3. 启动/测试入口
+-4. 与【我的目标】最相关的 3 个文件
+-5. 3 个待我确认的问题
+-```
+-
+-## 3. 验证
+-
+-- 对照实际 `package.json` / 入口文件抽查
+-- 将结论写入 issue 或 `AGENTS.md` 摘要
+-
+-## 4. 相关
+-
+-- [理解模板](/prompts/templates/understand/)
+-- [探索—计划—执行—验证](/cases/workflows/explore-plan-execute-verify/)
++第一次接手一个项目时，目录树能告诉你“有哪些文件”，却不能证明“请求经过哪些文件”。这页用一个 20 文件的合成小项目练习只读探索，交付一张从请求到响应的主路径地图，让别人能沿着代码复查，而不是相信一段听起来合理的架构介绍。
++
++目标读者是能阅读少量 Python、但还不熟悉这个项目的开发者。预计 45—75 分钟，为编辑预估，尚未经过读者计时。运行参考命令需要 Python 3.10+；不安装依赖，不连接网络，也不需要先理解所有文件。
++
++![放大镜沿相连的模块追踪一颗小球经过的路径，旁边未连接的模块保持暗色](/illustrations/zh/a1-codebase-path.webp)
++
++## 最小示例
++
++打开 `examples/complete-workflows/developer/codebase-tour/starter/mini-service/`，在该目录执行：
++
++```sh
++printf '%s\n' '{"method":"GET","path":"/tasks","query":{"owner":"team-a"}}' | PYTHONDONTWRITEBYTECODE=1 python3 -m app
++```
++
++这条命令模拟一个任务查询请求。输入来自标准输入，输出为一行 JSON，正文应包含 `T01`“检查灯塔”和 `T04`“整理索引”，业务状态 `status` 为 `200`，进程退出 `0`。它不启动浏览器、监听端口或真实 HTTP 服务。
++
++`PYTHONDONTWRITEBYTECODE=1` 用来避免 Python 在输入项目里写字节码缓存。这里的“只读”不仅是不改函数，也包括不在原项目补配置、安装依赖或生成临时文件。自己的地图写在练习包的 `my-output/`，不写回 `starter/`。
++
++这次练习要回答的最小问题是：为什么 `team-a` 得到 T01、T04，却没有得到 T02、T03？如果答案只有“因为服务层负责处理”，还不足以指导修改。合格答案应指出过滤表达式、数据来源、调用方以及返回输出的位置。
++
++## 材料与交付约定
++
++[查看材料 README](../../../../examples/complete-workflows/developer/codebase-tour/README.md)。本轮以仓库目录交付，没有新增尚不存在的 ZIP 下载地址。所有请求、任务标题与模块均为教学合成，许可见材料 `LICENSE.md`。
++
++```text
++codebase-tour/
++├── README.md、LICENSE.md、brief.md
++├── starter/mini-service/       # 恰好 20 个项目文件
++│   ├── app/                   # 入口、路由、处理器、业务、数据访问
++│   ├── data/tasks.json
++│   ├── tests/test_flow.py
++│   └── README.md
++├── prompts/01-explore.md、02-map.md、03-verify.md、04-correct.md
++├── solution/map.md、wrong-map.md
++└── validation/check.py、anchors.json、input-manifest.json、record.md
++```
++
++`starter/mini-service/` 才是陌生仓库的边界，不要把教材的 `solution/` 当成项目实现。先完成自己的地图，再读参考答案。需要运行命令时确认当前目录；项目内的命令和练习包根目录的校验命令并不相同。
++
++交付 `my-output/map.md`，包含入口、七步左右的主路径、文件行号、数据筛选、失败分支、旁支与未确认问题。行号相对于 `starter/mini-service/`，例如 `app/router.py:10`。不要把行号当装饰：每个重要跳转应能定位到真实调用或导入。
++
++## 完整练习
++
++### 1. 从运行方式找到入口，而非从目录名猜入口
++
++将 `prompts/01-explore.md` 交给 Codex，或使用下面的短提示词：
++
++```text
++只读 starter/mini-service，不读 solution，先列出 20 个文件。
++从 README 的 python3 -m app 找实际入口，追踪给定请求到 JSON 响应。
++先给阅读顺序，再给 8 步以内主路径，每条调用边附文件:行和短代码片段。
++没有看到调用就标待确认，不因 handler、memory、audit 的名字而补线。
++不改源代码、不安装依赖、不启动网络服务，只在 my-output 写地图。
++```
++
++本例的运行方式是 `python3 -m app`。模块入口 `app/__main__.py:1` 导入 `cli.main`，第 3 行执行 `raise SystemExit(main())`。这一事实比“项目里存在一个叫 handler 的文件”更能决定探索起点。
++
++接下来读 `app/cli.py`：它从标准输入读取 JSON，调用 `parse_request`，再调用 `dispatch`，最后序列化响应。看到函数定义不等于确认主路径，必须回到调用处核对参数与返回值；否则地图可能把同目录中的旧代码也串进去。
++
++阅读目录可以帮助定位，但第一轮不必逐文件总结。把问题收窄到给定输入，先跟进确实执行的路径，再补异常分支。这样能够减少把“未来可能用到的组件”误写成“当前已经运行的组件”。
++
++### 2. 交付一张能逐边复查的地图
++
++继续使用 `prompts/02-map.md`：
++
++```text
++在 my-output/map.md 写给定请求的主路径，不修改输入项目。
++覆盖入口、解析、分发、owner 校验、业务筛选、数据读取、响应封装与序列化。
++每条调用边写出文件:行、短片段、输入和输出；主路径不超过 8 步。
++解释 T01/T04 保留与 T02/T03 排除，说明至少两条失败分支。
++把已读事实、推断、待确认分开；核实 legacy_handler、audit 是否真的被调用。
++```
++
++参考主路径为七步。下表不是目录职责表，而是以这次请求实际经过的位置为骨架：
++
++| 步骤 | 证据位置 | 输入或状态怎样变化 |
++|---|---|---|
++| 入口 | `app/__main__.py:3` | 调用 `main()`，最终返回进程退出码 |
++| 解析 | `app/cli.py:11`、`app/http.py:12` | JSON 文本成为 `Request` 对象 |
++| 分发 | `app/cli.py:15`、`app/router.py:10` | 路径与方法通过后进入 `list_tasks` |
++| 字段校验 | `app/handlers/tasks.py:8`、`app/validation.py:5` | query 中 owner 被限制为两个已知值 |
++| 数据读取 | `app/services/task_service.py:5`、`app/repositories/memory.py:7` | 从配置指向的本地 JSON 读取任务列表 |
++| 筛选与投影 | `app/services/task_service.py:6`、`:7` | 排除其他 owner 和归档项，按 ID 排序，只留下 id/title |
++| 输出 | `app/responses.py:2`、`app/cli.py:16` | 字典封装状态和正文，再序列化到标准输出 |
++
++要特别分清两个返回层次：`responses.response` 返回的是 Python 字典，`cli.main` 才将它转成 JSON 字符串。把“返回字典”写成“已发送网络响应”，会夸大本例实际实现。
++
++完整参考地图 `solution/map.md` 为每一步补了调用片段和来源。它的作用不是要求逐字照抄，而是展示证据密度：别人看着地图应当能沿参数走一遍，而不是在几个模块名称间自行脑补连接。
++
++### 3. 用具体记录解释业务规则
++
++`data/tasks.json` 有四条合成任务：T01 与 T04 属于 `team-a`，没有归档；T02 也属于 `team-a`，但已经归档；T03 属于 `team-b`，没有归档。
++
++主路径中的关键表达式在 `app/services/task_service.py:6`：
++
++```python
++visible = [task for task in tasks if task["owner"] == owner and not task["archived"]]
++```
++
++对这条请求，`owner` 是 `team-a`，因此 T02 因归档排除，T03 因 owner 不同排除。下一行将结果按 ID 排序，再投影为 id/title 两个字段；“投影”在这里是只保留要交给调用者的字段，不把所有原始字段原样返回。
++
++数据访问模块虽然叫 `memory.py`，却每次用 `DATA_FILE.read_text` 读取 JSON。`app/config.py:3` 决定文件位置；名字中没有数据库不能证明无数据库，名字中有 memory 也不能证明有缓存，必须读实际实现。
++
++### 4. 补上会改变路径的错误分支
++
++一张只有成功路径的地图可以作为起点，但不足以说明排障入口。本项目至少需要区分以下情况：
++
++| 输入 | 代码中的决定位置 | 业务状态 / 进程退出码 |
++|---|---|---|
++| JSON 无法解析或 query 不是对象 | `app/cli.py:12` 的异常分支 | `400` / `2` |
++| 缺少 owner 或 owner 值不合法 | `app/handlers/tasks.py:9` 的异常分支 | `400` / `0` |
++| 路径不是 `/tasks` | `app/router.py:6–7` | `404` / `0` |
++| `/tasks` 使用非 GET 方法 | `app/router.py:8–9` | `405` / `0` |
++
++业务状态用于表达请求结果，进程退出码用于表达模拟器这次命令是否按输入结构正常处理。不要把所有 `400` 都说成程序退出 `2`。这也说明“运行没有报错”不能证明业务成功。
++
++读取数据失败尚未被友好捕获。如果数据文件损坏，当前实现可能抛异常退出；参考地图把它列为待确认的健壮性问题，不编造一个不存在的 `500` 响应处理器。理解阶段发现缺口，记录即可，不在本任务中顺手重构。
++
++## 错误示例与改写
++
++`solution/wrong-map.md` 是作者设计的反例，不是真实模型对话：
++
++> 命令先进入 legacy_handler，再经 audit 写日志；memory 从数据库读取任务，router 把所有 owner 的任务返回。
++
++这段话的问题不是“不够详细”，而是核心连接没有源码依据。`legacy_handler.py` 定义了一个旧处理器，但 `router.py` 导入的是 `handlers.tasks.list_tasks`。`audit.py` 有格式化函数，却没有接入当前主路径。读取源码也找不到数据库连接。
++
++| 错误说法 | 应查证据 | 更正 |
++|---|---|---|
++| legacy_handler 是入口 | `__main__.py` 与 `cli.py` 的导入和调用 | 入口调用 `cli.main` |
++| 每次请求都会记录审计日志 | audit 的定义及项目内引用 | 文件存在，当前主路径没有调用 |
++| memory 读数据库 | `repositories/memory.py:7` 与 `config.py:3` | 实际读本地 JSON |
++| 返回所有 owner 的任务 | `services/task_service.py:6` | 同时按 owner 与 archived 过滤 |
++
++纠偏提示词在 `prompts/04-correct.md`，核心做法是回到调用证据，而不是让模型再发挥一遍：
++
++```text
++这份地图把文件名当成了执行关系。请从 app/__main__.py 重新沿实际调用追踪。
++对 legacy_handler、audit、数据库和“所有 owner”四个主张逐一查找证据。
++输出“旧说法 / 文件:行与短片段 / 更正”，没有证据的主张撤回或列待确认。
++只重写 my-output/map.md，不增补源代码来让旧地图变正确；保留错误样本。
++```
++
++若想删除“没用的文件”，那是另一项变更任务。本页只要求说明这条路径没有经过它们；不能从一次请求没调用，直接推断它们对所有未来用途都无意义。
++
++## 验证方式
++
++先进行三个明确的行号抽查，而不是笼统问 Codex“这张图对吗”：
++
++1. 打开 `app/__main__.py:3`，核对 `raise SystemExit(main())`，再向上确认 main 从 `cli` 导入。它检验入口与进程退出来源。
++2. 打开 `app/router.py:10`，核对 `return list_tasks(request)`，再看导入目标确实是 `handlers.tasks`。它检验地图的一条真实调用边。
++3. 打开 `app/services/task_service.py:6`，核对完整联合条件，同时看第 5 行数据来源、第 7 行返回投影。它检验筛选规则，而不仅是函数名。
++
++使用 `prompts/03-verify.md`，在 `starter/mini-service/` 运行：
++
++```sh
++PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
++```
++
++8 项测试覆盖 team-a 成功路径、team-b、缺 owner、未知 owner、额外查询字段、路由与方法错误、坏 JSON 和坏请求结构。路由与方法在同一项测试里各发一次请求，测试数量不是请求数量。
++
++回到练习包根目录，再运行：
++
++```sh
++python3 validation/check.py
++python3 validation/check.py --map my-output/map.md
++```
++
++第一条核对参考地图；第二条检查自己的地图包含三个必需锚点与代码片段，所有匹配到的引用行号都在文件范围内，并重新执行固定请求和测试、核对 20 文件哈希。
++
++这个检查器不是自然语言理解裁判。它不能证明两个正确引用之间的箭头就一定正确，也不会发现每一条未带引用的错误主张。即使通过，仍需人工逐边读调用处，并把没有证据的“缓存、鉴权、部署”结论移到待确认部分。
++
++## 失败恢复
++
++| 现象 | 先检查 | 下一步 |
++|---|---|---|
++| `No module named app` | 是否在 `starter/mini-service/` | 更正当前目录，不先安装第三方包 |
++| `400` 但退出 `0` | 是业务字段错误还是 JSON 结构错误 | 对照处理器分支，不擅改退出码 |
++| 行号不匹配 | 是否读了别的版本或其他目录同名文件 | 回到随包源码，重新定位并更新自己的地图 |
++| 输入哈希变化 | 是否改源码、补文件或生成缓存 | 比较差异，在练习副本移走自行生成文件后重新读取原材料 |
++| 错误地图校验失败 | 是否缺入口、路由、过滤锚点 | 使用纠偏提示词重新追踪，不往答案机械粘贴三段代码 |
++| 数据文件损坏后异常 | 实现是否确实有异常捕获 | 记录为未处理分支，不在地图里编造恢复机制 |
++
++地图本身错了时，保留上一版和纠偏记录，在新产物中重画；源项目保持不变。如果已经误改源项目，先确认差异再从干净材料副本恢复本练习文件，不运行会波及其他工作的整仓库重置命令。
++
++## 实际运行记录
++
++2026-11-30，在 Darwin / arm64、Python 3.12.11 实际运行了有效请求、8 项 unittest 和独立检查。参考检查输出：
++
++```text
++result: PASS (20 files; 3 anchors; 32 citations in range; 8 tests; source hashes unchanged)
++```
++
++进程退出 `0`。有效请求返回 T01 与 T04；输入项目在运行前后保持 20 文件哈希一致。执行记录与机器捕获输出保存在材料的 `validation/record.md` 和 `validation/run-output.json`。
++
++参考地图的三处关键行与相邻调用已对照源码；反例用于教学纠偏，不代表某个模型的实际失误。未测试网络服务器、数据库、并发、真实身份认证或普通读者完成率；没有用一次脚本通过来代替这些结论。
++
++## 完成条件与下一步
++
++- 地图从实际运行入口开始，每条重要调用边有可复查的位置。
++- 能解释两条保留记录与两条排除记录，区分业务状态和进程退出码。
++- 旁支明确标为未经过，不把文件名当执行证据。
++- 三条引用、一个成功请求与错误分支完成核对，输入哈希不变。
++- 已读事实、实际执行、推断与待确认各有位置，没有凭空补全系统能力。
++
++保留自己的 `map.md`，下一次改动前先更新相关路径，再缩小到一个可验证变更。继续阅读[理解模板](/prompts/templates/understand/)或[探索—计划—执行—验证](/cases/workflows/explore-plan-execute-verify/)，把认知地图作为计划的证据，而不是直接跳过探索开始改代码。

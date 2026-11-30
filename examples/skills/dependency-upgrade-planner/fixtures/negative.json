@@ -1,0 +1,9 @@
+{
+  "package": {
+    "dependencies": {}
+  },
+  "targets": {
+    "missing-kit": "2.0.0"
+  },
+  "files": {}
+}

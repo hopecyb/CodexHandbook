@@ -2,27 +2,30 @@
 legacyVerification:
   status: "verified"
   products: "App / CLI / IDE / Cloud"
-  basis: "Diese Übersichtsseite nennt Schreib-, Review-, Recherche- und Automatisierungsbeispiele, die aktuelle Codex Skills abbilden können."
+  basis: "Diese Seite dient als Beispielübersicht. Die aufgeführten Beispiele für Schreiben, Review, Recherche und Automatisierung sind gängige Workflow-Typen, die Codex/Skills derzeit unterstützen können."
   checkedAt: "2026-07-26"
-title: "Skill-Beispiele"
-description: "Einstieg zu vier Skill-Beispielen für Schreiben, Review, Recherche und Automatisierung."
+title: Skill-Beispiele
+description: Beispiele für Schreiben, Review, Recherche, Automatisierung, Upgrade-Pläne, Release Notes, Sicherheitschecks und Übersetzungsabgleich.
 locale: de
 source_locale: zh-CN
-source_revision: "490db95"
-translation_status: reviewed
-reviewed_at: 2026-10-26
-translated_at: 2026-09-20
+source_revision: 'f706ad4'
+translation_status: draft
+translated_at: 2026-11-30
 ---
 
-Prüfe den Stand der Materialien, bevor du ein Beispiel auswählst. Vollständige Pakete enthalten Eingaben, Referenzen und Prüfskripte. Ein Grundgerüst braucht noch Materialien und echte Prüfungen; es ist für sich genommen kein verifizierter Workflow.
+Prüfe zuerst den Stand der Materialien und wähle dann ein Beispiel. Vollständige Pakete enthalten Eingaben, Referenzen und Prüfskripte; bei Gerüsten musst du Ressourcen und tatsächliche Prüfungen ergänzen. Sie sind nicht unmittelbar als überprüfte Workflows zu verstehen.
 
-| Beispiel | Materialstand | Geprüfter Umfang |
+| Beispiel | Materialstand | Bereits geprüfter Umfang |
 |---|---|---|
-| [Schreib-Skill](/de/skills/examples/writing-skill/) | Vollständiges source-backed-writer-Downloadpaket | Acht Struktur-Regressionstests bestanden; Fakten und Stil wurden vom Autor selbst geprüft, Modellqualität wurde nicht gemessen. |
-| [Review-Skill](/de/skills/examples/review-skill/) | Vollständiges scoped-review-Downloadpaket | Sieben Regressionstests zum Diff-Umfang bestanden; Modellrouting und Erkennungsrate wurden nicht gemessen. |
-| [Recherche-Skill](/de/skills/examples/research-skill/) | Vollständiges evidence-research-Downloadpaket | Acht Strukturtests für Quellen und Belege bestanden; Recherchequalität des Modells wurde nicht gemessen. |
-| [Automatisierungs-Skill](/de/skills/examples/automation-skill/) | Vollständiges quiet-link-monitor-Downloadpaket | Acht Zustandstests bestanden; tatsächliche zeitgesteuerte Ausführung und Zustellung wurden nicht getestet. |
+| [Schreib-Skill](/de/skills/examples/writing-skill/) | Vollständiges Downloadpaket source-backed-writer | Acht strukturelle Regressionstests bestanden; Fakten und Stil vom Autor selbst geprüft, Modellqualität nicht getestet |
+| [Review-Skill](/de/skills/examples/review-skill/) | Vollständiges Downloadpaket scoped-review | Sieben Regressionstests zum Diff-Umfang bestanden; Modellrouting und Erkennungsrate nicht getestet |
+| [Recherche-Skill](/de/skills/examples/research-skill/) | Vollständiges Downloadpaket evidence-research | Acht Regressionstests zur Quellen- und Belegstruktur bestanden; Recherchequalität des Modells nicht getestet |
+| [Automatisierungs-Skill](/de/skills/examples/automation-skill/) | Vollständiges Downloadpaket quiet-link-monitor | Acht Zustandstests bestanden; echte Zeitplanung und Zustellung nicht getestet |
+| [Upgrade-Plan für Abhängigkeiten](/de/skills/examples/dependency-upgrade-planner/) | Quellmaterialpaket dependency-upgrade-planner | Acht Regressionstests für schreibgeschützte Planung bestanden; tatsächliche Installation und Kompatibilität nicht getestet |
+| [Release-Notes-Entwurf](/de/skills/examples/release-notes-drafter/) | Quellmaterialpaket release-notes-drafter | Acht Regressionstests zu Gruppierung und Grenzen bestanden; Textfakten und echte Veröffentlichung nicht getestet |
+| [Leichter Sicherheitscheck](/de/skills/examples/security-review-lite/) | Quellmaterialpaket security-review-lite | Acht Regressionstests für statische Regeln bestanden; kein vollständiges Sicherheitsaudit, Erkennungsrate nicht getestet |
+| [Bericht über Übersetzungsdrift](/de/skills/examples/doc-translation-sync/) | Quellmaterialpaket doc-translation-sync | Acht Regressionstests für strukturelle Drift bestanden; semantische Übersetzungsqualität nicht getestet |
 
-Verwandte Seite: [Ersten Skill erstellen](/de/skills/create-your-first-skill/).
+Verwandte Seite: [Den ersten Skill erstellen](/de/skills/create-your-first-skill/).
 
-Erfasse Auslösung, Grenzen, Format, Qualität und Zeit getrennt mit der [Workflow-Bewertungsmethode](/de/guide/quality/workflow-evaluation/). Bestandene Beispielskripte belegen keine allgemeine Erfolgsquote des Modells.
+Erfasse mit der [Methode zur Workflow-Evaluierung](/de/guide/quality/workflow-evaluation/) Auslösung, Grenzen, Format, Qualität und Zeitaufwand getrennt; bestandene Beispielskripte entsprechen nicht der Gesamterfolgsquote des Modells.
