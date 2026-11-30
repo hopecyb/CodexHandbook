@@ -10,7 +10,7 @@ verification:
 locale: de
 source_locale: zh-CN
 source_revision: '7e55511'
-translation_status: reviewed
+translation_status: stale
 reviewed_at: "2026-11-30"
 translated_at: 2026-09-20
 ---

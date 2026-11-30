@@ -1,9 +1,17 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "App / CLI / IDE / Cloud"
-  basis: "本页仅说明如何限定文件与目录范围；示例写法与概念表述已复查，且正文不依赖产品版本、价格或界面等易变事实。"
-  checkedAt: "2026-07-26"
+verification:
+  kind: run-tested
+  checkedAt: "2026-11-30"
+  environment: macOS arm64 / Python 3.12.11；随包本地样本。
+  summary: 预览不写入；临时副本演练移动、逐项回退及冲突拒绝。
+  evidence:
+    - label: 样本、验收口径与复跑方法
+      href: /downloads/file-organizer/README.md
+assets:
+  - path: /downloads/file-organizer/file-organizer-1.0.0.zip
+    purpose: 6 个文件的预览、批准 3 项移动与副本回退
+    license: CC0-1.0
+    version: 1.0.0
 title: 文件与目录上下文
 description: 指定相关文件并避免无关噪音。
 sidebar:
@@ -13,6 +21,29 @@ sidebar:
 别只说“帮我改一下”，还要告诉 Codex 该看哪些文件、别看哪些文件。
 
 你可能已经知道问题在某个目录里，但如果范围没说清，Codex 就可能把无关文件也拉进来。
+
+<span id="organize-files"></span>
+
+## 整理乱文件：先交一张预览清单
+
+桌面上有两份同名票据，一份是 36 元，一份是 30 元。你要的是把材料分好类，不是让 Codex 猜哪份该留。[下载文件整理练习包（ZIP）](/downloads/file-organizer/file-organizer-1.0.0.zip)，解压后打开包内文件夹。用里面的 6 个文件练手，不用自己的下载目录。
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/zh/organize-files.webp" srcset="/illustrations/zh/organize-files-560.webp 560w, /illustrations/zh/organize-files.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="两张盖着相同圆印的票据分处桌面和档案格，桌上放着可调整的整理清单。" loading="lazy" decoding="async">
+  <figcaption>名字相同不是覆盖的理由。先把两份的当前位置写进预览，再决定要移动什么。</figcaption>
+</figure>
+
+包内有两条命名规则：`纪要-*.md` 归入 `会议`，`票据-*.csv` 归入 `账单`。按原文件名匹配，不转换字形。
+
+**先只读，把这段发给 Codex：**
+
+```text
+先读 README.md 的分类规则，再只读 starter/inbox，列出每个文件的原位置、拟去向和理由。两条前缀规则只用于根目录；目标目录名沿用包内原文；子目录已有文件不动。遇到重名或用途不明，原位保留，标明要问我的问题。先把预览列在对话里，停在这里，不移动、不新建、不删除。
+```
+
+**你来批准：** 和包里的 `solution/preview.csv` 对照：3 个可移动；重名票据、已经归档的票据、用途不明的便条都留在原位。若两份同名票据中有一份被标成“覆盖”或“去重”，退回清单，不执行。
+
+核对无误，再发：**“我批准这 3 项。请在练习包根目录运行 `python3 scripts/organize.py rehearse --approve`，把实际移动和回退结果给我。”** 脚本只整理新建的临时副本。验收看两件事：移动的确实是清单上的 3 项；回退后所有路径、目录和文件内容都和起点一致。
 
 ## 为什么范围很重要
 

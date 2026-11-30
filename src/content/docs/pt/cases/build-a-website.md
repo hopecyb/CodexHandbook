@@ -25,7 +25,7 @@ assets:
     version: 1.0.0
 locale: pt
 source_locale: zh-CN
-translation_status: reviewed
+translation_status: stale
 reviewed_at: 2026-10-26
 translated_at: 2026-09-20
 source_revision: "55fd86a"

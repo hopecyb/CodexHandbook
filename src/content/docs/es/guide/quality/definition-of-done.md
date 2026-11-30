@@ -4,7 +4,7 @@ description: Cómo definir una lista de criterios de finalización para uso pers
 locale: es
 source_locale: zh-CN
 source_revision: "f55e9f7"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-25
 sidebar:

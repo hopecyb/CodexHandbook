@@ -9,7 +9,7 @@ description: "ขอบเขต เครื่องมือ และกา�
 locale: th
 source_locale: zh-CN
 source_revision: "1f4f82b"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-11-19
 reviewed_at: 2026-11-19
 sidebar:

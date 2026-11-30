@@ -2,7 +2,7 @@
 // Overlay localized captions on text-free base illustrations.
 // Usage: node scripts/render-labeled-illustrations.mjs [--src temp/labeled-src]
 //          [--labels docs/planning/illustration-labels.json]
-//          [--out public/illustrations] [--only name1,name2] [--locale en,ja] [--png]
+//          [--out public/illustrations] [--only name1,name2] [--locale en,ja] [--png] [--width 1600] [--small 560]
 // Base image: <src>/<name>.png, artwork in the upper ~72%, empty navy bottom band.
 // Output: <out>/<locale>/<name>.webp  (1600px wide)
 import fs from 'node:fs';
@@ -19,6 +19,8 @@ const SRC = args.src || 'temp/labeled-src';
 const LABELS = args.labels || 'docs/planning/illustration-labels.json';
 const OUT = args.out || 'public/illustrations';
 const only = args.only ? String(args.only).split(',') : null;
+const OUTW = Number(args.width || 1600);
+const SMALL = args.small ? Number(args.small) : 0; // extra <name>-<small>.webp variant
 const onlyLocale = args.locale ? String(args.locale).split(',') : null;
 
 const W = 1600;
@@ -125,8 +127,9 @@ for (const [name, byLocale] of Object.entries(labelsAll)) {
     const svg = Buffer.from(buildSvg(labels, W, H, size));
     const dir = path.join(OUT, locale);
     fs.mkdirSync(dir, { recursive: true });
-    const img = sharp(base).composite([{ input: svg }]);
-    await img.webp({ quality: 82 }).toFile(path.join(dir, `${name}.webp`));
+    const composed = await sharp(base).composite([{ input: svg }]).png().toBuffer();
+    await sharp(composed).resize({ width: OUTW }).webp({ quality: 82 }).toFile(path.join(dir, `${name}.webp`));
+    if (SMALL) await sharp(composed).resize({ width: SMALL }).webp({ quality: 80 }).toFile(path.join(dir, `${name}-${SMALL}.webp`));
     if (args.png) await sharp(base).composite([{ input: svg }]).png().toFile(path.join(dir, `${name}.png`));
     count++;
   }

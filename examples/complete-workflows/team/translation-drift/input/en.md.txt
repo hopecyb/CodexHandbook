@@ -1,0 +1,11 @@
+---
+locale: en
+source_revision: 7fc9906
+translation_status: reviewed
+reviewed_at: 2026-11-20
+---
+# Edit the cart
+
+1. Make a copy of starter named work; keep the original.
+2. Edit `starter/cart.js` only.
+3. Download the [acceptance checklist](/downloads/cart-check-v2.txt).

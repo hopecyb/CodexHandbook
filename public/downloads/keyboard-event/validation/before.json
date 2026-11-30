@@ -1,0 +1,64 @@
+{
+  "engine": "Chromium 153.0.8010.12",
+  "viewport": "1280x720",
+  "input": "starter/index.html",
+  "pass": false,
+  "steps": [
+    {
+      "key": "Tab",
+      "label": "跳到主要内容",
+      "hash": "",
+      "ring": true,
+      "inView": true,
+      "pass": true
+    },
+    {
+      "key": "Tab",
+      "label": "回到活动标题",
+      "hash": "",
+      "ring": true,
+      "inView": true,
+      "pass": false
+    },
+    {
+      "key": "Shift+Tab",
+      "label": "跳到主要内容",
+      "hash": "",
+      "ring": true,
+      "inView": true,
+      "pass": true
+    },
+    {
+      "key": "Tab",
+      "label": "回到活动标题",
+      "hash": "",
+      "ring": true,
+      "inView": true,
+      "pass": false
+    },
+    {
+      "key": "Enter",
+      "label": "event-title",
+      "hash": "#event-title",
+      "ring": true,
+      "inView": true,
+      "pass": false
+    },
+    {
+      "key": "Tab",
+      "label": "回到活动标题",
+      "hash": "#event-title",
+      "ring": true,
+      "inView": true,
+      "pass": false
+    },
+    {
+      "key": "Enter",
+      "label": "event-title",
+      "hash": "#event-title",
+      "ring": true,
+      "inView": true,
+      "pass": true
+    }
+  ]
+}

@@ -4,7 +4,7 @@ description: "Fall: In einem Astro/Starlight-Docs-Projekt Links und Kapitel batc
 locale: de
 source_locale: zh-CN
 source_revision: "db44ca3"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 caseCategory: development

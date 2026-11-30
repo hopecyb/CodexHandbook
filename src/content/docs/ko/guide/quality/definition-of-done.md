@@ -4,7 +4,7 @@ description: 팀과 개인이 공유하는 완료 체크리스트 사고방식.
 locale: ko
 source_locale: zh-CN
 source_revision: 'f55e9f7'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 sidebar:

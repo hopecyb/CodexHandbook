@@ -4,7 +4,7 @@ description: 출처가 있는 조사, 비교, 학습형 사례 진입점입니�
 locale: ko
 source_locale: zh-CN
 source_revision: "cdcc913"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: "2026-11-30"
 legacyVerification:

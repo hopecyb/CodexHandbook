@@ -4,7 +4,7 @@ description: 먼저 최종 산출물 형태와 경로를 정한 뒤 단계를 �
 locale: ko
 source_locale: zh-CN
 source_revision: 'e57c215'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 legacyVerification:

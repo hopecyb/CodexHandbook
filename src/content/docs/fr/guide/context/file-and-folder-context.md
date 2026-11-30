@@ -9,7 +9,7 @@ description: Indiquer les fichiers pertinents et éviter les informations sans r
 locale: fr
 source_locale: zh-CN
 source_revision: 'e9148a3'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 sidebar:
   order: 20

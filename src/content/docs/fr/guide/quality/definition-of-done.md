@@ -9,7 +9,7 @@ description: Une liste de critères de fin commune aux personnes et aux équipes
 locale: fr
 source_locale: zh-CN
 source_revision: "f55e9f7"
-translation_status: reviewed
+translation_status: stale
 translated_at: '2026-09-20'
 sidebar:
   order: 60

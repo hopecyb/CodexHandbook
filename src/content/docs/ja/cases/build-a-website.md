@@ -25,7 +25,7 @@ assets:
     version: 1.0.0
 locale: ja
 source_locale: zh-CN
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 source_revision: "55fd86a"
 reviewed_at: "2026-10-26"

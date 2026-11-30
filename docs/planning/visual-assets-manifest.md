@@ -75,3 +75,24 @@
 - 生成式位图需额外记录最终提示词、生成方式和版权检查结果。
 - 替换资产时保留稳定路径，除非旧图表达本身错误；语义改变时使用新文件名。
 - 每次构建后抽查图片真实加载，并在桌面与移动视口检查文字和连线。
+
+## 中文手册 12 项教学配图（2026-11-30）
+
+十二张插画沿用站点统一画风（深蓝软 3D、白色圆形机器人助手），由 Codex 生成无字底图，再由 `scripts/render-labeled-illustrations.mjs` 叠加简体、繁体和英文标签，输出 `public/illustrations/<语言>/<图名>.webp`（960 像素宽，另有 560 像素宽的 `-560.webp`，正文按屏幕尺寸加载）。原图不充当截图或验证记录，读者说明和替代文字保留在正文。
+
+完整提示词见 [workshop-labeled-prompts.json](workshop-labeled-prompts.json)，标签文案见 [workshop-labels.json](workshop-labels.json)。
+
+| 正文位置 | 插画要说明什么 | 生成提示 |
+|---|---|---|
+| [第 1 图](/guide/foundations/threads-tasks-and-projects/#state-after-close) | 四种记录各有去处，能找回其中一种，不等于得到了另外三种。 | `state-after-close` |
+| [第 2 图](/guide/start-here/what-is-codex/#choose-human-script-or-codex) | 一处小改动可以自己做，反复执行的规则适合脚本，需要取舍的草稿留给人复核。 | `choose-human-script-or-codex` |
+| [第 3 图](/guide/updates/#migration-quick-reference) | 像校对图纸一样核对版本：旧说法、新用法和自己的环境要分开看。 | `migration-quick-reference` |
+| [第 4 图](/cases/use-cases/software-development/fix-a-bug-with-verification/#powershell-cart) | 红灯和绿灯都要测同一份工作副本，别用参考答案替自己的修复交卷。 | `powershell-cart` |
+| [第 5 图](/cases/use-cases/content-creation/refactor-docs-with-review/#translation-drift) | 版本标记能提醒你去查；教读者改哪个文件、到哪里下载，还得沿正文核对。 | `translation-drift` |
+| [第 6 图](/guide/files-and-artifacts/pdf-and-documents/#pdf-change-review) | 先找同一条，再比文字；图示不是练习原件，判断和引文请以两份 PDF 为准。 | `pdf-change-review` |
+| [第 7 图](/guide/choose-your-client/#agent-import) | 只迁这次需要验证的约定，原来的项目和个人资料不必一起搬。 | `agent-import` |
+| [第 8 图](/guide/context/file-and-folder-context/#organize-files) | 名字相同不是覆盖的理由。先把两份的当前位置写进预览，再决定要移动什么。 | `organize-files` |
+| [第 9 图](/cases/workflows/artifact-first-work/#meeting-actions) | 记录谁说了什么，再决定这是一项承诺、一条建议，还是一件待确认的事。 | `meeting-actions` |
+| [第 10 图](/cases/use-cases/research-and-learning/#feedback-evidence) | 同一个人可以写多条反馈；只出现一次的意见也要留得住、查得到。 | `feedback-evidence` |
+| [第 11 图](/cases/build-a-website/#keyboard-event) | 盯住焦点框再按下一键。示意图不是实测截图，具体落点以练习页为准。 | `keyboard-event` |
+| [第 12 图](/guide/quality/definition-of-done/#delivery-verdict) | 先用原话核对待发的那一行，再选你的决定。 | `delivery-verdict` |

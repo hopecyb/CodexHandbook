@@ -11,6 +11,45 @@ verification:
 
 这里记录手册改了什么、影响哪些操作，以及验证到哪一步。日期是内容整理日期；实际发布进度以你正在访问的站点版本为准。产品能力变化请看对应教程中的官方来源。
 
+<span id="twelve-topics"></span>
+
+## 2026-11-30：这次新增的 12 项怎么读？
+
+不用从头通读。刚开始用，先看前三项；已经有文件要处理，直接挑题做。六份新练习包都放在对应正文，不需要登录或上传自己的资料。
+
+| 类型 | 你遇到的问题 | 读完或做完拿到什么 |
+|---|---|---|
+| 原理图解 | [关掉聊天以后，什么还在？](/guide/foundations/threads-tasks-and-projects/#state-after-close) | 一张图区分聊天记录、工作目录、Git 提交与云端结果 |
+| 决策指南 | [该交给 Codex、写脚本，还是自己做？](/guide/start-here/what-is-codex/#choose-human-script-or-codex) | 按后果、可核验性和重复频率，拆分要交出去的那一步 |
+| 版本速查 | [以前这样用，现在要改吗？](/guide/updates/#migration-quick-reference) | 旧说法、适用客户端和不触发实际任务的确认方法 |
+| 开发专题 | [Windows 上修购物车 Bug](/cases/use-cases/software-development/fix-a-bug-with-verification/#powershell-cart) | 在 PowerShell 的工作副本核对红绿测试 |
+| 文档专题 | [翻译过期、链接坏了，还是意思变了？](/cases/use-cases/content-creation/refactor-docs-with-review/#translation-drift) | 一份机器检查与人工判断分开的修订记录 |
+| 阅读专题 | [两版 PDF，哪些条款真的变了？](/guide/files-and-artifacts/pdf-and-documents/#pdf-change-review) | 同时列出实质变化、纯换页和证据不足 |
+| 迁移专题 | [从 Claude Code 或 Cursor 迁到 Codex](/guide/choose-your-client/#agent-import) | 选择一项迁移，核对在新客户端是否生效 |
+| 文件练习 | [整理文件，遇到重名怎么办？](/guide/context/file-and-folder-context/#organize-files) | 可预览、不会覆盖同名文件的整理方案与恢复步骤 |
+| 协作练习 | [把会议原话变成行动项](/cases/workflows/artifact-first-work/#meeting-actions) | 区分承诺、建议和未决事项，不替别人认领 |
+| 研究练习 | [20 条反馈是谁说的？](/cases/use-cases/research-and-learning/#feedback-evidence) | 按用户去重，保留词同因异的反馈与少数意见 |
+| 网页练习 | [不用鼠标验收活动页](/cases/build-a-website/#keyboard-event) | 一条可重复的键盘路径和修复前后的焦点记录 |
+| 交付判断题 | [这份结果，你会直接交付吗？](/guide/quality/definition-of-done/#delivery-verdict) | 先做交付决定，再用原话核对关键字段 |
+
+<span id="migration-quick-reference"></span>
+
+## 以前这样用，现在要改吗？
+
+先看变化来自**产品版本**还是**手册纠错**。下表按 2026-11-30 核对；不是说所有功能都在这天发布。CLI 可以先跑 `codex --version`，再比对自己客户端的帮助。只为查用法，不必发任务或改权限。
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/zh/migration-quick-reference.webp" srcset="/illustrations/zh/migration-quick-reference-560.webp 560w, /illustrations/zh/migration-quick-reference.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="两张不同版本的机械图纸并排，手边的量规用来比对新图。" loading="lazy" decoding="async">
+  <figcaption>像校对图纸一样核对版本：旧说法、新用法和自己的环境要分开看。</figcaption>
+</figure>
+
+| 旧用法或旧说法 | 现在怎么做 | 哪些入口受影响 | 如何确认 |
+|---|---|---|---|
+| 旧脚本写 `codex exec --full-auto` | CLI 0.147.0 移除了这个参数。若需要的是工作区写入，按发布说明改用 `--sandbox workspace-write`；审批策略另行核对，不要改成跳过审批。 | 非交互 CLI 脚本；桌面应用没有要照抄的命令行。 | 在脚本的实际运行环境看 `codex exec --help` 的沙盒选项，不传任务。见 [0.147.0 发布说明](https://github.com/openai/codex/releases/tag/rust-v0.147.0)。 |
+| 换工具只能手搬全部配置 | 支持导入的版本可以只选所需项目；先试一条无敏感信息的规则。 | 桌面应用的 Import 与 CLI 的 `/import` 不是同一个操作界面。 | 先看导入预览列出的来源与类型；没有入口就先保留原配置。见 [8 月 11 日更新](https://learn.chatgpt.com/docs/changelog)和[迁移步骤](/guide/choose-your-client/#agent-import)。 |
+| “用 `/title` 给聊天改名”“用 `codex queue` 看队列” | 前者设置终端标题，聊天名用 `/rename`；后者向既有会话投递消息，不是只读查询。 | CLI 交互命令与终端子命令；不是网页的按钮。**这是手册纠错。** | 在输入框键入 `/` 看命令描述；在终端只看 `codex queue --help` 的 `--thread` 与 `--message`，不要试发。见[官方命令表](https://learn.chatgpt.com/docs/developer-commands?surface=cli)。 |
+| 等一个审批弹窗，证明文件已经写入 | 工作区和权限配置决定是否需要额外审批。看实际文件或差异，而不是凭弹窗判断写入是否成功。 | 本地 CLI / 桌面应用；受管理环境还要遵循组织策略。**这也是手册纠错。** | 先看当前模式和目录；任务后只读查看目标文件。详见[官方审批说明](https://learn.chatgpt.com/docs/agent-approvals-security)和[第一次任务](/guide/getting-started/run-your-first-task/)。 |
+
 ## 2026-11-30：审批、练习目录与竞品对比表
 
 - [第一次任务](/guide/getting-started/run-your-first-task/)改为发任务前确认目录和文件，完成后看差异；不再把审批弹窗当作每次写入的必经步骤。各模式见[审批与沙盒](/guide/cli/approvals-and-sandbox/)。

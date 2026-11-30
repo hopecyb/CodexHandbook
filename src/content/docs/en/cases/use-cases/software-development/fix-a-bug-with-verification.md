@@ -15,7 +15,7 @@ description: Use a runnable discount-calculation bug to reproduce red, locate th
 locale: en
 source_locale: zh-CN
 source_revision: "6562e47"
-translation_status: reviewed
+translation_status: stale
 reviewed_at: "2026-11-30"
 translated_at: 2026-09-20
 ---

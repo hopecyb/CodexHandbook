@@ -12,7 +12,7 @@ description: กรณีศึกษาอัปเดตลิงก์แล�
 locale: th
 source_locale: zh-CN
 source_revision: "db44ca3"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-11-19
 reviewed_at: 2026-11-19
 ---

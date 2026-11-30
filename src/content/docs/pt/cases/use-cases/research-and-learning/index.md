@@ -4,7 +4,7 @@ description: Entrada para casos de pesquisa, comparação e aprendizagem com fon
 locale: pt
 source_locale: zh-CN
 source_revision: "cdcc913"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: "2026-11-30"
 legacyVerification: {"status": "verified", "products": "App / CLI / Cloud", "basis": "Cruzado com a entrada atual de casos research-and-learning neste repositório e com capítulos de pesquisa com fontes / validação de fontes; esta página só faz navegação e destaques do grupo de pesquisa.", "checkedAt": "2026-07-26"}

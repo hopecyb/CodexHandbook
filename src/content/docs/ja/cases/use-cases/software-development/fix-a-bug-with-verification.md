@@ -18,7 +18,7 @@ description: 実行可能な割引計算の Bug で、RED の再現、根本原�
 locale: ja
 source_locale: zh-CN
 source_revision: "6562e47"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 reviewed_at: "2026-11-30"
 ---

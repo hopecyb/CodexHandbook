@@ -9,7 +9,7 @@ description: A shared completion checklist for individuals and teams.
 locale: en
 source_locale: zh-CN
 source_revision: 'f55e9f7'
-translation_status: reviewed
+translation_status: stale
 reviewed_at: 2026-10-25
 translated_at: '2026-09-20'
 sidebar:

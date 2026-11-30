@@ -4,7 +4,7 @@ description: "사례: Astro/Starlight 문서 프로젝트에서 링크와 장을
 locale: ko
 source_locale: zh-CN
 source_revision: 'db44ca3'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 legacyVerification:

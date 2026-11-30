@@ -4,7 +4,7 @@ description: Acordar primeiro a forma e o caminho do artefato final, depois deri
 locale: pt
 source_locale: zh-CN
 source_revision: "e57c215"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 legacyVerification: {"status": "verified", "products": "App / CLI / IDE / Cloud", "basis": "Cruzado com os capítulos já verificados deste manual sobre arquivos e artefatos, definição de concluído e verificação de artefatos; o conteúdo foca o método estável «acordar o entregável primeiro, depois derivar os passos».", "checkedAt": "2026-07-26"}

@@ -10,17 +10,23 @@ outputs: [html, markdown]
 editorialStatus: review
 verification:
   kind: run-tested
-  checkedAt: "2026-09-18"
-  environment: Python 3.12.11 / Darwin arm64；Codex内置浏览器（精确引擎版本未知），1280×720与375×812视口。
-  summary: 参考页经桌面/窄屏浏览器、按钮与键盘检查；链接故障真实复现并修正。不代表跨浏览器兼容、模型效果或读者通关。
+  checkedAt: "2026-11-30"
+  environment: 原参考页：Python 3.12.11 / Darwin arm64、Codex 内置浏览器，桌面及窄屏；键盘练习：Playwright 1.62.1 / Chromium 153.0.8010.12，1280 × 720。
+  summary: 原参考页与链接故障于 9 月检查；11 月新增键盘练习，用同一串按键实测修复前后。不代表跨浏览器兼容、无障碍合规或读者通关。
   evidence:
     - label: 浏览器复核与实际视觉修正
       href: /downloads/reading-event/validation/browser-review.md
     - label: 链接故障与修复日志
       href: /downloads/reading-event/validation/recovery.json
+    - label: 键盘故障与修复后的逐键记录
+      href: /downloads/keyboard-event/validation/record.md
 assets:
   - path: /downloads/reading-event/reading-event-1.0.0.zip
     purpose: 固定需求、合成事实、起始HTML、参考页面、错误样本、验收模板与验证脚本
+    license: CC0-1.0
+    version: 1.0.0
+  - path: /downloads/keyboard-event/keyboard-event-1.0.0.zip
+    purpose: 同一虚构活动的键盘故障页、修复页、验收单和浏览器焦点轨迹
     license: CC0-1.0
     version: 1.0.0
 ---
@@ -74,6 +80,38 @@ python3 validation/reproduce.py
 复现器在临时目录检查错误页，退出1并报告missing-fragment；只替换href后再检查，退出0。原始fixture保持不变。[保存的日志](/downloads/reading-event/validation/recovery.json)包含两次检查的输出。
 
 不要通过删除按钮或忽略检查来“修复”。只改目标链接，再实际点击核对。链接脚本不理解设计、事实或键盘体验，这些仍需单独检查。
+
+<span id="keyboard-event"></span>
+
+## 不用鼠标验收活动页
+
+这次链接地址是对的，但只用键盘的人能到达它吗？[下载键盘验收练习包](/downloads/keyboard-event/keyboard-event-1.0.0.zip)。它沿用同一场虚构分享会，另设了一个故障；不用改上一节的页面，也没有真实报名入口。
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/zh/keyboard-event.webp" srcset="/illustrations/zh/keyboard-event-560.webp 560w, /illustrations/zh/keyboard-event.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="键盘的跳格键与活动页相连，焦点框圈出页面上的一个链接。" loading="lazy" decoding="async">
+  <figcaption>盯住焦点框再按下一键。示意图不是实测截图，具体落点以练习页为准。</figcaption>
+</figure>
+
+**先当一次访客。** 把 `starter/` 复制为 `work/`，另存一份[验收单](/downloads/keyboard-event/review.md)。在新的桌面浏览器标签页打开 `work/index.html`，从没有 `#` 片段的地址开始。全程不用鼠标；看焦点框，也就是“下一次按键会作用在哪里”的轮廓。
+
+| 连续按键 | 正常情况下，眼前应该发生什么？ |
+|---|---|
+| `Tab` → `Tab` | “跳到主要内容”先出现；第二次应在“查看参与说明”上看到焦点框。 |
+| `Shift+Tab` → `Tab` | 能退回“跳到主要内容”，再向前回到主链接，不跳过、不困住。 |
+| `Enter` | 焦点移到“参与说明”区块，地址以 `#participation` 结尾；这里仍写着“报名方式尚未确定”。 |
+| `Tab` → `Enter` | 框移到“回到活动标题”；激活后焦点回到标题，地址以 `#event-title` 结尾。 |
+
+在故障页，**第二次 Tab 就越过主链接**，落到下方的“回到活动标题”。记下第一次偏离的按键和实际落点，再交给 Codex；只说“按钮坏了”可能让它去修一个本来就正确的地址。
+
+```text
+只修 work/index.html：从页首按两次 Tab，焦点越过“查看参与说明”，落到“回到活动标题”。
+保留现有 href、活动资料和焦点框，不加报名表、不联网或发送。
+找出让主链接退出 Tab 顺序的属性。改完列出要复测的按键，未实际检查的结果请留空。
+```
+
+**修复后从头再走一遍。** [参考修复](/downloads/keyboard-event/solution/index.html)只移除主链接上的 `tabindex="-1"`，让带 `href` 的链接恢复正常 Tab 顺序。不要全页搜索替换：目的地区块保留这个属性，才可在页内跳转时接住焦点，而不额外占一格 Tab。另开新标签页再按表中七个键，把两次实际落点并排写下。
+
+[实测记录](/downloads/keyboard-event/validation/record.md)给出了同一 Chromium 上修复前后每一步的焦点和地址。若你的第一次 Tab 就进了浏览器工具栏，先确认网页拿到了焦点，且浏览器设置允许 Tab 遍历链接；记下环境差异。通过这一条路径，不等于做过屏幕阅读器、所有浏览器或整站的无障碍验收。
 
 ## 实际视觉修正与验证边界
 

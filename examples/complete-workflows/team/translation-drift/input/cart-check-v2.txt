@@ -1,0 +1,2 @@
+Keep the original starter directory unchanged.
+Apply the fix in work/cart.js. Save before/after test output.

@@ -1,0 +1,5 @@
+# 修改购物车
+
+1. 在练习目录里找到原件。
+2. 修改 `starter/cart.js`。
+3. 下载[验收清单](/downloads/cart-check-v1.txt)。

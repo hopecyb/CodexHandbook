@@ -4,7 +4,7 @@ description: "Caso: atualizar ligações e capítulos em lote num projeto de doc
 locale: pt
 source_locale: zh-CN
 source_revision: "db44ca3"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 legacyVerification: {"status": "verified", "products": "CLI / IDE", "basis": "Cruzado com os capítulos já verificados deste manual sobre artefatos de conteúdo, EPXV, aceitação por build e modelo de caso; o conteúdo limita-se ao caso estável de engenharia de conteúdo «alterações pequenas multi-ficheiro num site de documentação, verificação por build e recuperação de falhas».", "checkedAt": "2026-07-26"}

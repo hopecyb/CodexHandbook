@@ -1,9 +1,17 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "App / CLI / IDE / Cloud"
-  basis: "已按本手册当前已核验的文件与产物、定义完成、验证产物章节交叉复核；页面内容聚焦“先约定交付物、再反推步骤”的稳定写作与交付方法。"
-  checkedAt: "2026-07-26"
+verification:
+  kind: run-tested
+  checkedAt: "2026-11-30"
+  environment: macOS arm64 / Python 3.12.11；随包本地样本。
+  summary: 固定样本共 4 项；检查承诺、提议、负责人和期限，不评价自由措辞。
+  evidence:
+    - label: 样本、验收口径与复跑方法
+      href: /downloads/meeting-actions/README.md
+assets:
+  - path: /downloads/meeting-actions/meeting-actions-1.0.0.zip
+    purpose: 会议原话、行动项空表、参考答案与字段检查
+    license: CC0-1.0
+    version: 1.0.0
 title: 产物优先
 description: 先约定最终产物形态与路径，再反推步骤——适合文档、配置、报表等交付物。
 ---
@@ -15,6 +23,25 @@ description: 先约定最终产物形态与路径，再反推步骤——适合�
 - 如何描述产物结构而非过程细节
 - 多文件产物的一致性检查
 - 与 [文件与产物](/guide/files-and-artifacts/) 能力对齐
+
+<span id="meeting-actions"></span>
+
+## 把会议记录变成可以跟进的行动项
+
+会后发给同事的表，要能区分“我负责”和“可以问问他”。[下载会议行动项练习包（ZIP）](/downloads/meeting-actions/meeting-actions-1.0.0.zip)，解压后把 `starter/notes.md` 里的 5 句会议记录交给 Codex。表中使用三种固定状态：`已承诺`、`提议`、`待确认`。
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/zh/meeting-actions.webp" srcset="/illustrations/zh/meeting-actions-560.webp 560w, /illustrations/zh/meeting-actions.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="会议桌旁有一把空椅；桌上分别放着有人落笔的任务卡和仍待认领的便条。" loading="lazy" decoding="async">
+  <figcaption>记录谁说了什么，再决定这是一项承诺、一条建议，还是一件待确认的事。</figcaption>
+</figure>
+
+```text
+按 starter/actions-template.csv 的表头把会议记录整理为 my-actions.csv，不改原稿。每项写清事项、状态（沿用 README.md 的三种状态原文）、负责人、期限、原句编号和原话，再写下一步怎么跟进。没有确定的人或时间就填“未定”，不要把提出建议的人当执行人。保留材料的简体中文表头、状态和逐字引文，不做字形转换。确定的期限用 YYYY-MM-DD HH:MM。
+```
+
+**验收时别只数行。** M02 里方晴既接了报名页文案，也给了截止时间；M05 里周禾答应复核路线图，却没有给日期。这两行都属于承诺，只有第一行能填期限。再检查两行：M03 是提议，M04 中被提到的林舟并未接活。
+
+先用自己的话读一遍输出，再对照 `solution/actions.csv`，或请 Codex 在练习包里运行 `python3 scripts/check.py my-actions.csv` 核对四条引用和关键字段。下一步可做[交付判断题](/guide/quality/definition-of-done/#delivery-verdict)。
 
 ## 最小可用做法
 

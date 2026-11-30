@@ -28,7 +28,7 @@ next:
 
 用同一个小型购物车练习完成四项工作：解释代码、修复错误、审查差异、交接证据。你不必先学会所有客户端、配置或多 Agent 功能。
 
-前置：能阅读简单 JavaScript，在本地终端运行 Node.js 测试。参考环境是 Node.js 22.16.0；无需安装第三方依赖。客户端可选 CLI、IDE 或能访问本地文件与终端的入口，测试行为由 Node.js 决定。
+前置：能阅读简单 JavaScript，在本地终端运行 Node.js 测试。参考环境是 Node.js 22.16.0；比较文件还需 Git，无需安装 npm 包。客户端可选 CLI、IDE 或能访问本地文件与终端的入口，测试行为由 Node.js 决定。
 
 ## 准备代码与记录目录
 
@@ -36,10 +36,28 @@ next:
 
 在该练习目录中操作：
 
-```sh
-# 已从案例页建好副本时沿用它；重新练习请另取一个干净的练习目录。
-test ! -e work && cp -R starter work
-mkdir -p evidence
+以下二选一，已按案例页准备好两个目录与起始指纹就跳过；重新练习另取干净目录。
+
+**Bash（macOS / Linux）：**
+
+```bash
+# 首次练习；如果目录已存在，停止并检查上一次的记录。
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell（在同一个终端中完成）：**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 在 `work/` 修复，保留 `starter/` 原始失败现场和 `solution/` 参考答案。把下面的模板另存到 `evidence/`；下载的手册模板不包含完整代码，需与上述仓库练习一起使用。
@@ -63,8 +81,20 @@ mkdir -p evidence
 
 以下命令都在 `verified-bug-fix/` 目录执行：
 
-```sh
+**Bash：**
+
+```bash
 node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
+```
+
+**Windows PowerShell：**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
 ```
 
 这条命令预期退出码为 1，三个测试中一个失败。打开 `evidence/red.txt`，确认折扣测试确实显示实际 -360、期望 36。若全部通过，先检查是否误用了参考答案或提前改过文件，不继续假定红灯已复现。
@@ -85,12 +115,44 @@ node --test work/cart.test.js > evidence/red.txt 2>&1
 
 [下载审查模板](/downloads/developer-path/review-template.md)，填写实际比较范围：本练习是保留的 `starter/` 与自己的 `work/`，不默认比较 main，也不依赖仓库是否有未提交改动。
 
-```sh
+**Bash：**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-第一条预期显示百分比换算差异，退出码 1 表示存在差异，并非命令故障；第二条应无输出、退出码 0。再运行 `node --test starter/cart.test.js`：原件应仍有 1 个预期失败；若它也全绿，先查是否误改了基线。让 Codex 结合真实差异与红绿日志做只读审查，把发现、证据、未覆盖项和决定写入 `evidence/review.md`。
+**Windows PowerShell：**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+两条路线读的是同一份代码。绿灯应为 **3 过、退出 0**；实现 diff 应只改百分比换算（退出 1 表示有差异），测试 diff 应无输出、退出 0。打开 `evidence/original.txt`：原件重跑仍应 **2 过 1 败、退出 1**，两份原件的指纹也应与开始时相同。只看文件存在或退出码、没读断言和差异，都不算通过。
+
+让 Codex 结合真实差异与红绿日志做只读审查，把发现、证据、未覆盖项和决定写入 `evidence/review.md`。
+
+验证范围：上述 Bash 路线已在 macOS 实跑；Windows 路线待 Windows 运行。在练习根目录执行 `.\verify-windows.ps1` 可在临时目录核对参考流程；你的交接仍要提供自己副本的日志。
 
 完成条件：测试未被放宽，API 没变，没有额外依赖或无关修改。明确练习未覆盖的货币精度、税费、非法输入；不要把三条测试通过写成生产环境已安全。可对照[作者审查参考](/downloads/developer-path/review-reference.md)。
 

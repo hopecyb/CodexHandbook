@@ -894,3 +894,43 @@ html[data-theme='light'] .path-card strong {
 		display: none;
 	}
 }
+
+
+/* A text-first state diagram. The four records can also be read as a list. */
+.sl-markdown-content .state-map {
+  margin-inline: 0;
+  padding: 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+}
+.sl-markdown-content .state-map ol {
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  padding: 0;
+}
+.sl-markdown-content .state-map li {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-inline-start: 3px solid var(--sl-color-text-accent);
+  background: var(--sl-color-bg-nav);
+}
+
+.sl-markdown-content .workshop-illustration {
+  max-width: 38rem;
+  margin: 1.5rem auto;
+}
+.sl-markdown-content :is(.workshop-illustration, .state-map) img {
+  display: block;
+  width: 100%;
+  max-width: 38rem;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 0.35rem;
+}
+.sl-markdown-content .workshop-illustration figcaption {
+  margin-top: 0.4rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+}

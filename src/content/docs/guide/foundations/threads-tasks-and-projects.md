@@ -2,8 +2,8 @@
 legacyVerification:
   status: "verified"
   products: "App / CLI / IDE / Cloud"
-  basis: "本页仅说明项目、线程与任务三层关系；站内链接与概念表述已复查，且正文不依赖易变产品事实。"
-  checkedAt: "2026-07-26"
+  basis: "核对 CLI 恢复会话的本机帮助和 Cloud 官方说明；本地文件、提交与远端结果分别验收。"
+  checkedAt: "2026-11-30"
 title: 线程、任务与项目
 description: 理清会话、任务和项目工作区的关系。
 sidebar:
@@ -35,6 +35,34 @@ sidebar:
 同一个项目里，可以有很多线程。  
 同一个线程里，也可能做过不止一个任务。  
 问题常常就出在这里：任务变了，但线程还背着旧上下文。
+
+<span id="state-after-close"></span>
+
+## 关掉聊天以后，什么还在？
+
+假如你和 Codex 改了一份活动通知，关掉窗口，第二天同事却说“我没收到”。先别让 Codex 再做一遍。**关窗口不是撤销写盘，保存到本机也不是发给同事。** 沿着你昨天实际做过的动作找：
+
+<figure class="state-map">
+  <figcaption><strong>一份通知，四处可以找的记录</strong> · 每条箭头都需要对应动作；这些不是自动同步的四个副本。</figcaption>
+  <img src="/illustrations/zh/state-after-close.webp" srcset="/illustrations/zh/state-after-close-560.webp 560w, /illustrations/zh/state-after-close.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="桌上的对话气泡、文件夹和装订卡片，与独立悬挂的云形托盘。" loading="lazy" decoding="async">
+  <ol>
+    <li><strong>在会话中讨论</strong><span aria-hidden="true"> → </span>聊天记录：可找回当时的要求；文字说“已完成”不是文件。</li>
+    <li><strong>把内容写入文件</strong><span aria-hidden="true"> → </span>实际工作目录：打开通知，才能核对落盘的内容。</li>
+    <li><strong>选择改动并提交</strong><span aria-hidden="true"> → </span>本地 Git 历史：提交记录的是所选改动，不一定包含这份通知。</li>
+    <li><strong>如果另行委托 Cloud</strong><span aria-hidden="true"> → </span>云任务页：核对远程差异；本地目录不会因为看过差异就更新。</li>
+  </ol>
+</figure>
+
+| 重新打开后，你想找什么？ | 第一处看哪里 | 看到什么才算找到？ |
+|---|---|---|
+| 昨天商量好的截止日期 | 在原客户端找原会话；CLI 可用 `codex resume` 从已保存会话中选择 | 找到那句约定。新开一个空白聊天，不等于恢复了旧聊天。 |
+| 昨天改过的通知 | 打开执行任务时的文件夹；若用了独立工作树，就去那棵工作树，不只看主目录 | 打开实际文件，核对日期。在 Git 仓库可用 `git status --short` 看未提交状态；没有输出也不代表文件不存在。 |
+| 能交接给别人的版本 | 例如通知位于仓库根目录的 `notice.md`：在目标分支运行 `git show HEAD:notice.md`，直接读该版本内容；其他文件换成相对于仓库根的路径 | 正文和日期都符合预期。用 `git rev-parse --short HEAD` 记下版本；如需同事从远端取用，再核对远端分支或 PR 的提交号。 |
+| 网页上发起的后台工作 | 回到对应 Cloud 任务，先看状态，再看日志和 diff | “等待输入”“已完成”和“已合并”是不同状态。要在本机使用结果，还须按所选流程取回或应用改动。 |
+
+**一分钟自测：** 在你自己新建的练习目录里，让 Codex 只写一行虚构通知，不提交。记下路径，关掉聊天视图，用文件管理器重新打开文件。你能读到这一行，只证明文件已保存；它不证明已经提交、推送，或某个后台任务仍在运行。未保存的编辑器缓冲区也不算落盘。
+
+CLI 恢复入口可先用 `codex resume --help` 核对；云端执行位置见 [OpenAI 的 Cloud 说明](https://learn.chatgpt.com/docs/cloud)。要让另一人明天接手，给他**文件位置、版本和下一项未核实的事**，而不是一句“见昨天的聊天”。
 
 ## 实践建议
 

@@ -15,7 +15,7 @@ description: Utilisez un bug exécutable de calcul de remise pour reproduire le 
 locale: fr
 source_locale: zh-CN
 source_revision: "6562e47"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 reviewed_at: "2026-11-30"
 ---

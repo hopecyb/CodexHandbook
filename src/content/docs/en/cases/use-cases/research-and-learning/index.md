@@ -9,7 +9,7 @@ description: Entry for source-backed research, comparison, and learning cases—
 locale: en
 source_locale: zh-CN
 source_revision: "cdcc913"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-26
 reviewed_at: "2026-11-30"
 ---

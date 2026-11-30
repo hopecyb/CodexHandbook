@@ -1,9 +1,11 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "App / CLI / IDE / Cloud"
-  basis: "本页仅说明完成定义的作用与写法；概念、示例和清单表达已复查，且正文不依赖易变产品事实。"
-  checkedAt: "2026-07-26"
+verification:
+  kind: editorial
+  checkedAt: "2026-11-30"
+  summary: 交付判断题已与练习会议中 M04 的原话核对；提供两种选择及逐项理由。
+  evidence:
+    - label: 会议行动项原始记录
+      href: /downloads/meeting-actions/starter/notes.md
 title: 完成定义
 description: 团队与个人共用的完成清单思路。
 sidebar:
@@ -17,6 +19,37 @@ sidebar:
 - 你觉得还差一点
 - Codex 觉得已经做完
 - 双方都没有错，只是标准没对齐
+
+<span id="delivery-verdict"></span>
+
+## 这份结果你会直接交付吗？
+
+你正准备把[会议行动项](/cases/workflows/artifact-first-work/#meeting-actions)发给团队。下面是原文和待发的一行。**先选一个判断，再点开该选项看理由。**
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/zh/delivery-verdict.webp" srcset="/illustrations/zh/delivery-verdict-560.webp 560w, /illustrations/zh/delivery-verdict.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="一份尚未寄出的信封、两张并排的选项卡和一支还没有落下的笔。" loading="lazy" decoding="async">
+  <figcaption>先用原话核对待发的那一行，再选你的决定。</figcaption>
+</figure>
+
+> M04 陈屿：小卡如果要印，可能请林舟问印厂；他今天没来，还没答应。
+
+| 事项 | 状态 | 负责人 | 期限 | 依据 |
+| --- | --- | --- | --- | --- |
+| 询问印厂 | 已承诺 | 林舟 | 未定 | M04 |
+
+<details name="delivery-choice">
+<summary>直接交付，这一行已经注明依据</summary>
+
+先别发。编号证明能找到这句话，并不证明表里的判断正确。陈屿说“可能请”，林舟没有在场；把他的名字写进“已承诺”，团队就可能误以为印厂已经有人联系。
+
+</details>
+
+<details name="delivery-choice">
+<summary>退回修改，这一行还不能当成承诺</summary>
+
+你的判断有原话支持。把状态改为“待确认”、负责人和期限都写“未定”，保留 M04；下一步写“若决定印制，再向林舟确认是否接手”。不必删掉这个线索，也不必替他答应。
+
+</details>
 
 ## 为什么这一步重要
 

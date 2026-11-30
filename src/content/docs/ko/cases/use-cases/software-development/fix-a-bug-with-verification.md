@@ -15,7 +15,7 @@ description: 실행 가능한 할인 계산 버그를 통해 실패 재현, 원�
 locale: ko
 source_locale: zh-CN
 source_revision: "6562e47"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 reviewed_at: "2026-11-30"
 ---

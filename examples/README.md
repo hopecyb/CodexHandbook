@@ -54,6 +54,12 @@ examples/
 | `case.usage-log` | [team/usage-log](complete-workflows/team/usage-log/README.md) | 用量与耗时记录模板 |
 | `case.workflow-evaluation` | [team/workflow-evaluation](complete-workflows/team/workflow-evaluation/README.md) | 工作流评估方法与样本集 |
 | `case.reading-event` | [web/reading-event](complete-workflows/web/reading-event/README.md) | 一页阅读分享会网站案例 |
+| `case.file-organizer` | [beginner/file-organizer](complete-workflows/beginner/file-organizer/README.md) | 预览 6 个文件，只在临时副本移动 3 项，遇到同名保留原件并演练回退 |
+| `case.meeting-actions` | [team/meeting-actions](complete-workflows/team/meeting-actions/README.md) | 由 5 句原话提取 4 项，核对哪些人确实承诺、哪些期限仍未定 |
+| `case.feedback-evidence` | [team/feedback-evidence](complete-workflows/team/feedback-evidence/README.md) | 20 条反馈、14 位用户，核对重复报告、同词不同问题与少数意见 |
+| `case.translation-drift` | [team/translation-drift](complete-workflows/team/translation-drift/README.md) | 从一份中文和两份旧译文开始，分开检验路径、下载地址与复核状态 |
+| `case.pdf-change-review` | [creator/pdf-change-review](complete-workflows/creator/pdf-change-review/README.md) | 对照两份两页 PDF，区分日期改变、句子换页与扫描缺字 |
+| `case.keyboard-event` | [web/keyboard-event](complete-workflows/web/keyboard-event/README.md) | 用同一组按键比较活动页的故障版与修复版，不提交报名 |
 
 ## 扩展能力示例
 

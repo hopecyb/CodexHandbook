@@ -1,0 +1,5 @@
+# 修改购物车
+
+1. 复制 starter 为 work，保留原件。
+2. 只修改 `work/cart.js`。
+3. 下载[验收清单](/downloads/cart-check-v2.txt)。

@@ -1,0 +1,26 @@
+name: Shopping cart exercise on Windows
+on:
+  pull_request:
+    paths:
+      - 'examples/complete-workflows/developer/verified-bug-fix/**'
+      - '.github/workflows/cart-powershell.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  red-green:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Rehearse red, green and unchanged originals
+        shell: ${{ matrix.shell }}
+        run: ./examples/complete-workflows/developer/verified-bug-fix/verify-windows.ps1

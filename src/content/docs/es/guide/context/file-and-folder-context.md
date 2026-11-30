@@ -9,7 +9,7 @@ description: Señalar archivos relevantes y evitar ruido irrelevante.
 locale: es
 source_locale: zh-CN
 source_revision: "e9148a3"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-25
 sidebar:

@@ -9,7 +9,7 @@ description: Entrada a casos de investigación, comparación y aprendizaje con f
 locale: es
 source_locale: zh-CN
 source_revision: "cdcc913"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: "2026-11-30"
 ---

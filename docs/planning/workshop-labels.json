@@ -1,0 +1,212 @@
+{
+  "state-after-close": {
+    "zh": [
+      "对话",
+      "磁盘文件",
+      "提交记录",
+      "云端任务"
+    ],
+    "zh-tw": [
+      "對話",
+      "磁碟檔案",
+      "提交記錄",
+      "雲端任務"
+    ],
+    "en": [
+      "Chat",
+      "Files on disk",
+      "Commits",
+      "Cloud task"
+    ]
+  },
+  "choose-human-script-or-codex": {
+    "zh": [
+      "自己动手",
+      "交给脚本",
+      "Codex 起草"
+    ],
+    "zh-tw": [
+      "自己動手",
+      "交給腳本",
+      "Codex 起草"
+    ],
+    "en": [
+      "Do it yourself",
+      "Use a script",
+      "Codex drafts"
+    ]
+  },
+  "migration-quick-reference": {
+    "zh": [
+      "旧说法",
+      "新用法",
+      "你的环境"
+    ],
+    "zh-tw": [
+      "舊說法",
+      "新用法",
+      "你的環境"
+    ],
+    "en": [
+      "Old claim",
+      "New usage",
+      "Your setup"
+    ]
+  },
+  "powershell-cart": {
+    "zh": [
+      "原件封存",
+      "红灯：失败",
+      "绿灯：通过"
+    ],
+    "zh-tw": [
+      "原件封存",
+      "紅燈：失敗",
+      "綠燈：通過"
+    ],
+    "en": [
+      "Original sealed",
+      "Red: fails",
+      "Green: passes"
+    ]
+  },
+  "translation-drift": {
+    "zh": [
+      "源文件",
+      "版本标记",
+      "逐项核对",
+      "下载包"
+    ],
+    "zh-tw": [
+      "來源檔案",
+      "版本標記",
+      "逐項核對",
+      "下載包"
+    ],
+    "en": [
+      "Source",
+      "Version mark",
+      "Verify",
+      "Download"
+    ]
+  },
+  "pdf-change-review": {
+    "zh": [
+      "旧版校样",
+      "新版校样",
+      "放大核对"
+    ],
+    "zh-tw": [
+      "舊版校樣",
+      "新版校樣",
+      "放大核對"
+    ],
+    "en": [
+      "Old proof",
+      "New proof",
+      "Zoom in"
+    ]
+  },
+  "agent-import": {
+    "zh": [
+      "原文件夹",
+      "只迁一条规则",
+      "新文件夹"
+    ],
+    "zh-tw": [
+      "原資料夾",
+      "只遷一條規則",
+      "新資料夾"
+    ],
+    "en": [
+      "Original folder",
+      "Move one rule",
+      "New folder"
+    ]
+  },
+  "organize-files": {
+    "zh": [
+      "桌面票据",
+      "先看预览",
+      "档案格"
+    ],
+    "zh-tw": [
+      "桌面票據",
+      "先看預覽",
+      "檔案格"
+    ],
+    "en": [
+      "Desk",
+      "Preview first",
+      "Archive slot"
+    ]
+  },
+  "meeting-actions": {
+    "zh": [
+      "会议桌",
+      "已承诺",
+      "待认领"
+    ],
+    "zh-tw": [
+      "會議桌",
+      "已承諾",
+      "待認領"
+    ],
+    "en": [
+      "Meeting",
+      "Committed",
+      "Unclaimed"
+    ]
+  },
+  "feedback-evidence": {
+    "zh": [
+      "同一人多条",
+      "仅出现一次",
+      "都要留存"
+    ],
+    "zh-tw": [
+      "同一人多條",
+      "僅出現一次",
+      "都要留存"
+    ],
+    "en": [
+      "Many from one",
+      "Only once",
+      "Keep both"
+    ]
+  },
+  "keyboard-event": {
+    "zh": [
+      "Tab 键",
+      "焦点框",
+      "下一个链接"
+    ],
+    "zh-tw": [
+      "Tab 鍵",
+      "焦點框",
+      "下一個連結"
+    ],
+    "en": [
+      "Tab key",
+      "Focus ring",
+      "Next link"
+    ]
+  },
+  "delivery-verdict": {
+    "zh": [
+      "待发信封",
+      "两个选项",
+      "尚未落笔"
+    ],
+    "zh-tw": [
+      "待發信封",
+      "兩個選項",
+      "尚未落筆"
+    ],
+    "en": [
+      "Unsent",
+      "Two options",
+      "Not yet signed"
+    ]
+  }
+}

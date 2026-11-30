@@ -4,7 +4,7 @@ description: 관련 파일을 지정하고 불필요한 노이즈를 피합니�
 locale: ko
 source_locale: zh-CN
 source_revision: 'e9148a3'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 sidebar:

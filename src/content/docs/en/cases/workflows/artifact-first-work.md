@@ -9,7 +9,7 @@ description: Agree on final artifact shape and path first, then derive steps—g
 locale: en
 source_locale: zh-CN
 source_revision: 'e57c215'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-26
 reviewed_at: 2026-10-25
 ---

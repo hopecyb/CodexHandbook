@@ -1,0 +1,11 @@
+---
+locale: ja
+source_revision: 6f31eba
+translation_status: reviewed
+reviewed_at: 2026-11-30
+---
+# カートの修正
+
+1. starter を work としてコピーし、元のファイルは残します。
+2. `work/cart.js` だけを編集します。
+3. [確認リスト](/downloads/cart-check-v2.txt)をダウンロードします。

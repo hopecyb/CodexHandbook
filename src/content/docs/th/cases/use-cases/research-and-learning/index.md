@@ -9,7 +9,7 @@ description: ทางเข้ากรณีค้นคว้า เปรี
 locale: th
 source_locale: zh-CN
 source_revision: "cdcc913"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-11-19
 reviewed_at: "2026-11-30"
 ---

@@ -24,7 +24,7 @@ description: 用可运行的折扣计算 Bug 完成红灯复现、根因定位�
 | 客户端 | CLI 或 IDE（本地仓库） |
 | 预估耗时 | 25–45 分钟 |
 | 前置知识 | 会在终端运行一条 Node.js 命令；能阅读简单 JavaScript |
-| 示例依赖 | Node.js 内置 `node:test`，无需安装第三方包 |
+| 示例依赖 | Node.js 22.16+、Git（Windows 可用 Git for Windows）；无需安装 npm 包 |
 | 原案例记录 | [参考起点与答案的历史运行摘要](/downloads/developer-path/run-record.json)；自己的副本需另行验证 |
 
 ## 1. 目标与背景
@@ -46,7 +46,9 @@ description: 用可运行的折扣计算 Bug 完成红灯复现、根因定位�
 
 图中最关键的是两条返回路径：相关测试失败时回到最小修复；全量回归或 diff 审查失败时回到根因分析。不要为了尽快变绿而删除断言或扩大改动。
 
-## 2. 准备材料
+<a id="powershell-cart"></a>
+
+## 2. 准备材料：Bash 或 Windows PowerShell
 
 从[手册仓库的练习目录](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)取得代码。若从仓库根目录开始，先进入练习根目录：
 
@@ -56,8 +58,26 @@ cd examples/complete-workflows/developer/verified-bug-fix
 
 让 Codex 打开这个练习目录（能看到 `brief.md` 和 `starter/`）。以下命令都在这里运行。第一次做，用一个全新的副本准备好工作文件；如果已跟随[开发者路径](/guide/learning-paths/developer/)建好 `work/`，沿用它，不重复复制。
 
-```sh
-test ! -e work && cp -R starter work
+**Bash（macOS / Linux）：**
+
+```bash
+# 首次练习；如果目录已存在，停止并检查上一次的记录。
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell（在同一个终端中完成）：**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 | 目录 | 用途 |
@@ -68,12 +88,29 @@ test ! -e work && cp -R starter work
 
 先读 `brief.md`。如果上一次的 `work/` 已经改过，又想从头练，请另取一份完整练习目录，保留旧成果。
 
+<figure class="workshop-illustration">
+  <img src="/illustrations/zh/powershell-cart.webp" srcset="/illustrations/zh/powershell-cart-560.webp 560w, /illustrations/zh/powershell-cart.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="购物车标记出现在同一组测试卡上，原件封存，两个测试槽分别显示叉和勾。" loading="lazy" decoding="async">
+  <figcaption>红灯和绿灯都要测同一份工作副本，别用参考答案替自己的修复交卷。</figcaption>
+</figure>
+
 ## 3. 第一步：复现红灯
 
 在练习根目录测试尚未修改的副本，保留终端中的失败摘要：
 
+**Bash：**
+
 ```bash
-node --test work/cart.test.js
+node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
+```
+
+**Windows PowerShell：**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
 ```
 
 预期：命令以非零状态退出，3 个测试中 1 个失败。关键证据类似：
@@ -132,13 +169,42 @@ const discount = subtotal * (discountPercent / 100);
 
 仍在练习根目录，重跑刚才失败的同一条命令，并对比原件：
 
-```sh
-node --test work/cart.test.js
+**Bash：**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-第一条应是 3 个测试全过、退出码 0。第二条应只显示百分比换算的一处差异（`diff` 退出码 1 表示有差异），第三条应无输出、退出码 0。最后运行 `node --test starter/cart.test.js`：原件应仍是 2 过、1 败。只看 `solution/` 的绿灯验收不了你自己的修改。
+**Windows PowerShell：**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+两条路线读的是同一份代码。绿灯应为 **3 过、退出 0**；实现 diff 应只改百分比换算（退出 1 表示有差异），测试 diff 应无输出、退出 0。打开 `evidence/original.txt`：原件重跑仍应 **2 过 1 败、退出 1**，两份原件的指纹也应与开始时相同。只看文件存在或退出码、没读断言和差异，都不算通过。
+
+**验证范围：** 作者在 macOS/Bash 实跑上述链路；未在 Windows 上运行。Windows 读者可在练习根目录执行 `.\verify-windows.ps1`（需要 PowerShell、Node 和 Git）。它在全新的临时目录应用参考改动，逐项断言红灯、绿灯、diff 和原件指纹；脚本的成功不是你自己的修复通过，仍应保留上面的手工记录。
 
 验证记录至少包含：
 

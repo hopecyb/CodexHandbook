@@ -1,0 +1,64 @@
+{
+  "engine": "Chromium 153.0.8010.12",
+  "viewport": "1280x720",
+  "input": "solution/index.html",
+  "pass": true,
+  "steps": [
+    {
+      "key": "Tab",
+      "label": "跳到主要内容",
+      "hash": "",
+      "ring": true,
+      "inView": true,
+      "pass": true
+    },
+    {
+      "key": "Tab",
+      "label": "查看参与说明 ↗",
+      "hash": "",
+      "ring": true,
+      "inView": true,
+      "pass": true
+    },
+    {
+      "key": "Shift+Tab",
+      "label": "跳到主要内容",
+      "hash": "",
+      "ring": true,
+      "inView": true,
+      "pass": true
+    },
+    {
+      "key": "Tab",
+      "label": "查看参与说明 ↗",
+      "hash": "",
+      "ring": true,
+      "inView": true,
+      "pass": true
+    },
+    {
+      "key": "Enter",
+      "label": "participation",
+      "hash": "#participation",
+      "ring": true,
+      "inView": true,
+      "pass": true
+    },
+    {
+      "key": "Tab",
+      "label": "回到活动标题",
+      "hash": "#participation",
+      "ring": true,
+      "inView": true,
+      "pass": true
+    },
+    {
+      "key": "Enter",
+      "label": "event-title",
+      "hash": "#event-title",
+      "ring": true,
+      "inView": true,
+      "pass": true
+    }
+  ]
+}

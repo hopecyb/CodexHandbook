@@ -39,3 +39,7 @@ node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart
 6. 最后与 `solution/` 对照。
 
 对应教程：[案例：带验证的 Bug 修复](../../../../src/content/docs/cases/use-cases/software-development/fix-a-bug-with-verification.md)。
+
+Windows PowerShell 首次创建副本用 `Copy-Item starter work -Recurse`（已有 work 就停止，不要覆盖）。完整案例在每一步同时给出 Bash 和 PowerShell 命令。若要独立验证 Windows 路线，在本目录运行 `.\verify-windows.ps1`。它只在新建的系统临时目录修改文件、保存三次测试和两份 diff，遇到非预期结果则抛错；结束时自行检查脚本打印的目录。此入口不是一次已完成的 Windows 测试记录。
+
+另一道练习用 `node prepare-agent-import.mjs init claude` 或 `init cursor` 生成临时购物车项目和迁入前快照。它不读取本机的个人 Agent 配置、不执行导入。步骤见[从 Claude Code 或 Cursor 迁入 Codex](../../../../src/content/docs/guide/choose-your-client.md#agent-import)。
