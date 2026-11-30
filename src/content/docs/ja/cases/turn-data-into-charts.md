@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: 本ページの実行概要と教材内の記録
       href: /cases/turn-data-into-charts/#verification
+assets:
+  - path: /downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip
+    purpose: 月次の合成データ、参照グラフ、独立した照合スクリプトと失敗サンプル
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: '73a9c1e'
+source_revision: '5fac425'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ translated_at: 2026-11-30
 
 ## 教材と成果物
 
-リポジトリ内の教材ディレクトリは `examples/complete-workflows/creator/turn-data-into-charts/` です。このディレクトリを開き、`README.md` と `brief.md` を読んでください。教材は CC0 1.0 で公開され、すべて架空のデータです。このページには、まだパッケージ化されていない ZIP のリンクは載せていません。
+リポジトリ内の教材ディレクトリは `examples/complete-workflows/creator/turn-data-into-charts/` です。このディレクトリを開き、`README.md` と `brief.md` を読んでください。教材は CC0 1.0 で公開され、すべて架空のデータです。[演習パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip)するか、[README](/downloads/turn-data-into-charts/README.md)だけを見ることもできます。
 
 | ディレクトリまたはファイル | 用途 |
 |---|---|

@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Сводка выполнения на этой странице и журнал в материалах
       href: /cases/turn-data-into-charts/#verification
+assets:
+  - path: /downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip
+    purpose: Синтетические месячные данные, эталонные диаграммы, скрипт независимой проверки и ошибочные примеры
+    license: CC0-1.0
+    version: 1.0.0
 locale: ru
 source_locale: zh-CN
-source_revision: '73a9c1e'
+source_revision: '5fac425'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ translated_at: 2026-11-30
 
 ## Материалы и результаты
 
-Каталог материалов в репозитории: `examples/complete-workflows/creator/turn-data-into-charts/`. Откройте его и прочитайте `README.md` и `brief.md`. Материалы опубликованы по CC0 1.0, все данные синтетические; страница не предлагает ссылку на ещё не подготовленный ZIP.
+Каталог материалов в репозитории: `examples/complete-workflows/creator/turn-data-into-charts/`. Откройте его и прочитайте `README.md` и `brief.md`. Материалы опубликованы по CC0 1.0, все данные синтетические; [Скачать полный комплект упражнения v1.0.0 (ZIP)](/downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip), или откройте только [README](/downloads/turn-data-into-charts/README.md).
 
 | Каталог или файл | Назначение |
 |---|---|

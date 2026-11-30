@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Actual commands, results, and untested scope on this page
       href: /skills/examples/security-review-lite/#怎么测试
+assets:
+  - path: /downloads/skills/security-review-lite/security-review-lite-1.0.0.zip
+    purpose: A lightweight security-checking Skill, positive and negative examples, scripts, and test records
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: '905bf3e'
+source_revision: '2835de5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Locate suspected hardcoded credentials and dangerous calls in a small synthetic Python project, reporting locations, priorities, evidence, and next steps. This is not a full security audit. After reading, you can use one input, one read-only script, and a set of counterexamples to distinguish “the script completed its check” from “the task's conclusions are trustworthy.”
 
-Repository materials are in `examples/skills/security-review-lite/`, including README, SKILL.md, fixtures, scripts, references, solution, validation, and a CC0 license. All data is synthetic; no ZIP link is provided because the materials have not yet been packaged.
+Repository materials are in `examples/skills/security-review-lite/`, including README, SKILL.md, fixtures, scripts, references, solution, validation, and a CC0 license. All data is synthetic. [Download the complete Skill package v1.0.0 (ZIP)](/downloads/skills/security-review-lite/security-review-lite-1.0.0.zip) · [View SKILL.md](/downloads/skills/security-review-lite/SKILL.md).
 
 ![An assistant examines two components inside a guardrail with a magnifying glass and marks suspicious points; components outside the guardrail remain unchecked.](/illustrations/en/f-security-review-scope.webp)
 

@@ -48,7 +48,7 @@ for source in sorted((ROOT / 'examples/skills').glob('*')):
             relative = file.relative_to(source)
             item = ZipInfo(f'{source.name}/{relative.as_posix()}', (2026, 9, 18, 0, 0, 0))
             item.compress_type = ZIP_DEFLATED
-            item.external_attr = 0o644 << 16
+            item.external_attr = (0o755 if file.suffix == '.sh' else 0o644) << 16
             archive.writestr(item, file.read_bytes())
             public_file = destination / relative
             public_file.parent.mkdir(parents=True, exist_ok=True)
@@ -66,7 +66,7 @@ for source in sorted(standalone_sources):
     destination.mkdir(parents=True, exist_ok=True)
     with ZipFile(destination / f'{source.name}-1.0.0.zip', 'w', compression=ZIP_DEFLATED) as archive:
         for file in sorted(source.rglob('*')):
-            if not file.is_file() or '__pycache__' in file.parts or file.suffix not in {'.md', '.py', '.json', '.csv', '.html', '.diff', '.js', '.log', '.txt', '.sh'}:
+            if not file.is_file() or '__pycache__' in file.parts or file.suffix not in {'.md', '.py', '.json', '.csv', '.html', '.diff', '.js', '.log', '.txt', '.sh', '.mjs', '.patch'}:
                 continue
             relative = file.relative_to(source)
             # Author-only validation material stays in examples/ and is not published.
@@ -74,7 +74,35 @@ for source in sorted(standalone_sources):
                 continue
             item = ZipInfo(f'{source.name}/{relative.as_posix()}', (2026, 9, 18, 0, 0, 0))
             item.compress_type = ZIP_DEFLATED
-            item.external_attr = 0o644 << 16
+            item.external_attr = (0o755 if file.suffix == '.sh' else 0o644) << 16
+            archive.writestr(item, file.read_bytes())
+            public_file = destination / relative
+            public_file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(file, public_file)
+
+# Standalone creator and developer exercises added in 2026-11. Like the team packs above, each
+# directory is a self-contained exercise (inputs, reference answers, validators) with its own README.
+STANDALONE_EXERCISES = [
+    ('creator', 'turn-data-into-charts'),
+    ('creator', 'batch-clean-documents'),
+    ('creator', 'decision-memo-from-options'),
+    ('developer', 'codebase-tour'),
+    ('developer', 'multi-agent-split'),
+    ('developer', 'pr-review-lab'),
+]
+EXERCISE_SUFFIXES = {'.md', '.py', '.json', '.csv', '.html', '.diff', '.js', '.log', '.txt', '.sh', '.mjs', '.patch', '.svg'}
+for category, name in STANDALONE_EXERCISES:
+    source = ROOT / 'examples/complete-workflows' / category / name
+    destination = ROOT / 'public/downloads' / name
+    destination.mkdir(parents=True, exist_ok=True)
+    with ZipFile(destination / f'{name}-1.0.0.zip', 'w', compression=ZIP_DEFLATED) as archive:
+        for file in sorted(source.rglob('*')):
+            if not file.is_file() or '__pycache__' in file.parts or file.suffix not in EXERCISE_SUFFIXES:
+                continue
+            relative = file.relative_to(source)
+            item = ZipInfo(f'{name}/{relative.as_posix()}', (2026, 9, 18, 0, 0, 0))
+            item.compress_type = ZIP_DEFLATED
+            item.external_attr = (0o755 if file.suffix == '.sh' else 0o644) << 16
             archive.writestr(item, file.read_bytes())
             public_file = destination / relative
             public_file.parent.mkdir(parents=True, exist_ok=True)

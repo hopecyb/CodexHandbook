@@ -18,6 +18,11 @@ verification:
   evidence:
     - label: 查看补丁、评分表与实跑证据
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab
+assets:
+  - path: /downloads/pr-review-lab/pr-review-lab-1.0.0.zip
+    purpose: 合成 PR 补丁、参考审查意见、评分表与回滚脚本
+    license: CC0-1.0
+    version: 1.0.0
 ---
 
 审查拉取请求（PR）不是评价代码“看起来顺眼”，而是找出哪些改动会影响结果、哪些行为还没有证据。这次审查一份合成补丁，交付有位置、触发条件和分级的意见，不直接修代码。
@@ -39,7 +44,7 @@ return subtotal - Math.round(subtotal * effectiveDiscount / 100);
 
 ## 完整练习：只审指定补丁
 
-从[练习目录](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab)取得材料。所有代码、数据与文稿均为 CC0 合成教学材料，不需要真实仓库或账号。
+[下载完整练习包 v1.0.0（ZIP）](/downloads/pr-review-lab/pr-review-lab-1.0.0.zip)，或从[练习目录](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab)取得材料。所有代码、数据与文稿均为 CC0 合成教学材料，不需要真实仓库或账号。
 
 | 材料 | 用途 |
 |---|---|

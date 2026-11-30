@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: "Resumen de ejecución de esta página y registros de los materiales"
       href: /cases/turn-data-into-charts/#verification
+assets:
+  - path: /downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip
+    purpose: Datos mensuales sintéticos, gráficos de referencia, script de comprobación independiente y ejemplos de fallo
+    license: CC0-1.0
+    version: 1.0.0
 locale: es
 source_locale: zh-CN
-source_revision: '73a9c1e'
+source_revision: '5fac425'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ No es la suma de seis meses ni el rendimiento de cada publicación. El diccionar
 
 ## Materiales y entrega
 
-Directorio de materiales del repositorio:`examples/complete-workflows/creator/turn-data-into-charts/`. Ábrelo y lee `README.md` y `brief.md`. Los materiales son datos sintéticos publicados bajo CC0 1.0; la página no ofrece un enlace ZIP para un paquete que aún no existe.
+Directorio de materiales del repositorio:`examples/complete-workflows/creator/turn-data-into-charts/`. Ábrelo y lee `README.md` y `brief.md`. Los materiales son datos sintéticos publicados bajo CC0 1.0; [Descargar el paquete completo del ejercicio v1.0.0 (ZIP)](/downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip), o consulta solo el [README](/downloads/turn-data-into-charts/README.md).
 
 | Directorio o archivo | Uso |
 |---|---|

@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Comandos executados, resultados e aspectos não testados nesta página
       href: /skills/examples/doc-translation-sync/#怎么测试
+assets:
+  - path: /downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip
+    purpose: Skill de verificação de divergências na tradução, exemplos positivos e negativos, scripts e registros de testes
+    license: CC0-1.0
+    version: 1.0.0
 locale: pt
 source_locale: zh-CN
-source_revision: 'ba39aef'
+source_revision: 'c4fdb56'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Compare lado a lado o original chinês e a tradução para identificar divergências na contagem de parágrafos, nos links, nos blocos de código e nos termos; o script apenas relata, sem reescrever automaticamente a tradução. Ao concluir a leitura, você poderá usar uma entrada, um script somente de leitura e um conjunto de contraexemplos para distinguir “o script concluiu a verificação” de “a conclusão da tarefa é confiável”.
 
-Os materiais do repositório estão em `examples/skills/doc-translation-sync/`, com README, SKILL.md, fixtures, scripts, references, solution, validation e licença CC0. Todos os dados são sintéticos; não há link para um ZIP que ainda não foi empacotado.
+Os materiais do repositório estão em `examples/skills/doc-translation-sync/`, com README, SKILL.md, fixtures, scripts, references, solution, validation e licença CC0. Todos os dados são sintéticos. [Baixar o pacote completo do Skill v1.0.0 (ZIP)](/downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip) · [Ver SKILL.md](/downloads/skills/doc-translation-sync/SKILL.md).
 
 ![Um assistente alinha duas colunas de cartões de documentos e usa linhas para indicar ausências e desalinhamentos, mantendo a caneta guardada.](/illustrations/pt/f-translation-drift.webp)
 

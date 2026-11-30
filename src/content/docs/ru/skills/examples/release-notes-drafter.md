@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Выполненные команды, результаты и непроверенные области на этой странице
       href: /skills/examples/release-notes-drafter/#怎么测试
+assets:
+  - path: /downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip
+    purpose: Skill для подготовки черновика описания выпуска, положительные и отрицательные примеры, скрипты и записи тестов
+    license: CC0-1.0
+    version: 1.0.0
 locale: ru
 source_locale: zh-CN
-source_revision: 'a221782'
+source_revision: '8ab3926'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Подготовьте черновик описания выпуска по предоставленным записям коммитов или запросов на слияние (PR), разделяя видимые пользователям изменения, внутреннее сопровождение и неподтверждённое влияние. Прочитав страницу, вы сможете на одном наборе входных данных, одном скрипте только для чтения и наборе контрпримеров отличить завершение проверки скриптом от достоверности выводов задачи.
 
-Материалы находятся в `examples/skills/release-notes-drafter/` и включают README, SKILL.md, fixtures, scripts, references, solution, validation и лицензию CC0. Все данные синтетические; ссылка на ещё не упакованный ZIP сейчас не предоставляется.
+Материалы находятся в `examples/skills/release-notes-drafter/` и включают README, SKILL.md, fixtures, scripts, references, solution, validation и лицензию CC0. Все данные синтетические. [Скачать полный пакет Skill v1.0.0 (ZIP)](/downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip) · [Открыть SKILL.md](/downloads/skills/release-notes-drafter/SKILL.md).
 
 ![Помощник раскладывает карточки изменений по трём лоткам: для пользователей, внутреннее сопровождение и требующее подтверждения; выход остаётся закрытым.](/illustrations/ru/f-release-notes-sort.webp)
 

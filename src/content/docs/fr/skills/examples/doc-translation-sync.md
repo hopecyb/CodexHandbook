@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Commandes réellement exécutées, résultats et périmètre non testé sur cette page
       href: /skills/examples/doc-translation-sync/#怎么测试
+assets:
+  - path: /downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip
+    purpose: Skill de contrôle de la dérive des traductions, exemples positifs et négatifs, scripts et comptes rendus de tests
+    license: CC0-1.0
+    version: 1.0.0
 locale: fr
 source_locale: zh-CN
-source_revision: 'ba39aef'
+source_revision: 'c4fdb56'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Comparez côte à côte la source chinoise et sa traduction pour repérer les écarts de paragraphes, de liens, de blocs de code et de termes ; le script ne fait que les signaler, sans réécrire la traduction. Après cette lecture, vous pourrez distinguer « le script a terminé ses contrôles » de « les conclusions de la tâche sont fiables », à partir d’une entrée, d’un script en lecture seule et d’un jeu de contre-exemples.
 
-Les ressources du dépôt se trouvent dans `examples/skills/doc-translation-sync/` et comprennent README, SKILL.md, fixtures, scripts, references, solution, validation et une licence CC0. Toutes les données sont fictives ; aucun lien ZIP n’est proposé, le paquet n’ayant pas encore été assemblé.
+Les ressources du dépôt se trouvent dans `examples/skills/doc-translation-sync/` et comprennent README, SKILL.md, fixtures, scripts, references, solution, validation et une licence CC0. Toutes les données sont fictives. [Télécharger le paquet Skill complet v1.0.0 (ZIP)](/downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip) · [Consulter SKILL.md](/downloads/skills/doc-translation-sync/SKILL.md).
 
 ![Un assistant aligne deux colonnes de fiches documentaires, relie les éléments manquants ou décalés et garde son stylo rangé.](/illustrations/fr/f-translation-drift.webp)
 

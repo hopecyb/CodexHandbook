@@ -25,9 +25,14 @@ prev:
 next:
   link: /pt/cases/workflows/explore-plan-execute-verify/
   label: Explorar—Planejar—Executar—Verificar
+assets:
+  - path: /downloads/codebase-tour/codebase-tour-1.0.0.zip
+    purpose: Projeto sintético com 20 arquivos, mapa de caminhos de referência, script de verificação de referências e contraexemplos
+    license: CC0-1.0
+    version: 1.0.0
 locale: pt
 source_locale: zh-CN
-source_revision: '5c0db1c'
+source_revision: '30b5b78'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -54,7 +59,7 @@ A pergunta mínima deste exercício é: por que `team-a` recebe T01 e T04, mas n
 
 ## Materiais e entregáveis
 
-[Ver o README dos materiais](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). Nesta etapa, a entrega é feita pelo diretório do repositório, sem acrescentar um endereço de download ZIP inexistente. Todas as requisições, os títulos das tarefas e os módulos são sintéticos e didáticos; a licença está em `LICENSE.md` nos materiais.
+[Ver o README dos materiais](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). Também é possível [baixar o pacote completo de exercícios v1.0.0 (ZIP)](/downloads/codebase-tour/codebase-tour-1.0.0.zip). Todas as requisições, os títulos das tarefas e os módulos são sintéticos e didáticos; a licença está em `LICENSE.md` nos materiais.
 
 ```text
 codebase-tour/

@@ -1,0 +1,11 @@
+{
+  "release": "synthetic-0.2.0",
+  "entries": [
+    {
+      "id": "PR-101",
+      "type": "added",
+      "visibility": "everyone",
+      "summary": "速度提升百倍"
+    }
+  ]
+}

@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: 이 페이지의 실제 명령, 결과 및 미측정 범위
       href: /skills/examples/release-notes-drafter/#怎么测试
+assets:
+  - path: /downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip
+    purpose: 릴리스 노트 초안 작성 Skill, 긍정·부정 예제, 스크립트 및 테스트 기록
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: 'a221782'
+source_revision: '8ab3926'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 주어진 커밋 또는 풀 리퀘스트(PR) 기록으로 릴리스 노트 초안을 작성하고 사용자에게 보이는 변화, 내부 유지보수, 확인이 필요한 영향을 구분합니다. 이 페이지를 읽으면 입력 하나, 읽기 전용 스크립트 하나, 반례 모음으로 “스크립트가 검사를 완료했다”와 “작업의 결론을 신뢰할 수 있다”를 구분할 수 있습니다.
 
-저장소 자료는 `examples/skills/release-notes-drafter/`에 있으며 README, SKILL.md, fixtures, scripts, references, solution, validation 및 CC0 라이선스를 포함합니다. 모든 데이터는 합성 데이터입니다. 아직 패키징하지 않은 ZIP의 링크는 제공하지 않습니다.
+저장소 자료는 `examples/skills/release-notes-drafter/`에 있으며 README, SKILL.md, fixtures, scripts, references, solution, validation 및 CC0 라이선스를 포함합니다. 모든 데이터는 합성 데이터입니다. [전체 Skill 패키지 v1.0.0 다운로드(ZIP)](/downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip) · [SKILL.md 보기](/downloads/skills/release-notes-drafter/SKILL.md).
 
 ![도우미가 변경 카드를 사용자 대상, 내부 유지보수, 확인 필요의 세 트레이로 분류하며 출구는 닫혀 있습니다.](/illustrations/ko/f-release-notes-sort.webp)
 

@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Xem bản vá, bảng chấm điểm và bằng chứng chạy thực tế
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab
+assets:
+  - path: /downloads/pr-review-lab/pr-review-lab-1.0.0.zip
+    purpose: Bản vá PR giả lập, nhận xét rà soát tham khảo, bảng chấm điểm và tập lệnh khôi phục
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: 'b8851ec'
+source_revision: 'f102b15'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ Nếu `subtotal` là 1000 xu, `discountPercent` mặc định bằng 0, đoạn 
 
 ## Bài tập đầy đủ: chỉ rà soát bản vá được chỉ định
 
-Lấy tài liệu từ [thư mục bài tập](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab). Tất cả mã, dữ liệu và bài viết đều là tài liệu giảng dạy giả lập theo CC0, không cần kho mã hoặc tài khoản thật.
+[Tải toàn bộ gói bài tập v1.0.0 (ZIP)](/downloads/pr-review-lab/pr-review-lab-1.0.0.zip), hoặc lấy tài liệu từ [thư mục bài tập](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab). Tất cả mã, dữ liệu và bài viết đều là tài liệu giảng dạy giả lập theo CC0, không cần kho mã hoặc tài khoản thật.
 
 | Tài liệu | Mục đích |
 |---|---|

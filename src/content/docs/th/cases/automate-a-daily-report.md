@@ -25,9 +25,14 @@ prev:
 next:
   link: /th/skills/examples/automation-skill/
   label: รวบรวมเป็น Skill สำหรับงานอัตโนมัติ
+assets:
+  - path: /downloads/daily-report/daily-report-1.0.0.zip
+    purpose: สแนปช็อตออฟไลน์ สคริปต์รายงานประจำวันอ้างอิง สคริปต์ตรวจสอบ และตัวอย่างกรณีล้มเหลว
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: 'a181698'
+source_revision: '93c71a3'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -60,7 +65,7 @@ CI ในที่นี้ล้มเหลวหนึ่งครั้ง �
 
 ## ชุดฝึกและข้อตกลงส่งมอบ
 
-[ดู README ของชุดฝึก](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md) ครั้งนี้ส่งเป็นไดเรกทอรีซอร์ส ยังไม่มีลิงก์ดาวน์โหลด ZIP ในหน้านี้ อย่าสับสนเส้นทาง repository ต่อไปนี้กับหน้าในเว็บไซต์ที่เปิดในเบราว์เซอร์
+[ดู README ของชุดฝึก](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md) ยังสามารถ[ดาวน์โหลดชุดฝึกฉบับเต็ม v1.0.0 (ZIP)](/downloads/daily-report/daily-report-1.0.0.zip)ได้ อย่าสับสนเส้นทาง repository ต่อไปนี้กับหน้าในเว็บไซต์ที่เปิดในเบราว์เซอร์
 
 ```text
 daily-report/

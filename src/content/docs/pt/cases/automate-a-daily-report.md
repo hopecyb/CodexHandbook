@@ -25,9 +25,14 @@ prev:
 next:
   link: /pt/skills/examples/automation-skill/
   label: Consolidar um Skill de automação
+assets:
+  - path: /downloads/daily-report/daily-report-1.0.0.zip
+    purpose: Snapshot offline, script de referência para o relatório diário, script de validação e amostras de falha
+    license: CC0-1.0
+    version: 1.0.0
 locale: pt
 source_locale: zh-CN
-source_revision: 'a181698'
+source_revision: '93c71a3'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -60,7 +65,7 @@ O exercício ainda não inclui coletor em tempo real. Um “snapshot do reposit�
 
 ## Materiais e contrato de entrega
 
-[Ver README dos materiais](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). Nesta rodada, os materiais são entregues no diretório de código-fonte; ainda não há download ZIP nesta página. Não confunda os caminhos do repositório abaixo com páginas do site no navegador.
+[Ver README dos materiais](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). Também é possível [baixar o pacote completo de exercícios v1.0.0 (ZIP)](/downloads/daily-report/daily-report-1.0.0.zip). Não confunda os caminhos do repositório abaixo com páginas do site no navegador.
 
 ```text
 daily-report/

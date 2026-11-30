@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Выполненные команды, результаты и непроверенные области на этой странице
       href: /skills/examples/dependency-upgrade-planner/#怎么测试
+assets:
+  - path: /downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip
+    purpose: Skill для составления плана обновления только в режиме чтения, положительные и отрицательные примеры, скрипты и записи тестов
+    license: CC0-1.0
+    version: 1.0.0
 locale: ru
 source_locale: zh-CN
-source_revision: 'abd1b73'
+source_revision: '44c359e'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Превратите запрос «обновить до этой версии» в проверяемый перечень затронутых мест, этапов проверки и точек отката, чтобы не принять план за завершённое обновление. Прочитав страницу, вы сможете на одном наборе входных данных, одном скрипте только для чтения и наборе контрпримеров отличить завершение проверки скриптом от достоверности выводов задачи.
 
-Материалы находятся в `examples/skills/dependency-upgrade-planner/` и включают README, SKILL.md, fixtures, scripts, references, solution, validation и лицензию CC0. Все данные синтетические; ссылка на ещё не упакованный ZIP сейчас не предоставляется.
+Материалы находятся в `examples/skills/dependency-upgrade-planner/` и включают README, SKILL.md, fixtures, scripts, references, solution, validation и лицензию CC0. Все данные синтетические. [Скачать полный пакет Skill v1.0.0 (ZIP)](/downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip) · [Открыть SKILL.md](/downloads/skills/dependency-upgrade-planner/SKILL.md).
 
 ![Помощник проверяет затронутые места вдоль связей между блоками зависимостей и перед перемещением блоков сохраняет копии на исходных местах.](/illustrations/ru/f-dependency-upgrade-plan.webp)
 

@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Actual commands, results, and untested scope on this page
       href: /skills/examples/release-notes-drafter/#怎么测试
+assets:
+  - path: /downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip
+    purpose: A release-notes drafting Skill, positive and negative examples, scripts, and test records
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: 'a221782'
+source_revision: '8ab3926'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Draft release notes from supplied commit or pull request (PR) records, separating user-visible changes, internal maintenance, and impacts awaiting confirmation. After reading, you can use one input, one read-only script, and a set of counterexamples to distinguish “the script completed its check” from “the task's conclusions are trustworthy.”
 
-Repository materials are in `examples/skills/release-notes-drafter/`, including README, SKILL.md, fixtures, scripts, references, solution, validation, and a CC0 license. All data is synthetic; no ZIP link is provided because the materials have not yet been packaged.
+Repository materials are in `examples/skills/release-notes-drafter/`, including README, SKILL.md, fixtures, scripts, references, solution, validation, and a CC0 license. All data is synthetic. [Download the complete Skill package v1.0.0 (ZIP)](/downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip) · [View SKILL.md](/downloads/skills/release-notes-drafter/SKILL.md).
 
 ![An assistant sorts change cards into three trays for users, internal maintenance, and pending confirmation, while the exit stays closed.](/illustrations/en/f-release-notes-sort.webp)
 

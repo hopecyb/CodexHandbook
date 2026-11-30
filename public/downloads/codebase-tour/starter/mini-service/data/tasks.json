@@ -1,0 +1,6 @@
+[
+  {"id": "T01", "title": "检查灯塔", "owner": "team-a", "archived": false},
+  {"id": "T02", "title": "归档旧任务", "owner": "team-a", "archived": true},
+  {"id": "T03", "title": "检查浮标", "owner": "team-b", "archived": false},
+  {"id": "T04", "title": "整理索引", "owner": "team-a", "archived": false}
+]

@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: 이 페이지의 실제 명령, 결과 및 미측정 범위
       href: /skills/examples/security-review-lite/#怎么测试
+assets:
+  - path: /downloads/skills/security-review-lite/security-review-lite-1.0.0.zip
+    purpose: 간단한 보안 점검 Skill, 긍정·부정 예제, 스크립트 및 테스트 기록
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: '905bf3e'
+source_revision: '2835de5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 합성 자료로 만든 작은 Python 프로젝트에서 하드코딩된 자격 증명 의심 항목과 위험한 호출을 찾아 위치, 등급, 근거, 다음 단계를 출력합니다. 완전한 보안 감사는 아닙니다. 이 페이지를 읽으면 입력 하나, 읽기 전용 스크립트 하나, 반례 모음으로 “스크립트가 검사를 완료했다”와 “작업의 결론을 신뢰할 수 있다”를 구분할 수 있습니다.
 
-저장소 자료는 `examples/skills/security-review-lite/`에 있으며 README, SKILL.md, fixtures, scripts, references, solution, validation 및 CC0 라이선스를 포함합니다. 모든 데이터는 합성 데이터입니다. 아직 패키징하지 않은 ZIP의 링크는 제공하지 않습니다.
+저장소 자료는 `examples/skills/security-review-lite/`에 있으며 README, SKILL.md, fixtures, scripts, references, solution, validation 및 CC0 라이선스를 포함합니다. 모든 데이터는 합성 데이터입니다. [전체 Skill 패키지 v1.0.0 다운로드(ZIP)](/downloads/skills/security-review-lite/security-review-lite-1.0.0.zip) · [SKILL.md 보기](/downloads/skills/security-review-lite/SKILL.md).
 
 ![도우미가 돋보기로 가드레일 안의 두 구성 요소를 점검하고 의심 지점을 표시하며 가드레일 밖의 구성 요소는 아직 검사하지 않았습니다.](/illustrations/ko/f-security-review-scope.webp)
 

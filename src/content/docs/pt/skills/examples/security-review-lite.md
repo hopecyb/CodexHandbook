@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Comandos executados, resultados e aspectos não testados nesta página
       href: /skills/examples/security-review-lite/#怎么测试
+assets:
+  - path: /downloads/skills/security-review-lite/security-review-lite-1.0.0.zip
+    purpose: Skill de inspeção leve de segurança, exemplos positivos e negativos, scripts e registros de testes
+    license: CC0-1.0
+    version: 1.0.0
 locale: pt
 source_locale: zh-CN
-source_revision: '905bf3e'
+source_revision: '2835de5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Localize possíveis credenciais embutidas no código e chamadas perigosas num pequeno projeto Python sintético, indicando local, classificação, fundamento e próximos passos. Não se trata de uma auditoria de segurança completa. Ao concluir a leitura, você poderá usar uma entrada, um script somente de leitura e um conjunto de contraexemplos para distinguir “o script concluiu a verificação” de “a conclusão da tarefa é confiável”.
 
-Os materiais do repositório estão em `examples/skills/security-review-lite/`, com README, SKILL.md, fixtures, scripts, references, solution, validation e licença CC0. Todos os dados são sintéticos; não há link para um ZIP que ainda não foi empacotado.
+Os materiais do repositório estão em `examples/skills/security-review-lite/`, com README, SKILL.md, fixtures, scripts, references, solution, validation e licença CC0. Todos os dados são sintéticos. [Baixar o pacote completo do Skill v1.0.0 (ZIP)](/downloads/skills/security-review-lite/security-review-lite-1.0.0.zip) · [Ver SKILL.md](/downloads/skills/security-review-lite/SKILL.md).
 
 ![Um assistente examina com uma lupa dois componentes dentro de uma barreira e marca pontos suspeitos; os componentes fora da barreira continuam sem inspeção.](/illustrations/pt/f-security-review-scope.webp)
 

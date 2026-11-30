@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Ver código do exercício e registros de execução
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split
+assets:
+  - path: /downloads/multi-agent-split/multi-agent-split-1.0.0.zip
+    purpose: Projeto sintético com limites em três arquivos, modelo de divisão de tarefas, amostras de conflito e script de reversão
+    license: CC0-1.0
+    version: 1.0.0
 locale: pt
 source_locale: zh-CN
-source_revision: 'af9401b'
+source_revision: '65444d2'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -33,7 +38,7 @@ Ao terminar, você conseguirá elaborar uma tabela de divisão com limites por a
 
 ## Conclua primeiro uma tarefa mínima
 
-Obtenha os materiais completos no [diretório do exercício](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split) e execute os comandos Bash abaixo dentro dele. Se `work/` já existir, preserve os registros e use outra cópia do exercício, sem sobrescrever o trabalho existente.
+[Baixar o pacote completo de exercícios v1.0.0 (ZIP)](/downloads/multi-agent-split/multi-agent-split-1.0.0.zip), ou obtenha os materiais completos no [diretório do exercício](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split), e execute os comandos Bash abaixo dentro dele. Se `work/` já existir, preserve os registros e use outra cópia do exercício, sem sobrescrever o trabalho existente.
 
 ```sh
 test ! -e work && cp -R starter work

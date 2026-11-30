@@ -15,10 +15,15 @@ verification:
   evidence:
     - label: 本页实际命令、结果与未测范围
       href: /skills/examples/dependency-upgrade-planner/#怎么测试
+assets:
+  - path: /downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip
+    purpose: 只读升级计划 Skill、正反例、脚本与测试记录
+    license: CC0-1.0
+    version: 1.0.0
 ---
 把“升级到这个版本”拆成可复核的影响清单、验证关卡和回退点，避免把一份计划误当成升级已完成。读完后，你能用一份输入、一个只读脚本和一组反例，区分“脚本完成检查”与“任务结论可信”。
 
-仓库材料位于 `examples/skills/dependency-upgrade-planner/`，包含 README、SKILL.md、fixtures、scripts、references、solution、validation 和 CC0 许可。所有数据均为合成；当前不提供尚未打包的 ZIP 链接。
+仓库材料位于 `examples/skills/dependency-upgrade-planner/`，包含 README、SKILL.md、fixtures、scripts、references、solution、validation 和 CC0 许可。所有数据均为合成。[下载完整 Skill 包 v1.0.0（ZIP）](/downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip) · [查看 SKILL.md](/downloads/skills/dependency-upgrade-planner/SKILL.md)。
 
 ![助手沿依赖积木的连线检查受影响位置，并在移动积木前保留原位副本。](/illustrations/zh/f-dependency-upgrade-plan.webp)
 

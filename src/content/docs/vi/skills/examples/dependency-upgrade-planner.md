@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Lệnh đã thực chạy, kết quả và phạm vi chưa kiểm thử của trang này
       href: /skills/examples/dependency-upgrade-planner/#怎么测试
+assets:
+  - path: /downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip
+    purpose: Skill lập kế hoạch nâng cấp chỉ đọc, ví dụ đúng và phản ví dụ, tập lệnh và biên bản kiểm thử
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: 'abd1b73'
+source_revision: '44c359e'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Chia yêu cầu “nâng cấp lên phiên bản này” thành danh sách ảnh hưởng, các mốc kiểm chứng và điểm khôi phục có thể rà soát, tránh nhầm bản kế hoạch với việc đã hoàn tất nâng cấp. Sau khi đọc, bạn có thể dùng một đầu vào, một tập lệnh chỉ đọc và một nhóm phản ví dụ để phân biệt “tập lệnh đã hoàn tất kiểm tra” với “kết luận của tác vụ đáng tin cậy”.
 
-Tài liệu trong kho nằm tại `examples/skills/dependency-upgrade-planner/`, gồm README, SKILL.md, fixtures, scripts, references, solution, validation và giấy phép CC0. Toàn bộ dữ liệu đều là giả lập; hiện không cung cấp liên kết ZIP khi chưa đóng gói.
+Tài liệu trong kho nằm tại `examples/skills/dependency-upgrade-planner/`, gồm README, SKILL.md, fixtures, scripts, references, solution, validation và giấy phép CC0. Toàn bộ dữ liệu đều là giả lập. [Tải toàn bộ gói Skill v1.0.0 (ZIP)](/downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip) · [Xem SKILL.md](/downloads/skills/dependency-upgrade-planner/SKILL.md).
 
 ![Trợ lý lần theo các đường nối giữa những khối phụ thuộc để kiểm tra vị trí chịu ảnh hưởng, đồng thời giữ bản sao ở vị trí cũ trước khi di chuyển khối.](/illustrations/vi/f-dependency-upgrade-plan.webp)
 

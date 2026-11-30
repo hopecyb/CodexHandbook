@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Résumé d’exécution de cette page et compte rendu dans les ressources
       href: /cases/decision-memo-from-options/#verification
+assets:
+  - path: /downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip
+    purpose: Dossiers de trois options fictives, note de référence, script de vérification indépendant et contre-exemples
+    license: CC0-1.0
+    version: 1.0.0
 locale: fr
 source_locale: zh-CN
-source_revision: '261080a'
+source_revision: '31845b5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -39,7 +44,7 @@ Le but n’est pas de donner une recommandation catégorique, mais de permettre 
 
 ## Ressources et méthode de comparaison commune
 
-Répertoire des ressources dans le dépôt : `examples/complete-workflows/creator/decision-memo-from-options/`. Les entrées, les textes et le code sont des créations originales fictives, publiées sous CC0 1.0 ; aucun lien de téléchargement groupé n’est encore proposé.
+Répertoire des ressources dans le dépôt : `examples/complete-workflows/creator/decision-memo-from-options/`. Les entrées, les textes et le code sont des créations originales fictives, publiées sous CC0 1.0 ; [Télécharger le paquet complet de l’exercice v1.0.0 (ZIP)](/downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip), ou consultez uniquement le [README](/downloads/decision-memo-from-options/README.md).
 
 | Ressource | Usage |
 |---|---|

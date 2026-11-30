@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: このページの実行コマンド、結果、未測定の範囲
       href: /skills/examples/release-notes-drafter/#怎么测试
+assets:
+  - path: /downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip
+    purpose: リリースノートを起草する Skill、正例と反例、スクリプトとテスト記録
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: 'a221782'
+source_revision: '8ab3926'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 指定されたコミットやプルリクエスト（PR）の記録からリリースノートを起草し、ユーザーに見える変更、内部保守、影響が未確認の項目を分けます。このページを読むと、1 つの入力、読み取り専用スクリプト、反例の組を使い、「スクリプトが検査を完了したこと」と「タスクの結論が信頼できること」を区別できます。
 
-リポジトリの教材は `examples/skills/release-notes-drafter/` にあり、README、SKILL.md、fixtures、scripts、references、solution、validation、CC0 ライセンスが含まれます。データはすべて合成です。現時点では未作成の ZIP パッケージへのリンクは提供していません。
+リポジトリの教材は `examples/skills/release-notes-drafter/` にあり、README、SKILL.md、fixtures、scripts、references、solution、validation、CC0 ライセンスが含まれます。データはすべて合成です。[Skill パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip) · [SKILL.md を見る](/downloads/skills/release-notes-drafter/SKILL.md)。
 
 ![アシスタントが変更カードをユーザー向け、内部保守、要確認の 3 つのトレーに分け、出口は閉じたままにしています。](/illustrations/ja/f-release-notes-sort.webp)
 

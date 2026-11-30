@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Commandes réellement exécutées, résultats et périmètre non testé sur cette page
       href: /skills/examples/security-review-lite/#怎么测试
+assets:
+  - path: /downloads/skills/security-review-lite/security-review-lite-1.0.0.zip
+    purpose: Skill de contrôle de sécurité léger, exemples positifs et négatifs, scripts et comptes rendus de tests
+    license: CC0-1.0
+    version: 1.0.0
 locale: fr
 source_locale: zh-CN
-source_revision: '905bf3e'
+source_revision: '2835de5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Repérez les identifiants potentiellement codés en dur et les appels dangereux dans un petit projet Python fictif ; fournissez les emplacements, les niveaux, les motifs et les suites à donner. Il ne s’agit pas d’un audit de sécurité complet. Après cette lecture, vous pourrez distinguer « le script a terminé ses contrôles » de « les conclusions de la tâche sont fiables », à partir d’une entrée, d’un script en lecture seule et d’un jeu de contre-exemples.
 
-Les ressources du dépôt se trouvent dans `examples/skills/security-review-lite/` et comprennent README, SKILL.md, fixtures, scripts, references, solution, validation et une licence CC0. Toutes les données sont fictives ; aucun lien ZIP n’est proposé, le paquet n’ayant pas encore été assemblé.
+Les ressources du dépôt se trouvent dans `examples/skills/security-review-lite/` et comprennent README, SKILL.md, fixtures, scripts, references, solution, validation et une licence CC0. Toutes les données sont fictives. [Télécharger le paquet Skill complet v1.0.0 (ZIP)](/downloads/skills/security-review-lite/security-review-lite-1.0.0.zip) · [Consulter SKILL.md](/downloads/skills/security-review-lite/SKILL.md).
 
 ![Un assistant examine à la loupe deux composants à l’intérieur d’une barrière et marque des points suspects ; les composants extérieurs restent non vérifiés.](/illustrations/fr/f-security-review-scope.webp)
 

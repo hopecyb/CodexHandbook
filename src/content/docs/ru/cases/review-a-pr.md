@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: "Патч, критерии оценки и свидетельства фактических запусков"
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab
+assets:
+  - path: /downloads/pr-review-lab/pr-review-lab-1.0.0.zip
+    purpose: Синтетический патч PR, эталонные замечания к проверке, таблица оценки и скрипт отката
+    license: CC0-1.0
+    version: 1.0.0
 locale: ru
 source_locale: zh-CN
-source_revision: 'b8851ec'
+source_revision: 'f102b15'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ return subtotal - Math.round(subtotal * effectiveDiscount / 100);
 
 ## Полное упражнение: проверяйте только заданный патч
 
-Получите материалы из [каталога упражнения](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab). Весь код, данные и тексты — синтетические учебные материалы под CC0; настоящий репозиторий или аккаунт не нужны.
+[Скачать полный комплект упражнения v1.0.0 (ZIP)](/downloads/pr-review-lab/pr-review-lab-1.0.0.zip) или получите материалы из [каталога упражнения](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab). Весь код, данные и тексты — синтетические учебные материалы под CC0; настоящий репозиторий или аккаунт не нужны.
 
 | Материал | Назначение |
 |---|---|

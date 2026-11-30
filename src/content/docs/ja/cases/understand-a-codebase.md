@@ -25,9 +25,14 @@ prev:
 next:
   link: /ja/cases/workflows/explore-plan-execute-verify/
   label: 探索・計画・実行・検証
+assets:
+  - path: /downloads/codebase-tour/codebase-tour-1.0.0.zip
+    purpose: 20 ファイルの合成プロジェクト、参照経路マップ、参照の照合スクリプトと反例
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: '5c0db1c'
+source_revision: '30b5b78'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -54,7 +59,7 @@ printf '%s\n' '{"method":"GET","path":"/tasks","query":{"owner":"team-a"}}' | PY
 
 ## 教材と提出の取り決め
 
-[教材の README を見る](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md)。今回はリポジトリのディレクトリで提供しており、存在しない ZIP ダウンロード先は追加していません。リクエスト、タスク名、モジュールはすべて教材用の合成物です。ライセンスは教材の `LICENSE.md` を参照してください。
+[教材の README を見る](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md)。[演習パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/codebase-tour/codebase-tour-1.0.0.zip)することもできます。リクエスト、タスク名、モジュールはすべて教材用の合成物です。ライセンスは教材の `LICENSE.md` を参照してください。
 
 ```text
 codebase-tour/

@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: このページの実行コマンド、結果、未測定の範囲
       href: /skills/examples/dependency-upgrade-planner/#怎么测试
+assets:
+  - path: /downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip
+    purpose: 読み取り専用のアップグレード計画 Skill、正例と反例、スクリプトとテスト記録
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: 'abd1b73'
+source_revision: '44c359e'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 「このバージョンにアップグレードする」という依頼を、確認可能な影響リスト、検証ゲート、ロールバック地点に分解し、計画書をアップグレードの完了と取り違えないようにします。このページを読むと、1 つの入力、読み取り専用スクリプト、反例の組を使い、「スクリプトが検査を完了したこと」と「タスクの結論が信頼できること」を区別できます。
 
-リポジトリの教材は `examples/skills/dependency-upgrade-planner/` にあり、README、SKILL.md、fixtures、scripts、references、solution、validation、CC0 ライセンスが含まれます。データはすべて合成です。現時点では未作成の ZIP パッケージへのリンクは提供していません。
+リポジトリの教材は `examples/skills/dependency-upgrade-planner/` にあり、README、SKILL.md、fixtures、scripts、references、solution、validation、CC0 ライセンスが含まれます。データはすべて合成です。[Skill パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip) · [SKILL.md を見る](/downloads/skills/dependency-upgrade-planner/SKILL.md)。
 
 ![アシスタントが依存関係を表すブロックの接続線に沿って影響箇所を調べ、ブロックを動かす前に元の位置のコピーを残しています。](/illustrations/ja/f-dependency-upgrade-plan.webp)
 

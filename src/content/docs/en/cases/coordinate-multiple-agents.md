@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: View the exercise code and execution record
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split
+assets:
+  - path: /downloads/multi-agent-split/multi-agent-split-1.0.0.zip
+    purpose: A synthetic project with three file boundaries, task-split templates, conflict samples, and rollback scripts
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: 'af9401b'
+source_revision: '65444d2'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -33,7 +38,7 @@ After this exercise, you will be able to write a task-split table with file boun
 
 ## Complete one minimal task first
 
-Get the complete materials from the [exercise directory](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split) and run these Bash commands there. If `work/` already exists, preserve its records and start with another copy of the exercise rather than overwriting existing work.
+[Download the complete exercise pack v1.0.0 (ZIP)](/downloads/multi-agent-split/multi-agent-split-1.0.0.zip), or get the complete materials from the [exercise directory](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split) and run these Bash commands there. If `work/` already exists, preserve its records and start with another copy of the exercise rather than overwriting existing work.
 
 ```sh
 test ! -e work && cp -R starter work

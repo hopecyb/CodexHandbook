@@ -25,6 +25,11 @@ prev:
 next:
   link: /cases/workflows/explore-plan-execute-verify/
   label: 探索—计划—执行—验证
+assets:
+  - path: /downloads/codebase-tour/codebase-tour-1.0.0.zip
+    purpose: 20 个文件的合成项目、参考路径地图、引用核对脚本与反例
+    license: CC0-1.0
+    version: 1.0.0
 ---
 
 第一次接手一个项目时，目录树能告诉你“有哪些文件”，却不能证明“请求经过哪些文件”。这页用一个 20 文件的合成小项目练习只读探索，交付一张从请求到响应的主路径地图，让别人能沿着代码复查，而不是相信一段听起来合理的架构介绍。
@@ -49,7 +54,7 @@ printf '%s\n' '{"method":"GET","path":"/tasks","query":{"owner":"team-a"}}' | PY
 
 ## 材料与交付约定
 
-[查看材料 README](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md)。本轮以仓库目录交付，没有新增尚不存在的 ZIP 下载地址。所有请求、任务标题与模块均为教学合成，许可见材料 `LICENSE.md`。
+[查看材料 README](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md)。也可[下载完整练习包 v1.0.0（ZIP）](/downloads/codebase-tour/codebase-tour-1.0.0.zip)。所有请求、任务标题与模块均为教学合成，许可见材料 `LICENSE.md`。
 
 ```text
 codebase-tour/

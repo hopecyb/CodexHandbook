@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Run summary on this page and records in the materials
       href: /cases/decision-memo-from-options/#verification
+assets:
+  - path: /downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip
+    purpose: Materials for three synthetic options, a reference memo, independent validation scripts, and counterexamples
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: '261080a'
+source_revision: '31845b5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -39,7 +44,7 @@ The goal is not to sound decisive, but to let colleagues ask “Which evidence s
 
 ## Materials and consistent comparison criteria
 
-Repository materials directory: `examples/complete-workflows/creator/decision-memo-from-options/`. All inputs, text, and code are original synthetic materials released under CC0 1.0; a packaged download link is not yet available.
+Repository materials directory: `examples/complete-workflows/creator/decision-memo-from-options/`. All inputs, text, and code are original synthetic materials released under CC0 1.0; [Download the complete exercise pack v1.0.0 (ZIP)](/downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip), or just read the [README](/downloads/decision-memo-from-options/README.md).
 
 | Material | Purpose |
 |---|---|

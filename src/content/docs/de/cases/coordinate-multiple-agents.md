@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Übungscode und tatsächliches Ausführungsprotokoll ansehen
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split
+assets:
+  - path: /downloads/multi-agent-split/multi-agent-split-1.0.0.zip
+    purpose: Synthetisches Projekt mit drei Dateigrenzen, Aufteilungsvorlage, Konfliktbeispiele und Rollback-Skript
+    license: CC0-1.0
+    version: 1.0.0
 locale: de
 source_locale: zh-CN
-source_revision: 'af9401b'
+source_revision: '65444d2'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -33,7 +38,7 @@ Danach kannst du eine Aufteilungstabelle mit Dateigrenzen und Abnahmebefehlen sc
 
 ## Zuerst eine minimale Aufgabe abschließen
 
-Besorge die vollständigen Materialien aus dem [Übungsverzeichnis](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split) und führe darin diese Bash-Befehle aus. Existiert `work/` bereits, bewahre alte Protokolle und Ergebnisse auf und verwende eine neue Übungskopie.
+Lade das [vollständige Übungspaket v1.0.0 herunter (ZIP)](/downloads/multi-agent-split/multi-agent-split-1.0.0.zip) oder besorge die vollständigen Materialien aus dem [Übungsverzeichnis](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split) und führe darin diese Bash-Befehle aus. Existiert `work/` bereits, bewahre alte Protokolle und Ergebnisse auf und verwende eine neue Übungskopie.
 
 ```sh
 test ! -e work && cp -R starter work

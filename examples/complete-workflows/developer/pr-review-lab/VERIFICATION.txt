@@ -8,10 +8,10 @@ Python 3.12.11; git version 2.54.0 (Apple Git-157)
 临时副本已自动清理，随包目标快照仍保持修改后内容。
 
 changed field: effectiveDiscount: Math.max(discountPercent, 20); receipt quote style
-MODIFIED_FILE: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab/proposed/totals.mjs
-DIFF_FILE: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab/validation/DIFF_FILE.patch
-VERIFICATION: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab/VERIFICATION.txt
-ROLLBACK: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab/ROLLBACK.sh
+MODIFIED_FILE: <repo>/examples/complete-workflows/developer/pr-review-lab/proposed/totals.mjs
+DIFF_FILE: <repo>/examples/complete-workflows/developer/pr-review-lab/validation/DIFF_FILE.patch
+VERIFICATION: <repo>/examples/complete-workflows/developer/pr-review-lab/VERIFICATION.txt
+ROLLBACK: <repo>/examples/complete-workflows/developer/pr-review-lab/ROLLBACK.sh
 
 ## BASELINE
 cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-ap4aj9uo/work
@@ -40,7 +40,7 @@ stderr:
 
 ## PATCH_CHECK
 cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-ap4aj9uo/work
-command: git apply --check /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab/validation/DIFF_FILE.patch
+command: git apply --check <repo>/examples/complete-workflows/developer/pr-review-lab/validation/DIFF_FILE.patch
 input: bundled fixed fixture; see input-manifest.json
 exit: 0
 stdout:
@@ -49,7 +49,7 @@ stderr:
 
 ## PATCH_APPLY
 cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-ap4aj9uo/work
-command: git apply /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab/validation/DIFF_FILE.patch
+command: git apply <repo>/examples/complete-workflows/developer/pr-review-lab/validation/DIFF_FILE.patch
 input: bundled fixed fixture; see input-manifest.json
 exit: 0
 stdout:
@@ -157,8 +157,8 @@ ok 3 - twenty percent discount
 stderr:
 
 ## ROLLBACK
-cwd: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab
-command: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab/ROLLBACK.sh /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-ap4aj9uo/rollback
+cwd: <repo>/examples/complete-workflows/developer/pr-review-lab
+command: <repo>/examples/complete-workflows/developer/pr-review-lab/ROLLBACK.sh /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-ap4aj9uo/rollback
 input: bundled fixed fixture; see input-manifest.json
 exit: 0
 stdout:

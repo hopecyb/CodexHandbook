@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Lệnh đã thực chạy, kết quả và phạm vi chưa kiểm thử của trang này
       href: /skills/examples/doc-translation-sync/#怎么测试
+assets:
+  - path: /downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip
+    purpose: Skill kiểm tra sai lệch bản dịch, ví dụ đúng và phản ví dụ, tập lệnh và biên bản kiểm thử
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: 'ba39aef'
+source_revision: 'c4fdb56'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Đối chiếu song song bản gốc tiếng Trung và bản dịch để tìm sai lệch về số đoạn, liên kết, khối mã và thuật ngữ; tập lệnh chỉ báo cáo, không tự động viết lại bản dịch. Sau khi đọc, bạn có thể dùng một đầu vào, một tập lệnh chỉ đọc và một nhóm phản ví dụ để phân biệt “tập lệnh đã hoàn tất kiểm tra” với “kết luận của tác vụ đáng tin cậy”.
 
-Tài liệu trong kho nằm tại `examples/skills/doc-translation-sync/`, gồm README, SKILL.md, fixtures, scripts, references, solution, validation và giấy phép CC0. Toàn bộ dữ liệu đều là giả lập; hiện không cung cấp liên kết ZIP khi chưa đóng gói.
+Tài liệu trong kho nằm tại `examples/skills/doc-translation-sync/`, gồm README, SKILL.md, fixtures, scripts, references, solution, validation và giấy phép CC0. Toàn bộ dữ liệu đều là giả lập. [Tải toàn bộ gói Skill v1.0.0 (ZIP)](/downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip) · [Xem SKILL.md](/downloads/skills/doc-translation-sync/SKILL.md).
 
 ![Trợ lý căn chỉnh hai cột thẻ tài liệu, dùng đường nối đánh dấu chỗ thiếu và lệch, bút vẫn được cất đi.](/illustrations/vi/f-translation-drift.webp)
 

@@ -18,6 +18,11 @@ verification:
   evidence:
     - label: 本页运行摘要与材料内记录
       href: /cases/batch-clean-documents/#verification
+assets:
+  - path: /downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip
+    purpose: 合成杂乱文档、预览与撤销脚本、参考结果和失败样本
+    license: CC0-1.0
+    version: 1.0.0
 ---
 
 这页解决“一批文档命名、格式和字段都不一致，怎样整理而不丢原件”的问题。读完后，你能够先审预览，再把三份合成纯文本文档整理成规范副本与字段表，并撤销本次生成结果。
@@ -36,7 +41,7 @@ verification:
 
 `零散记录 甲.txt` 中的 `日期：2026/06/03`、`主题：选题会` 变为 `documents/2026-06-03_DOC-01.md`，字段表记录 `DOC-01,2026-06-03,选题会,角色甲`。正文只去外侧空白，不润色“确认两篇草稿”。
 
-仓库材料目录：`examples/complete-workflows/creator/batch-clean-documents/`。所有人名位置都是合成角色，材料采用 CC0 1.0。当前未提供 ZIP 下载入口。
+仓库材料目录：`examples/complete-workflows/creator/batch-clean-documents/`。所有人名位置都是合成角色，材料采用 CC0 1.0。[下载完整练习包 v1.0.0（ZIP）](/downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip)，或只看 [README](/downloads/batch-clean-documents/README.md)。
 
 | 材料 | 内容 |
 |---|---|

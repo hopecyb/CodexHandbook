@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Ausführungsübersicht auf dieser Seite und Protokolle im Material
       href: /cases/turn-data-into-charts/#verification
+assets:
+  - path: /downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip
+    purpose: Synthetische Monatsdaten, Referenzdiagramme, unabhängiges Prüfskript und Fehlerbeispiele
+    license: CC0-1.0
+    version: 1.0.0
 locale: de
 source_locale: zh-CN
-source_revision: '73a9c1e'
+source_revision: '5fac425'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ Das ist weder die Summe über sechs Monate noch eine Aussage zur Leistung einzel
 
 ## Materialien und Ergebnisse
 
-Materialverzeichnis im Repository: `examples/complete-workflows/creator/turn-data-into-charts/`. Öffne dieses Verzeichnis und lies `README.md` und `brief.md`. Die Materialien stehen unter CC0 1.0 und enthalten ausschließlich synthetische Daten; diese Seite bietet keinen Link zu einem noch nicht gepackten ZIP-Archiv.
+Materialverzeichnis im Repository: `examples/complete-workflows/creator/turn-data-into-charts/`. Öffne dieses Verzeichnis und lies `README.md` und `brief.md`. Die Materialien stehen unter CC0 1.0 und enthalten ausschließlich synthetische Daten; [vollständiges Übungspaket v1.0.0 herunterladen (ZIP)](/downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip) oder nur die [README ansehen](/downloads/turn-data-into-charts/README.md).
 
 | Verzeichnis oder Datei | Zweck |
 |---|---|

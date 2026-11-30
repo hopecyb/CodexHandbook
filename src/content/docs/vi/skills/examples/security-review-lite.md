@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Lệnh đã thực chạy, kết quả và phạm vi chưa kiểm thử của trang này
       href: /skills/examples/security-review-lite/#怎么测试
+assets:
+  - path: /downloads/skills/security-review-lite/security-review-lite-1.0.0.zip
+    purpose: Skill kiểm tra bảo mật gọn nhẹ, ví dụ đúng và phản ví dụ, tập lệnh và biên bản kiểm thử
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: '905bf3e'
+source_revision: '2835de5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Xác định vị trí nghi có thông tin xác thực ghi cứng và lời gọi nguy hiểm trong một dự án Python nhỏ giả lập, cung cấp vị trí, mức độ, căn cứ và bước tiếp theo. Đây không phải kiểm toán bảo mật đầy đủ. Sau khi đọc, bạn có thể dùng một đầu vào, một tập lệnh chỉ đọc và một nhóm phản ví dụ để phân biệt “tập lệnh đã hoàn tất kiểm tra” với “kết luận của tác vụ đáng tin cậy”.
 
-Tài liệu trong kho nằm tại `examples/skills/security-review-lite/`, gồm README, SKILL.md, fixtures, scripts, references, solution, validation và giấy phép CC0. Toàn bộ dữ liệu đều là giả lập; hiện không cung cấp liên kết ZIP khi chưa đóng gói.
+Tài liệu trong kho nằm tại `examples/skills/security-review-lite/`, gồm README, SKILL.md, fixtures, scripts, references, solution, validation và giấy phép CC0. Toàn bộ dữ liệu đều là giả lập. [Tải toàn bộ gói Skill v1.0.0 (ZIP)](/downloads/skills/security-review-lite/security-review-lite-1.0.0.zip) · [Xem SKILL.md](/downloads/skills/security-review-lite/SKILL.md).
 
 ![Trợ lý dùng kính lúp kiểm tra hai thành phần trong hàng rào và đánh dấu điểm đáng ngờ; các thành phần ngoài hàng rào vẫn chưa được kiểm tra.](/illustrations/vi/f-security-review-scope.webp)
 

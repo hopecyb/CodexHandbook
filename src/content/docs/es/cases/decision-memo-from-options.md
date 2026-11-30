@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: "Resumen de ejecución de esta página y registros de los materiales"
       href: /cases/decision-memo-from-options/#verification
+assets:
+  - path: /downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip
+    purpose: Materiales de tres opciones sintéticas, memorando de referencia, script de comprobación independiente y contraejemplos
+    license: CC0-1.0
+    version: 1.0.0
 locale: es
 source_locale: zh-CN
-source_revision: '261080a'
+source_revision: '31845b5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -39,7 +44,7 @@ El objetivo no es que la recomendación suene firme, sino que los compañeros pu
 
 ## Materiales y criterio de comparación común
 
-Directorio de materiales del repositorio:`examples/complete-workflows/creator/decision-memo-from-options/`. Entradas, textos y código son materiales sintéticos originales publicados bajo CC0 1.0; todavía no hay un enlace de descarga del paquete.
+Directorio de materiales del repositorio:`examples/complete-workflows/creator/decision-memo-from-options/`. Entradas, textos y código son materiales sintéticos originales publicados bajo CC0 1.0; [Descargar el paquete completo del ejercicio v1.0.0 (ZIP)](/downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip), o consulta solo el [README](/downloads/decision-memo-from-options/README.md).
 
 | Material | Uso |
 |---|---|

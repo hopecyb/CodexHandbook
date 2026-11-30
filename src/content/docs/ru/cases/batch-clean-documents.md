@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Сводка выполнения на этой странице и журнал в материалах
       href: /cases/batch-clean-documents/#verification
+assets:
+  - path: /downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip
+    purpose: Синтетические разрозненные документы, скрипты предпросмотра и отмены, эталонные результаты и ошибочные примеры
+    license: CC0-1.0
+    version: 1.0.0
 locale: ru
 source_locale: zh-CN
-source_revision: '3f0da03'
+source_revision: '03b75ef'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ translated_at: 2026-11-30
 
 Поля `日期：2026/06/03` и `主题：选题会` из `零散记录 甲.txt` преобразуются в `documents/2026-06-03_DOC-01.md`, а таблица полей содержит запись `DOC-01,2026-06-03,选题会,角色甲`. В основном тексте убираются лишь внешние пробелы, формулировка «подтвердить два черновика» не редактируется.
 
-Каталог материалов в репозитории: `examples/complete-workflows/creator/batch-clean-documents/`. Все имена обозначают вымышленные роли; материалы распространяются по CC0 1.0. Ссылки для скачивания ZIP пока нет.
+Каталог материалов в репозитории: `examples/complete-workflows/creator/batch-clean-documents/`. Все имена обозначают вымышленные роли; материалы распространяются по CC0 1.0. [Скачать полный комплект упражнения v1.0.0 (ZIP)](/downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip), или откройте только [README](/downloads/batch-clean-documents/README.md).
 
 | Материал | Содержимое |
 |---|---|

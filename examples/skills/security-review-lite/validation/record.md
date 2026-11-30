@@ -10,7 +10,7 @@
 |---|---|---|
 | `python3 scripts/inspect.py` | 0 | JSON 报告，完整内容见 run-output.json |
 | `python3 validation/test_checks.py` | 1 | FAILED (failures=1) |
-| `python3 /Users/hope/.codex/skills/.system/skill-creator/scripts/quick_validate.py .` | 0 | Skill is valid! |
+| `python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py .` | 0 | Skill is valid! |
 | `python3 scripts/inspect.py --project fixtures/negative` | 0 | JSON 报告，完整内容见 run-output.json |
 | `python3 scripts/inspect.py` | 0 | JSON 报告，完整内容见 run-output.json |
 | `python3 validation/test_checks.py` | 0 | Ran 8 tests; OK |

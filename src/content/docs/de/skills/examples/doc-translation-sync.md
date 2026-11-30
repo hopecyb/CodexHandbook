@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Tatsächlich ausgeführte Befehle, Ergebnisse und nicht getesteter Umfang dieser Seite
       href: /skills/examples/doc-translation-sync/#怎么测试
+assets:
+  - path: /downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip
+    purpose: Skill zur Prüfung von Übersetzungsdrift, Positiv- und Negativbeispiele, Skripte und Testprotokolle
+    license: CC0-1.0
+    version: 1.0.0
 locale: de
 source_locale: zh-CN
-source_revision: 'ba39aef'
+source_revision: 'c4fdb56'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Vergleiche das chinesische Original und die Übersetzung nebeneinander, um Abweichungen bei Absatzanzahl, Links, Codeblöcken und Begriffen zu finden; das Skript berichtet nur und schreibt die Übersetzung nicht automatisch um. Nach der Lektüre kannst du anhand einer Eingabe, eines nur lesenden Skripts und einiger Gegenbeispiele zwischen „Skriptprüfung abgeschlossen“ und „Aufgabenergebnis vertrauenswürdig“ unterscheiden.
 
-Die Materialien im Repository liegen unter `examples/skills/doc-translation-sync/`. Sie enthalten README, SKILL.md, fixtures, scripts, references, solution, validation und die CC0-Lizenz. Alle Daten sind synthetisch; da noch kein Paket erstellt wurde, gibt es derzeit keinen ZIP-Link.
+Die Materialien im Repository liegen unter `examples/skills/doc-translation-sync/`. Sie enthalten README, SKILL.md, fixtures, scripts, references, solution, validation und die CC0-Lizenz. Alle Daten sind synthetisch. [Vollständiges Skill-Paket v1.0.0 herunterladen (ZIP)](/downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip) · [SKILL.md ansehen](/downloads/skills/doc-translation-sync/SKILL.md).
 
 ![Ein Assistent richtet zwei Spalten mit Dokumentkarten aus und markiert fehlende oder verschobene Elemente mit Verbindungslinien; der Stift bleibt eingesteckt.](/illustrations/de/f-translation-drift.webp)
 

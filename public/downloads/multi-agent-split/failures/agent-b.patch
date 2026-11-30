@@ -1,0 +1,7 @@
+--- a/normalize.mjs
++++ b/normalize.mjs
+@@ -1,3 +1,3 @@
+ export function normalize(tags) {
+-  return tags.map(tag => tag.trim());
++  return [...new Set(tags.map(tag => tag.trim().toLowerCase()).filter(Boolean))];
+ }

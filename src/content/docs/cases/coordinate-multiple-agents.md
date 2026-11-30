@@ -18,6 +18,11 @@ verification:
   evidence:
     - label: 查看练习代码与实跑记录
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split
+assets:
+  - path: /downloads/multi-agent-split/multi-agent-split-1.0.0.zip
+    purpose: 三个文件边界的合成项目、拆分模板、冲突样本与回滚脚本
+    license: CC0-1.0
+    version: 1.0.0
 ---
 
 三个执行者各自说“完成”，不代表合在一起能用。这次用三个文件组成的合成标签项目，练习把任务拆成互不覆盖的修改，再用同一份验收约定汇总。
@@ -28,7 +33,7 @@ verification:
 
 ## 先完成一个最小任务
 
-从[练习目录](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split)取得完整材料，在目录内运行下面的 Bash 命令。已有 `work/` 时保留旧记录，另取一份练习，不覆盖已有成果。
+[下载完整练习包 v1.0.0（ZIP）](/downloads/multi-agent-split/multi-agent-split-1.0.0.zip)，或从[练习目录](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split)取得完整材料，在目录内运行下面的 Bash 命令。已有 `work/` 时保留旧记录，另取一份练习，不覆盖已有成果。
 
 ```sh
 test ! -e work && cp -R starter work

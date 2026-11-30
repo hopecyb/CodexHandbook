@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Xem mã bài tập và biên bản chạy thực tế
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split
+assets:
+  - path: /downloads/multi-agent-split/multi-agent-split-1.0.0.zip
+    purpose: Dự án giả lập với ranh giới ba tệp, mẫu chia việc, mẫu xung đột và tập lệnh khôi phục
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: 'af9401b'
+source_revision: '65444d2'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -33,7 +38,7 @@ Sau khi đọc, bạn có thể lập bảng chia việc kèm ranh giới tệp 
 
 ## Hoàn thành một tác vụ tối thiểu trước
 
-Lấy toàn bộ tài liệu từ [thư mục bài tập](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split), chạy các lệnh Bash sau trong thư mục đó. Nếu đã có `work/`, hãy giữ biên bản cũ và lấy bản bài tập khác, không ghi đè sản phẩm đã có.
+[Tải toàn bộ gói bài tập v1.0.0 (ZIP)](/downloads/multi-agent-split/multi-agent-split-1.0.0.zip), hoặc lấy toàn bộ tài liệu từ [thư mục bài tập](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split), chạy các lệnh Bash sau trong thư mục đó. Nếu đã có `work/`, hãy giữ biên bản cũ và lấy bản bài tập khác, không ghi đè sản phẩm đã có.
 
 ```sh
 test ! -e work && cp -R starter work

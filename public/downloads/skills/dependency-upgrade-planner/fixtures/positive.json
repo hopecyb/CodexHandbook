@@ -1,0 +1,18 @@
+{
+  "package": {
+    "dependencies": {
+      "sample-kit": "^1.2.0"
+    },
+    "devDependencies": {
+      "test-helper": "~0.4.0"
+    }
+  },
+  "targets": {
+    "sample-kit": "2.0.0"
+  },
+  "files": {
+    "src/app.js": "import kit from 'sample-kit';",
+    "tests/app.test.js": "// sample-kit behavior contract",
+    "README.md": "Synthetic fixture only"
+  }
+}

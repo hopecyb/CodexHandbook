@@ -16,9 +16,14 @@ verification:
   evidence:
     - label: Thực thi bộ tài liệu cố định của trang này và giới hạn kiểm chứng
       href: /guide/team-enterprise/shared-instructions-maintenance/#验证固定材料不把静态检查当成行为保证
+assets:
+  - path: /downloads/shared-instructions/shared-instructions-1.0.0.zip
+    purpose: Phản ví dụ quy tắc cồng kềnh, sổ xử lý, mẫu CHANGELOG và báo cáo tuần cùng tập lệnh kiểm tra
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: '8fa630e'
+source_revision: '70d8845'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ Các vai trò ở đây là thỏa thuận của nhóm, không phải tính năn
 
 ## Ví dụ đầy đủ: từ quy tắc cồng kềnh đến bản đề xuất dễ bảo trì
 
-Thư mục tài liệu trong kho mã: `examples/complete-workflows/team/shared-instructions/`. Hiện chưa đóng gói tải xuống; sau khi lấy kho mã, mở thư mục đó. `brief.md` quy định phạm vi, `starter/` cung cấp đầu vào, `prompts/` đưa ra ba phần tác vụ, `solution/` là đáp án tham khảo, `validation/` lưu kiểm tra và biên bản thực tế; toàn bộ tài liệu là thiết kế giả lập theo CC0.
+Thư mục tài liệu trong kho mã: `examples/complete-workflows/team/shared-instructions/`. Bạn có thể [tải toàn bộ gói tài liệu v1.0.0 (ZIP)](/downloads/shared-instructions/shared-instructions-1.0.0.zip), giải nén rồi mở thư mục đó. `brief.md` quy định phạm vi, `starter/` cung cấp đầu vào, `prompts/` đưa ra ba phần tác vụ, `solution/` là đáp án tham khảo, `validation/` lưu kiểm tra và biên bản thực tế; toàn bộ tài liệu là thiết kế giả lập theo CC0.
 
 **Ví dụ sai (phản ví dụ được thiết kế, không phải bản ghi mô hình thất bại):**
 

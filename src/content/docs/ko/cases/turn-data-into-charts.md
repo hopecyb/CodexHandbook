@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: 이 페이지의 실행 요약과 자료 내 기록
       href: /cases/turn-data-into-charts/#verification
+assets:
+  - path: /downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip
+    purpose: 월별 합성 데이터, 참고 차트, 독립 대조 스크립트 및 실패 표본
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: '73a9c1e'
+source_revision: '5fac425'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ Codex에 로컬 자료를 제공할 수 있어야 합니다. 읽기와 수동 �
 
 ## 자료와 납품물
 
-저장소 자료 디렉터리는 `examples/complete-workflows/creator/turn-data-into-charts/`입니다. 이 디렉터리를 열고 `README.md`와 `brief.md`를 읽으세요. 자료는 CC0 1.0에 따라 공개하며 모두 합성 데이터입니다. 현재 페이지는 아직 패키지로 만들지 않은 ZIP의 링크를 제공하지 않습니다.
+저장소 자료 디렉터리는 `examples/complete-workflows/creator/turn-data-into-charts/`입니다. 이 디렉터리를 열고 `README.md`와 `brief.md`를 읽으세요. 자료는 CC0 1.0에 따라 공개하며 모두 합성 데이터입니다. [전체 연습 패키지 v1.0.0 다운로드(ZIP)](/downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip)를 다운로드하거나 [README](/downloads/turn-data-into-charts/README.md)만 확인하세요.
 
 | 디렉터리 또는 파일 | 용도 |
 |---|---|

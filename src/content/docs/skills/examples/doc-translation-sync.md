@@ -15,10 +15,15 @@ verification:
   evidence:
     - label: 本页实际命令、结果与未测范围
       href: /skills/examples/doc-translation-sync/#怎么测试
+assets:
+  - path: /downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip
+    purpose: 译文漂移检查 Skill、正反例、脚本与测试记录
+    license: CC0-1.0
+    version: 1.0.0
 ---
 把中文源文与译文并排核对，找出段落数、链接、代码块和术语的漂移；脚本只报告，不自动改写译文。读完后，你能用一份输入、一个只读脚本和一组反例，区分“脚本完成检查”与“任务结论可信”。
 
-仓库材料位于 `examples/skills/doc-translation-sync/`，包含 README、SKILL.md、fixtures、scripts、references、solution、validation 和 CC0 许可。所有数据均为合成；当前不提供尚未打包的 ZIP 链接。
+仓库材料位于 `examples/skills/doc-translation-sync/`，包含 README、SKILL.md、fixtures、scripts、references、solution、validation 和 CC0 许可。所有数据均为合成。[下载完整 Skill 包 v1.0.0（ZIP）](/downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip) · [查看 SKILL.md](/downloads/skills/doc-translation-sync/SKILL.md)。
 
 ![助手对齐两列文档卡片，用连线标出缺失与错位，笔保持收起。](/illustrations/zh/f-translation-drift.webp)
 

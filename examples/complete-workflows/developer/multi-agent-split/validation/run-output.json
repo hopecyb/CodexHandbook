@@ -22,7 +22,7 @@
       "git",
       "apply",
       "--check",
-      "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch"
+      "<repo>/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch"
     ],
     "cwd": "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work",
     "input": "bundled fixed fixture; see input-manifest.json",
@@ -35,7 +35,7 @@
     "command": [
       "git",
       "apply",
-      "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch"
+      "<repo>/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch"
     ],
     "cwd": "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work",
     "input": "bundled fixed fixture; see input-manifest.json",
@@ -63,10 +63,10 @@
   {
     "label": "ROLLBACK",
     "command": [
-      "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/ROLLBACK.sh",
+      "<repo>/examples/complete-workflows/developer/multi-agent-split/ROLLBACK.sh",
       "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback"
     ],
-    "cwd": "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split",
+    "cwd": "<repo>/examples/complete-workflows/developer/multi-agent-split",
     "input": "bundled fixed fixture; see input-manifest.json",
     "stdout": "rollback: restored starter files\n",
     "stderr": "",
@@ -95,7 +95,7 @@
       "git",
       "apply",
       "--check",
-      "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch"
+      "<repo>/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch"
     ],
     "cwd": "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/collision",
     "input": "bundled fixed fixture; see input-manifest.json",
@@ -108,7 +108,7 @@
     "command": [
       "git",
       "apply",
-      "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch"
+      "<repo>/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch"
     ],
     "cwd": "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/collision",
     "input": "bundled fixed fixture; see input-manifest.json",
@@ -122,7 +122,7 @@
       "git",
       "apply",
       "--check",
-      "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-b.patch"
+      "<repo>/examples/complete-workflows/developer/multi-agent-split/failures/agent-b.patch"
     ],
     "cwd": "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback",
     "input": "bundled fixed fixture; see input-manifest.json",
@@ -136,7 +136,7 @@
       "git",
       "apply",
       "--check",
-      "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-b.patch"
+      "<repo>/examples/complete-workflows/developer/multi-agent-split/failures/agent-b.patch"
     ],
     "cwd": "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/collision",
     "input": "bundled fixed fixture; see input-manifest.json",
@@ -149,7 +149,7 @@
     "command": [
       "git",
       "apply",
-      "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch"
+      "<repo>/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch"
     ],
     "cwd": "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/recovered",
     "input": "bundled fixed fixture; see input-manifest.json",

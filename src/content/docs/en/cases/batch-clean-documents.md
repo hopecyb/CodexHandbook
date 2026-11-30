@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: This page's execution summary and records in the materials
       href: /cases/batch-clean-documents/#verification
+assets:
+  - path: /downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip
+    purpose: Synthetic messy documents, preview and undo scripts, reference results, and failure samples
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: '3f0da03'
+source_revision: '03b75ef'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ The scope is three UTF-8 plain-text files, not Word styles, PDF layout, or scan 
 
 In `零散记录 甲.txt`, `日期：2026/06/03` and `主题：选题会` become `documents/2026-06-03_DOC-01.md`, while the field table records `DOC-01,2026-06-03,选题会,角色甲`. Only outer whitespace is trimmed from the body; “确认两篇草稿” is not polished or rewritten.
 
-Repository materials directory: `examples/complete-workflows/creator/batch-clean-documents/`. All personal-name slots use synthetic roles, and the materials are CC0 1.0. No ZIP download is currently available.
+Repository materials directory: `examples/complete-workflows/creator/batch-clean-documents/`. All personal-name slots use synthetic roles, and the materials are CC0 1.0. [Download the complete exercise pack v1.0.0 (ZIP)](/downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip), or just read the [README](/downloads/batch-clean-documents/README.md).
 
 | Material | Contents |
 |---|---|

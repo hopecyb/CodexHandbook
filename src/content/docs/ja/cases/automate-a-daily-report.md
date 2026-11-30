@@ -25,9 +25,14 @@ prev:
 next:
   link: /ja/skills/examples/automation-skill/
   label: 自動化 Skill として蓄積する
+assets:
+  - path: /downloads/daily-report/daily-report-1.0.0.zip
+    purpose: オフラインのスナップショット、日報の参照スクリプト、検証スクリプトと失敗サンプル
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: 'a181698'
+source_revision: '93c71a3'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -60,7 +65,7 @@ Markdown は標準出力、つまり結果が表示されるターミナルに�
 
 ## 教材と提出の取り決め
 
-[教材の README を見る](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md)。今回はソースディレクトリで提供しており、このページからの ZIP ダウンロードはまだありません。以下のリポジトリ内パスを、ブラウザーで開けるサイト内ページと混同しないでください。
+[教材の README を見る](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md)。[演習パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/daily-report/daily-report-1.0.0.zip)することもできます。以下のリポジトリ内パスを、ブラウザーで開けるサイト内ページと混同しないでください。
 
 ```text
 daily-report/

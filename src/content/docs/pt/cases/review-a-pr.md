@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Ver patch, tabela de avaliação e evidências de execução
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab
+assets:
+  - path: /downloads/pr-review-lab/pr-review-lab-1.0.0.zip
+    purpose: Patch de PR sintético, comentários de revisão de referência, tabela de avaliação e script de reversão
+    license: CC0-1.0
+    version: 1.0.0
 locale: pt
 source_locale: zh-CN
-source_revision: 'b8851ec'
+source_revision: 'f102b15'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ Com `subtotal` de 1000 centavos e `discountPercent` no padrão 0, esse código r
 
 ## Exercício completo — revise somente o patch indicado
 
-Obtenha os materiais no [diretório do exercício](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab). Código, dados e textos são materiais didáticos sintéticos sob CC0; não são necessários repositório ou conta reais.
+[Baixar o pacote completo de exercícios v1.0.0 (ZIP)](/downloads/pr-review-lab/pr-review-lab-1.0.0.zip), ou obtenha os materiais no [diretório do exercício](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab). Código, dados e textos são materiais didáticos sintéticos sob CC0; não são necessários repositório ou conta reais.
 
 | Material | Finalidade |
 |---|---|

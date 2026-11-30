@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: คำสั่งที่รันจริง ผลลัพธ์ และขอบเขตที่ยังไม่ได้ทดสอบในหน้านี้
       href: /skills/examples/doc-translation-sync/#怎么测试
+assets:
+  - path: /downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip
+    purpose: Skill ตรวจความคลาดเคลื่อนของคำแปล ตัวอย่างเชิงบวกและเชิงลบ สคริปต์ และบันทึกการทดสอบ
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: 'ba39aef'
+source_revision: 'c4fdb56'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 ตรวจต้นฉบับภาษาจีนเทียบกับคำแปลเพื่อหาความคลาดเคลื่อนของจำนวนย่อหน้า ลิงก์ บล็อกโค้ด และคำศัพท์ สคริปต์เพียงรายงาน ไม่เขียนคำแปลใหม่โดยอัตโนมัติ เมื่ออ่านจบ คุณจะใช้อินพุตหนึ่งชุด สคริปต์แบบอ่านอย่างเดียวหนึ่งตัว และชุดตัวอย่างเชิงลบ เพื่อแยก “สคริปต์ตรวจเสร็จแล้ว” ออกจาก “ข้อสรุปของงานเชื่อถือได้”
 
-ข้อมูลในคลังอยู่ที่ `examples/skills/doc-translation-sync/` โดยมี README, SKILL.md, fixtures, scripts, references, solution, validation และสัญญาอนุญาต CC0 ข้อมูลทั้งหมดเป็นข้อมูลสังเคราะห์ ขณะนี้ไม่มีลิงก์ ZIP เนื่องจากยังไม่ได้จัดทำแพ็กเกจ
+ข้อมูลในคลังอยู่ที่ `examples/skills/doc-translation-sync/` โดยมี README, SKILL.md, fixtures, scripts, references, solution, validation และสัญญาอนุญาต CC0 ข้อมูลทั้งหมดเป็นข้อมูลสังเคราะห์ [ดาวน์โหลดแพ็กเกจ Skill ฉบับเต็ม v1.0.0 (ZIP)](/downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip) · [ดู SKILL.md](/downloads/skills/doc-translation-sync/SKILL.md)
 
 ![ผู้ช่วยจัดการ์ดเอกสารสองคอลัมน์ให้ตรงกัน ใช้เส้นเชื่อมระบุส่วนที่หายและเหลื่อมกัน โดยยังเก็บปากกาไว้](/illustrations/th/f-translation-drift.webp)
 

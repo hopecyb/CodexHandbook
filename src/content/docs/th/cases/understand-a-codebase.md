@@ -25,9 +25,14 @@ prev:
 next:
   link: /th/cases/workflows/explore-plan-execute-verify/
   label: สำรวจ—วางแผน—ดำเนินการ—ยืนยันผล
+assets:
+  - path: /downloads/codebase-tour/codebase-tour-1.0.0.zip
+    purpose: โครงการสังเคราะห์ 20 ไฟล์ แผนผังเส้นทางอ้างอิง สคริปต์ตรวจสอบการอ้างอิง และตัวอย่างเชิงลบ
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: '5c0db1c'
+source_revision: '30b5b78'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -54,7 +59,7 @@ printf '%s\n' '{"method":"GET","path":"/tasks","query":{"owner":"team-a"}}' | PY
 
 ## ชุดฝึกและข้อตกลงส่งมอบ
 
-[ดู README ของชุดฝึก](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md) ครั้งนี้ส่งเป็นไดเรกทอรี repository ไม่เพิ่ม URL ดาวน์โหลด ZIP ที่ยังไม่มีอยู่จริง คำขอ ชื่องาน และโมดูลทั้งหมดสังเคราะห์ขึ้นเพื่อการสอน ดูสัญญาอนุญาตใน `LICENSE.md` ของชุดฝึก
+[ดู README ของชุดฝึก](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md) ยังสามารถ[ดาวน์โหลดชุดฝึกฉบับเต็ม v1.0.0 (ZIP)](/downloads/codebase-tour/codebase-tour-1.0.0.zip)ได้ คำขอ ชื่องาน และโมดูลทั้งหมดสังเคราะห์ขึ้นเพื่อการสอน ดูสัญญาอนุญาตใน `LICENSE.md` ของชุดฝึก
 
 ```text
 codebase-tour/

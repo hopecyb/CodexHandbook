@@ -1,0 +1,79 @@
+a1 verification / 2026-11-30
+Environment: Darwin / arm64; Python 3.12.11; Node v22.16.0
+
+Changed fields/branches:
+- Both case bodies: thin prompt-only -> complete input/prompts/solution/validation/failure recovery.
+- frontmatter: editorialStatus=review; verification.kind=run-tested; checkedAt=2026-11-30.
+- Daily contract: start <= timestamp < end; empty arrays succeed; missing input=1; invalid format=2.
+- Tour path: __main__ -> cli -> http/router -> handlers -> services/repositories -> responses -> cli stdout.
+
+Four artifact paths (absolute):
+MODIFIED_FILE=<repo>/src/content/docs/cases/automate-a-daily-report.md
+DIFF_FILE=<repo>/examples/complete-workflows/team/daily-report/validation/a1.diff
+VERIFICATION=<repo>/examples/complete-workflows/team/daily-report/validation/VERIFICATION.txt
+ROLLBACK=<repo>/examples/complete-workflows/team/daily-report/validation/ROLLBACK.sh (executable)
+Additional modified case=<repo>/src/content/docs/cases/understand-a-codebase.md
+
+Original SHA-256:
+{
+  "automate-a-daily-report.md": "5d08d237c4ef4d8d1b3f67d0d71e074fa4f1ba10645cccfcd2595394f327d858",
+  "understand-a-codebase.md": "f84aabf6de45d33a60f633ca29564c39736e08790376afb416080dbd1e865d3c"
+}
+Modified SHA-256 (live pages remain modified):
+{
+  "automate-a-daily-report.md": "abf55175cab29161ed86780cdf9a4a3011d7465ce9fb10b5e224deef7caa7c88",
+  "understand-a-codebase.md": "c3b7bce041b6ec0c9da47e5f210c8283b7222adb81e62e0cc966225732f81c05"
+}
+
+BASELINE
+cwd=<repo>
+command=python3 examples/complete-workflows/team/daily-report/validation/check-pages.py --root .
+input=two original thin pages, stdin unused
+stdout=pages: FAIL (original thin cases or incomplete edit)
+
+stderr=(empty)
+exit=1
+Observed before editing the pages; replayed on preserved originals in an independent copy (editorial-run-output.json).
+
+MODIFIED
+cwd=<repo>
+command=python3 examples/complete-workflows/team/daily-report/validation/check-pages.py --root .
+input=two current complete case pages, stdin unused
+stdout=pages: PASS (2 complete cases)
+
+stderr=(empty)
+exit=0
+
+ROLLBACK
+cwd=<repo>/examples/complete-workflows/team/daily-report
+command=validation/ROLLBACK.sh /private/tmp/a1-rollback-copy
+input=independent copy containing both modified pages, stdin unused
+stdout=rollback: restored 2 original pages
+
+stderr=(empty)
+exit=0
+
+RESTORED BEHAVIOR / STATUS
+cwd=<repo>
+command=python3 examples/complete-workflows/team/daily-report/validation/check-pages.py --root /private/tmp/a1-rollback-copy
+input=restored independent copy, stdin unused
+stdout=pages: FAIL (original thin cases or incomplete edit)
+
+stderr=(empty)
+exit=1
+Both original SHA-256 values exactly restored in that copy. Thin-page baseline behavior restored.
+The live workspace pages remain complete/modified; no rollback was run on them.
+
+FUNCTIONAL CHECKS
+Daily: python3 validation/check.py (cwd=daily-report)
+stdout=result: PASS (19 CLI cases; fixture regeneration; input hashes unchanged)
+
+exit=0
+Tour: python3 validation/check.py (cwd=codebase-tour)
+stdout=result: PASS (20 files; 3 anchors; 32 citations in range; 8 tests; source hashes unchanged)
+
+exit=0
+Detailed commands/inputs/literal outputs/exits: each package validation/run-output.json.
+Editorial details: editorial-run-output.json. Whole-site links: links-output.txt (exit=1, 11 pending images, a1 has 2).
+
+Not verified: actual Git/CI/PR collection; product clients; scheduled tasks; deployment; readers; full site build; translations; ZIPs; image assets.

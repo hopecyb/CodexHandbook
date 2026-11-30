@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Сводка выполнения на этой странице и журнал в материалах
       href: /cases/decision-memo-from-options/#verification
+assets:
+  - path: /downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip
+    purpose: Материалы трёх синтетических вариантов, эталонная записка, скрипт независимой проверки и контрпримеры
+    license: CC0-1.0
+    version: 1.0.0
 locale: ru
 source_locale: zh-CN
-source_revision: '261080a'
+source_revision: '31845b5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -39,7 +44,7 @@ translated_at: 2026-11-30
 
 ## Материалы и единые критерии сравнения
 
-Каталог материалов в репозитории: `examples/complete-workflows/creator/decision-memo-from-options/`. Входные данные, документы и код — оригинальные синтетические материалы, опубликованные по CC0 1.0; ссылки на скачивание архива пока нет.
+Каталог материалов в репозитории: `examples/complete-workflows/creator/decision-memo-from-options/`. Входные данные, документы и код — оригинальные синтетические материалы, опубликованные по CC0 1.0; [Скачать полный комплект упражнения v1.0.0 (ZIP)](/downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip), или откройте только [README](/downloads/decision-memo-from-options/README.md).
 
 | Материал | Назначение |
 |---|---|

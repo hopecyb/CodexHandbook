@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: 이 페이지의 실제 명령, 결과 및 미측정 범위
       href: /skills/examples/dependency-upgrade-planner/#怎么测试
+assets:
+  - path: /downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip
+    purpose: 읽기 전용 업그레이드 계획 Skill, 긍정·부정 예제, 스크립트 및 테스트 기록
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: 'abd1b73'
+source_revision: '44c359e'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 “이 버전으로 업그레이드”를 검토 가능한 영향 목록, 검증 단계, 롤백 지점으로 나누어 계획을 업그레이드 완료로 오해하지 않도록 합니다. 이 페이지를 읽으면 입력 하나, 읽기 전용 스크립트 하나, 반례 모음으로 “스크립트가 검사를 완료했다”와 “작업의 결론을 신뢰할 수 있다”를 구분할 수 있습니다.
 
-저장소 자료는 `examples/skills/dependency-upgrade-planner/`에 있으며 README, SKILL.md, fixtures, scripts, references, solution, validation 및 CC0 라이선스를 포함합니다. 모든 데이터는 합성 데이터입니다. 아직 패키징하지 않은 ZIP의 링크는 제공하지 않습니다.
+저장소 자료는 `examples/skills/dependency-upgrade-planner/`에 있으며 README, SKILL.md, fixtures, scripts, references, solution, validation 및 CC0 라이선스를 포함합니다. 모든 데이터는 합성 데이터입니다. [전체 Skill 패키지 v1.0.0 다운로드(ZIP)](/downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip) · [SKILL.md 보기](/downloads/skills/dependency-upgrade-planner/SKILL.md).
 
 ![도우미가 의존성 블록의 연결선을 따라 영향받는 위치를 확인하고 블록을 옮기기 전에 원래 위치에 사본을 남깁니다.](/illustrations/ko/f-dependency-upgrade-plan.webp)
 

@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Actual commands, results, and untested scope on this page
       href: /skills/examples/doc-translation-sync/#怎么测试
+assets:
+  - path: /downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip
+    purpose: A translation-drift checking Skill, positive and negative examples, scripts, and test records
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: 'ba39aef'
+source_revision: 'c4fdb56'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Compare Chinese source and translation side by side for drift in paragraph counts, links, code blocks, and terminology; the script reports only and does not rewrite the translation. After reading, you can use one input, one read-only script, and a set of counterexamples to distinguish “the script completed its check” from “the task's conclusions are trustworthy.”
 
-Repository materials are in `examples/skills/doc-translation-sync/`, including README, SKILL.md, fixtures, scripts, references, solution, validation, and a CC0 license. All data is synthetic; no ZIP link is provided because the materials have not yet been packaged.
+Repository materials are in `examples/skills/doc-translation-sync/`, including README, SKILL.md, fixtures, scripts, references, solution, validation, and a CC0 license. All data is synthetic. [Download the complete Skill package v1.0.0 (ZIP)](/downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip) · [View SKILL.md](/downloads/skills/doc-translation-sync/SKILL.md).
 
 ![An assistant aligns two columns of document cards and connects missing or misaligned parts while keeping the pen put away.](/illustrations/en/f-translation-drift.webp)
 

@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Lệnh đã thực chạy, kết quả và phạm vi chưa kiểm thử của trang này
       href: /skills/examples/release-notes-drafter/#怎么测试
+assets:
+  - path: /downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip
+    purpose: Skill soạn ghi chú phát hành, ví dụ đúng và phản ví dụ, tập lệnh và biên bản kiểm thử
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: 'a221782'
+source_revision: '8ab3926'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Soạn ghi chú phát hành từ các bản ghi commit hoặc yêu cầu hợp nhất (PR) được cung cấp, tách thay đổi người dùng thấy được, bảo trì nội bộ và ảnh hưởng cần xác nhận. Sau khi đọc, bạn có thể dùng một đầu vào, một tập lệnh chỉ đọc và một nhóm phản ví dụ để phân biệt “tập lệnh đã hoàn tất kiểm tra” với “kết luận của tác vụ đáng tin cậy”.
 
-Tài liệu trong kho nằm tại `examples/skills/release-notes-drafter/`, gồm README, SKILL.md, fixtures, scripts, references, solution, validation và giấy phép CC0. Toàn bộ dữ liệu đều là giả lập; hiện không cung cấp liên kết ZIP khi chưa đóng gói.
+Tài liệu trong kho nằm tại `examples/skills/release-notes-drafter/`, gồm README, SKILL.md, fixtures, scripts, references, solution, validation và giấy phép CC0. Toàn bộ dữ liệu đều là giả lập. [Tải toàn bộ gói Skill v1.0.0 (ZIP)](/downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip) · [Xem SKILL.md](/downloads/skills/release-notes-drafter/SKILL.md).
 
 ![Trợ lý chia thẻ thay đổi vào ba khay dành cho người dùng, bảo trì nội bộ và cần xác nhận, cửa ra vẫn đóng.](/illustrations/vi/f-release-notes-sort.webp)
 

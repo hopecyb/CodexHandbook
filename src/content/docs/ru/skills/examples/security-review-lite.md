@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Выполненные команды, результаты и непроверенные области на этой странице
       href: /skills/examples/security-review-lite/#怎么测试
+assets:
+  - path: /downloads/skills/security-review-lite/security-review-lite-1.0.0.zip
+    purpose: Skill для лёгкой проверки безопасности, положительные и отрицательные примеры, скрипты и записи тестов
+    license: CC0-1.0
+    version: 1.0.0
 locale: ru
 source_locale: zh-CN
-source_revision: '905bf3e'
+source_revision: '2835de5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Найдите предполагаемые жёстко заданные учётные данные и опасные вызовы в небольшом синтетическом проекте Python; укажите расположение, уровень, основание и дальнейшие действия. Это не полный аудит безопасности. Прочитав страницу, вы сможете на одном наборе входных данных, одном скрипте только для чтения и наборе контрпримеров отличить завершение проверки скриптом от достоверности выводов задачи.
 
-Материалы находятся в `examples/skills/security-review-lite/` и включают README, SKILL.md, fixtures, scripts, references, solution, validation и лицензию CC0. Все данные синтетические; ссылка на ещё не упакованный ZIP сейчас не предоставляется.
+Материалы находятся в `examples/skills/security-review-lite/` и включают README, SKILL.md, fixtures, scripts, references, solution, validation и лицензию CC0. Все данные синтетические. [Скачать полный пакет Skill v1.0.0 (ZIP)](/downloads/skills/security-review-lite/security-review-lite-1.0.0.zip) · [Открыть SKILL.md](/downloads/skills/security-review-lite/SKILL.md).
 
 ![Помощник с лупой проверяет два компонента внутри ограждения и отмечает подозрительные места; компоненты за ограждением остаются непроверенными.](/illustrations/ru/f-security-review-scope.webp)
 

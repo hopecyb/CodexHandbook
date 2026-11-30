@@ -10,7 +10,7 @@
 |---|---|---|
 | `python3 scripts/inspect.py` | 0 | JSON 报告，完整内容见 run-output.json |
 | `python3 validation/test_checks.py` | 0 | Ran 8 tests; OK |
-| `python3 /Users/hope/.codex/skills/.system/skill-creator/scripts/quick_validate.py .` | 0 | Skill is valid! |
+| `python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py .` | 0 | Skill is valid! |
 | `python3 scripts/inspect.py --input fixtures/negative.json` | 0 | JSON 报告，完整内容见 run-output.json |
 
 反例报告 paragraph-count、link-targets、code-blocks、term-missing 四类漂移，状态 drift，退出 0，输入未改写。

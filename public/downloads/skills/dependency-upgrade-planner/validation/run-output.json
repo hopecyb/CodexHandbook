@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30",
+  "environment": "Python 3.12.11 / Darwin arm64",
+  "fixture_sha256": {
+    "fixtures/negative.json": "dbd5ad3cb3347d8a6cbe24fb2e49407a9e1cadf0c9a00a1763db1e42bb4dde6b",
+    "fixtures/positive.json": "0daf0f80ac1469bf7236d810cf8a26652b1f154de40674ffda35a4fbf51236a6",
+    "fixtures/trigger-cases.json": "4dd5f67a4958deef3bd4881d182e026ea3eec5065b094ddaae0f77cdaf0eb75d"
+  },
+  "runs": [
+    {
+      "command": "python3 scripts/inspect.py",
+      "exit": 0,
+      "stdout": "{\n  \"scope\": \"supplied-snapshot-only\",\n  \"plans\": [\n    {\n      \"dependency\": \"sample-kit\",\n      \"current\": \"^1.2.0\",\n      \"target\": \"2.0.0\",\n      \"risk\": \"major-change\",\n      \"affected\": [\n        \"src/app.js\",\n        \"tests/app.test.js\"\n      ],\n      \"checks\": [\n        \"人工核对目标版本迁移说明\",\n        \"在隔离副本运行已有测试与构建，记录命令和退出码\"\n      ],\n      \"rollback\": [\n        \"先保存 package.json 与锁文件的同一基线副本\",\n        \"失败时成对恢复清单与锁文件；依赖环境按项目约定重建\"\n      ]\n    }\n  ],\n  \"unknowns\": [\n    \"未解析传递依赖、peer 依赖和运行环境\",\n    \"未读取注册表或确认目标版本真实存在\"\n  ],\n  \"executed_install\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 validation/test_checks.py",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_impact_and_major_risk (__main__.Checks.test_impact_and_major_risk) ... ok\ntest_missing_input_fails (__main__.Checks.test_missing_input_fails) ... ok\ntest_package_structure (__main__.Checks.test_package_structure) ... ok\ntest_read_only_and_repeatable (__main__.Checks.test_read_only_and_repeatable) ... ok\ntest_same_major_is_not_safety_claim (__main__.Checks.test_same_major_is_not_safety_claim) ... ok\ntest_trigger_fixture_is_design_only (__main__.Checks.test_trigger_fixture_is_design_only) ... ok\ntest_unknown_dependency_rejected (__main__.Checks.test_unknown_dependency_rejected) ... ok\ntest_unparseable_version_not_guessed (__main__.Checks.test_unparseable_version_not_guessed) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.216s\n\nOK\n"
+    },
+    {
+      "command": "python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py .",
+      "exit": 0,
+      "stdout": "Skill is valid!\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/inspect.py --input fixtures/negative.json",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "ERROR: unknown dependency: missing-kit\n"
+    }
+  ]
+}

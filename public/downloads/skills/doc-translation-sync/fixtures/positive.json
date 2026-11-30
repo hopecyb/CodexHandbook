@@ -1,0 +1,12 @@
+{
+  "pairs": [
+    {
+      "id": "guide",
+      "source": "# 示例\n\n使用技能完成核对。\n\n[指南](/skills/overview/)\n\n```sh\npython3 check.py\n```\n",
+      "translation": "# Example\n\nUse a skill to check.\n\n[Guide](/skills/overview/)\n\n```sh\npython3 check.py\n```\n"
+    }
+  ],
+  "glossary": {
+    "技能": "skill"
+  }
+}

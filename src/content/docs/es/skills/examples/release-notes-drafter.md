@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Comandos ejecutados, resultados y aspectos no probados de esta página
       href: /skills/examples/release-notes-drafter/#怎么测试
+assets:
+  - path: /downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip
+    purpose: Skill de redacción de notas de versión, ejemplos positivos y negativos, scripts y registros de pruebas
+    license: CC0-1.0
+    version: 1.0.0
 locale: es
 source_locale: zh-CN
-source_revision: 'a221782'
+source_revision: '8ab3926'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Redacta notas de versión a partir de registros de commits o pull requests (PR), separando los cambios visibles para el usuario, el mantenimiento interno y los efectos pendientes de confirmar. Al terminar, podrás usar una entrada, un script de solo lectura y un conjunto de contraejemplos para distinguir «el script terminó la comprobación» de «las conclusiones de la tarea son fiables».
 
-Los materiales del repositorio están en `examples/skills/release-notes-drafter/` e incluyen README, SKILL.md, fixtures, scripts, references, solution, validation y licencia CC0. Todos los datos son sintéticos; actualmente no se ofrece un enlace ZIP para materiales aún no empaquetados.
+Los materiales del repositorio están en `examples/skills/release-notes-drafter/` e incluyen README, SKILL.md, fixtures, scripts, references, solution, validation y licencia CC0. Todos los datos son sintéticos. [Descargar el paquete completo del Skill v1.0.0 (ZIP)](/downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip) · [Ver SKILL.md](/downloads/skills/release-notes-drafter/SKILL.md).
 
 ![Un asistente clasifica tarjetas de cambios en tres bandejas: visibles para usuarios, mantenimiento interno y pendientes de confirmar; la salida permanece cerrada.](/illustrations/es/f-release-notes-sort.webp)
 

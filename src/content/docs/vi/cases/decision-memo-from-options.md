@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Tóm tắt chạy trên trang này và biên bản trong tài liệu
       href: /cases/decision-memo-from-options/#verification
+assets:
+  - path: /downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip
+    purpose: Tài liệu ba phương án giả lập, bản ghi nhớ tham khảo, tập lệnh đối chiếu độc lập và phản ví dụ
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: '261080a'
+source_revision: '31845b5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -39,7 +44,7 @@ Mục tiêu ở đây không phải làm đề xuất nghe chắc chắn, mà đ
 
 ## Tài liệu và cơ sở so sánh thống nhất
 
-Thư mục tài liệu trong kho: `examples/complete-workflows/creator/decision-memo-from-options/`. Đầu vào, bài viết và mã đều là tài liệu giả lập nguyên gốc, công bố theo CC0 1.0; chưa có liên kết tải gói.
+Thư mục tài liệu trong kho: `examples/complete-workflows/creator/decision-memo-from-options/`. Đầu vào, bài viết và mã đều là tài liệu giả lập nguyên gốc, công bố theo CC0 1.0; [tải toàn bộ gói bài tập v1.0.0 (ZIP)](/downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip), hoặc chỉ xem [README](/downloads/decision-memo-from-options/README.md).
 
 | Tài liệu | Mục đích |
 |---|---|

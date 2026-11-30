@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Tatsächlich ausgeführte Befehle, Ergebnisse und nicht getesteter Umfang dieser Seite
       href: /skills/examples/release-notes-drafter/#怎么测试
+assets:
+  - path: /downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip
+    purpose: Skill zum Entwerfen von Release Notes, Positiv- und Negativbeispiele, Skripte und Testprotokolle
+    license: CC0-1.0
+    version: 1.0.0
 locale: de
 source_locale: zh-CN
-source_revision: 'a221782'
+source_revision: '8ab3926'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Entwirf Release Notes anhand gegebener Commit- oder Pull-Request-Aufzeichnungen (PR) und trenne sichtbare Änderungen, interne Wartung und ungeklärte Auswirkungen. Nach der Lektüre kannst du anhand einer Eingabe, eines nur lesenden Skripts und einiger Gegenbeispiele zwischen „Skriptprüfung abgeschlossen“ und „Aufgabenergebnis vertrauenswürdig“ unterscheiden.
 
-Die Materialien im Repository liegen unter `examples/skills/release-notes-drafter/`. Sie enthalten README, SKILL.md, fixtures, scripts, references, solution, validation und die CC0-Lizenz. Alle Daten sind synthetisch; da noch kein Paket erstellt wurde, gibt es derzeit keinen ZIP-Link.
+Die Materialien im Repository liegen unter `examples/skills/release-notes-drafter/`. Sie enthalten README, SKILL.md, fixtures, scripts, references, solution, validation und die CC0-Lizenz. Alle Daten sind synthetisch. [Vollständiges Skill-Paket v1.0.0 herunterladen (ZIP)](/downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip) · [SKILL.md ansehen](/downloads/skills/release-notes-drafter/SKILL.md).
 
 ![Ein Assistent sortiert Änderungskarten auf drei Ablagen für sichtbare Änderungen, interne Wartung und ungeklärte Punkte; der Ausgang bleibt geschlossen.](/illustrations/de/f-release-notes-sort.webp)
 

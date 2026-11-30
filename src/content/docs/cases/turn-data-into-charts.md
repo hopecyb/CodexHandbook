@@ -18,6 +18,11 @@ verification:
   evidence:
     - label: 本页运行摘要与材料内记录
       href: /cases/turn-data-into-charts/#verification
+assets:
+  - path: /downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip
+    purpose: 月度合成数据、参考图表、独立核对脚本与失败样本
+    license: CC0-1.0
+    version: 1.0.0
 ---
 
 这页解决“数字算对了，图和结论却让人误会”的问题。读完后，你能够把六个月的合成数据做成一张图和一句可核对的结论，而不把次数写成人数、不把相关变化写成原因。
@@ -36,7 +41,7 @@ verification:
 
 ## 材料与交付
 
-仓库材料目录：`examples/complete-workflows/creator/turn-data-into-charts/`。打开该目录，阅读 `README.md` 和 `brief.md`。材料按 CC0 1.0 公开，全部为合成数据；当前页面不提供尚未打包的 ZIP 链接。
+仓库材料目录：`examples/complete-workflows/creator/turn-data-into-charts/`。打开该目录，阅读 `README.md` 和 `brief.md`。材料按 CC0 1.0 公开，全部为合成数据；[下载完整练习包 v1.0.0（ZIP）](/downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip)，或只看 [README](/downloads/turn-data-into-charts/README.md)。
 
 | 目录或文件 | 用途 |
 |---|---|

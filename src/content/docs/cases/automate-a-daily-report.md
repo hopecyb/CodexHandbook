@@ -25,6 +25,11 @@ prev:
 next:
   link: /skills/examples/automation-skill/
   label: 沉淀自动化 Skill
+assets:
+  - path: /downloads/daily-report/daily-report-1.0.0.zip
+    purpose: 离线快照、参考日报脚本、校验脚本与失败样本
+    license: CC0-1.0
+    version: 1.0.0
 ---
 
 这页解决一个重复劳动：每天从提交、持续集成（CI，自动执行检查的流程）和合并请求（PR）中整理日报，但不把“没有记录”写成“一切正常”。读完后，你能够交付一份带来源口径的 Markdown 日报，并让同一脚本遇到坏输入时明确停止。
@@ -55,7 +60,7 @@ python3 scripts/generate-daily.py starter/snapshot.json
 
 ## 材料与交付约定
 
-[查看材料 README](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md)。本轮材料以源码目录交付，尚未提供本页 ZIP 下载入口。不要把下面的仓库路径误认为浏览器中的站内页面。
+[查看材料 README](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md)。也可[下载完整练习包 v1.0.0（ZIP）](/downloads/daily-report/daily-report-1.0.0.zip)。不要把下面的仓库路径误认为浏览器中的站内页面。
 
 ```text
 daily-report/

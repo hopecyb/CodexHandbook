@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Ausführungsübersicht dieser Seite und Protokoll in den Materialien
       href: /cases/decision-memo-from-options/#verification
+assets:
+  - path: /downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip
+    purpose: Materialien zu drei synthetischen Optionen, Referenzmemo, unabhängiges Prüfskript und Gegenbeispiele
+    license: CC0-1.0
+    version: 1.0.0
 locale: de
 source_locale: zh-CN
-source_revision: '261080a'
+source_revision: '31845b5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -39,7 +44,7 @@ Das Ziel ist keine möglichst entschlossene Empfehlung. Kolleginnen und Kollegen
 
 ## Materialien und einheitliche Vergleichsgrundlage
 
-Materialverzeichnis im Repository: `examples/complete-workflows/creator/decision-memo-from-options/`. Eingaben, Texte und Code sind eigens erstellte synthetische Materialien unter CC0 1.0; ein Downloadpaket ist noch nicht verlinkt.
+Materialverzeichnis im Repository: `examples/complete-workflows/creator/decision-memo-from-options/`. Eingaben, Texte und Code sind eigens erstellte synthetische Materialien unter CC0 1.0; [vollständiges Übungspaket v1.0.0 herunterladen (ZIP)](/downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip) oder nur die [README ansehen](/downloads/decision-memo-from-options/README.md).
 
 | Material | Zweck |
 |---|---|

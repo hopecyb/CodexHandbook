@@ -20,7 +20,7 @@
       "stderr": "test_aligned_structure (__main__.Checks.test_aligned_structure) ... ok\ntest_duplicate_link_count_matters (__main__.Checks.test_duplicate_link_count_matters) ... ok\ntest_four_drift_rules (__main__.Checks.test_four_drift_rules) ... ok\ntest_package_structure (__main__.Checks.test_package_structure) ... ok\ntest_read_only_and_repeatable (__main__.Checks.test_read_only_and_repeatable) ... ok\ntest_trigger_fixture_is_design_only (__main__.Checks.test_trigger_fixture_is_design_only) ... ok\ntest_unclosed_fence_is_incomplete (__main__.Checks.test_unclosed_fence_is_incomplete) ... ok\ntest_wrong_meaning_can_pass_structure (__main__.Checks.test_wrong_meaning_can_pass_structure) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.209s\n\nOK\n"
     },
     {
-      "command": "python3 /Users/hope/.codex/skills/.system/skill-creator/scripts/quick_validate.py .",
+      "command": "python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py .",
       "exit": 0,
       "stdout": "Skill is valid!\n",
       "stderr": ""

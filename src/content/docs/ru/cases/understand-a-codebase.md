@@ -19,6 +19,11 @@ verification:
   evidence:
     - label: "Записи фактических запусков для этой страницы"
       href: "#实际运行记录"
+assets:
+  - path: /downloads/codebase-tour/codebase-tour-1.0.0.zip
+    purpose: Синтетический проект из 20 файлов, эталонная карта путей, скрипт проверки ссылок и контрпримеры
+    license: CC0-1.0
+    version: 1.0.0
 prev:
   link: /ru/cases/
   label: "Выбор практической задачи"
@@ -27,7 +32,7 @@ next:
   label: "Исследование — план — выполнение — проверка"
 locale: ru
 source_locale: zh-CN
-source_revision: '5c0db1c'
+source_revision: '30b5b78'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -54,7 +59,7 @@ printf '%s\n' '{"method":"GET","path":"/tasks","query":{"owner":"team-a"}}' | PY
 
 ## Материалы и требования к результату
 
-[README материалов](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). Эта версия предоставляется в каталоге репозитория, без добавления несуществующей ссылки на ZIP. Все запросы, названия задач и модули синтетические и предназначены для обучения; лицензия указана в `LICENSE.md` материалов.
+[README материалов](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). Также можно [скачать полный комплект упражнения v1.0.0 (ZIP)](/downloads/codebase-tour/codebase-tour-1.0.0.zip). Все запросы, названия задач и модули синтетические и предназначены для обучения; лицензия указана в `LICENSE.md` материалов.
 
 ```text
 codebase-tour/

@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: 패치, 평가표, 실제 실행 증거 보기
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab
+assets:
+  - path: /downloads/pr-review-lab/pr-review-lab-1.0.0.zip
+    purpose: 합성 PR 패치, 참고 검토 의견, 평가표 및 롤백 스크립트
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: 'b8851ec'
+source_revision: 'f102b15'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ return subtotal - Math.round(subtotal * effectiveDiscount / 100);
 
 ## 전체 연습: 지정한 패치만 검토
 
-[연습 디렉터리](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab)에서 자료를 받으세요. 모든 코드, 데이터, 문서는 CC0 합성 교육 자료이며 실제 저장소나 계정은 필요하지 않습니다.
+[전체 연습 패키지 v1.0.0 다운로드(ZIP)](/downloads/pr-review-lab/pr-review-lab-1.0.0.zip)를 다운로드하거나 [연습 디렉터리](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab)에서 자료를 받으세요. 모든 코드, 데이터, 문서는 CC0 합성 교육 자료이며 실제 저장소나 계정은 필요하지 않습니다.
 
 | 자료 | 용도 |
 |---|---|

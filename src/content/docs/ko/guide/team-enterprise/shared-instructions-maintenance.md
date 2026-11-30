@@ -16,9 +16,14 @@ verification:
   evidence:
     - label: 이 페이지의 고정 자료 실제 실행과 검증 범위
       href: /guide/team-enterprise/shared-instructions-maintenance/#验证固定材料不把静态检查当成行为保证
+assets:
+  - path: /downloads/shared-instructions/shared-instructions-1.0.0.zip
+    purpose: 비대한 규칙 반례, 처리 기록, CHANGELOG 및 주간 보고서 템플릿과 검증 스크립트
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: '8fa630e'
+source_revision: '70d8845'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ translated_at: 2026-11-30
 
 ## 전체 예시: 비대한 규칙을 유지 관리 가능한 후보 버전으로 바꾸기
 
-저장소 자료 디렉터리는 `examples/complete-workflows/team/shared-instructions/`입니다. 아직 다운로드 패키지가 없으므로 저장소를 받은 뒤 해당 디렉터리를 여세요. `brief.md`는 범위를 정하고, `starter/`는 입력, `prompts/`는 세 단계 작업, `solution/`은 참고 답안, `validation/`은 검증과 실제 기록을 제공합니다. 모든 자료는 CC0 합성 설계입니다.
+저장소 자료 디렉터리는 `examples/complete-workflows/team/shared-instructions/`입니다. [전체 자료 패키지 v1.0.0 다운로드(ZIP)](/downloads/shared-instructions/shared-instructions-1.0.0.zip)를 다운로드하고 압축을 푼 뒤 해당 디렉터리를 여세요. `brief.md`는 범위를 정하고, `starter/`는 입력, `prompts/`는 세 단계 작업, `solution/`은 참고 답안, `validation/`은 검증과 실제 기록을 제공합니다. 모든 자료는 CC0 합성 설계입니다.
 
 **잘못된 예시(설계된 반례이며 모델 실패 실록이 아님):**
 

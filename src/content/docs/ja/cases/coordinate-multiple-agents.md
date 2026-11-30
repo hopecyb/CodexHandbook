@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: 演習コードと実行記録を見る
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split
+assets:
+  - path: /downloads/multi-agent-split/multi-agent-split-1.0.0.zip
+    purpose: 3 ファイルを境界とする合成プロジェクト、分割テンプレート、競合サンプルとロールバックスクリプト
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: 'af9401b'
+source_revision: '65444d2'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -33,7 +38,7 @@ translated_at: 2026-11-30
 
 ## まず最小のタスクを完了する
 
-[演習ディレクトリ](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split)から教材一式を取得し、その中で次の Bash コマンドを実行します。すでに `work/` がある場合は記録を残し、別の演習用コピーを用意してください。既存の成果物は上書きしません。
+[演習パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/multi-agent-split/multi-agent-split-1.0.0.zip)するか、[演習ディレクトリ](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split)から教材一式を取得し、その中で次の Bash コマンドを実行します。すでに `work/` がある場合は記録を残し、別の演習用コピーを用意してください。既存の成果物は上書きしません。
 
 ```sh
 test ! -e work && cp -R starter work

@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: 이 페이지의 실행 요약과 자료 내 기록
       href: /cases/batch-clean-documents/#verification
+assets:
+  - path: /downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip
+    purpose: 합성된 어지러운 문서, 미리보기 및 실행 취소 스크립트, 참고 결과와 실패 표본
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: '3f0da03'
+source_revision: '03b75ef'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ Codex에 로컬 자료를 제공할 수 있어야 합니다. 읽기와 수동 �
 
 `零散记录 甲.txt`의 `日期：2026/06/03`, `主题：选题会`를 정리해 `documents/2026-06-03_DOC-01.md`를 만들고 필드 표에 `DOC-01,2026-06-03,选题会,角色甲`를 기록합니다. 본문은 앞뒤 공백만 제거하고 “초안 두 편 확인”이라는 내용은 다듬지 않습니다.
 
-저장소 자료 디렉터리는 `examples/complete-workflows/creator/batch-clean-documents/`입니다. 모든 인명은 합성 역할명이며 자료는 CC0 1.0을 따릅니다. 현재 ZIP 다운로드 진입점은 제공하지 않습니다.
+저장소 자료 디렉터리는 `examples/complete-workflows/creator/batch-clean-documents/`입니다. 모든 인명은 합성 역할명이며 자료는 CC0 1.0을 따릅니다. [전체 연습 패키지 v1.0.0 다운로드(ZIP)](/downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip)를 다운로드하거나 [README](/downloads/batch-clean-documents/README.md)만 확인하세요.
 
 | 자료 | 내용 |
 |---|---|

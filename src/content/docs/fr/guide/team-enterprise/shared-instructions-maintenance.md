@@ -16,9 +16,14 @@ verification:
   evidence:
     - label: Exécution réelle des éléments fixes de cette page et limites de vérification
       href: /guide/team-enterprise/shared-instructions-maintenance/#验证固定材料不把静态检查当成行为保证
+assets:
+  - path: /downloads/shared-instructions/shared-instructions-1.0.0.zip
+    purpose: Contre-exemple de règles trop volumineuses, registre de traitement, CHANGELOG, modèle de rapport hebdomadaire et script de vérification
+    license: CC0-1.0
+    version: 1.0.0
 locale: fr
 source_locale: zh-CN
-source_revision: '8fa630e'
+source_revision: '70d8845'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ Ces rôles relèvent d’un accord d’équipe, pas d’une fonction d’approba
 
 ## Exemple complet : de règles encombrantes à une version candidate maintenable
 
-Dossier des éléments dans le dépôt : `examples/complete-workflows/team/shared-instructions/`. Aucun téléchargement groupé n’est encore proposé ; ouvrez ce dossier après avoir récupéré le dépôt. `brief.md` définit le périmètre, `starter/` fournit les entrées, `prompts/` présente trois étapes de tâche, `solution/` contient les réponses de référence et `validation/` conserve les contrôles et les comptes rendus d’exécution réels. Tous ces éléments sont synthétiques, conçus pour l’exercice et publiés sous CC0.
+Dossier des éléments dans le dépôt : `examples/complete-workflows/team/shared-instructions/`. Vous pouvez [télécharger le paquet complet de ressources v1.0.0 (ZIP)](/downloads/shared-instructions/shared-instructions-1.0.0.zip), puis ouvrir ce dossier après extraction. `brief.md` définit le périmètre, `starter/` fournit les entrées, `prompts/` présente trois étapes de tâche, `solution/` contient les réponses de référence et `validation/` conserve les contrôles et les comptes rendus d’exécution réels. Tous ces éléments sont synthétiques, conçus pour l’exercice et publiés sous CC0.
 
 **Mauvais exemple (contre-exemple conçu pour l’exercice, pas une trace réelle d’échec du modèle) :**
 

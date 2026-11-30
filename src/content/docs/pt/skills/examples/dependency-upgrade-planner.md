@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Comandos executados, resultados e aspectos não testados nesta página
       href: /skills/examples/dependency-upgrade-planner/#怎么测试
+assets:
+  - path: /downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip
+    purpose: Skill de planejamento de atualização somente de leitura, exemplos positivos e negativos, scripts e registros de testes
+    license: CC0-1.0
+    version: 1.0.0
 locale: pt
 source_locale: zh-CN
-source_revision: 'abd1b73'
+source_revision: '44c359e'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Transforme “atualizar para esta versão” numa lista revisável de impactos, etapas de verificação e pontos de reversão, sem confundir um plano com uma atualização concluída. Ao concluir a leitura, você poderá usar uma entrada, um script somente de leitura e um conjunto de contraexemplos para distinguir “o script concluiu a verificação” de “a conclusão da tarefa é confiável”.
 
-Os materiais do repositório estão em `examples/skills/dependency-upgrade-planner/`, com README, SKILL.md, fixtures, scripts, references, solution, validation e licença CC0. Todos os dados são sintéticos; não há link para um ZIP que ainda não foi empacotado.
+Os materiais do repositório estão em `examples/skills/dependency-upgrade-planner/`, com README, SKILL.md, fixtures, scripts, references, solution, validation e licença CC0. Todos os dados são sintéticos. [Baixar o pacote completo do Skill v1.0.0 (ZIP)](/downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip) · [Ver SKILL.md](/downloads/skills/dependency-upgrade-planner/SKILL.md).
 
 ![Um assistente segue as conexões entre blocos de dependências para verificar os pontos afetados e preserva uma cópia na posição original antes de movê-los.](/illustrations/pt/f-dependency-upgrade-plan.webp)
 

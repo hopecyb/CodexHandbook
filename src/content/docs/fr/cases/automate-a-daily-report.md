@@ -25,9 +25,14 @@ prev:
 next:
   link: /fr/skills/examples/automation-skill/
   label: "Formaliser un Skill d’automatisation"
+assets:
+  - path: /downloads/daily-report/daily-report-1.0.0.zip
+    purpose: Instantané hors ligne, script de rapport quotidien de référence, scripts de vérification et cas d’échec
+    license: CC0-1.0
+    version: 1.0.0
 locale: fr
 source_locale: zh-CN
-source_revision: 'a181698'
+source_revision: '93c71a3'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -60,7 +65,7 @@ L’exercice ne comprend pas encore de collecteur en temps réel. Un « instanta
 
 ## Matériel et contrat de livraison
 
-[Consulter le README du matériel](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). Cette version est livrée dans le dossier source ; aucun téléchargement ZIP n’est encore proposé sur cette page. Ne confondez pas les chemins du dépôt ci-dessous avec des pages du site dans le navigateur.
+[Consulter le README du matériel](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). Vous pouvez aussi [télécharger le paquet complet de l’exercice v1.0.0 (ZIP)](/downloads/daily-report/daily-report-1.0.0.zip). Ne confondez pas les chemins du dépôt ci-dessous avec des pages du site dans le navigateur.
 
 ```text
 daily-report/

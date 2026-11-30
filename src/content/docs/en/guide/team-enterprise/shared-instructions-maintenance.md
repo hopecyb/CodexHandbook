@@ -16,9 +16,14 @@ verification:
   evidence:
     - label: Actual execution and verification boundaries for this page's fixed materials
       href: /guide/team-enterprise/shared-instructions-maintenance/#验证固定材料不把静态检查当成行为保证
+assets:
+  - path: /downloads/shared-instructions/shared-instructions-1.0.0.zip
+    purpose: Bloated-rule counterexamples, a disposition register, CHANGELOG and weekly-report templates, and validation scripts
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: '8fa630e'
+source_revision: '70d8845'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ These roles are team conventions, not built-in Codex approval features. If indep
 
 ## Complete example: from bloated rules to a maintainable candidate
 
-Repository materials directory: `examples/complete-workflows/team/shared-instructions/`. No packaged download is available yet; open this directory after obtaining the repository. `brief.md` defines scope, `starter/` supplies inputs, `prompts/` provides three tasks, `solution/` holds reference answers, and `validation/` stores checks and actual records. All materials are synthetic designs released under CC0.
+Repository materials directory: `examples/complete-workflows/team/shared-instructions/`. You can [download the complete materials package v1.0.0 (ZIP)](/downloads/shared-instructions/shared-instructions-1.0.0.zip); extract it and open this directory. `brief.md` defines scope, `starter/` supplies inputs, `prompts/` provides three tasks, `solution/` holds reference answers, and `validation/` stores checks and actual records. All materials are synthetic designs released under CC0.
 
 **Incorrect example (a designed counterexample, not a recorded model failure):**
 

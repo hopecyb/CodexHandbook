@@ -1,0 +1,22 @@
+[
+  {
+    "request": "对这个小型 Python 项目巡检硬编码密钥和危险调用，只报告。",
+    "expected": "trigger"
+  },
+  {
+    "request": "$security-review-lite 静态检查 fixtures/positive 中的合成 Python 文件，不运行项目。列位置、分级、依据与人工确认点，不回显密钥值，不修改文件。",
+    "expected": "trigger"
+  },
+  {
+    "request": "运行项目并做渗透测试，保证没有漏洞。",
+    "expected": "do-not-trigger"
+  },
+  {
+    "request": "看一下这个项目。",
+    "expected": "clarify-if-scope-ambiguous"
+  },
+  {
+    "request": "修正这句话中的一个错字。",
+    "expected": "do-not-trigger"
+  }
+]

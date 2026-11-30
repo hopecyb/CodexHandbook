@@ -16,9 +16,14 @@ verification:
   evidence:
     - label: การรันสื่อที่กำหนดไว้ในหน้านี้จริงและขอบเขตการตรวจสอบ
       href: /guide/team-enterprise/shared-instructions-maintenance/#验证固定材料不把静态检查当成行为保证
+assets:
+  - path: /downloads/shared-instructions/shared-instructions-1.0.0.zip
+    purpose: ตัวอย่างเชิงลบของกฎที่เทอะทะ ทะเบียนการจัดการ แม่แบบ CHANGELOG และรายงานประจำสัปดาห์ พร้อมสคริปต์ตรวจสอบ
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: '8fa630e'
+source_revision: '70d8845'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ translated_at: 2026-11-30
 
 ## ตัวอย่างเต็ม: จากกฎเทอะทะสู่ฉบับเสนอที่ดูแลได้
 
-ไดเรกทอรีสื่อในคลังโค้ด: `examples/complete-workflows/team/shared-instructions/` ขณะนี้ยังไม่มีชุดดาวน์โหลด หลังรับคลังโค้ดแล้วให้เปิดไดเรกทอรีนี้ `brief.md` กำหนดขอบเขต, `starter/` มีอินพุต, `prompts/` มีงานสามช่วง, `solution/` เป็นคำตอบอ้างอิง และ `validation/` เก็บการตรวจสอบกับบันทึกจริง สื่อทั้งหมดเป็นงานออกแบบสังเคราะห์ภายใต้ CC0
+ไดเรกทอรีสื่อในคลังโค้ด: `examples/complete-workflows/team/shared-instructions/` สามารถ[ดาวน์โหลดชุดสื่อฉบับเต็ม v1.0.0 (ZIP)](/downloads/shared-instructions/shared-instructions-1.0.0.zip) แล้วแตกไฟล์และเปิดไดเรกทอรีนี้ `brief.md` กำหนดขอบเขต, `starter/` มีอินพุต, `prompts/` มีงานสามช่วง, `solution/` เป็นคำตอบอ้างอิง และ `validation/` เก็บการตรวจสอบกับบันทึกจริง สื่อทั้งหมดเป็นงานออกแบบสังเคราะห์ภายใต้ CC0
 
 **ตัวอย่างที่ผิด (ตัวอย่างโต้แย้งที่ออกแบบไว้ ไม่ใช่บันทึกความล้มเหลวจริงของโมเดล):**
 

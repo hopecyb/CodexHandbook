@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Tóm tắt chạy trên trang này và biên bản trong tài liệu
       href: /cases/batch-clean-documents/#verification
+assets:
+  - path: /downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip
+    purpose: Tài liệu giả lập lộn xộn, tập lệnh xem trước và hoàn tác, kết quả tham khảo và mẫu thất bại
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: '3f0da03'
+source_revision: '03b75ef'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ Phạm vi là ba tệp văn bản thuần UTF-8, không gồm kiểu Word, bố 
 
 `日期：2026/06/03`, `主题：选题会` trong `零散记录 甲.txt` được chuyển thành `documents/2026-06-03_DOC-01.md`, bảng trường ghi `DOC-01,2026-06-03,选题会,角色甲`. Nội dung chỉ được bỏ khoảng trắng bên ngoài, không biên tập lại “确认两篇草稿”.
 
-Thư mục tài liệu trong kho: `examples/complete-workflows/creator/batch-clean-documents/`. Mọi vị trí tên người đều là vai giả lập, tài liệu theo CC0 1.0. Hiện chưa có liên kết tải ZIP.
+Thư mục tài liệu trong kho: `examples/complete-workflows/creator/batch-clean-documents/`. Mọi vị trí tên người đều là vai giả lập, tài liệu theo CC0 1.0. [Tải toàn bộ gói bài tập v1.0.0 (ZIP)](/downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip), hoặc chỉ xem [README](/downloads/batch-clean-documents/README.md).
 
 | Tài liệu | Nội dung |
 |---|---|

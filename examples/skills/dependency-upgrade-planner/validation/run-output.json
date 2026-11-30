@@ -20,7 +20,7 @@
       "stderr": "test_impact_and_major_risk (__main__.Checks.test_impact_and_major_risk) ... ok\ntest_missing_input_fails (__main__.Checks.test_missing_input_fails) ... ok\ntest_package_structure (__main__.Checks.test_package_structure) ... ok\ntest_read_only_and_repeatable (__main__.Checks.test_read_only_and_repeatable) ... ok\ntest_same_major_is_not_safety_claim (__main__.Checks.test_same_major_is_not_safety_claim) ... ok\ntest_trigger_fixture_is_design_only (__main__.Checks.test_trigger_fixture_is_design_only) ... ok\ntest_unknown_dependency_rejected (__main__.Checks.test_unknown_dependency_rejected) ... ok\ntest_unparseable_version_not_guessed (__main__.Checks.test_unparseable_version_not_guessed) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.216s\n\nOK\n"
     },
     {
-      "command": "python3 /Users/hope/.codex/skills/.system/skill-creator/scripts/quick_validate.py .",
+      "command": "python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py .",
       "exit": 0,
       "stdout": "Skill is valid!\n",
       "stderr": ""

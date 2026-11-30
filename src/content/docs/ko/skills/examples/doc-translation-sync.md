@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: 이 페이지의 실제 명령, 결과 및 미측정 범위
       href: /skills/examples/doc-translation-sync/#怎么测试
+assets:
+  - path: /downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip
+    purpose: 번역문 드리프트 검사 Skill, 긍정·부정 예제, 스크립트 및 테스트 기록
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: 'ba39aef'
+source_revision: 'c4fdb56'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 중국어 원문과 번역문을 나란히 대조해 문단 수, 링크, 코드 블록, 용어의 드리프트를 찾습니다. 스크립트는 보고만 하며 번역문을 자동으로 다시 작성하지 않습니다. 이 페이지를 읽으면 입력 하나, 읽기 전용 스크립트 하나, 반례 모음으로 “스크립트가 검사를 완료했다”와 “작업의 결론을 신뢰할 수 있다”를 구분할 수 있습니다.
 
-저장소 자료는 `examples/skills/doc-translation-sync/`에 있으며 README, SKILL.md, fixtures, scripts, references, solution, validation 및 CC0 라이선스를 포함합니다. 모든 데이터는 합성 데이터입니다. 아직 패키징하지 않은 ZIP의 링크는 제공하지 않습니다.
+저장소 자료는 `examples/skills/doc-translation-sync/`에 있으며 README, SKILL.md, fixtures, scripts, references, solution, validation 및 CC0 라이선스를 포함합니다. 모든 데이터는 합성 데이터입니다. [전체 Skill 패키지 v1.0.0 다운로드(ZIP)](/downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip) · [SKILL.md 보기](/downloads/skills/doc-translation-sync/SKILL.md).
 
 ![도우미가 두 열의 문서 카드를 정렬하고 연결선으로 누락과 어긋남을 표시하며 펜은 꺼내지 않습니다.](/illustrations/ko/f-translation-drift.webp)
 

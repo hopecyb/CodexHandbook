@@ -15,10 +15,15 @@ verification:
   evidence:
     - label: 本页实际命令、结果与未测范围
       href: /skills/examples/release-notes-drafter/#怎么测试
+assets:
+  - path: /downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip
+    purpose: 发版说明起草 Skill、正反例、脚本与测试记录
+    license: CC0-1.0
+    version: 1.0.0
 ---
 从给定的提交或合并请求（PR）记录起草发版说明，把用户可见变化、内部维护和待确认影响分开。读完后，你能用一份输入、一个只读脚本和一组反例，区分“脚本完成检查”与“任务结论可信”。
 
-仓库材料位于 `examples/skills/release-notes-drafter/`，包含 README、SKILL.md、fixtures、scripts、references、solution、validation 和 CC0 许可。所有数据均为合成；当前不提供尚未打包的 ZIP 链接。
+仓库材料位于 `examples/skills/release-notes-drafter/`，包含 README、SKILL.md、fixtures、scripts、references、solution、validation 和 CC0 许可。所有数据均为合成。[下载完整 Skill 包 v1.0.0（ZIP）](/downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip) · [查看 SKILL.md](/downloads/skills/release-notes-drafter/SKILL.md)。
 
 ![助手把变更卡片分到面向用户、内部维护和待确认的三个托盘，出口保持关闭。](/illustrations/zh/f-release-notes-sort.webp)
 

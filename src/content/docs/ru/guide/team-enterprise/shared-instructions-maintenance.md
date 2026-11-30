@@ -16,9 +16,14 @@ verification:
   evidence:
     - label: Фактическое выполнение на фиксированных материалах страницы и границы проверки
       href: /guide/team-enterprise/shared-instructions-maintenance/#验证固定材料不把静态检查当成行为保证
+assets:
+  - path: /downloads/shared-instructions/shared-instructions-1.0.0.zip
+    purpose: Контрпример раздутых правил, реестр решений, шаблоны CHANGELOG и еженедельного отчёта, проверочный скрипт
+    license: CC0-1.0
+    version: 1.0.0
 locale: ru
 source_locale: zh-CN
-source_revision: '8fa630e'
+source_revision: '70d8845'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ translated_at: 2026-11-30
 
 ## Полный пример: от избыточных правил к сопровождаемому кандидату
 
-Каталог материалов в репозитории: `examples/complete-workflows/team/shared-instructions/`. Архив для скачивания пока не подготовлен; получите репозиторий и откройте этот каталог. `brief.md` задаёт область работы, `starter/` содержит входные данные, `prompts/` — три задания, `solution/` — эталонный ответ, `validation/` — проверки и фактический журнал; все материалы — синтетические примеры по CC0.
+Каталог материалов в репозитории: `examples/complete-workflows/team/shared-instructions/`. Можно [скачать полный комплект материалов v1.0.0 (ZIP)](/downloads/shared-instructions/shared-instructions-1.0.0.zip), распаковать его и открыть этот каталог. `brief.md` задаёт область работы, `starter/` содержит входные данные, `prompts/` — три задания, `solution/` — эталонный ответ, `validation/` — проверки и фактический журнал; все материалы — синтетические примеры по CC0.
 
 **Ошибочный пример (специально подготовленный контрпример, не запись неудачи модели):**
 

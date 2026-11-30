@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Consulter le patch, la grille de notation et les preuves d’exécution
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab
+assets:
+  - path: /downloads/pr-review-lab/pr-review-lab-1.0.0.zip
+    purpose: Patch de PR fictif, observations de revue de référence, grille de notation et script de retour arrière
+    license: CC0-1.0
+    version: 1.0.0
 locale: fr
 source_locale: zh-CN
-source_revision: 'b8851ec'
+source_revision: 'f102b15'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ Avec `subtotal` à 1 000 centimes et `discountPercent` à sa valeur par défaut 
 
 ## Exercice complet : examiner uniquement le patch indiqué
 
-Récupérez le matériel dans le [dossier de l’exercice](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab). Le code, les données et les documents sont tous des supports pédagogiques fictifs sous CC0 ; aucun dépôt ou compte réel n’est nécessaire.
+[Télécharger le paquet complet de l’exercice v1.0.0 (ZIP)](/downloads/pr-review-lab/pr-review-lab-1.0.0.zip), ou récupérez le matériel dans le [dossier de l’exercice](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab). Le code, les données et les documents sont tous des supports pédagogiques fictifs sous CC0 ; aucun dépôt ou compte réel n’est nécessaire.
 
 | Matériel | Utilité |
 |---|---|

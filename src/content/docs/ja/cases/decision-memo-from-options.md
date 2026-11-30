@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: 本ページの実行概要と教材内の記録
       href: /cases/decision-memo-from-options/#verification
+assets:
+  - path: /downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip
+    purpose: 3 つの合成案の資料、参照メモ、独立した照合スクリプトと反例
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: '261080a'
+source_revision: '31845b5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -39,7 +44,7 @@ translated_at: 2026-11-30
 
 ## 教材と統一した比較基準
 
-リポジトリ内の教材ディレクトリは `examples/complete-workflows/creator/decision-memo-from-options/` です。入力、文書、コードはすべて独自に作成した架空の教材で、CC0 1.0 で公開しています。ダウンロード用パッケージのリンクはまだありません。
+リポジトリ内の教材ディレクトリは `examples/complete-workflows/creator/decision-memo-from-options/` です。入力、文書、コードはすべて独自に作成した架空の教材で、CC0 1.0 で公開しています。[演習パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip)するか、[README](/downloads/decision-memo-from-options/README.md)だけを見ることもできます。
 
 | 教材 | 用途 |
 |---|---|

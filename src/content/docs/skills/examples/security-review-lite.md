@@ -15,10 +15,15 @@ verification:
   evidence:
     - label: 本页实际命令、结果与未测范围
       href: /skills/examples/security-review-lite/#怎么测试
+assets:
+  - path: /downloads/skills/security-review-lite/security-review-lite-1.0.0.zip
+    purpose: 轻量安全巡检 Skill、正反例、脚本与测试记录
+    license: CC0-1.0
+    version: 1.0.0
 ---
 在一个合成 Python 小项目里定位疑似硬编码凭据与危险调用，输出位置、分级、依据和下一步。它不是完整安全审计。读完后，你能用一份输入、一个只读脚本和一组反例，区分“脚本完成检查”与“任务结论可信”。
 
-仓库材料位于 `examples/skills/security-review-lite/`，包含 README、SKILL.md、fixtures、scripts、references、solution、validation 和 CC0 许可。所有数据均为合成；当前不提供尚未打包的 ZIP 链接。
+仓库材料位于 `examples/skills/security-review-lite/`，包含 README、SKILL.md、fixtures、scripts、references、solution、validation 和 CC0 许可。所有数据均为合成。[下载完整 Skill 包 v1.0.0（ZIP）](/downloads/skills/security-review-lite/security-review-lite-1.0.0.zip) · [查看 SKILL.md](/downloads/skills/security-review-lite/SKILL.md)。
 
 ![助手用放大镜检查护栏内的两个组件，标出可疑点，护栏外的组件仍未检查。](/illustrations/zh/f-security-review-scope.webp)
 

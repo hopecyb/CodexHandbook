@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Ausführungsübersicht dieser Seite und Protokoll in den Materialien
       href: /cases/batch-clean-documents/#verification
+assets:
+  - path: /downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip
+    purpose: Synthetische ungeordnete Dokumente, Vorschau- und Rücknahmeskripte, Referenzergebnisse und Fehlerbeispiele
+    license: CC0-1.0
+    version: 1.0.0
 locale: de
 source_locale: zh-CN
-source_revision: '3f0da03'
+source_revision: '03b75ef'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ Der Umfang beschränkt sich auf drei UTF-8-Textdateien, nicht auf Word-Formatvor
 
 Aus `日期：2026/06/03` und `主题：选题会` in `零散记录 甲.txt` entsteht `documents/2026-06-03_DOC-01.md`; die Feldtabelle enthält `DOC-01,2026-06-03,选题会,角色甲`. Beim Text werden nur äußere Leerzeichen entfernt; „Zwei Entwürfe bestätigen“ wird nicht sprachlich überarbeitet.
 
-Materialverzeichnis im Repository: `examples/complete-workflows/creator/batch-clean-documents/`. Alle Personenangaben sind synthetische Rollen; die Materialien stehen unter CC0 1.0. Ein ZIP-Download ist derzeit nicht verfügbar.
+Materialverzeichnis im Repository: `examples/complete-workflows/creator/batch-clean-documents/`. Alle Personenangaben sind synthetische Rollen; die Materialien stehen unter CC0 1.0. [Vollständiges Übungspaket v1.0.0 herunterladen (ZIP)](/downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip) oder nur die [README ansehen](/downloads/batch-clean-documents/README.md).
 
 | Material | Inhalt |
 |---|---|

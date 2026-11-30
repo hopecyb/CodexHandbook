@@ -19,6 +19,11 @@ verification:
   evidence:
     - label: "Записи фактических запусков для этой страницы"
       href: "#实际运行记录"
+assets:
+  - path: /downloads/daily-report/daily-report-1.0.0.zip
+    purpose: Офлайн-снимок, эталонный скрипт ежедневного отчёта, проверочный скрипт и ошибочные примеры
+    license: CC0-1.0
+    version: 1.0.0
 prev:
   link: /ru/cases/
   label: "Выбор практической задачи"
@@ -27,7 +32,7 @@ next:
   label: "Оформление автоматизации в Skill"
 locale: ru
 source_locale: zh-CN
-source_revision: 'a181698'
+source_revision: '93c71a3'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -60,7 +65,7 @@ python3 scripts/generate-daily.py starter/snapshot.json
 
 ## Материалы и требования к результату
 
-[README материалов](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). В этой версии материалы предоставлены в каталоге исходников; ссылки для скачивания ZIP на странице пока нет. Не принимайте приведённые ниже пути репозитория за страницы сайта в браузере.
+[README материалов](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). Также можно [скачать полный комплект упражнения v1.0.0 (ZIP)](/downloads/daily-report/daily-report-1.0.0.zip). Не принимайте приведённые ниже пути репозитория за страницы сайта в браузере.
 
 ```text
 daily-report/

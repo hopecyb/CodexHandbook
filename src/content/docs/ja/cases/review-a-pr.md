@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: パッチ、採点表、実行の証拠を見る
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab
+assets:
+  - path: /downloads/pr-review-lab/pr-review-lab-1.0.0.zip
+    purpose: 合成 PR パッチ、参照レビューコメント、採点表とロールバックスクリプト
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: 'b8851ec'
+source_revision: 'f102b15'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ return subtotal - Math.round(subtotal * effectiveDiscount / 100);
 
 ## 全体演習：指定したパッチだけをレビューする
 
-[演習ディレクトリ](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab)から教材を取得します。コード、データ、文書はすべて CC0 の合成教材であり、実際のリポジトリやアカウントは不要です。
+[演習パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/pr-review-lab/pr-review-lab-1.0.0.zip)するか、[演習ディレクトリ](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab)から教材を取得します。コード、データ、文書はすべて CC0 の合成教材であり、実際のリポジトリやアカウントは不要です。
 
 | 教材 | 用途 |
 |---|---|

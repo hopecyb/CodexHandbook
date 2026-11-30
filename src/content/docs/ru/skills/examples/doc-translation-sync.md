@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Выполненные команды, результаты и непроверенные области на этой странице
       href: /skills/examples/doc-translation-sync/#怎么测试
+assets:
+  - path: /downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip
+    purpose: Skill для проверки расхождений перевода, положительные и отрицательные примеры, скрипты и записи тестов
+    license: CC0-1.0
+    version: 1.0.0
 locale: ru
 source_locale: zh-CN
-source_revision: 'ba39aef'
+source_revision: 'c4fdb56'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Сопоставьте китайский оригинал и перевод, выявите расхождения в числе абзацев, ссылках, блоках кода и терминологии; скрипт только составляет отчёт и не переписывает перевод автоматически. Прочитав страницу, вы сможете на одном наборе входных данных, одном скрипте только для чтения и наборе контрпримеров отличить завершение проверки скриптом от достоверности выводов задачи.
 
-Материалы находятся в `examples/skills/doc-translation-sync/` и включают README, SKILL.md, fixtures, scripts, references, solution, validation и лицензию CC0. Все данные синтетические; ссылка на ещё не упакованный ZIP сейчас не предоставляется.
+Материалы находятся в `examples/skills/doc-translation-sync/` и включают README, SKILL.md, fixtures, scripts, references, solution, validation и лицензию CC0. Все данные синтетические. [Скачать полный пакет Skill v1.0.0 (ZIP)](/downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip) · [Открыть SKILL.md](/downloads/skills/doc-translation-sync/SKILL.md).
 
 ![Помощник выравнивает два столбца карточек документов, отмечает линиями пропуски и смещения и не достаёт ручку.](/illustrations/ru/f-translation-drift.webp)
 

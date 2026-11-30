@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: คำสั่งที่รันจริง ผลลัพธ์ และขอบเขตที่ยังไม่ได้ทดสอบในหน้านี้
       href: /skills/examples/dependency-upgrade-planner/#怎么测试
+assets:
+  - path: /downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip
+    purpose: Skill วางแผนอัปเกรดแบบอ่านอย่างเดียว ตัวอย่างเชิงบวกและเชิงลบ สคริปต์ และบันทึกการทดสอบ
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: 'abd1b73'
+source_revision: '44c359e'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 แยกคำขอ “อัปเกรดเป็นเวอร์ชันนี้” ออกเป็นรายการผลกระทบ จุดตรวจสอบ และจุดย้อนกลับที่ตรวจทานได้ เพื่อไม่ให้เข้าใจผิดว่าแผนงานหมายถึงการอัปเกรดเสร็จแล้ว เมื่ออ่านจบ คุณจะใช้อินพุตหนึ่งชุด สคริปต์แบบอ่านอย่างเดียวหนึ่งตัว และชุดตัวอย่างเชิงลบ เพื่อแยก “สคริปต์ตรวจเสร็จแล้ว” ออกจาก “ข้อสรุปของงานเชื่อถือได้”
 
-ข้อมูลในคลังอยู่ที่ `examples/skills/dependency-upgrade-planner/` โดยมี README, SKILL.md, fixtures, scripts, references, solution, validation และสัญญาอนุญาต CC0 ข้อมูลทั้งหมดเป็นข้อมูลสังเคราะห์ ขณะนี้ไม่มีลิงก์ ZIP เนื่องจากยังไม่ได้จัดทำแพ็กเกจ
+ข้อมูลในคลังอยู่ที่ `examples/skills/dependency-upgrade-planner/` โดยมี README, SKILL.md, fixtures, scripts, references, solution, validation และสัญญาอนุญาต CC0 ข้อมูลทั้งหมดเป็นข้อมูลสังเคราะห์ [ดาวน์โหลดแพ็กเกจ Skill ฉบับเต็ม v1.0.0 (ZIP)](/downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip) · [ดู SKILL.md](/downloads/skills/dependency-upgrade-planner/SKILL.md)
 
 ![ผู้ช่วยตรวจตำแหน่งที่ได้รับผลกระทบตามเส้นเชื่อมระหว่างบล็อก dependency และเก็บสำเนาตำแหน่งเดิมก่อนย้ายบล็อก](/illustrations/th/f-dependency-upgrade-plan.webp)
 

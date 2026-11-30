@@ -1,0 +1,108 @@
+{
+  "checkedAt": "2026-11-30",
+  "environment": "Darwin / arm64; Python 3.12.11",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "scripts/make-fixtures.py",
+        "--output",
+        "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a1-check-55ga4dt_/regenerated"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/team/daily-report",
+      "stdin": null,
+      "stdout": "fixtures: 3 written\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/generate-daily.py",
+        "starter/snapshot.json"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/team/daily-report",
+      "stdin": null,
+      "stdout": "# 合成仓库日报\n\n仓库：sample-lantern\n窗口：[2026-11-29T09:00:00+08:00, 2026-11-30T09:00:00+08:00)\n口径：提交与 CI 按窗口筛选；PR 为快照时的开放列表，不代表今日新增。\n\n## 变更\n提交数：2\n- a100001：增加任务筛选\n- a100002：补充边界测试\n\n## CI\n运行数：2；成功：1；失败：1；待定：0\n- ci-101 / unit：success\n- ci-102 / lint：failure\n\n## 开放 PR\n开放数：2\n- PR 21：任务筛选（待审）\n- PR 22：边界测试（草稿）\n\n## 待办\n- 人工查看 ci-102 的日志；快照不含失败原因。\n\n数据来源：离线合成快照；没有访问 Git、CI 服务或 PR 平台。\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/generate-daily.py",
+        "starter/failures/empty.json"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/team/daily-report",
+      "stdin": null,
+      "stdout": "# 合成仓库日报\n\n仓库：sample-lantern\n窗口：[2026-11-29T09:00:00+08:00, 2026-11-30T09:00:00+08:00)\n口径：提交与 CI 按窗口筛选；PR 为快照时的开放列表，不代表今日新增。\n\n## 变更\n提交数：0\n- 无变更记录。\n\n## CI\n运行数：0；成功：0；失败：0；待定：0\n- 无 CI 记录，不推断测试通过。\n\n## 开放 PR\n开放数：0\n- 无开放 PR 记录。\n\n## 待办\n- 无失败 CI 记录；仍需人工确认数据是否完整。\n\n数据来源：离线合成快照；没有访问 Git、CI 服务或 PR 平台。\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/generate-daily.py",
+        "starter/failures/bad-timestamp.json"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/team/daily-report",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "ERROR format: invalid snapshot\n",
+      "exit": 2
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/generate-daily.py",
+        "starter/no-such-file.json"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/team/daily-report",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "ERROR input: cannot read snapshot\n",
+      "exit": 1
+    },
+    {
+      "command": [
+        "python3",
+        "validation/check.py"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/team/daily-report",
+      "stdin": null,
+      "stdout": "result: PASS (19 CLI cases; fixture regeneration; input hashes unchanged)\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "validation/check.py",
+        "--program",
+        "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a1-check-55ga4dt_/generate-daily.py",
+        "--report",
+        "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a1-check-55ga4dt_/daily.md"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/team/daily-report",
+      "stdin": null,
+      "stdout": "result: PASS (19 CLI cases; fixture regeneration; input hashes unchanged)\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": [
+        "python3",
+        "validation/check.py",
+        "--program",
+        "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a1-check-55ga4dt_/generate-daily.py",
+        "--report",
+        "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a1-check-55ga4dt_/daily.md"
+      ],
+      "cwd": "<repo>/examples/complete-workflows/team/daily-report",
+      "stdin": null,
+      "stdout": "",
+      "stderr": "result: FAIL: submitted report mismatch\n",
+      "exit": 1
+    }
+  ]
+}

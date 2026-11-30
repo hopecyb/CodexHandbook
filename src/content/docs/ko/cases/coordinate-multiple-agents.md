@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: 연습 코드와 실제 실행 기록 보기
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split
+assets:
+  - path: /downloads/multi-agent-split/multi-agent-split-1.0.0.zip
+    purpose: 파일 세 개로 경계를 나눈 합성 프로젝트, 분할 템플릿, 충돌 표본 및 롤백 스크립트
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: 'af9401b'
+source_revision: '65444d2'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -33,7 +38,7 @@ translated_at: 2026-11-30
 
 ## 먼저 최소 작업 하나 완료하기
 
-[연습 디렉터리](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split)에서 전체 자료를 받아 디렉터리 안에서 아래 Bash 명령을 실행하세요. 이미 `work/`가 있으면 기존 기록을 보존하고 새 연습 사본을 사용하세요. 기존 성과를 덮어쓰지 마세요.
+[전체 연습 패키지 v1.0.0 다운로드(ZIP)](/downloads/multi-agent-split/multi-agent-split-1.0.0.zip)를 다운로드하거나 [연습 디렉터리](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split)에서 전체 자료를 받아 디렉터리 안에서 아래 Bash 명령을 실행하세요. 이미 `work/`가 있으면 기존 기록을 보존하고 새 연습 사본을 사용하세요. 기존 성과를 덮어쓰지 마세요.
 
 ```sh
 test ! -e work && cp -R starter work

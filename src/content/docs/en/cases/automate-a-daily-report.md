@@ -25,9 +25,14 @@ prev:
 next:
   link: /en/skills/examples/automation-skill/
   label: Create a reusable automation Skill
+assets:
+  - path: /downloads/daily-report/daily-report-1.0.0.zip
+    purpose: Offline snapshots, a reference daily-report script, validation scripts, and failure samples
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: 'a181698'
+source_revision: '93c71a3'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -60,7 +65,7 @@ The exercise does not yet include a live collector. A “repository snapshot” 
 
 ## Materials and delivery contract
 
-[View the materials README](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). These materials are delivered as a source directory; this page does not yet offer a ZIP download. Do not mistake the repository paths below for browser-accessible site pages.
+[View the materials README](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). You can also [Download the complete exercise pack v1.0.0 (ZIP)](/downloads/daily-report/daily-report-1.0.0.zip). Do not mistake the repository paths below for browser-accessible site pages.
 
 ```text
 daily-report/

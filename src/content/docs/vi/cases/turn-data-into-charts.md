@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Tóm tắt thực thi trên trang và biên bản trong tài liệu
       href: /cases/turn-data-into-charts/#verification
+assets:
+  - path: /downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip
+    purpose: Dữ liệu tháng giả lập, biểu đồ tham khảo, tập lệnh đối chiếu độc lập và mẫu thất bại
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: '73a9c1e'
+source_revision: '5fac425'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ Bạn cần có thể cung cấp tài liệu cục bộ cho Codex; việc đọc
 
 ## Tài liệu và sản phẩm cần giao
 
-Thư mục tài liệu trong kho: `examples/complete-workflows/creator/turn-data-into-charts/`. Mở thư mục này, đọc `README.md` và `brief.md`. Tài liệu được công bố theo CC0 1.0 và hoàn toàn dùng dữ liệu giả lập; trang hiện chưa cung cấp liên kết ZIP khi chưa đóng gói.
+Thư mục tài liệu trong kho: `examples/complete-workflows/creator/turn-data-into-charts/`. Mở thư mục này, đọc `README.md` và `brief.md`. Tài liệu được công bố theo CC0 1.0 và hoàn toàn dùng dữ liệu giả lập; [tải toàn bộ gói bài tập v1.0.0 (ZIP)](/downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip), hoặc chỉ xem [README](/downloads/turn-data-into-charts/README.md).
 
 | Thư mục hoặc tệp | Mục đích |
 |---|---|

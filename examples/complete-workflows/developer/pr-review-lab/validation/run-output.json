@@ -19,7 +19,7 @@
       "git",
       "apply",
       "--check",
-      "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab/validation/DIFF_FILE.patch"
+      "<repo>/examples/complete-workflows/developer/pr-review-lab/validation/DIFF_FILE.patch"
     ],
     "cwd": "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-ap4aj9uo/work",
     "input": "bundled fixed fixture; see input-manifest.json",
@@ -32,7 +32,7 @@
     "command": [
       "git",
       "apply",
-      "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab/validation/DIFF_FILE.patch"
+      "<repo>/examples/complete-workflows/developer/pr-review-lab/validation/DIFF_FILE.patch"
     ],
     "cwd": "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-ap4aj9uo/work",
     "input": "bundled fixed fixture; see input-manifest.json",
@@ -72,10 +72,10 @@
   {
     "label": "ROLLBACK",
     "command": [
-      "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab/ROLLBACK.sh",
+      "<repo>/examples/complete-workflows/developer/pr-review-lab/ROLLBACK.sh",
       "/var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-ap4aj9uo/rollback"
     ],
-    "cwd": "/Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/pr-review-lab",
+    "cwd": "<repo>/examples/complete-workflows/developer/pr-review-lab",
     "input": "bundled fixed fixture; see input-manifest.json",
     "stdout": "rollback: restored starter files\n",
     "stderr": "",

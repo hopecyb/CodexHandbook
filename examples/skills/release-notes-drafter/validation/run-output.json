@@ -20,7 +20,7 @@
       "stderr": "test_duplicate_id_rejected (__main__.Checks.test_duplicate_id_rejected) ... ok\ntest_invalid_visibility_rejected (__main__.Checks.test_invalid_visibility_rejected) ... ok\ntest_package_structure (__main__.Checks.test_package_structure) ... ok\ntest_read_only_and_repeatable (__main__.Checks.test_read_only_and_repeatable) ... ok\ntest_semantic_exaggeration_is_not_detected (__main__.Checks.test_semantic_exaggeration_is_not_detected) ... ok\ntest_separate_visibility_and_preserve_sources (__main__.Checks.test_separate_visibility_and_preserve_sources) ... ok\ntest_summary_is_not_invented (__main__.Checks.test_summary_is_not_invented) ... ok\ntest_trigger_fixture_is_design_only (__main__.Checks.test_trigger_fixture_is_design_only) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.207s\n\nOK\n"
     },
     {
-      "command": "python3 /Users/hope/.codex/skills/.system/skill-creator/scripts/quick_validate.py .",
+      "command": "python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py .",
       "exit": 0,
       "stdout": "Skill is valid!\n",
       "stderr": ""

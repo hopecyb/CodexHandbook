@@ -25,9 +25,14 @@ prev:
 next:
   link: /de/skills/examples/automation-skill/
   label: Einen Automatisierungs-Skill daraus entwickeln
+assets:
+  - path: /downloads/daily-report/daily-report-1.0.0.zip
+    purpose: Offline-Snapshot, Referenzskript für Tagesberichte, Prüfskript und Fehlerbeispiele
+    license: CC0-1.0
+    version: 1.0.0
 locale: de
 source_locale: zh-CN
-source_revision: 'a181698'
+source_revision: '93c71a3'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -60,7 +65,7 @@ Ein Live-Datensammler gehört noch nicht zur Übung. Ein „Repository-Snapshot�
 
 ## Materialien und Liefervereinbarung
 
-[README der Materialien ansehen](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). Diese Materialien werden als Quellverzeichnis bereitgestellt; ein ZIP-Download für diese Seite ist noch nicht vorhanden. Verwechsle die folgenden Repository-Pfade nicht mit internen Seiten im Browser.
+[README der Materialien ansehen](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). Du kannst auch das [vollständige Übungspaket v1.0.0 herunterladen (ZIP)](/downloads/daily-report/daily-report-1.0.0.zip). Verwechsle die folgenden Repository-Pfade nicht mit internen Seiten im Browser.
 
 ```text
 daily-report/

@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: "Код упражнения и записи фактических запусков"
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split
+assets:
+  - path: /downloads/multi-agent-split/multi-agent-split-1.0.0.zip
+    purpose: Синтетический проект с границами по трём файлам, шаблон разделения задач, примеры конфликтов и скрипт отката
+    license: CC0-1.0
+    version: 1.0.0
 locale: ru
 source_locale: zh-CN
-source_revision: 'af9401b'
+source_revision: '65444d2'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -33,7 +38,7 @@ translated_at: 2026-11-30
 
 ## Сначала выполните минимальную задачу
 
-Получите полный комплект материалов из [каталога упражнения](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split) и выполните в нём следующие команды Bash. Если `work/` уже существует, сохраните прежние записи и возьмите новую копию упражнения, не перезаписывая результаты.
+[Скачать полный комплект упражнения v1.0.0 (ZIP)](/downloads/multi-agent-split/multi-agent-split-1.0.0.zip) или получите полный комплект материалов из [каталога упражнения](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split) и выполните в нём следующие команды Bash. Если `work/` уже существует, сохраните прежние записи и возьмите новую копию упражнения, не перезаписывая результаты.
 
 ```sh
 test ! -e work && cp -R starter work

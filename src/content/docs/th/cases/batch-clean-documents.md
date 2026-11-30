@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: สรุปการรันหน้านี้และบันทึกในชุดฝึก
       href: /cases/batch-clean-documents/#verification
+assets:
+  - path: /downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip
+    purpose: เอกสารสังเคราะห์ที่ไม่เป็นระเบียบ สคริปต์ดูตัวอย่างและย้อนคืน ผลลัพธ์อ้างอิง และตัวอย่างกรณีล้มเหลว
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: '3f0da03'
+source_revision: '03b75ef'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ translated_at: 2026-11-30
 
 `日期：2026/06/03` และ `主题：选题会` ใน `零散记录 甲.txt` แปลงเป็น `documents/2026-06-03_DOC-01.md` โดยตารางฟิลด์บันทึก `DOC-01,2026-06-03,选题会,角色甲` เนื้อหาตัดเพียงช่องว่างรอบนอก ไม่เกลาข้อความ “确认两篇草稿” (ยืนยันร่างสองฉบับ)
 
-ไดเรกทอรีชุดฝึกใน repository: `examples/complete-workflows/creator/batch-clean-documents/` ตำแหน่งชื่อบุคคลทั้งหมดเป็นบทบาทสังเคราะห์ ชุดฝึกใช้ CC0 1.0 ปัจจุบันยังไม่มีลิงก์ดาวน์โหลด ZIP
+ไดเรกทอรีชุดฝึกใน repository: `examples/complete-workflows/creator/batch-clean-documents/` ตำแหน่งชื่อบุคคลทั้งหมดเป็นบทบาทสังเคราะห์ ชุดฝึกใช้ CC0 1.0 [ดาวน์โหลดชุดฝึกฉบับเต็ม v1.0.0 (ZIP)](/downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip) หรือดูเฉพาะ [README](/downloads/batch-clean-documents/README.md)
 
 | สื่อ | เนื้อหา |
 |---|---|

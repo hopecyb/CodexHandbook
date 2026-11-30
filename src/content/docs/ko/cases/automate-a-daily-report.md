@@ -25,9 +25,14 @@ prev:
 next:
   link: /ko/skills/examples/automation-skill/
   label: 자동화 Skill로 정리하기
+assets:
+  - path: /downloads/daily-report/daily-report-1.0.0.zip
+    purpose: 오프라인 스냅샷, 참고 일일 보고서 스크립트, 검증 스크립트 및 실패 표본
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: 'a181698'
+source_revision: '93c71a3'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -60,7 +65,7 @@ python3 scripts/generate-daily.py starter/snapshot.json
 
 ## 자료와 제출 규칙
 
-[자료 README 보기](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). 이번 자료는 소스 디렉터리로 제공하며 이 페이지의 ZIP 다운로드는 아직 없습니다. 아래 저장소 경로를 브라우저의 사이트 내부 페이지로 오해하지 마세요.
+[자료 README 보기](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). [전체 연습 패키지 v1.0.0 다운로드(ZIP)](/downloads/daily-report/daily-report-1.0.0.zip)를 다운로드할 수도 있습니다. 아래 저장소 경로를 브라우저의 사이트 내부 페이지로 오해하지 마세요.
 
 ```text
 daily-report/

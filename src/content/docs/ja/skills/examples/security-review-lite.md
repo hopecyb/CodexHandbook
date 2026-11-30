@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: このページの実行コマンド、結果、未測定の範囲
       href: /skills/examples/security-review-lite/#怎么测试
+assets:
+  - path: /downloads/skills/security-review-lite/security-review-lite-1.0.0.zip
+    purpose: 軽量セキュリティ点検 Skill、正例と反例、スクリプトとテスト記録
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: '905bf3e'
+source_revision: '2835de5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 合成した小規模な Python プロジェクトで、ハードコードされた認証情報や危険な呼び出しの疑いがある箇所を特定し、位置、分類、根拠、次の対応を出力します。完全なセキュリティ監査ではありません。このページを読むと、1 つの入力、読み取り専用スクリプト、反例の組を使い、「スクリプトが検査を完了したこと」と「タスクの結論が信頼できること」を区別できます。
 
-リポジトリの教材は `examples/skills/security-review-lite/` にあり、README、SKILL.md、fixtures、scripts、references、solution、validation、CC0 ライセンスが含まれます。データはすべて合成です。現時点では未作成の ZIP パッケージへのリンクは提供していません。
+リポジトリの教材は `examples/skills/security-review-lite/` にあり、README、SKILL.md、fixtures、scripts、references、solution、validation、CC0 ライセンスが含まれます。データはすべて合成です。[Skill パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/skills/security-review-lite/security-review-lite-1.0.0.zip) · [SKILL.md を見る](/downloads/skills/security-review-lite/SKILL.md)。
 
 ![アシスタントが柵の内側の 2 つの部品を拡大鏡で調べ、疑わしい箇所を示しています。柵の外側の部品はまだ調べていません。](/illustrations/ja/f-security-review-scope.webp)
 

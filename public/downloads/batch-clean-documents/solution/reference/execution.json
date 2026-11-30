@@ -1,0 +1,40 @@
+{
+  "files": {
+    "documents/2026-06-03_DOC-01.md": "562321163d1a7a580d4ff09b6e7b6d6fd5d0c6ce331f052cdef275b9dab4ab8d",
+    "documents/2026-06-04_DOC-02.md": "c0fa4e8d7dba90ff36fd82dbf60194522d8429a0bcf3e09d803f4160f9c2946b",
+    "documents/2026-06-05_DOC-03.md": "3f1edd5c4a2803d16e26c5c6f4ccea0f3b5cbf4e10dd0b857e10de7071c2a73b",
+    "fields.csv": "c6f6eef5cb2ac2a61e70662edab478bcd7503be86b5034b7c8cedb8f12ceb61f"
+  },
+  "sources": [
+    {
+      "source": "零散记录 甲.txt",
+      "sha256": "60dd456fcdf29fdc4c85836a5543f6979a407db5a581f3bed2a0d406bde54f60",
+      "target": "documents/2026-06-03_DOC-01.md",
+      "id": "DOC-01",
+      "date": "2026-06-03",
+      "title": "选题会",
+      "owner": "角色甲",
+      "body": "确认两篇草稿。"
+    },
+    {
+      "source": "记录-乙.txt",
+      "sha256": "870cef89a7e359afb86126ae45afdc179cdb6df70a0423c61377c39622a9a9f5",
+      "target": "documents/2026-06-04_DOC-02.md",
+      "id": "DOC-02",
+      "date": "2026-06-04",
+      "title": "素材盘点",
+      "owner": "角色乙",
+      "body": "缺少一张合成封面。"
+    },
+    {
+      "source": "未命名 丙.txt",
+      "sha256": "e03943d496d3021f968f4043873307a6720e24262929d0619d7433b088eb007f",
+      "target": "documents/2026-06-05_DOC-03.md",
+      "id": "DOC-03",
+      "date": "2026-06-05",
+      "title": "发布回看",
+      "owner": "角色丙",
+      "body": "核对公开前清单。"
+    }
+  ]
+}

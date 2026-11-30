@@ -25,9 +25,14 @@ prev:
 next:
   link: /vi/skills/examples/automation-skill/
   label: "Đúc kết thành Skill tự động hóa"
+assets:
+  - path: /downloads/daily-report/daily-report-1.0.0.zip
+    purpose: Ảnh chụp ngoại tuyến, tập lệnh báo cáo ngày tham khảo, tập lệnh kiểm tra và mẫu thất bại
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: 'a181698'
+source_revision: '93c71a3'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -60,7 +65,7 @@ Bài tập chưa có bộ thu thập thời gian thực. “Ảnh chụp kho” 
 
 ## Tài liệu và quy ước bàn giao
 
-[Xem README tài liệu](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). Lần này bàn giao bằng thư mục mã nguồn, chưa có liên kết tải ZIP cho trang này. Đừng nhầm các đường dẫn kho dưới đây là trang nội bộ trong trình duyệt.
+[Xem README tài liệu](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/team/daily-report/README.md). Bạn cũng có thể [tải toàn bộ gói bài tập v1.0.0 (ZIP)](/downloads/daily-report/daily-report-1.0.0.zip). Đừng nhầm các đường dẫn kho dưới đây là trang nội bộ trong trình duyệt.
 
 ```text
 daily-report/

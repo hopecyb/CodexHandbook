@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Commandes réellement exécutées, résultats et périmètre non testé sur cette page
       href: /skills/examples/dependency-upgrade-planner/#怎么测试
+assets:
+  - path: /downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip
+    purpose: Skill de planification des mises à niveau en lecture seule, exemples positifs et négatifs, scripts et comptes rendus de tests
+    license: CC0-1.0
+    version: 1.0.0
 locale: fr
 source_locale: zh-CN
-source_revision: 'abd1b73'
+source_revision: '44c359e'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Décomposez « passer à cette version » en une liste d’impacts vérifiable, des étapes de validation et des points de retour, sans confondre un plan avec une mise à jour achevée. Après cette lecture, vous pourrez distinguer « le script a terminé ses contrôles » de « les conclusions de la tâche sont fiables », à partir d’une entrée, d’un script en lecture seule et d’un jeu de contre-exemples.
 
-Les ressources du dépôt se trouvent dans `examples/skills/dependency-upgrade-planner/` et comprennent README, SKILL.md, fixtures, scripts, references, solution, validation et une licence CC0. Toutes les données sont fictives ; aucun lien ZIP n’est proposé, le paquet n’ayant pas encore été assemblé.
+Les ressources du dépôt se trouvent dans `examples/skills/dependency-upgrade-planner/` et comprennent README, SKILL.md, fixtures, scripts, references, solution, validation et une licence CC0. Toutes les données sont fictives. [Télécharger le paquet Skill complet v1.0.0 (ZIP)](/downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip) · [Consulter SKILL.md](/downloads/skills/dependency-upgrade-planner/SKILL.md).
 
 ![Un assistant suit les liens entre des blocs de dépendances pour repérer les impacts et conserve une copie de leur position avant de les déplacer.](/illustrations/fr/f-dependency-upgrade-plan.webp)
 

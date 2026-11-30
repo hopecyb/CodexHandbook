@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: 이 페이지의 실행 요약과 자료 내 기록
       href: /cases/decision-memo-from-options/#verification
+assets:
+  - path: /downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip
+    purpose: 합성 방안 세 개의 자료, 참고 메모, 독립 대조 스크립트 및 반례
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: '261080a'
+source_revision: '31845b5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -39,7 +44,7 @@ Codex에 로컬 자료를 제공할 수 있어야 합니다. 읽기와 수동 �
 
 ## 자료와 통일된 비교 기준
 
-저장소 자료 디렉터리는 `examples/complete-workflows/creator/decision-memo-from-options/`입니다. 입력, 문안, 코드는 모두 직접 만든 합성 자료로 CC0 1.0에 따라 공개하며, 아직 패키지 다운로드 링크는 없습니다.
+저장소 자료 디렉터리는 `examples/complete-workflows/creator/decision-memo-from-options/`입니다. 입력, 문안, 코드는 모두 직접 만든 합성 자료로 CC0 1.0에 따라 공개하며, [전체 연습 패키지 v1.0.0 다운로드(ZIP)](/downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip)를 다운로드하거나 [README](/downloads/decision-memo-from-options/README.md)만 확인하세요.
 
 | 자료 | 용도 |
 |---|---|

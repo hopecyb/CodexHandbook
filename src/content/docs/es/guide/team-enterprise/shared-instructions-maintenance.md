@@ -16,9 +16,14 @@ verification:
   evidence:
     - label: Ejecución real de los materiales fijos de esta página y límites de la verificación
       href: /guide/team-enterprise/shared-instructions-maintenance/#验证固定材料不把静态检查当成行为保证
+assets:
+  - path: /downloads/shared-instructions/shared-instructions-1.0.0.zip
+    purpose: Contraejemplos de reglas sobrecargadas, registro de tratamiento, CHANGELOG, plantillas de informe semanal y script de comprobación
+    license: CC0-1.0
+    version: 1.0.0
 locale: es
 source_locale: zh-CN
-source_revision: '8fa630e'
+source_revision: '70d8845'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ Estos roles son acuerdos del equipo, no una función de aprobación integrada en
 
 ## Ejemplo completo: de reglas abultadas a una propuesta mantenible
 
-Directorio de materiales del repositorio: `examples/complete-workflows/team/shared-instructions/`. Todavía no hay un paquete descargable; abre ese directorio después de obtener el repositorio. `brief.md` define el alcance, `starter/` contiene las entradas, `prompts/` ofrece tres tareas, `solution/` es la solución de referencia y `validation/` guarda las comprobaciones y los registros reales. Todos los materiales son diseños sintéticos bajo CC0.
+Directorio de materiales del repositorio: `examples/complete-workflows/team/shared-instructions/`. Puedes [descargar el paquete completo de materiales v1.0.0 (ZIP)](/downloads/shared-instructions/shared-instructions-1.0.0.zip); tras descomprimirlo, abre ese directorio. `brief.md` define el alcance, `starter/` contiene las entradas, `prompts/` ofrece tres tareas, `solution/` es la solución de referencia y `validation/` guarda las comprobaciones y los registros reales. Todos los materiales son diseños sintéticos bajo CC0.
 
 **Ejemplo incorrecto (contraejemplo diseñado, no un registro real de fallo del modelo):**
 

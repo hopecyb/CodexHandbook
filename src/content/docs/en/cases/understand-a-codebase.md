@@ -25,9 +25,14 @@ prev:
 next:
   link: /en/cases/workflows/explore-plan-execute-verify/
   label: Explore—plan—execute—verify
+assets:
+  - path: /downloads/codebase-tour/codebase-tour-1.0.0.zip
+    purpose: A 20-file synthetic project, a reference path map, citation validation scripts, and counterexamples
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: '5c0db1c'
+source_revision: '30b5b78'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -54,7 +59,7 @@ The smallest question this exercise must answer is: why does `team-a` receive T0
 
 ## Materials and delivery contract
 
-[View the materials README](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). These materials are delivered as a repository directory, without inventing a ZIP download that does not exist. All requests, task titles, and modules are synthetic teaching examples; see the materials' `LICENSE.md`.
+[View the materials README](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). You can also [Download the complete exercise pack v1.0.0 (ZIP)](/downloads/codebase-tour/codebase-tour-1.0.0.zip). All requests, task titles, and modules are synthetic teaching examples; see the materials' `LICENSE.md`.
 
 ```text
 codebase-tour/

@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: View the patch, rubric, and execution evidence
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab
+assets:
+  - path: /downloads/pr-review-lab/pr-review-lab-1.0.0.zip
+    purpose: Synthetic PR patches, reference review comments, a scoring rubric, and rollback scripts
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: 'b8851ec'
+source_revision: 'f102b15'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ With `subtotal` at 1000 cents and `discountPercent` defaulting to 0, this code r
 
 ## Full exercise: review only the specified patch
 
-Get the materials from the [exercise directory](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab). All code, data, and documents are synthetic CC0 teaching materials; no real repository or account is needed.
+[Download the complete exercise pack v1.0.0 (ZIP)](/downloads/pr-review-lab/pr-review-lab-1.0.0.zip), or get the materials from the [exercise directory](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab). All code, data, and documents are synthetic CC0 teaching materials; no real repository or account is needed.
 
 | Material | Purpose |
 |---|---|

@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: ดูโค้ดฝึกและบันทึกการรันจริง
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split
+assets:
+  - path: /downloads/multi-agent-split/multi-agent-split-1.0.0.zip
+    purpose: โครงการสังเคราะห์ที่แบ่งขอบเขตเป็นสามไฟล์ แม่แบบแบ่งงาน ตัวอย่างความขัดแย้ง และสคริปต์ย้อนคืน
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: 'af9401b'
+source_revision: '65444d2'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -33,7 +38,7 @@ translated_at: 2026-11-30
 
 ## ทำงานเล็กที่สุดให้เสร็จก่อน
 
-รับชุดฝึกทั้งหมดจาก[ไดเรกทอรีแบบฝึก](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split) แล้วรันคำสั่ง Bash ต่อไปนี้ภายในไดเรกทอรี หากมี `work/` อยู่แล้ว ให้เก็บบันทึกเดิมและใช้ชุดฝึกอีกสำเนา อย่าทับผลงานเดิม
+[ดาวน์โหลดชุดฝึกฉบับเต็ม v1.0.0 (ZIP)](/downloads/multi-agent-split/multi-agent-split-1.0.0.zip) หรือรับชุดฝึกทั้งหมดจาก[ไดเรกทอรีแบบฝึก](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split) แล้วรันคำสั่ง Bash ต่อไปนี้ภายในไดเรกทอรี หากมี `work/` อยู่แล้ว ให้เก็บบันทึกเดิมและใช้ชุดฝึกอีกสำเนา อย่าทับผลงานเดิม
 
 ```sh
 test ! -e work && cp -R starter work

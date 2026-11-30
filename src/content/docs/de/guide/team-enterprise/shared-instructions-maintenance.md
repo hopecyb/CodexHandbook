@@ -16,9 +16,14 @@ verification:
   evidence:
     - label: Tatsächliche Ausführung und Überprüfungsgrenzen der festen Materialien dieser Seite
       href: /guide/team-enterprise/shared-instructions-maintenance/#验证固定材料不把静态检查当成行为保证
+assets:
+  - path: /downloads/shared-instructions/shared-instructions-1.0.0.zip
+    purpose: Gegenbeispiele aufgeblähter Regeln, Behandlungsregister, CHANGELOG- und Wochenberichtsvorlagen sowie Prüfskript
+    license: CC0-1.0
+    version: 1.0.0
 locale: de
 source_locale: zh-CN
-source_revision: '8fa630e'
+source_revision: '70d8845'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ Diese Rollen sind Teamvereinbarungen, keine integrierte Freigabefunktion von Cod
 
 ## Vollständiges Beispiel: Von aufgeblähten Regeln zu einem wartbaren Kandidaten
 
-Materialverzeichnis im Repository: `examples/complete-workflows/team/shared-instructions/`. Ein Downloadpaket liegt derzeit noch nicht vor; öffne nach dem Abruf des Repositorys dieses Verzeichnis. `brief.md` legt den Umfang fest, `starter/` liefert Eingaben, `prompts/` drei Aufgabenabschnitte, `solution/` die Referenzlösung und `validation/` Prüfungen sowie tatsächliche Aufzeichnungen; alle Materialien sind synthetisch entworfen und stehen unter CC0.
+Materialverzeichnis im Repository: `examples/complete-workflows/team/shared-instructions/`. Du kannst das [vollständige Materialpaket v1.0.0 herunterladen (ZIP)](/downloads/shared-instructions/shared-instructions-1.0.0.zip); öffne nach dem Entpacken dieses Verzeichnis. `brief.md` legt den Umfang fest, `starter/` liefert Eingaben, `prompts/` drei Aufgabenabschnitte, `solution/` die Referenzlösung und `validation/` Prüfungen sowie tatsächliche Aufzeichnungen; alle Materialien sind synthetisch entworfen und stehen unter CC0.
 
 **Fehlerbeispiel (entworfenes Gegenbeispiel, keine Aufzeichnung eines Modellfehlers):**
 

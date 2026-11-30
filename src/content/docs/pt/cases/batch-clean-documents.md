@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Resumo de execução desta página e registros nos materiais
       href: /cases/batch-clean-documents/#verification
+assets:
+  - path: /downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip
+    purpose: Documentos sintéticos desorganizados, scripts de pré-visualização e reversão, resultados de referência e amostras de falha
+    license: CC0-1.0
+    version: 1.0.0
 locale: pt
 source_locale: zh-CN
-source_revision: '3f0da03'
+source_revision: '03b75ef'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ O escopo são três textos simples UTF-8, sem estilos Word, diagramação de PDF
 
 Os campos `日期：2026/06/03` e `主题：选题会` de `零散记录 甲.txt` dão origem a `documents/2026-06-03_DOC-01.md`, e a tabela registra `DOC-01,2026-06-03,选题会,角色甲`. No corpo, só se removem espaços externos, sem reescrever “confirmar dois rascunhos”.
 
-Diretório dos materiais no repositório: `examples/complete-workflows/creator/batch-clean-documents/`. Todos os nomes de pessoas são papéis sintéticos e os materiais usam CC0 1.0. Ainda não há download ZIP.
+Diretório dos materiais no repositório: `examples/complete-workflows/creator/batch-clean-documents/`. Todos os nomes de pessoas são papéis sintéticos e os materiais usam CC0 1.0. [Baixar o pacote completo de exercícios v1.0.0 (ZIP)](/downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip), ou consulte apenas o [README](/downloads/batch-clean-documents/README.md).
 
 | Material | Conteúdo |
 |---|---|

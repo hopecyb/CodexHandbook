@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-30",
+  "environment": "Python 3.12.11 / Darwin arm64",
+  "fixture_sha256": {
+    "fixtures/negative/app.py": "e8bf73f8ed5663371d80df0715c9f01e3845863dc6b7174da80f7f2a3f7261b7",
+    "fixtures/positive/app.py": "e0e98684c1212f9140bb8b9616aff1f511c7738e06928c4890c01eac414dbcae",
+    "fixtures/trigger-cases.json": "dff7ba1f6e65ff4e7f5d0a04c53c0796fdfa8e27108ea228ab3a2c17ed60b2cb"
+  },
+  "runs": [
+    {
+      "command": "python3 scripts/inspect.py",
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"findings\",\n  \"checked\": [\n    \"app.py\"\n  ],\n  \"findings\": [\n    {\n      \"file\": \"app.py\",\n      \"line\": 4,\n      \"severity\": \"high\",\n      \"rule\": \"literal-secret\",\n      \"reason\": \"疑似硬编码凭据；仅报告位置，不回显值\",\n      \"next\": \"人工确认；真实泄露时撤销并轮换，改用受控注入\"\n    },\n    {\n      \"file\": \"app.py\",\n      \"line\": 6,\n      \"severity\": \"medium\",\n      \"rule\": \"dangerous-call\",\n      \"reason\": \"eval 需要人工追踪不可信输入\",\n      \"next\": \"核对输入来源和可达性；优先移除动态执行或 shell 拼接\"\n    },\n    {\n      \"file\": \"app.py\",\n      \"line\": 9,\n      \"severity\": \"medium\",\n      \"rule\": \"dangerous-call\",\n      \"reason\": \"os.system 需要人工追踪不可信输入\",\n      \"next\": \"核对输入来源和可达性；优先移除动态执行或 shell 拼接\"\n    }\n  ],\n  \"boundary\": \"不是完整安全审计；仅两类 Python AST 规则，未做数据流、别名解析、依赖漏洞或运行时验证。\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 validation/test_checks.py",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "test_clean_control_is_not_audit (__main__.Checks.test_clean_control_is_not_audit) ... FAIL\ntest_package_structure (__main__.Checks.test_package_structure) ... ok\ntest_read_only_and_repeatable (__main__.Checks.test_read_only_and_repeatable) ... ok\ntest_shell_true_and_alias_blind_spot (__main__.Checks.test_shell_true_and_alias_blind_spot) ... ok\ntest_symlink_rejected (__main__.Checks.test_symlink_rejected) ... ok\ntest_syntax_error_does_not_echo_source (__main__.Checks.test_syntax_error_does_not_echo_source) ... ok\ntest_trigger_fixture_is_design_only (__main__.Checks.test_trigger_fixture_is_design_only) ... ok\ntest_two_rules_severity_and_redaction (__main__.Checks.test_two_rules_severity_and_redaction) ... ok\n\n======================================================================\nFAIL: test_clean_control_is_not_audit (__main__.Checks.test_clean_control_is_not_audit)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo>/examples/skills/security-review-lite/validation/test_checks.py\", line 65, in test_clean_control_is_not_audit\n    data = self.result('--project', str(self.pack / 'fixtures/negative'))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/examples/skills/security-review-lite/validation/test_checks.py\", line 32, in result\n    self.assertEqual(p.returncode, 0, p.stderr)\nAssertionError: 2 != 0 : ERROR: inspection incomplete (ValueError)\n\n\n----------------------------------------------------------------------\nRan 8 tests in 0.228s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "command": "python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py .",
+      "exit": 0,
+      "stdout": "Skill is valid!\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/inspect.py --project fixtures/negative",
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"no-rule-match\",\n  \"checked\": [\n    \"app.py\"\n  ],\n  \"findings\": [],\n  \"boundary\": \"不是完整安全审计；仅两类 Python AST 规则，未做数据流、别名解析、依赖漏洞或运行时验证。\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/inspect.py",
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"findings\",\n  \"checked\": [\n    \"app.py\"\n  ],\n  \"findings\": [\n    {\n      \"file\": \"app.py\",\n      \"line\": 4,\n      \"severity\": \"high\",\n      \"rule\": \"literal-secret\",\n      \"reason\": \"疑似硬编码凭据；仅报告位置，不回显值\",\n      \"next\": \"人工确认；真实泄露时撤销并轮换，改用受控注入\"\n    },\n    {\n      \"file\": \"app.py\",\n      \"line\": 6,\n      \"severity\": \"medium\",\n      \"rule\": \"dangerous-call\",\n      \"reason\": \"eval 需要人工追踪不可信输入\",\n      \"next\": \"核对输入来源和可达性；优先移除动态执行或 shell 拼接\"\n    },\n    {\n      \"file\": \"app.py\",\n      \"line\": 9,\n      \"severity\": \"medium\",\n      \"rule\": \"dangerous-call\",\n      \"reason\": \"os.system 需要人工追踪不可信输入\",\n      \"next\": \"核对输入来源和可达性；优先移除动态执行或 shell 拼接\"\n    }\n  ],\n  \"boundary\": \"不是完整安全审计；仅两类 Python AST 规则，未做数据流、别名解析、依赖漏洞或运行时验证。\"\n}\n",
+      "stderr": "",
+      "phase": "after-normalizing-temporary-path"
+    },
+    {
+      "command": "python3 validation/test_checks.py",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_clean_control_is_not_audit (__main__.Checks.test_clean_control_is_not_audit) ... ok\ntest_package_structure (__main__.Checks.test_package_structure) ... ok\ntest_read_only_and_repeatable (__main__.Checks.test_read_only_and_repeatable) ... ok\ntest_shell_true_and_alias_blind_spot (__main__.Checks.test_shell_true_and_alias_blind_spot) ... ok\ntest_symlink_rejected (__main__.Checks.test_symlink_rejected) ... ok\ntest_syntax_error_does_not_echo_source (__main__.Checks.test_syntax_error_does_not_echo_source) ... ok\ntest_trigger_fixture_is_design_only (__main__.Checks.test_trigger_fixture_is_design_only) ... ok\ntest_two_rules_severity_and_redaction (__main__.Checks.test_two_rules_severity_and_redaction) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.234s\n\nOK\n",
+      "phase": "after-normalizing-temporary-path"
+    },
+    {
+      "command": "python3 scripts/inspect.py --project fixtures/negative",
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"no-rule-match\",\n  \"checked\": [\n    \"app.py\"\n  ],\n  \"findings\": [],\n  \"boundary\": \"不是完整安全审计；仅两类 Python AST 规则，未做数据流、别名解析、依赖漏洞或运行时验证。\"\n}\n",
+      "stderr": "",
+      "phase": "after-normalizing-temporary-path"
+    }
+  ]
+}

@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Consulter le code de l’exercice et les comptes rendus d’exécution
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split
+assets:
+  - path: /downloads/multi-agent-split/multi-agent-split-1.0.0.zip
+    purpose: Projet fictif réparti sur trois fichiers, modèle de répartition, exemples de conflits et script de retour arrière
+    license: CC0-1.0
+    version: 1.0.0
 locale: fr
 source_locale: zh-CN
-source_revision: 'af9401b'
+source_revision: '65444d2'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -33,7 +38,7 @@ Vous saurez ensuite rédiger un tableau de répartition précisant les fichiers 
 
 ## Commencer par une tâche minimale
 
-Récupérez tous les fichiers du [dossier de l’exercice](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split), puis exécutez ces commandes Bash dans ce dossier. Si `work/` existe déjà, conservez les traces et utilisez une nouvelle copie de l’exercice, sans écraser le travail existant.
+[Télécharger le paquet complet de l’exercice v1.0.0 (ZIP)](/downloads/multi-agent-split/multi-agent-split-1.0.0.zip), ou récupérez tous les fichiers du [dossier de l’exercice](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/multi-agent-split), puis exécutez ces commandes Bash dans ce dossier. Si `work/` existe déjà, conservez les traces et utilisez une nouvelle copie de l’exercice, sans écraser le travail existant.
 
 ```sh
 test ! -e work && cp -R starter work

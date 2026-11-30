@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: Actual commands, results, and untested scope on this page
       href: /skills/examples/dependency-upgrade-planner/#怎么测试
+assets:
+  - path: /downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip
+    purpose: A read-only upgrade-planning Skill, positive and negative examples, scripts, and test records
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: 'abd1b73'
+source_revision: '44c359e'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 Break “upgrade to this version” into a reviewable impact list, verification gates, and rollback points, rather than mistaking a plan for a completed upgrade. After reading, you can use one input, one read-only script, and a set of counterexamples to distinguish “the script completed its check” from “the task's conclusions are trustworthy.”
 
-Repository materials are in `examples/skills/dependency-upgrade-planner/`, including README, SKILL.md, fixtures, scripts, references, solution, validation, and a CC0 license. All data is synthetic; no ZIP link is provided because the materials have not yet been packaged.
+Repository materials are in `examples/skills/dependency-upgrade-planner/`, including README, SKILL.md, fixtures, scripts, references, solution, validation, and a CC0 license. All data is synthetic. [Download the complete Skill package v1.0.0 (ZIP)](/downloads/skills/dependency-upgrade-planner/dependency-upgrade-planner-1.0.0.zip) · [View SKILL.md](/downloads/skills/dependency-upgrade-planner/SKILL.md).
 
 ![An assistant follows connections between dependency blocks to inspect affected locations and keeps a copy in the original position before moving a block.](/illustrations/en/f-dependency-upgrade-plan.webp)
 

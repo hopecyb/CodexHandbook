@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: คำสั่งที่รันจริง ผลลัพธ์ และขอบเขตที่ยังไม่ได้ทดสอบในหน้านี้
       href: /skills/examples/security-review-lite/#怎么测试
+assets:
+  - path: /downloads/skills/security-review-lite/security-review-lite-1.0.0.zip
+    purpose: Skill ตรวจความปลอดภัยเบื้องต้น ตัวอย่างเชิงบวกและเชิงลบ สคริปต์ และบันทึกการทดสอบ
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: '905bf3e'
+source_revision: '2835de5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 ค้นหาตำแหน่งที่อาจมีข้อมูลรับรองแบบฮาร์ดโค้ดและการเรียกใช้ที่อันตรายในโครงการ Python สังเคราะห์ขนาดเล็ก แล้วรายงานตำแหน่ง ระดับ หลักฐาน และขั้นถัดไป นี่ไม่ใช่การตรวจสอบความปลอดภัยอย่างครบถ้วน เมื่ออ่านจบ คุณจะใช้อินพุตหนึ่งชุด สคริปต์แบบอ่านอย่างเดียวหนึ่งตัว และชุดตัวอย่างเชิงลบ เพื่อแยก “สคริปต์ตรวจเสร็จแล้ว” ออกจาก “ข้อสรุปของงานเชื่อถือได้”
 
-ข้อมูลในคลังอยู่ที่ `examples/skills/security-review-lite/` โดยมี README, SKILL.md, fixtures, scripts, references, solution, validation และสัญญาอนุญาต CC0 ข้อมูลทั้งหมดเป็นข้อมูลสังเคราะห์ ขณะนี้ไม่มีลิงก์ ZIP เนื่องจากยังไม่ได้จัดทำแพ็กเกจ
+ข้อมูลในคลังอยู่ที่ `examples/skills/security-review-lite/` โดยมี README, SKILL.md, fixtures, scripts, references, solution, validation และสัญญาอนุญาต CC0 ข้อมูลทั้งหมดเป็นข้อมูลสังเคราะห์ [ดาวน์โหลดแพ็กเกจ Skill ฉบับเต็ม v1.0.0 (ZIP)](/downloads/skills/security-review-lite/security-review-lite-1.0.0.zip) · [ดู SKILL.md](/downloads/skills/security-review-lite/SKILL.md)
 
 ![ผู้ช่วยใช้แว่นขยายตรวจส่วนประกอบสองชิ้นภายในรั้วและทำเครื่องหมายจุดน่าสงสัย ส่วนประกอบนอกรั้วยังไม่ได้ตรวจ](/illustrations/th/f-security-review-scope.webp)
 

@@ -25,9 +25,14 @@ prev:
 next:
   link: /de/cases/workflows/explore-plan-execute-verify/
   label: Erkunden – planen – ausführen – überprüfen
+assets:
+  - path: /downloads/codebase-tour/codebase-tour-1.0.0.zip
+    purpose: Synthetisches Projekt mit 20 Dateien, Referenzkarte der Anfragepfade, Skript zur Verweisprüfung und Gegenbeispiele
+    license: CC0-1.0
+    version: 1.0.0
 locale: de
 source_locale: zh-CN
-source_revision: '5c0db1c'
+source_revision: '30b5b78'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -54,7 +59,7 @@ Die kleinste Frage dieser Übung lautet: Warum erhält `team-a` T01 und T04, abe
 
 ## Materialien und Liefervereinbarung
 
-[README der Materialien ansehen](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). Die Materialien werden als Repository-Verzeichnis bereitgestellt; es wird kein noch nicht existierender ZIP-Download hinzugefügt. Anfragen, Aufgabentitel und Module sind synthetische Lehrbeispiele; die Lizenz steht in `LICENSE.md` der Materialien.
+[README der Materialien ansehen](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). Du kannst auch das [vollständige Übungspaket v1.0.0 herunterladen (ZIP)](/downloads/codebase-tour/codebase-tour-1.0.0.zip). Anfragen, Aufgabentitel und Module sind synthetische Lehrbeispiele; die Lizenz steht in `LICENSE.md` der Materialien.
 
 ```text
 codebase-tour/

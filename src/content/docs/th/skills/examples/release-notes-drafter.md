@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: คำสั่งที่รันจริง ผลลัพธ์ และขอบเขตที่ยังไม่ได้ทดสอบในหน้านี้
       href: /skills/examples/release-notes-drafter/#怎么测试
+assets:
+  - path: /downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip
+    purpose: Skill ร่างบันทึกประจำรุ่น ตัวอย่างเชิงบวกและเชิงลบ สคริปต์ และบันทึกการทดสอบ
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: 'a221782'
+source_revision: '8ab3926'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 ร่างบันทึกประจำรุ่นจากประวัติ commit หรือ Pull Request (PR) ที่ให้ โดยแยกการเปลี่ยนแปลงที่ผู้ใช้เห็น การบำรุงรักษาภายใน และผลกระทบที่รอยืนยัน เมื่ออ่านจบ คุณจะใช้อินพุตหนึ่งชุด สคริปต์แบบอ่านอย่างเดียวหนึ่งตัว และชุดตัวอย่างเชิงลบ เพื่อแยก “สคริปต์ตรวจเสร็จแล้ว” ออกจาก “ข้อสรุปของงานเชื่อถือได้”
 
-ข้อมูลในคลังอยู่ที่ `examples/skills/release-notes-drafter/` โดยมี README, SKILL.md, fixtures, scripts, references, solution, validation และสัญญาอนุญาต CC0 ข้อมูลทั้งหมดเป็นข้อมูลสังเคราะห์ ขณะนี้ไม่มีลิงก์ ZIP เนื่องจากยังไม่ได้จัดทำแพ็กเกจ
+ข้อมูลในคลังอยู่ที่ `examples/skills/release-notes-drafter/` โดยมี README, SKILL.md, fixtures, scripts, references, solution, validation และสัญญาอนุญาต CC0 ข้อมูลทั้งหมดเป็นข้อมูลสังเคราะห์ [ดาวน์โหลดแพ็กเกจ Skill ฉบับเต็ม v1.0.0 (ZIP)](/downloads/skills/release-notes-drafter/release-notes-drafter-1.0.0.zip) · [ดู SKILL.md](/downloads/skills/release-notes-drafter/SKILL.md)
 
 ![ผู้ช่วยแยกการ์ดการเปลี่ยนแปลงลงถาดสามใบสำหรับสิ่งที่ผู้ใช้เห็น การบำรุงรักษาภายใน และรายการรอยืนยัน โดยทางออกยังปิดอยู่](/illustrations/th/f-release-notes-sort.webp)
 

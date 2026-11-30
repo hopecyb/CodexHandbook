@@ -25,9 +25,14 @@ prev:
 next:
   link: /vi/cases/workflows/explore-plan-execute-verify/
   label: "Khám phá—lập kế hoạch—thực thi—kiểm chứng"
+assets:
+  - path: /downloads/codebase-tour/codebase-tour-1.0.0.zip
+    purpose: Dự án giả lập 20 tệp, bản đồ đường đi tham khảo, tập lệnh đối chiếu trích dẫn và phản ví dụ
+    license: CC0-1.0
+    version: 1.0.0
 locale: vi
 source_locale: zh-CN
-source_revision: '5c0db1c'
+source_revision: '30b5b78'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -54,7 +59,7 @@ Câu hỏi tối thiểu của bài này: vì sao `team-a` nhận T01, T04 nhưn
 
 ## Tài liệu và quy ước bàn giao
 
-[Xem README tài liệu](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). Lần này bàn giao bằng thư mục kho, không thêm địa chỉ tải ZIP chưa tồn tại. Mọi yêu cầu, tiêu đề tác vụ và mô-đun đều được giả lập để giảng dạy, xem giấy phép trong `LICENSE.md` của tài liệu.
+[Xem README tài liệu](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). Bạn cũng có thể [tải toàn bộ gói bài tập v1.0.0 (ZIP)](/downloads/codebase-tour/codebase-tour-1.0.0.zip). Mọi yêu cầu, tiêu đề tác vụ và mô-đun đều được giả lập để giảng dạy, xem giấy phép trong `LICENSE.md` của tài liệu.
 
 ```text
 codebase-tour/

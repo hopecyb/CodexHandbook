@@ -16,6 +16,11 @@ verification:
   evidence:
     - label: 本页固定材料的实际执行与验证边界
       href: /guide/team-enterprise/shared-instructions-maintenance/#验证固定材料不把静态检查当成行为保证
+assets:
+  - path: /downloads/shared-instructions/shared-instructions-1.0.0.zip
+    purpose: 臃肿规则反例、处置登记、CHANGELOG 与周报模板及校验脚本
+    license: CC0-1.0
+    version: 1.0.0
 ---
 
 共享说明越写越长，通常不是缺少另一条规则，而是缺少删改责任和退出机制。读完本页，你能把一次 `AGENTS.md` 或 Skill 改动变成有责任人、评审证据、迁移计划和回退入口的变更。
@@ -39,7 +44,7 @@ verification:
 
 ## 完整示例：从臃肿规则到可维护的候选版
 
-仓库材料目录：`examples/complete-workflows/team/shared-instructions/`。当前尚未打包下载，取得仓库后打开该目录。`brief.md` 规定范围，`starter/` 提供输入，`prompts/` 给出三段任务，`solution/` 是参考答案，`validation/` 保存校验与实际记录；全部材料为 CC0 合成设计。
+仓库材料目录：`examples/complete-workflows/team/shared-instructions/`。可[下载完整材料包 v1.0.0（ZIP）](/downloads/shared-instructions/shared-instructions-1.0.0.zip)，解压后打开该目录。`brief.md` 规定范围，`starter/` 提供输入，`prompts/` 给出三段任务，`solution/` 是参考答案，`validation/` 保存校验与实际记录；全部材料为 CC0 合成设计。
 
 **错误示例（设计反例，不是模型失败实录）：**
 

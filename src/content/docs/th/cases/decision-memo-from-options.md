@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: สรุปการรันในหน้านี้และบันทึกในชุดสื่อ
       href: /cases/decision-memo-from-options/#verification
+assets:
+  - path: /downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip
+    purpose: สื่อสังเคราะห์ของสามทางเลือก บันทึกข้อเสนอเพื่อการตัดสินใจอ้างอิง สคริปต์ตรวจสอบอิสระ และตัวอย่างเชิงลบ
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: '261080a'
+source_revision: '31845b5'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -39,7 +44,7 @@ translated_at: 2026-11-30
 
 ## สื่อและหลักเกณฑ์การเปรียบเทียบร่วมกัน
 
-ไดเรกทอรีสื่อในคลังโค้ด: `examples/complete-workflows/creator/decision-memo-from-options/` อินพุต เอกสาร และโค้ดเป็นสื่อสังเคราะห์ที่จัดทำขึ้นเองทั้งหมด เผยแพร่ภายใต้ CC0 1.0 และยังไม่มีลิงก์ดาวน์โหลดแบบรวมชุด
+ไดเรกทอรีสื่อในคลังโค้ด: `examples/complete-workflows/creator/decision-memo-from-options/` อินพุต เอกสาร และโค้ดเป็นสื่อสังเคราะห์ที่จัดทำขึ้นเองทั้งหมด เผยแพร่ภายใต้ CC0 1.0 [ดาวน์โหลดชุดฝึกฉบับเต็ม v1.0.0 (ZIP)](/downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip) หรือดูเฉพาะ [README](/downloads/decision-memo-from-options/README.md)
 
 | สื่อ | การใช้งาน |
 |---|---|

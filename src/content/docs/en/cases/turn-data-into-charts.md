@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Run summary on this page and records in the materials
       href: /cases/turn-data-into-charts/#verification
+assets:
+  - path: /downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip
+    purpose: Monthly synthetic data, reference charts, independent validation scripts, and failure samples
+    license: CC0-1.0
+    version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: '73a9c1e'
+source_revision: '5fac425'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ This is neither a six-month total nor a measure of per-item content performance.
 
 ## Materials and deliverables
 
-Repository materials directory: `examples/complete-workflows/creator/turn-data-into-charts/`. Open it and read `README.md` and `brief.md`. The materials are released under CC0 1.0 and all data is synthetic; this page does not link to a ZIP that has not yet been packaged.
+Repository materials directory: `examples/complete-workflows/creator/turn-data-into-charts/`. Open it and read `README.md` and `brief.md`. The materials are released under CC0 1.0 and all data is synthetic; [Download the complete exercise pack v1.0.0 (ZIP)](/downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip), or just read the [README](/downloads/turn-data-into-charts/README.md).
 
 | Directory or file | Purpose |
 |---|---|

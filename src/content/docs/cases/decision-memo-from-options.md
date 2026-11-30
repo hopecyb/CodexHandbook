@@ -18,6 +18,11 @@ verification:
   evidence:
     - label: 本页运行摘要与材料内记录
       href: /cases/decision-memo-from-options/#verification
+assets:
+  - path: /downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip
+    purpose: 三个合成方案材料、参考备忘录、独立核对脚本与反例
+    license: CC0-1.0
+    version: 1.0.0
 ---
 
 这页解决“方案材料都看了，推荐却只挑有利证据”的问题。读完后，你能够把三份合成方案放到同一标准下，写出带反对证据、风险和改变推荐条件的决策备忘录。
@@ -34,7 +39,7 @@ verification:
 
 ## 材料与统一比较口径
 
-仓库材料目录：`examples/complete-workflows/creator/decision-memo-from-options/`。输入、文稿和代码全部为原创合成材料，按 CC0 1.0 公开；尚未提供打包下载链接。
+仓库材料目录：`examples/complete-workflows/creator/decision-memo-from-options/`。输入、文稿和代码全部为原创合成材料，按 CC0 1.0 公开；[下载完整练习包 v1.0.0（ZIP）](/downloads/decision-memo-from-options/decision-memo-from-options-1.0.0.zip)，或只看 [README](/downloads/decision-memo-from-options/README.md)。
 
 | 材料 | 用途 |
 |---|---|

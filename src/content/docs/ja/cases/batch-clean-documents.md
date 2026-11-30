@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: 本ページの実行概要と教材内の記録
       href: /cases/batch-clean-documents/#verification
+assets:
+  - path: /downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip
+    purpose: 合成の散らかった文書、プレビューと取り消しのスクリプト、参照結果と失敗サンプル
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: '3f0da03'
+source_revision: '03b75ef'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ Codex にローカル教材を渡せることが前提です。読むことと�
 
 `零散记录 甲.txt` の `日期：2026/06/03`、`主题：选题会` は `documents/2026-06-03_DOC-01.md` になり、項目表には `DOC-01,2026-06-03,选题会,角色甲` と記録されます。本文は外側の空白だけを削除し、「确认两篇草稿」を推敲しません。
 
-リポジトリ内の教材ディレクトリは `examples/complete-workflows/creator/batch-clean-documents/` です。人名に当たる箇所はすべて合成の役名で、教材は CC0 1.0 です。現在 ZIP ダウンロードの入口はありません。
+リポジトリ内の教材ディレクトリは `examples/complete-workflows/creator/batch-clean-documents/` です。人名に当たる箇所はすべて合成の役名で、教材は CC0 1.0 です。[演習パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip)するか、[README](/downloads/batch-clean-documents/README.md)だけを見ることもできます。
 
 | 教材 | 内容 |
 |---|---|

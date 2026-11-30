@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: Résumé d’exécution de cette page et compte rendu dans les ressources
       href: /cases/batch-clean-documents/#verification
+assets:
+  - path: /downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip
+    purpose: Documents fictifs désordonnés, scripts de prévisualisation et d’annulation, résultats de référence et cas d’échec
+    license: CC0-1.0
+    version: 1.0.0
 locale: fr
 source_locale: zh-CN
-source_revision: '3f0da03'
+source_revision: '03b75ef'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ Le périmètre se limite à trois textes bruts UTF-8, sans styles Word, mise en 
 
 Dans `零散记录 甲.txt`, `日期：2026/06/03` et `主题：选题会` donnent `documents/2026-06-03_DOC-01.md`, et le tableau de champs contient `DOC-01,2026-06-03,选题会,角色甲`. Seuls les espaces en début et fin de texte sont supprimés ; « 确认两篇草稿 » n’est pas reformulé.
 
-Répertoire des ressources dans le dépôt : `examples/complete-workflows/creator/batch-clean-documents/`. Tous les noms de personnes correspondent à des rôles fictifs ; les ressources sont sous CC0 1.0. Aucun téléchargement ZIP n’est actuellement proposé.
+Répertoire des ressources dans le dépôt : `examples/complete-workflows/creator/batch-clean-documents/`. Tous les noms de personnes correspondent à des rôles fictifs ; les ressources sont sous CC0 1.0. [Télécharger le paquet complet de l’exercice v1.0.0 (ZIP)](/downloads/batch-clean-documents/batch-clean-documents-1.0.0.zip), ou consultez uniquement le [README](/downloads/batch-clean-documents/README.md).
 
 | Ressource | Contenu |
 |---|---|

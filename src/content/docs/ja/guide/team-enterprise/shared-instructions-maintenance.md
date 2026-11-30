@@ -16,9 +16,14 @@ verification:
   evidence:
     - label: 本ページの固定教材の実行内容と検証の範囲
       href: /guide/team-enterprise/shared-instructions-maintenance/#验证固定材料不把静态检查当成行为保证
+assets:
+  - path: /downloads/shared-instructions/shared-instructions-1.0.0.zip
+    purpose: 肥大化したルールの反例、処置台帳、CHANGELOG と週報のテンプレート、検証スクリプト
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: '8fa630e'
+source_revision: '70d8845'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ translated_at: 2026-11-30
 
 ## 完全な例：肥大化したルールから保守できる候補版へ
 
-リポジトリ内の教材ディレクトリは `examples/complete-workflows/team/shared-instructions/` です。まだダウンロード用にパッケージ化されていないため、リポジトリを取得してこのディレクトリを開いてください。`brief.md` が範囲を定め、`starter/` が入力、`prompts/` が3段階のタスク、`solution/` が参照回答、`validation/` が検証と実行記録を提供します。すべて CC0 の架空の設計教材です。
+リポジトリ内の教材ディレクトリは `examples/complete-workflows/team/shared-instructions/` です。[教材パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/shared-instructions/shared-instructions-1.0.0.zip)し、展開してこのディレクトリを開いてください。`brief.md` が範囲を定め、`starter/` が入力、`prompts/` が3段階のタスク、`solution/` が参照回答、`validation/` が検証と実行記録を提供します。すべて CC0 の架空の設計教材です。
 
 **誤った例（設計した反例で、モデルの失敗実録ではありません）：**
 

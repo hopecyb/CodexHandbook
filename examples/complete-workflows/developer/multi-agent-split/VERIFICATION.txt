@@ -8,10 +8,10 @@ Python 3.12.11; git version 2.54.0 (Apple Git-157)
 临时副本已自动清理，随包目标快照仍保持修改后内容。
 
 changed field: normalize / summarize / format contracts
-MODIFIED_FILE: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/solution/normalize.mjs
-DIFF_FILE: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch
-VERIFICATION: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/VERIFICATION.txt
-ROLLBACK: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/ROLLBACK.sh
+MODIFIED_FILE: <repo>/examples/complete-workflows/developer/multi-agent-split/solution/normalize.mjs
+DIFF_FILE: <repo>/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch
+VERIFICATION: <repo>/examples/complete-workflows/developer/multi-agent-split/VERIFICATION.txt
+ROLLBACK: <repo>/examples/complete-workflows/developer/multi-agent-split/ROLLBACK.sh
 
 ## BASELINE
 cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work
@@ -167,7 +167,7 @@ stderr:
 
 ## PATCH_CHECK
 cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work
-command: git apply --check /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch
+command: git apply --check <repo>/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch
 input: bundled fixed fixture; see input-manifest.json
 exit: 0
 stdout:
@@ -176,7 +176,7 @@ stderr:
 
 ## PATCH_APPLY
 cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/work
-command: git apply /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch
+command: git apply <repo>/examples/complete-workflows/developer/multi-agent-split/validation/DIFF_FILE.patch
 input: bundled fixed fixture; see input-manifest.json
 exit: 0
 stdout:
@@ -227,8 +227,8 @@ ok 4 - summarize contract
 stderr:
 
 ## ROLLBACK
-cwd: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split
-command: /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/ROLLBACK.sh /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback
+cwd: <repo>/examples/complete-workflows/developer/multi-agent-split
+command: <repo>/examples/complete-workflows/developer/multi-agent-split/ROLLBACK.sh /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback
 input: bundled fixed fixture; see input-manifest.json
 exit: 0
 stdout:
@@ -390,7 +390,7 @@ stderr:
 
 ## CONFLICT_A_CHECK
 cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/collision
-command: git apply --check /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch
+command: git apply --check <repo>/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch
 input: bundled fixed fixture; see input-manifest.json
 exit: 0
 stdout:
@@ -399,7 +399,7 @@ stderr:
 
 ## CONFLICT_A
 cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/collision
-command: git apply /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch
+command: git apply <repo>/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch
 input: bundled fixed fixture; see input-manifest.json
 exit: 0
 stdout:
@@ -408,7 +408,7 @@ stderr:
 
 ## CONFLICT_B_ON_BASELINE
 cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/rollback
-command: git apply --check /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-b.patch
+command: git apply --check <repo>/examples/complete-workflows/developer/multi-agent-split/failures/agent-b.patch
 input: bundled fixed fixture; see input-manifest.json
 exit: 0
 stdout:
@@ -417,7 +417,7 @@ stderr:
 
 ## CONFLICT_B_REJECTED
 cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/collision
-command: git apply --check /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-b.patch
+command: git apply --check <repo>/examples/complete-workflows/developer/multi-agent-split/failures/agent-b.patch
 input: bundled fixed fixture; see input-manifest.json
 exit: 1
 stdout:
@@ -428,7 +428,7 @@ error: normalize.mjs: patch does not apply
 
 ## RECOVERY_A
 cwd: /var/folders/65/9k8n7s1d7rdgmry47ctb9ydc0000gn/T/a2-wqmnylp0/recovered
-command: git apply /Users/hope/Workspace/cyberhope/codex-handbook/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch
+command: git apply <repo>/examples/complete-workflows/developer/multi-agent-split/failures/agent-a.patch
 input: bundled fixed fixture; see input-manifest.json
 exit: 0
 stdout:

@@ -25,9 +25,14 @@ prev:
 next:
   link: /ko/cases/workflows/explore-plan-execute-verify/
   label: 탐색—계획—실행—검증
+assets:
+  - path: /downloads/codebase-tour/codebase-tour-1.0.0.zip
+    purpose: 파일 20개로 구성된 합성 프로젝트, 참고 경로 지도, 인용 대조 스크립트 및 반례
+    license: CC0-1.0
+    version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: '5c0db1c'
+source_revision: '30b5b78'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -54,7 +59,7 @@ printf '%s\n' '{"method":"GET","path":"/tasks","query":{"owner":"team-a"}}' | PY
 
 ## 자료와 제출 규칙
 
-[자료 README 보기](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). 이번에는 저장소 디렉터리로 제공하며 아직 존재하지 않는 ZIP 다운로드 주소를 추가하지 않았습니다. 모든 요청, 작업 제목, 모듈은 교육용 합성 자료이며 라이선스는 자료의 `LICENSE.md`를 참고하세요.
+[자료 README 보기](https://github.com/hopecyb/CodexHandbook/blob/main/examples/complete-workflows/developer/codebase-tour/README.md). [전체 연습 패키지 v1.0.0 다운로드(ZIP)](/downloads/codebase-tour/codebase-tour-1.0.0.zip)를 다운로드할 수도 있습니다. 모든 요청, 작업 제목, 모듈은 교육용 합성 자료이며 라이선스는 자료의 `LICENSE.md`를 참고하세요.
 
 ```text
 codebase-tour/

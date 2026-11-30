@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: ดูแพตช์ เกณฑ์ให้คะแนน และหลักฐานรันจริง
       href: https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab
+assets:
+  - path: /downloads/pr-review-lab/pr-review-lab-1.0.0.zip
+    purpose: แพตช์ PR สังเคราะห์ ความเห็นการตรวจโค้ดอ้างอิง แบบประเมินคะแนน และสคริปต์ย้อนคืน
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: 'b8851ec'
+source_revision: 'f102b15'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ return subtotal - Math.round(subtotal * effectiveDiscount / 100);
 
 ## แบบฝึกเต็ม: Review เฉพาะแพตช์ที่กำหนด
 
-รับชุดฝึกจาก[ไดเรกทอรีแบบฝึก](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab) โค้ด ข้อมูล และเอกสารทั้งหมดเป็นสื่อการสอนสังเคราะห์ CC0 ไม่ต้องใช้ repository หรือบัญชีจริง
+[ดาวน์โหลดชุดฝึกฉบับเต็ม v1.0.0 (ZIP)](/downloads/pr-review-lab/pr-review-lab-1.0.0.zip) หรือรับชุดฝึกจาก[ไดเรกทอรีแบบฝึก](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/pr-review-lab) โค้ด ข้อมูล และเอกสารทั้งหมดเป็นสื่อการสอนสังเคราะห์ CC0 ไม่ต้องใช้ repository หรือบัญชีจริง
 
 | สื่อ | ใช้ทำอะไร |
 |---|---|

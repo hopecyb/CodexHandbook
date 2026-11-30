@@ -15,15 +15,20 @@ verification:
   evidence:
     - label: このページの実行コマンド、結果、未測定の範囲
       href: /skills/examples/doc-translation-sync/#怎么测试
+assets:
+  - path: /downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip
+    purpose: 訳文のずれを検査する Skill、正例と反例、スクリプトとテスト記録
+    license: CC0-1.0
+    version: 1.0.0
 locale: ja
 source_locale: zh-CN
-source_revision: 'ba39aef'
+source_revision: 'c4fdb56'
 translation_status: draft
 translated_at: 2026-11-30
 ---
 中国語の原文と訳文を並べて照合し、段落数、リンク、コードブロック、用語のずれを見つけます。スクリプトは報告だけを行い、訳文を自動で書き換えません。このページを読むと、1 つの入力、読み取り専用スクリプト、反例の組を使い、「スクリプトが検査を完了したこと」と「タスクの結論が信頼できること」を区別できます。
 
-リポジトリの教材は `examples/skills/doc-translation-sync/` にあり、README、SKILL.md、fixtures、scripts、references、solution、validation、CC0 ライセンスが含まれます。データはすべて合成です。現時点では未作成の ZIP パッケージへのリンクは提供していません。
+リポジトリの教材は `examples/skills/doc-translation-sync/` にあり、README、SKILL.md、fixtures、scripts、references、solution、validation、CC0 ライセンスが含まれます。データはすべて合成です。[Skill パッケージ一式 v1.0.0（ZIP）をダウンロード](/downloads/skills/doc-translation-sync/doc-translation-sync-1.0.0.zip) · [SKILL.md を見る](/downloads/skills/doc-translation-sync/SKILL.md)。
 
 ![アシスタントが 2 列のドキュメントカードを揃え、線で欠落やずれを示し、ペンはしまったままにしています。](/illustrations/ja/f-translation-drift.webp)
 

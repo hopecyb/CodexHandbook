@@ -18,9 +18,14 @@ verification:
   evidence:
     - label: สรุปการรันในหน้านี้และบันทึกในชุดสื่อ
       href: /cases/turn-data-into-charts/#verification
+assets:
+  - path: /downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip
+    purpose: ข้อมูลสังเคราะห์รายเดือน แผนภูมิอ้างอิง สคริปต์ตรวจสอบอิสระ และตัวอย่างกรณีล้มเหลว
+    license: CC0-1.0
+    version: 1.0.0
 locale: th
 source_locale: zh-CN
-source_revision: '73a9c1e'
+source_revision: '5fac425'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -41,7 +46,7 @@ translated_at: 2026-11-30
 
 ## สื่อและสิ่งที่ต้องส่งมอบ
 
-ไดเรกทอรีสื่อในคลังโค้ด: `examples/complete-workflows/creator/turn-data-into-charts/` เปิดไดเรกทอรีนี้แล้วอ่าน `README.md` และ `brief.md` สื่อเผยแพร่ภายใต้ CC0 1.0 และใช้ข้อมูลสังเคราะห์ทั้งหมด หน้านี้ไม่แสดงลิงก์ ZIP ที่ยังไม่ได้จัดทำ
+ไดเรกทอรีสื่อในคลังโค้ด: `examples/complete-workflows/creator/turn-data-into-charts/` เปิดไดเรกทอรีนี้แล้วอ่าน `README.md` และ `brief.md` สื่อเผยแพร่ภายใต้ CC0 1.0 และใช้ข้อมูลสังเคราะห์ทั้งหมด [ดาวน์โหลดชุดฝึกฉบับเต็ม v1.0.0 (ZIP)](/downloads/turn-data-into-charts/turn-data-into-charts-1.0.0.zip) หรือดูเฉพาะ [README](/downloads/turn-data-into-charts/README.md)
 
 | ไดเรกทอรีหรือไฟล์ | การใช้งาน |
 |---|---|

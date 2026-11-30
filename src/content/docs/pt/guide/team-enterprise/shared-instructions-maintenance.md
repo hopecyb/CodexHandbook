@@ -16,9 +16,14 @@ verification:
   evidence:
     - label: Execução real dos materiais fixos desta página e limites da verificação
       href: /guide/team-enterprise/shared-instructions-maintenance/#验证固定材料不把静态检查当成行为保证
+assets:
+  - path: /downloads/shared-instructions/shared-instructions-1.0.0.zip
+    purpose: Contraexemplo de regras excessivas, registro de tratamento, modelos de CHANGELOG e relatório semanal e script de validação
+    license: CC0-1.0
+    version: 1.0.0
 locale: pt
 source_locale: zh-CN
-source_revision: '8fa630e'
+source_revision: '70d8845'
 translation_status: draft
 translated_at: 2026-11-30
 ---
@@ -44,7 +49,7 @@ Esses papéis são acordos da equipe, não uma função de aprovação integrada
 
 ## Exemplo completo: de regras excessivas a uma versão candidata sustentável
 
-Diretório dos materiais no repositório: `examples/complete-workflows/team/shared-instructions/`. Ainda não há um pacote para download; obtenha o repositório e abra esse diretório. `brief.md` define o escopo, `starter/` fornece as entradas, `prompts/` apresenta três etapas de tarefa, `solution/` contém respostas de referência e `validation/` guarda a validação e os registros reais. Todos os materiais são exemplos sintéticos sob CC0.
+Diretório dos materiais no repositório: `examples/complete-workflows/team/shared-instructions/`. É possível [baixar o pacote completo de materiais v1.0.0 (ZIP)](/downloads/shared-instructions/shared-instructions-1.0.0.zip); após a extração, abra esse diretório. `brief.md` define o escopo, `starter/` fornece as entradas, `prompts/` apresenta três etapas de tarefa, `solution/` contém respostas de referência e `validation/` guarda a validação e os registros reais. Todos os materiais são exemplos sintéticos sob CC0.
 
 **Exemplo incorreto (contraexemplo planejado, não um registro de falha do modelo):**
 
