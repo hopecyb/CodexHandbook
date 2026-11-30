@@ -9,7 +9,7 @@ description: Skill의 명시적·암시적 트리거와 좋은 description 작�
 locale: ko
 source_locale: zh-CN
 source_revision: '5fd7e53'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 ---

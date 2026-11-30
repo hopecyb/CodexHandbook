@@ -6,7 +6,7 @@ sidebar:
 locale: fr
 source_locale: zh-CN
 source_revision: "b44c5d1"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-08-26
 reviewed_at: '2026-10-26'
 legacyVerification:

@@ -9,7 +9,7 @@ description: Decide whether a task fits a Skill, and how Skills divide work with
 locale: en
 source_locale: zh-CN
 source_revision: '7b72e00'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-26
 reviewed_at: "2026-10-25"
 ---

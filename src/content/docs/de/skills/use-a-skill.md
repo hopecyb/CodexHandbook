@@ -9,7 +9,7 @@ description: Skills explizit und implizit auslösen — und description gut schr
 locale: de
 source_locale: zh-CN
 source_revision: '5fd7e53'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 ---

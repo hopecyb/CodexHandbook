@@ -1,5 +1,6 @@
 ---
 caseCategory: development
+casePreparation: own-input
 directoryOrder: 70
 contentType: case
 outputs: [markdown]
@@ -12,10 +13,10 @@ title: PR をレビューする
 description: マージ前に Codex で構造化された diff レビューを行う。
 locale: ja
 source_locale: zh-CN
-source_revision: "84638f0"
+source_revision: '632adcb'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -36,7 +37,7 @@ reviewed_at: "2026-10-26"
 ## 2. 推奨プロンプト
 
 ```text
-現在のブランチと main の diff を比較してください（まだコードを変更しないでください）：
+まずこの PR の実際のマージ先ブランチを確認してください。そのブランチと現在のブランチの共通祖先から HEAD までのコミット済みの差分だけをレビューし、ローカルの未コミット変更は含めず、コードも変更しないでください：
 1. issue の範囲を超えていないか
 2. 明らかなセキュリティリスク（シークレット、インジェクション、権限）があるか
 3. テストやドキュメントが不足していないか
@@ -45,7 +46,7 @@ reviewed_at: "2026-10-26"
 
 ## 3. チームへの蓄積
 
-- [`$pr-review`](/ja/skills/examples/review-skill/) Skill を使用する
+- [本書のレビュー用 Skill](/ja/skills/examples/review-skill/) をインストールしたら、`$scoped-review` を明示的に呼び出し、PR の実際のマージ先を指定します。マージ先が `main` でない場合は、そのブランチ名を使います。
 - CI 統合は [コードレビュー自動化](/ja/guide/developer-platform/ci-cd/code-review-automation/) を参照
 
 ## 4. 関連

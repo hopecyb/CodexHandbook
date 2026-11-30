@@ -21,6 +21,7 @@ export const handbookSchema = z.object({
 	contentType: z.enum(['guide', 'reference', 'prompt', 'skill', 'case', 'path']).optional(),
 	audiences: z.array(z.string()).optional(),
 	task: z.string().optional(),
+	casePreparation: z.enum(['repository', 'own-input']).optional(),
 	caseCategory: z.enum(["office", "creation", "development", "team"]).optional(),
 	directoryOrder: z.number().int().nonnegative().optional(),
 	level: z.enum(['beginner', 'intermediate', 'advanced']).optional(),

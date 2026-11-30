@@ -4,7 +4,7 @@ description: コンテキストウィンドウ、占有、圧縮を理解する�
 locale: ja
 source_locale: zh-CN
 source_revision: 'cd44efe'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 sidebar:

@@ -9,7 +9,7 @@ description: Crea desde cero un Skill pr-review que puedas incorporar al reposit
 locale: es
 source_locale: zh-CN
 source_revision: 'aa4baf7'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-25
 ---

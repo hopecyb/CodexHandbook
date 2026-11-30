@@ -1,5 +1,7 @@
 ---
 caseCategory: development
+casePreparation: repository
+level: beginner
 directoryOrder: 50
 contentType: case
 outputs: [code, tests, markdown]
@@ -12,7 +14,7 @@ title: 案例：带验证的 Bug 修复
 description: 用可运行的折扣计算 Bug 完成红灯复现、根因定位、最小修复、绿灯回归和 diff 审查。
 ---
 
-这不是一份把文件名换掉就算完成的提示词模板。你将使用仓库中的真实起始代码，先看到一个测试失败，再检查参考修复如何让同一组测试通过。
+这不是一份把文件名换掉就算完成的提示词模板。你将使用仓库中的真实起始代码，先在副本里看到一个测试失败，再验证自己的修复能让同一组测试通过。
 
 ## 元信息
 
@@ -23,7 +25,7 @@ description: 用可运行的折扣计算 Bug 完成红灯复现、根因定位�
 | 预估耗时 | 25–45 分钟 |
 | 前置知识 | 会在终端运行一条 Node.js 命令；能阅读简单 JavaScript |
 | 示例依赖 | Node.js 内置 `node:test`，无需安装第三方包 |
-| 核验日期 | 2026-08-25 |
+| 原案例记录 | [参考起点与答案的历史运行摘要](/downloads/developer-path/run-record.json)；自己的副本需另行验证 |
 
 ## 1. 目标与背景
 
@@ -46,34 +48,32 @@ description: 用可运行的折扣计算 Bug 完成红灯复现、根因定位�
 
 ## 2. 准备材料
 
-如果需要完整学习顺序，使用[开发者路径](/guide/learning-paths/developer/)：它将本练习与代码阅读、审查、交接模板连接起来，并要求在独立 `work/` 副本练习。新增[2026-09-18 运行摘要](/downloads/developer-path/run-record.json)记录了参考起点与答案的重新验证；下方 2026-08-25 是原案例核验日期。
+从[手册仓库的练习目录](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)取得代码。若从仓库根目录开始，先进入练习根目录：
 
-示例目录：
-
-```text
-examples/complete-workflows/developer/verified-bug-fix/
-├── brief.md
-├── starter/
-│   ├── cart.js
-│   └── cart.test.js
-├── prompts/
-│   ├── 01-explore.md
-│   ├── 02-fix-and-verify.md
-│   └── 03-review.md
-├── solution/
-│   ├── cart.js
-│   └── cart.test.js
-└── validation.md
+```sh
+cd examples/complete-workflows/developer/verified-bug-fix
 ```
 
-`starter/` 是练习起点，包含一个故意保留的 Bug；`solution/` 是独立可运行的参考答案。不要直接在参考答案上练习。
+让 Codex 打开这个练习目录（能看到 `brief.md` 和 `starter/`）。以下命令都在这里运行。第一次做，用一个全新的副本准备好工作文件；如果已跟随[开发者路径](/guide/learning-paths/developer/)建好 `work/`，沿用它，不重复复制。
+
+```sh
+test ! -e work && cp -R starter work
+```
+
+| 目录 | 用途 |
+|---|---|
+| `starter/` | 带 Bug 的原件，保留不动，供前后比较 |
+| `work/` | 你的副本：在这里复现、修改和验证 |
+| `solution/` | 作者参考答案，最后才看；它的测试结果不算你的结果 |
+
+先读 `brief.md`。如果上一次的 `work/` 已经改过，又想从头练，请另取一份完整练习目录，保留旧成果。
 
 ## 3. 第一步：复现红灯
 
-在仓库根目录运行：
+在练习根目录测试尚未修改的副本，保留终端中的失败摘要：
 
 ```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+node --test work/cart.test.js
 ```
 
 预期：命令以非零状态退出，3 个测试中 1 个失败。关键证据类似：
@@ -84,7 +84,7 @@ Expected values to be strictly equal:
 -360 !== 36
 ```
 
-如果测试没有失败，先停下。检查是否运行了 `starter/`、Node.js 版本和文件是否被提前修改。没有稳定红灯，就没有原问题的基线证据。
+如果测试没有失败，先停下。检查是否误用了 `solution/`，并比较 `work/` 与 `starter/` 中的实现和测试是否相同。没有稳定红灯，就没有原问题的基线证据。
 
 ## 4. 第二步：只读探索
 
@@ -92,8 +92,9 @@ Expected values to be strictly equal:
 
 ```text
 先不要修改文件。阅读：
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.js
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+- brief.md
+- work/cart.js
+- work/cart.test.js
 
 请用不超过 6 条说明：
 1. 哪个输入触发失败；
@@ -109,11 +110,11 @@ Expected values to be strictly equal:
 ## 5. 第三步：计划并执行最小修复
 
 ```text
-只修改 starter/cart.js 中折扣百分比换算。
+只修改 work/cart.js 中折扣百分比换算。starter/ 和 solution/ 保持原样。
 不要更改函数名、参数、测试断言或文件结构，不要增加依赖。
 
 修复后依次：
-1. 运行 starter/cart.test.js；
+1. 从练习根目录运行 node --test work/cart.test.js；
 2. 展示实际测试摘要；
 3. 总结修改行及其原因；
 4. 不要提交或推送 Git。
@@ -129,13 +130,15 @@ const discount = subtotal * (discountPercent / 100);
 
 ## 6. 第四步：验证绿灯
 
-如果你不想修改练习起点，也可以直接运行参考答案：
+仍在练习根目录，重跑刚才失败的同一条命令，并对比原件：
 
-```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
+```sh
+node --test work/cart.test.js
+diff -u starter/cart.js work/cart.js
+diff -u starter/cart.test.js work/cart.test.js
 ```
 
-预期：3 个测试全部通过，进程退出状态为 0。
+第一条应是 3 个测试全过、退出码 0。第二条应只显示百分比换算的一处差异（`diff` 退出码 1 表示有差异），第三条应无输出、退出码 0。最后运行 `node --test starter/cart.test.js`：原件应仍是 2 过、1 败。只看 `solution/` 的绿灯验收不了你自己的修改。
 
 验证记录至少包含：
 
@@ -165,8 +168,8 @@ node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart
 
 | 问题 | 处理 |
 |---|---|
-| 起始测试不失败 | 确认运行的是 `starter/cart.test.js`，恢复未修改起点 |
-| 修改测试后变绿 | 恢复测试断言，只修改实现中的百分比换算 |
+| 起始测试不失败 | 核对运行的是 `work/cart.test.js`；保留已有改动，从一份未改过的原件另开练习 |
+| 修改测试后变绿 | 把副本测试与原件逐行比较，恢复副本的原断言，只修复 `work/cart.js` |
 | 相关测试仍失败 | 对比失败值，检查是否把 `/ 100` 放错位置 |
 | 全量测试出现新失败 | 回到根因分析，检查公开行为和改动范围 |
 | 测试偶发失败 | 先稳定测试环境，不能把一次绿灯当证据 |

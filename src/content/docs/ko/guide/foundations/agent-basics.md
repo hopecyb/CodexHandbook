@@ -4,7 +4,7 @@ description: Agent가 목표를 중심으로 도구를 호출하며 반복해서
 locale: ko
 source_locale: zh-CN
 source_revision: '14ab120'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 sidebar:

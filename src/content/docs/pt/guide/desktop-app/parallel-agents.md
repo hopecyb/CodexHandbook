@@ -4,7 +4,7 @@ description: Use conversas e worktrees separados para avançar tarefas independe
 locale: pt
 source_locale: zh-CN
 source_revision: 'a028309'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 sidebar:
   order: 30

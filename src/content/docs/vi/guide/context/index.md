@@ -5,7 +5,7 @@ description: Quản lý ngữ cảnh dự án, tệp và hội thoại.
 locale: vi
 source_locale: zh-CN
 source_revision: "d2baf42"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 sidebar:

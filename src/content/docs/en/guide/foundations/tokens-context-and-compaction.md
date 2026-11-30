@@ -9,7 +9,7 @@ description: Understand context windows, information volume, and compaction.
 locale: en
 source_locale: zh-CN
 source_revision: 'cd44efe'
-translation_status: reviewed
+translation_status: stale
 translated_at: '2026-09-20'
 sidebar:
   order: 100

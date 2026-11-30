@@ -3,7 +3,7 @@ title: "Bug 수정: 어디서 시작할까"
 description: 현재 문제에 맞는 Bug 수정 경로를 선택하고 실행 가능한 자료가 포함된 전체 사례로 이동합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: "405a687"
+source_revision: "b62a6dc"
 translation_status: reviewed
 translated_at: 2026-09-20
 legacyVerification:
@@ -11,7 +11,7 @@ legacyVerification:
   products: CLI / IDE
   basis: 이 페이지는 시작 경로 선택과 안정적인 개발·검증 절차만 안내합니다. 예제의 예상 실패 및 통과 명령은 현재 저장소에서 실제 실행하여 검증했습니다.
   checkedAt: '2026-08-25'
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 ---
 
 이 페이지는 간단한 시작점입니다. 전체 절차, 실행 가능한 코드, 실패와 성공 테스트의 증거, 단계별 요청 예시는 [검증하며 Bug 수정하기](/ko/cases/use-cases/software-development/fix-a-bug-with-verification/)에서 관리합니다. 두 페이지가 같은 내용을 반복하다 서로 어긋나지 않도록 하기 위해서입니다.
@@ -41,14 +41,4 @@ reviewed_at: "2026-10-26"
 
 ## 바로 해 볼 수 있는 연습
 
-저장소에는 외부 패키지에 의존하지 않는 JavaScript 장바구니 할인 예제가 있습니다.
-
-```bash
-# 시작 코드: 테스트 하나가 실패할 것으로 예상됨
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
-
-# 참고 수정: 테스트 세 개가 모두 통과할 것으로 예상됨
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
-```
-
-전체 자료는 [`examples/complete-workflows/developer/verified-bug-fix/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)에 있습니다.
+[장바구니 실습 디렉터리](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)에서 코드를 받고 [전체 실습](/ko/cases/use-cases/software-development/fix-a-bug-with-verification/)에 따라 `starter/`를 `work/`로 복사하세요. 실습 루트에서 `node --test work/cart.test.js`로 같은 복사본을 검사합니다. 처음에는 2개 통과·1개 실패, `work/cart.js`만 수정한 뒤에는 3개 모두 통과해야 합니다. `solution/`은 마지막에 비교할 때만 사용하세요.

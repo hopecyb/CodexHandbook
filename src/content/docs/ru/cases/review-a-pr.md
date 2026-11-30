@@ -1,5 +1,6 @@
 ---
 caseCategory: development
+casePreparation: own-input
 directoryOrder: 70
 contentType: case
 outputs: [markdown]
@@ -12,10 +13,10 @@ title: Проверка PR
 description: Проведите структурированную проверку diff с помощью Codex перед объединением.
 locale: ru
 source_locale: zh-CN
-source_revision: '84638f0'
+source_revision: '632adcb'
 translation_status: reviewed
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 ## Общая информация
@@ -35,7 +36,7 @@ reviewed_at: 2026-11-19
 ## 2. Рекомендуемый промпт
 
 ```text
-Сравни diff текущей ветки с main, пока не изменяя код:
+Уточни целевую ветку этого PR. Проверь только закоммиченные изменения от общего предка целевой и текущей веток до HEAD. Не включай локальные изменения без коммита и не редактируй код:
 1. Есть ли изменения за рамками issue
 2. Есть ли очевидные риски безопасности: секреты, инъекции, права доступа
 3. Не хватает ли тестов или документации
@@ -44,7 +45,7 @@ reviewed_at: 2026-11-19
 
 ## 3. Закрепите процесс в команде
 
-- Используйте Skill [`$pr-review`](/ru/skills/examples/review-skill/).
+- Установите [Skill для проверки кода из руководства](/ru/skills/examples/review-skill/), явно вызовите `$scoped-review` и укажите целевую ветку PR. Указывайте `main`, только если это действительно целевая ветка.
 - Об интеграции с CI см. в разделе [Автоматизация проверки кода](/ru/guide/developer-platform/ci-cd/code-review-automation/).
 
 ## 4. Связанные материалы

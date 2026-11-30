@@ -5,7 +5,7 @@ description: Hướng dẫn tối thiểu dùng được cho lối vào dòng l�
 locale: vi
 source_locale: zh-CN
 source_revision: "a80ef7e"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 sidebar:

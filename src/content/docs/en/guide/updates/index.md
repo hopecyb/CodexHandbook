@@ -5,19 +5,27 @@ contentType: reference
 editorialStatus: review
 verification:
   kind: editorial
-  checkedAt: "2026-09-18"
+  checkedAt: "2026-11-30"
   summary: Compiled from the current repository content and run records. This is a handbook change log, not an OpenAI product release log or a claim that the site has been deployed.
 locale: en
 source_locale: zh-CN
-source_revision: '1686a65'
+source_revision: '7e55511'
 translation_status: reviewed
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 translated_at: 2026-09-20
 ---
 
 This page records what changed in the handbook, which tasks are affected, and what has been verified. Dates refer to content preparation. For actual publication status, check the version of the site you are visiting. For changes to product capabilities, follow the official sources linked from the relevant tutorials.
 
 The linked downloads and historical run records are shared source materials and may contain Chinese text; this English page does not imply that those files have been translated.
+
+## 2026-11-30 · Approvals, exercise directories and a feature comparison
+
+- For the [first task](/en/guide/getting-started/run-your-first-task/), check the directory and file before sending the request, then inspect the diff. A write need not trigger a prompt. See [approvals and sandboxing](/en/guide/cli/approvals-and-sandbox/) for differences between modes.
+- The [shopping-cart case](/en/cases/use-cases/software-development/fix-a-bug-with-verification/) and [developer path](/en/guide/learning-paths/developer/) both use the exercise root: copy `starter/` to `work/` and run `work/cart.test.js` before and after the fix. If you tried the old exercise, keep your edits and start from a fresh copy rather than overwriting the existing folder.
+- The [case directory](/en/cases/) lists how to get the materials. The [beginner path](/en/guide/learning-paths/beginner/) lists only what is in the download. The [prompt comparison](/en/prompts/comparison-lab/) distinguishes 12 recorded runs from general performance claims.
+- The [competitive feature matrix](/en/cases/use-cases/research-and-learning/competitive-feature-matrix/) now includes offline sources, a blank worksheet and a reference answer. Of six cells, one has conflicting evidence and one has insufficient evidence; explain what each would need to be resolved.
+- The [CLI reference](/en/guide/reference/commands/) distinguishes sending a message from querying a queue; the [slash command reference](/en/guide/reference/slash-commands/) distinguishes a terminal title from a saved chat name. [Review a PR](/en/cases/review-a-pr/) uses the name declared by the downloadable Skill: `$scoped-review`.
 
 ## 2026-09-18: Exercises readers can follow and their verification boundaries
 

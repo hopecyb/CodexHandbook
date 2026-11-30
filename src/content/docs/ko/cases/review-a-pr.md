@@ -1,5 +1,6 @@
 ---
 caseCategory: development
+casePreparation: own-input
 directoryOrder: 70
 contentType: case
 outputs: [markdown]
@@ -12,10 +13,10 @@ title: PR 검토하기
 description: 병합 전에 Codex로 구조화된 diff 검토를 합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: "84638f0"
+source_revision: '632adcb'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -36,7 +37,7 @@ reviewed_at: "2026-10-26"
 ## 2. 권장 프롬프트
 
 ```text
-현재 브랜치와 main의 diff를 비교하세요(먼저 코드를 수정하지 마세요):
+이 PR이 실제로 병합될 대상 브랜치를 먼저 확인하세요. 대상 브랜치와 현재 브랜치의 공통 조상부터 HEAD까지 커밋된 변경만 검토하세요. 커밋하지 않은 로컬 변경을 포함하거나 코드를 수정하지 마세요.
 1. issue 범위를 벗어났는지
 2. 명백한 보안 위험이 있는지(시크릿, 주입, 권한)
 3. 테스트 또는 문서가 빠졌는지
@@ -45,7 +46,7 @@ checklist를 출력하고 P0/P1을 표시하며, 파일 경로를 붙이세요.
 
 ## 3. 팀 정착
 
-- [`$pr-review`](/ko/skills/examples/review-skill/) Skill 사용
+- [핸드북의 리뷰 Skill](/ko/skills/examples/review-skill/)을 설치했다면 `$scoped-review`를 명시적으로 호출하고 PR의 실제 대상 브랜치를 지정하세요. 대상이 `main`이 아니라면 실제 브랜치 이름을 사용하세요.
 - CI 통합은 [코드 검토 자동화](/ko/guide/developer-platform/ci-cd/code-review-automation/) 참고
 
 ## 4. 관련

@@ -27,7 +27,7 @@ description: 学会把任务、背景、输入、约束和验收标准讲清楚�
 
 ## 固定输入对照
 
-[三组提示词对照](/prompts/comparison-lab/)提供周报、文章和 Bug 修复的 A/B 材料与统一评分项。当前是实验设计，尚无模型效果或耗时结论。
+[三组提示词对照](/prompts/comparison-lab/)提供周报、文章和 Bug 修复的 A/B 材料与统一评分项。已记录三组 A/B 各两轮，共 12 次运行；可查看[耗时记录](/downloads/prompt-comparison-results/runs.json)和[逐项复核说明](/downloads/prompt-comparison-results/review.md)。样本量小，也没有盲评，不宜据此判断哪种提示词普遍更快或更好。
 
 ## 可拿走的资产
 

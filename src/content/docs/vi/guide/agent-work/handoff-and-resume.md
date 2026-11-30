@@ -5,7 +5,7 @@ description: Tiếp tục công việc chưa xong qua các phiên.
 locale: vi
 source_locale: zh-CN
 source_revision: "1ee17e9"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 sidebar:

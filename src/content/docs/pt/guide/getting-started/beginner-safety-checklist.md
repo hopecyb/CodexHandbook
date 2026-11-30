@@ -3,10 +3,10 @@ title: Lista de segurança para iniciantes
 description: Itens de segurança para conferir antes do primeiro uso.
 locale: pt
 source_locale: zh-CN
-source_revision: "75bfe4d"
+source_revision: '86dc9e7'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 sidebar:
   order: 120
 legacyVerification:
@@ -24,7 +24,7 @@ Antes de começar, marque:
 
 - [ ] Estou usando um diretório de prática descartável — não o repositório de produção
 - [ ] No diretório não há chaves reais, senhas nem dados privados de clientes
-- [ ] Entendo que operações de alto risco precisam da minha aprovação
+- [ ] Conferi o diretório de trabalho e os arquivos que podem ser modificados. Não conto com uma solicitação de aprovação para evitar um erro.
 - [ ] Não vou aprovar comandos que não entendo nem pedidos de saída à rede
 - [ ] Pretendo verificar o diff antes de aceitar o resultado
 - [ ] Sei como [desfazer](/pt/guide/getting-started/undo-and-recover/)

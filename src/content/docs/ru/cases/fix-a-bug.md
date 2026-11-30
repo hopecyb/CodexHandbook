@@ -8,10 +8,10 @@ title: Исправление бага — с чего начать
 description: Выберите подходящий маршрут исправления бага и перейдите к полному примеру с запускаемыми материалами.
 locale: ru
 source_locale: zh-CN
-source_revision: '405a687'
+source_revision: "b62a6dc"
 translation_status: reviewed
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 Это короткая страница-указатель. Полный порядок действий, запускаемый код, результаты красных и зелёных тестов и отдельные промпты для каждого этапа собраны в материале [Исправление бага с проверкой](/ru/cases/use-cases/software-development/fix-a-bug-with-verification/). Так две страницы не будут дублировать друг друга и со временем расходиться.
@@ -41,14 +41,4 @@ reviewed_at: 2026-11-19
 
 ## Упражнение, которое можно запустить сразу
 
-В репозитории есть пример расчёта скидки в корзине на JavaScript, не требующий сторонних пакетов:
-
-```bash
-# Исходный код: ожидается падение 1 теста
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
-
-# Эталонное исправление: ожидается прохождение всех 3 тестов
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
-```
-
-Полный комплект находится в каталоге [`examples/complete-workflows/developer/verified-bug-fix/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix).
+Возьмите код из [упражнения с корзиной](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) и по [подробной инструкции](/ru/cases/use-cases/software-development/fix-a-bug-with-verification/) скопируйте `starter/` в `work/`. Из корня упражнения проверяйте одну и ту же копию командой `node --test work/cart.test.js`: сначала 2 теста проходят и 1 падает; после изменения только `work/cart.js` должны пройти все 3. Эталон `solution/` нужен лишь для сравнения в конце.

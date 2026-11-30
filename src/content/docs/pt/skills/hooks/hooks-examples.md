@@ -8,7 +8,7 @@ description: Implementar uma proteção PreToolUse testável com um hooks.json r
 locale: pt
 source_locale: zh-CN
 source_revision: 'a8abc38'
-translation_status: reviewed
+translation_status: stale
 translated_at: "2026-09-20"
 reviewed_at: 2026-10-26
 ---

@@ -1,17 +1,25 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Foi verificada a distinção na CLI entre /title (título do terminal) e /rename (nome salvo da conversa)."
+  evidence:
+    - label: "Referência de comandos da CLI da OpenAI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 title: Comandos de barra e atalhos
 description: Consulta introdutória sobre comandos / e chamadas $ a Skills; não é um manual completo de parâmetros.
 legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "Comparado com a documentação oficial atual de Slash commands da App de desktop e Developer commands. Os conjuntos de comandos diferem por interface, e todos os comandos listados vêm das tabelas oficiais; a disponibilidade final deve ser confirmada pelo preenchimento automático no composer."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 locale: pt
 source_locale: zh-CN
-source_revision: "a34c90f"
-translation_status: stale
+source_revision: '98131db'
+translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 sidebar:
   order: 40
 ---
@@ -65,7 +73,9 @@ Se o processo acionado escrever arquivos, executar comandos ou aceder à rede, c
 
 A linguagem natural permite executar a maioria das tarefas. Os comandos de barra servem sobretudo para acelerar processos conhecidos depois de ganhar familiaridade com o produto.
 
-## Entradas comuns atualmente
+## Comandos selecionados por interface
+
+Estes são exemplos comuns, não uma lista completa. Digite `/` para ver quais comandos estão disponíveis para o seu cliente, conta e espaço de trabalho.
 
 ### App de desktop / IDE
 
@@ -78,9 +88,18 @@ A linguagem natural permite executar a maioria das tarefas. Os comandos de barra
 ### Controle de sessão específico da CLI
 
 - `/permissions`: ajustar o modo de permissões da sessão atual.
-- `/agent`: verificar ou mudar a thread do Agent.
+- `/agents`: verificar ou mudar a thread do Agent.
 - `/model`: escolher o modelo atual.
 - `/status`: conferir as definições da sessão atual.
+- `/pets` / `/pet`: Abrir o seletor de mascotes nos clientes ou terminais compatíveis
+- `/statusline`: Configurar a barra de status
+- `/title`: Escolher o que aparece no título da janela ou aba do terminal, sem renomear a conversa
+- `/rename`: Renomear a conversa salva para encontrá-la depois ([Referência de comandos da CLI da OpenAI](https://learn.chatgpt.com/docs/developer-commands?surface=cli))
+- `/theme`: Escolher um tema para a interface
+- `/export`: Exportar a sessão atual
+- `/recap`: Gerar um resumo da sessão
+- `/debug-config`: Examinar a configuração resultante da mesclagem
+- `/keymap`: Ver ou configurar os atalhos de teclado
 
 O ChatGPT Web tem o seu próprio menu de comandos no composer. Não presuma que um comando da App ou da CLI está disponível com o mesmo nome no Web.
 
@@ -119,3 +138,9 @@ Assim, a divisão de funções fica mais clara: o comando de barra é um atalho;
 Encare os comandos de barra como atalhos da conversa. É mais útil ver o que o ambiente atual oferece realmente do que memorizar nomes de comandos.
 
 Para subcomandos da CLI, consulte o [modo interativo da CLI](/pt/guide/cli/interactive-mode/) e o [modo não interativo](/pt/guide/cli/non-interactive-mode/). A tabela completa de parâmetros está na [referência de comandos da CLI](/pt/guide/reference/commands/).
+
+## Fontes oficiais
+
+- [Developer commands](https://learn.chatgpt.com/docs/developer-commands)
+- [CLI reference](https://learn.chatgpt.com/docs/cli/reference)
+- [Commands](https://learn.chatgpt.com/docs/reference/commands)

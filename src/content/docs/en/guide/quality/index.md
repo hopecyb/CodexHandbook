@@ -9,7 +9,7 @@ description: Review diffs, run tests, validate sources, and define done.
 locale: en
 source_locale: zh-CN
 source_revision: '90d62fb'
-translation_status: reviewed
+translation_status: stale
 reviewed_at: 2026-10-25
 translated_at: 2026-09-20
 sidebar:

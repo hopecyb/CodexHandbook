@@ -10,7 +10,7 @@ sidebar:
   order: 20
 locale: fr
 source_locale: zh-CN
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 source_revision: "5939a9d"
 reviewed_at: 2026-10-26

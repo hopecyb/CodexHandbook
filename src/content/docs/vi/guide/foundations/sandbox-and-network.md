@@ -4,7 +4,7 @@ description: "Hiểu cô lập thực thi, truy cập mạng và ranh giới r�
 locale: "vi"
 source_locale: "zh-CN"
 source_revision: "2cf2c46"
-translation_status: "reviewed"
+translation_status: stale
 translated_at: "2026-07-28"
 reviewed_at: "2026-10-26"
 sidebar:

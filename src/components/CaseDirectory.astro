@@ -19,6 +19,21 @@ const labels: Record<string, string[]> = {
 const l = labels[locale] ?? labels.root;
 const outputSeparator = locale === 'fr' ? ' : ' : ['root','zh-tw','ja','ko'].includes(locale) ? '：' : ': ';
 const categories = {office:l[0], creation:l[1], development:l[2], team:l[3]};
+const preparationByLocale: Record<string, Record<'repository' | 'own-input', string>> = {
+  "root": {"repository": "代码在仓库", "own-input": "需自备输入"},
+  "zh-tw": {"repository": "程式碼在儲存庫", "own-input": "需自備輸入"},
+  "en": {"repository": "Code in repository", "own-input": "Bring your own input"},
+  "fr": {"repository": "Code dans le dépôt", "own-input": "Données à fournir"},
+  "de": {"repository": "Code im Repository", "own-input": "Eigene Eingabe erforderlich"},
+  "ja": {"repository": "コードはリポジトリ内", "own-input": "入力資料を各自で用意"},
+  "ko": {"repository": "저장소에서 코드 제공", "own-input": "입력 자료 직접 준비"},
+  "vi": {"repository": "Mã nằm trong kho", "own-input": "Tự chuẩn bị đầu vào"},
+  "th": {"repository": "โค้ดอยู่ในรีโพซิทอรี", "own-input": "เตรียมข้อมูลของคุณเอง"},
+  "es": {"repository": "Código en el repositorio", "own-input": "Requiere datos propios"},
+  "pt": {"repository": "Código no repositório", "own-input": "Requer dados próprios"},
+  "ru": {"repository": "Код в репозитории", "own-input": "Нужны свои исходные данные"},
+};
+const preparationLabels = preparationByLocale[locale];
 const levels = {beginner:l[7],intermediate:l[8],advanced:l[9]};
 const docs = await getCollection('docs');
 const localized = new Map(docs.map(entry => [entry.id, entry]));
@@ -43,7 +58,7 @@ const entries = docs.filter(({id,data}) => id.startsWith('cases/') && !!data.cas
 		<div class="case-meta"><span>{categories[caseCategory!]}</span><span>{data.level ? levels[data.level] : l[20]}</span></div>
 		<h3><a href={`/${id.replace(/\/index$/,'')}/`}>{data.title}</a></h3>
 		<p>{data.description}</p>
-		<p class="outputs">{l[21]}{outputSeparator}{(data.outputs ?? []).join(' · ') || l[22]} · {data.assets?.length ? l[23] : l[24]}</p>
+		<p class="outputs">{l[21]}{outputSeparator}{(data.outputs ?? []).join(' · ') || l[22]} · {data.assets?.length ? l[23] : (data.casePreparation && preparationLabels?.[data.casePreparation]) || l[24]}</p>
 	</li>)}</ul>
 </case-directory>
 <style>

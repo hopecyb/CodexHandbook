@@ -3,10 +3,10 @@ title: "Checklist an toàn cho người mới"
 description: "Các mục kiểm tra an toàn nên xem trước lần dùng đầu tiên."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "75bfe4d"
-translation_status: "reviewed"
+source_revision: '86dc9e7'
+translation_status: reviewed
 translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 sidebar:
   order: 120
 legacyVerification:
@@ -24,7 +24,7 @@ Trước khi bắt đầu đánh dấu:
 
 - [ ] Tôi đang dùng thư mục luyện tập có thể bỏ, không phải kho production
 - [ ] Trong thư mục không có khóa thật, mật khẩu, dữ liệu riêng tư khách hàng
-- [ ] Tôi hiểu thao tác rủi ro cao cần tôi phê duyệt
+- [ ] Tôi đã kiểm tra thư mục làm việc và những tệp được phép sửa; tôi không dựa vào hộp thoại phê duyệt để tránh thao tác nhầm.
 - [ ] Tôi sẽ không phê duyệt lệnh hoặc yêu cầu ra mạng mà tôi không hiểu
 - [ ] Tôi định kiểm tra Diff rồi mới chấp nhận kết quả
 - [ ] Tôi biết cách [hoàn tác](/vi/guide/getting-started/undo-and-recover/)

@@ -4,7 +4,7 @@ description: 작업이 빗나가거나, 테스트가 빨간색이 되거나, 컨
 locale: ko
 source_locale: zh-CN
 source_revision: '847e22a'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 legacyVerification:

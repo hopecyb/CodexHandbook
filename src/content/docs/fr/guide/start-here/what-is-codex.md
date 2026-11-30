@@ -9,7 +9,7 @@ description: Une présentation simple de ce que Codex peut faire, de ses limites
 locale: fr
 source_locale: zh-CN
 source_revision: "0f376b6"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 sidebar:
   order: 2

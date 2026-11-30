@@ -3,10 +3,10 @@ title: Rodar a primeira Tarefa
 description: Complete uma mudança pequena com um Prompt claro.
 locale: pt
 source_locale: zh-CN
-source_revision: "f203611"
+source_revision: 'ab5f749'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 sidebar:
   order: 80
 legacyVerification:
@@ -34,7 +34,7 @@ Por isso usamos aqui um exemplo de prática bem pequeno.
 
 ## Exemplo de tarefa
 
-No projeto de prática, diga ao Codex:
+Abra o diretório de prática e confirme que `hello.md` é uma cópia que você pode modificar. Faça isso antes de enviar a tarefa abaixo, sem esperar por uma solicitação de aprovação.
 
 ```text
 Objetivo: no final de hello.md, acrescentar uma seção «Prática de hoje» com uma lista de três pontos.
@@ -78,21 +78,7 @@ A primeira tarefa já inclui:
 
 ## Atenção na execução
 
-1. Deixe o Codex apresentar um plano curto ou peça um explicitamente
-2. Ao aprovar a escrita de arquivo, confirme que o caminho está certo
-3. Ao terminar, vá a [Revisar o resultado](/pt/guide/getting-started/review-the-result/)
-
-## Ordem de execução
-
-Dá para seguir estes 5 passos:
-
-1. Escolher um projeto de prática seguro
-2. Dar uma tarefa pequena que altera só um arquivo
-3. Antes de aprovar, ver com clareza o que ele vai mexer
-4. Depois, verificar alcance e resultado
-5. Se não gostar, desfazer ou continuar com correção precisa
-
-Depois destes 5 passos, o ritmo de colaboração fica mais familiar.
+Conforme as permissões e a política da organização, gravações comuns no espaço de trabalho podem ocorrer sem confirmação. Se houver uma solicitação, aprove apenas ações previstas neste exercício de um único arquivo. Em qualquer caso, abra o arquivo depois e confira as diferenças. Veja [aprovação e Sandbox](/pt/guide/cli/approvals-and-sandbox/) e [Revisar o resultado](/pt/guide/getting-started/review-the-result/).
 
 ## O que verificar depois de concluir
 

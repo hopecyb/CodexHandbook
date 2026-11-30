@@ -3,10 +3,10 @@ title: "Chạy tác vụ đầu tiên"
 description: "Dùng Prompt rõ ràng để hoàn thành một thay đổi nhỏ."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "f203611"
-translation_status: "reviewed"
+source_revision: 'ab5f749'
+translation_status: reviewed
 translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 sidebar:
   order: 80
 legacyVerification:
@@ -34,7 +34,7 @@ Vì vậy ở đây dùng một ví dụ luyện tập rất nhỏ.
 
 ## Ví dụ tác vụ
 
-Trong dự án luyện tập nói với Codex:
+Mở thư mục thực hành và xác nhận `hello.md` bên trong là bản sao được phép sửa rồi mới gửi tác vụ dưới đây. Đừng chờ đến khi có hộp thoại phê duyệt mới kiểm tra thư mục.
 
 ```text
 Mục tiêu: ở cuối hello.md thêm một mục «Bài luyện hôm nay», gồm danh sách ba dòng điểm chính.
@@ -78,21 +78,7 @@ Tác vụ lần đầu vốn gồm các nội dung sau:
 
 ## Lưu ý khi thực thi
 
-1. Để nó đưa kế hoạch ngắn (hoặc bạn chủ động yêu cầu kế hoạch)
-2. Khi phê duyệt ghi tệp, xác nhận đường dẫn đúng
-3. Xong rồi vào [Kiểm tra kết quả](/vi/guide/getting-started/review-the-result/)
-
-## Thứ tự thực thi
-
-Có thể đi theo 5 bước này:
-
-1. Chọn một dự án luyện tập an toàn
-2. Giao một tác vụ nhỏ chỉ sửa một tệp
-3. Trước khi phê duyệt, nhìn rõ nó muốn đụng chỗ nào
-4. Xong rồi kiểm tra phạm vi và kết quả
-5. Không hài lòng thì hoàn tác hoặc tiếp tục chỉnh hướng chính xác
-
-5 bước này đi xong, bạn sẽ quen hơn một chút với nhịp cộng tác tổng thể.
+Tùy quyền hiện tại và chính sách của tổ chức, thao tác ghi thông thường trong không gian làm việc có thể chạy mà không hỏi. Nếu có yêu cầu phê duyệt, chỉ chấp thuận thao tác phù hợp với bài tập một tệp này. Dù không thấy hộp thoại, sau đó vẫn phải mở tệp và so sánh các thay đổi. Xem [Phê duyệt và Sandbox](/vi/guide/cli/approvals-and-sandbox/) và [Kiểm tra kết quả](/vi/guide/getting-started/review-the-result/).
 
 ## Xong rồi bạn nên kiểm tra gì
 

@@ -4,7 +4,7 @@ description: "Lùi lại an toàn khi kết quả không hài lòng."
 locale: "vi"
 source_locale: "zh-CN"
 source_revision: "8aa3171"
-translation_status: "reviewed"
+translation_status: stale
 translated_at: "2026-09-20"
 sidebar:
   order: 100

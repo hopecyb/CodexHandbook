@@ -8,10 +8,10 @@ title: Research and learning
 description: Entry for source-backed research, comparison, and learning cases—search, citations, and conclusion boundaries.
 locale: en
 source_locale: zh-CN
-source_revision: 'a0be881'
+source_revision: "cdcc913"
 translation_status: reviewed
 translated_at: 2026-07-26
-reviewed_at: "2026-10-25"
+reviewed_at: "2026-11-30"
 ---
 
 Research tasks differ from ordinary Q&A in one way:
@@ -20,7 +20,7 @@ Research tasks differ from ordinary Q&A in one way:
 
 ## Cases in this group
 
-- [Competitive feature matrix](/en/cases/use-cases/research-and-learning/competitive-feature-matrix/)
+- [Competitive feature matrix](/en/cases/use-cases/research-and-learning/competitive-feature-matrix/) — Download the source excerpts and blank matrix for two fictional products, fill all six cells, then check each conclusion against the original wording.
 
 ## What this group emphasizes
 

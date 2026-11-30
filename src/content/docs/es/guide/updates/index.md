@@ -5,16 +5,24 @@ contentType: reference
 editorialStatus: review
 verification:
   kind: editorial
-  checkedAt: "2026-09-18"
+  checkedAt: "2026-11-30"
   summary: Redactado a partir del contenido actual del repositorio y los registros de ejecución. Es un registro de cambios del manual, no un anuncio de productos de OpenAI ni una confirmación de despliegue público.
 locale: es
 source_locale: zh-CN
-source_revision: '1686a65'
+source_revision: '7e55511'
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 Esta página explica qué cambió en el manual, qué operaciones se ven afectadas y hasta dónde llega la verificación. Las fechas corresponden a la preparación del contenido; comprueba la versión del sitio que visitas para conocer el estado real de publicación. Para cambios de capacidades del producto, consulta las fuentes oficiales citadas en cada tutorial.
+
+## 2026-11-30 · Aprobaciones, carpetas de ejercicios y comparativa de funcionalidades
+
+- En la [primera tarea](/es/guide/getting-started/run-your-first-task/), comprueba la carpeta y el archivo antes de enviar la solicitud y revisa las diferencias después. No todas las escrituras muestran una solicitud de aprobación. Consulta los [modos de aprobación y el entorno aislado](/es/guide/cli/approvals-and-sandbox/).
+- El [caso del carrito](/es/cases/use-cases/software-development/fix-a-bug-with-verification/) y la [ruta de desarrollo](/es/guide/learning-paths/developer/) parten de la raíz del ejercicio: copia `starter/` a `work/` y ejecuta `work/cart.test.js` antes y después de corregir el fallo. Si ya hiciste la versión anterior, conserva tus cambios y empieza con una copia limpia sin sobrescribir la anterior.
+- El [directorio de casos](/es/cases/) explica cómo prepararse; la [ruta inicial](/es/guide/learning-paths/beginner/) enumera solo el material incluido en la descarga. La [comparación de prompts](/es/prompts/comparison-lab/) distingue las 12 ejecuciones observadas de las conclusiones generales de rendimiento.
+- La [comparativa de funcionalidades](/es/cases/use-cases/research-and-learning/competitive-feature-matrix/) incluye fuentes sin conexión, una tabla vacía y una respuesta de referencia. De las seis celdas, una tiene pruebas contradictorias y en otra falta información: explica qué permitiría resolver cada duda.
+- La [referencia de la CLI](/es/guide/reference/commands/) distingue enviar un mensaje de consultar una cola; los [comandos de barra](/es/guide/reference/slash-commands/) distinguen el título del terminal del nombre del chat. La [revisión de PR](/es/cases/review-a-pr/) usa el nombre declarado en el paquete: `$scoped-review`.
 
 ## 2026-09-18: materiales prácticos y límites de verificación
 

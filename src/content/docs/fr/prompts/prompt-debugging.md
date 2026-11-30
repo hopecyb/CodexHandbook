@@ -4,7 +4,7 @@ description: Quand le résultat dévie, comment localiser le problème dans le p
 locale: fr
 source_locale: zh-CN
 source_revision: "efc3015"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 legacyVerification:

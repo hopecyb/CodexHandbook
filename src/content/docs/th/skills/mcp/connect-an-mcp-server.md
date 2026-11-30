@@ -8,7 +8,7 @@ description: ใช้ CLI หรือ config.toml ตั้งค่า ยื
 locale: th
 source_locale: zh-CN
 source_revision: '67b417d'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-11-19
 reviewed_at: 2026-11-19
 ---

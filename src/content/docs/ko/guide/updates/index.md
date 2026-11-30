@@ -5,17 +5,25 @@ contentType: reference
 editorialStatus: review
 verification:
   kind: editorial
-  checkedAt: "2026-09-18"
+  checkedAt: "2026-11-30"
   summary: 현재 저장소 내용과 실행 기록을 바탕으로 정리했습니다. 안내서의 변경 기록이지 OpenAI 제품 출시 기록이나 사이트 배포 완료를 뜻하지 않습니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '1686a65'
+source_revision: '7e55511'
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 이 페이지는 안내서에서 무엇이 바뀌었고 어떤 작업에 영향을 주며 어디까지 검증했는지 기록합니다. 날짜는 내용을 정리한 날입니다. 실제 게시 상황은 지금 방문 중인 사이트 버전을 기준으로 확인하세요. 제품 기능의 변화는 관련 튜토리얼에 연결된 공식 출처를 확인하세요.
+
+## 2026-11-30 · 승인, 실습 디렉터리, 기능 비교표
+
+- [첫 작업](/ko/guide/getting-started/run-your-first-task/)에서는 요청을 보내기 전에 디렉터리와 파일을 확인하고 실행 후에 차이를 검토합니다. 파일을 쓸 때마다 승인 창이 뜨는 것은 아닙니다. 모드별 차이는 [승인과 샌드박스](/ko/guide/cli/approvals-and-sandbox/)를 참고하세요.
+- [장바구니 버그 사례](/ko/cases/use-cases/software-development/fix-a-bug-with-verification/)와 [개발자 학습 경로](/ko/guide/learning-paths/developer/) 모두 실습 루트에서 시작합니다. `starter/`를 `work/`로 복사한 뒤 수정 전후에 같은 `work/cart.test.js`를 실행하세요. 예전 실습을 했다면 기존 작업을 덮어쓰지 말고 보관한 다음 새 복사본에서 시작하세요.
+- [사례 목록](/ko/cases/)은 자료 준비 방법을 안내하고 [초보자 경로](/ko/guide/learning-paths/beginner/)는 다운로드에 실제로 들어 있는 자료만 나열합니다. [프롬프트 비교](/ko/prompts/comparison-lab/)는 12회의 실행 기록과 일반적인 성능 주장을 구분합니다.
+- [경쟁 제품 기능 비교표](/ko/cases/use-cases/research-and-learning/competitive-feature-matrix/)에 오프라인 자료, 빈 표, 참고 답안을 추가했습니다. 여섯 칸 중 한 칸은 근거가 서로 충돌하고, 한 칸은 정보가 부족합니다. 각각 무엇을 더 확인해야 하는지 적으세요.
+- [CLI 명령어](/ko/guide/reference/commands/)는 메시지 전송과 대기열 조회를, [슬래시 명령어](/ko/guide/reference/slash-commands/)는 터미널 제목과 채팅 이름을 구분합니다. [PR 리뷰](/ko/cases/review-a-pr/)에서는 배포 패키지에 선언된 `$scoped-review`를 호출합니다.
 
 ## 2026-09-18: 따라 할 수 있는 자료와 검증 범위
 

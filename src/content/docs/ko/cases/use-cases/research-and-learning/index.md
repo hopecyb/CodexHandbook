@@ -3,10 +3,10 @@ title: 리서치와 학습
 description: 출처가 있는 조사, 비교, 학습형 사례 진입점입니다. 검색, 인용, 결론 경계를 중점으로 봅니다.
 locale: ko
 source_locale: zh-CN
-source_revision: 'a0be881'
+source_revision: "cdcc913"
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 legacyVerification:
   status: verified
   products: App / CLI / Cloud
@@ -20,7 +20,7 @@ legacyVerification:
 
 ## 이 그룹 진입점
 
-- [경쟁 제품 기능 비교표](/ko/cases/use-cases/research-and-learning/competitive-feature-matrix/)
+- [경쟁 제품 기능 비교표](/ko/cases/use-cases/research-and-learning/competitive-feature-matrix/) — 가상 제품 두 개의 자료와 빈 표를 내려받아 여섯 칸을 채운 뒤, 각 결론을 원문과 대조한다.
 
 ## 이 그룹의 초점
 

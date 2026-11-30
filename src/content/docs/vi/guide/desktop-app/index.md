@@ -5,7 +5,7 @@ description: Cài đặt, giao diện và quy trình làm việc hàng ngày c�
 locale: vi
 source_locale: zh-CN
 source_revision: "d1a9007"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 sidebar:

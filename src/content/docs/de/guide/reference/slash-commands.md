@@ -1,19 +1,27 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Geprüft wurde der Unterschied zwischen /title (Terminaltitel) und /rename (gespeicherter Chatname) in der CLI."
+  evidence:
+    - label: "OpenAI-Befehlsreferenz für die CLI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "Mit den aktuellen offiziellen Tabellen für Slash commands in der Desktop-App und Developer commands abgeglichen. Die Seite stellt ausdrücklich klar, dass sich die Befehlssätze der Arbeitsoberflächen unterscheiden. Alle aufgeführten Befehle stammen aus der aktuellen offiziellen Tabelle; die endgültige Verfügbarkeit richtet sich weiterhin nach der Autovervollständigung im Composer."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Slash-Befehle und Schnelleinstiege
 description: Kurzübersicht zu /-Befehlen und $-Skill-Aufrufen zum Lernen, nicht als vollständiges Parameterhandbuch.
 sidebar:
   order: 40
 locale: de
 source_locale: zh-CN
-source_revision: "a34c90f"
-translation_status: stale
+source_revision: '98131db'
+translation_status: reviewed
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 Beim ersten Kontakt wirken Slash-Befehle leicht wie eine Liste auswendig zu lernender Fachbegriffe. Einfacher ist es, sie als ausdrücklich aufrufbare Schnelleinstiege zu betrachten.
@@ -65,7 +73,9 @@ Wenn der ausgelöste Ablauf Dateien schreibt, Befehle ausführt oder das Netzwer
 
 Die meisten Aufgaben können in natürlicher Sprache beschrieben werden. Slash-Befehle beschleunigen bekannte Abläufe, nachdem du mit Codex vertrauter bist.
 
-## Derzeit häufige Einstiege
+## Ausgewählte Befehle nach Oberfläche
+
+Dies sind häufige Beispiele, keine vollständige Liste. Gib `/` ein, um die für deinen Client, dein Konto und deinen Arbeitsbereich verfügbaren Befehle zu sehen.
 
 ### Desktop-App / IDE
 
@@ -78,9 +88,18 @@ Die meisten Aufgaben können in natürlicher Sprache beschrieben werden. Slash-B
 ### Sitzungssteuerung nur in der CLI
 
 - `/permissions`: Berechtigungsmodus der aktuellen Sitzung anpassen
-- `/agent`: Agent-Threads prüfen oder wechseln
+- `/agents`: Agent-Threads prüfen oder wechseln
 - `/model`: Aktuelles Modell auswählen
 - `/status`: Einstellungen der aktuellen Sitzung prüfen
+- `/pets` / `/pet`: Haustierauswahl in unterstützten Clients oder Terminals öffnen
+- `/statusline`: Statusleiste konfigurieren
+- `/title`: Angezeigte Elemente im Titel des Terminalfensters oder Tabs auswählen, ohne den Chat umzubenennen
+- `/rename`: Gespeicherten Chat zur leichteren Wiedererkennung umbenennen ([OpenAI-Befehlsreferenz für die CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli))
+- `/theme`: Oberflächendesign auswählen
+- `/export`: Aktuelle Sitzung exportieren
+- `/recap`: Sitzung zusammenfassen
+- `/debug-config`: Zusammengeführte Konfiguration prüfen
+- `/keymap`: Tastenkürzel anzeigen oder konfigurieren
 
 ChatGPT Web besitzt ein eigenes Befehlsmenü im Composer. Gehe nicht davon aus, dass Befehle aus Desktop-App oder CLI dort unter demselben Namen verfügbar sind.
 
@@ -119,3 +138,9 @@ So wird die Aufgabenteilung deutlich: Slash-Befehle sind Schnelleinstiege, Skill
 Slash-Befehle sind Schnelleinstiege im Chat. Es ist hilfreicher, die tatsächlich verfügbaren Einträge der aktuellen Umgebung zu prüfen, als Namen auswendig zu lernen.
 
 CLI-Unterbefehle behandeln [Interaktiver CLI-Modus](/de/guide/cli/interactive-mode/) und [Nicht interaktiver Modus](/de/guide/cli/non-interactive-mode/). Eine vollständige Parameterübersicht bietet die [Referenz der CLI-Befehle](/de/guide/reference/commands/).
+
+## Offizielle Quellen
+
+- [Developer commands](https://learn.chatgpt.com/docs/developer-commands)
+- [CLI reference](https://learn.chatgpt.com/docs/cli/reference)
+- [Commands](https://learn.chatgpt.com/docs/reference/commands)

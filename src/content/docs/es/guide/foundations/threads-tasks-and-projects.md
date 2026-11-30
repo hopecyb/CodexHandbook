@@ -4,7 +4,7 @@ description: Aclara la relación entre sesión, Tarea y espacio de trabajo del p
 locale: es
 source_locale: zh-CN
 source_revision: 'c360452'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-25'
 sidebar:

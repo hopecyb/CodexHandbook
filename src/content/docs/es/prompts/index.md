@@ -7,10 +7,10 @@ title: Prompts
 description: Aprende a formular con claridad la tarea, el contexto, las entradas, las restricciones y los criterios de aceptación.
 locale: es
 source_locale: zh-CN
-source_revision: '2280f53'
+source_revision: '7cf021d'
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 ---
 
 La sección de prompts explica cómo expresar una tarea para que Codex conozca el objetivo, el contexto, los límites y los criterios de finalización. Un buen prompt también permite señalar incertidumbres durante la ejecución, pedir confirmación cuando sea necesaria y entregar un resultado comprobable.
@@ -33,7 +33,7 @@ La sección de prompts explica cómo expresar una tarea para que Codex conozca e
 
 ## Comparación con entradas fijas
 
-Las [tres comparaciones de prompts](/es/prompts/comparison-lab/) ofrecen materiales A/B y criterios de puntuación comunes para un informe semanal, un artículo y una corrección de bug. Son diseños experimentales; todavía no permiten concluir nada sobre la eficacia del modelo o el tiempo empleado.
+La [comparación de prompts para tres tareas](/es/prompts/comparison-lab/) ofrece entradas fijas A/B y criterios comunes para un informe semanal, un artículo y una corrección de código. Cada par se ejecutó dos veces por tarea: 12 ejecuciones en total. Consulta los [tiempos registrados](/downloads/prompt-comparison-results/runs.json) y la [revisión por criterio](/downloads/prompt-comparison-results/review.md). La muestra es pequeña y la evaluación no fue ciega; no demuestra que un prompt sea mejor o más rápido en general.
 
 ## Recursos reutilizables
 

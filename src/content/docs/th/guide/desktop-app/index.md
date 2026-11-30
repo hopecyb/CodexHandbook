@@ -9,7 +9,7 @@ description: "การติดตั้ง อินเทอร์เฟซ �
 locale: th
 source_locale: zh-CN
 source_revision: "d1a9007"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-11-19
 reviewed_at: 2026-11-19
 sidebar:

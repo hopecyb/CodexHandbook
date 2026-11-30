@@ -9,7 +9,7 @@ description: Crie do zero um Skill pr-review pronto para versionar no Git, com t
 locale: pt
 source_locale: zh-CN
 source_revision: 'aa4baf7'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 ---

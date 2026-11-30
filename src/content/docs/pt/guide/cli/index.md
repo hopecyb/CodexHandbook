@@ -6,7 +6,7 @@ sidebar:
 locale: pt
 source_locale: zh-CN
 source_revision: "a80ef7e"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 legacyVerification: {"status": "verified", "products": "CLI", "basis": "O material de introdução à CLI no OpenAI Help Center continua a descrever a Codex CLI como entrada de terminal e a distinguir uso interativo de fluxos de linha de comando mais automatizados; esta página só navega o capítulo CLI e resume os dois tipos de uso, sem amarrar parâmetros ou comandos de instalação concretos.", "checkedAt": "2026-07-26"}

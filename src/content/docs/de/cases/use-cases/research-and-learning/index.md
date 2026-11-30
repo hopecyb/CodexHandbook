@@ -3,10 +3,10 @@ title: Recherche und Lernen
 description: Einstieg zu Recherche-, Vergleichs- und Lernfällen mit Quellen — Fokus auf Suche, Zitation und Grenzen der Schlussfolgerung.
 locale: de
 source_locale: zh-CN
-source_revision: "a0be881"
+source_revision: "cdcc913"
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 legacyVerification:
   status: verified
   products: "App / CLI / Cloud"
@@ -21,7 +21,7 @@ Der größte Unterschied zwischen Recherche und gewöhnlichem «Fragen und Antwo
 
 ## Einstieg dieser Gruppe
 
-- [Wettbewerbs-Feature-Matrix](/de/cases/use-cases/research-and-learning/competitive-feature-matrix/)
+- [Wettbewerbs-Feature-Matrix](/de/cases/use-cases/research-and-learning/competitive-feature-matrix/) — Lade die Quellen und die leere Tabelle für zwei fiktive Produkte herunter. Fülle alle sechs Zellen aus und prüfe jede Aussage am Originalwortlaut.
 
 ## Schwerpunkte dieser Gruppe
 

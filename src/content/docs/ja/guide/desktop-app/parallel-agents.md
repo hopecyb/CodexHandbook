@@ -4,7 +4,7 @@ description: 独立したチャットと worktree を使い、個別に検収で
 locale: ja
 source_locale: zh-CN
 source_revision: 'a028309'
-translation_status: reviewed
+translation_status: stale
 translated_at: "2026-08-26"
 sidebar:
   order: 30

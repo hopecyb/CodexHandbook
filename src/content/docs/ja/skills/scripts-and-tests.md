@@ -9,7 +9,7 @@ description: Skill に同じ手順を確実に実行するスクリプトを追�
 locale: ja
 source_locale: zh-CN
 source_revision: '05a2f68'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 ---

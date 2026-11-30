@@ -8,7 +8,7 @@ description: ใช้ hooks.json จริงและสคริปต์ Pyt
 locale: th
 source_locale: zh-CN
 source_revision: 'a8abc38'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-11-19
 reviewed_at: 2026-11-19
 ---

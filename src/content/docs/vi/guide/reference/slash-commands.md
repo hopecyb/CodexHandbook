@@ -1,19 +1,27 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Đã đối chiếu tác dụng riêng của /title (tiêu đề cửa sổ terminal) và /rename (tên đã lưu của cuộc trò chuyện) trong CLI."
+  evidence:
+    - label: "Tài liệu tham chiếu lệnh CLI của OpenAI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "Đã đối chiếu với Slash commands và Developer commands trong tài liệu chính thức của ứng dụng máy tính; làm rõ rằng các giao diện có bộ lệnh khác nhau. Các lệnh được liệt kê đều có trong bảng chính thức tại thời điểm kiểm tra; tính khả dụng cuối cùng vẫn theo danh sách gợi ý trong ô soạn thảo."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Lệnh gạch chéo và lối vào nhanh
 description: Tra cứu nhanh để học cách dùng lệnh / và gọi Skill bằng $, không phải tài liệu đầy đủ về tham số.
 locale: vi
 source_locale: zh-CN
-source_revision: "a34c90f"
-translation_status: stale
+source_revision: '98131db'
+translation_status: reviewed
 translated_at: 2026-09-20
 sidebar:
   order: 40
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 Khi mới thấy các lệnh gạch chéo, nhiều người tưởng đây là một loạt thuật ngữ phải học thuộc. Sẽ dễ hiểu hơn nếu xem chúng là những lối vào nhanh mà bạn có thể chủ động gọi tên.
@@ -65,7 +73,9 @@ Nếu quy trình phía sau ghi tệp, chạy lệnh hoặc truy cập mạng, n�
 
 Ngôn ngữ tự nhiên đã đủ để hoàn thành phần lớn tác vụ. Lệnh gạch chéo chủ yếu giúp bạn làm nhanh hơn và vào một quy trình cố định sau khi đã quen dùng.
 
-## Các lối vào thường gặp hiện nay
+## Một số lệnh theo giao diện
+
+Đây là những ví dụ thường dùng, không phải danh sách đầy đủ. Nhập `/` để xem những lệnh có trong ứng dụng, tài khoản và không gian làm việc của bạn.
 
 ### Ứng dụng máy tính / IDE
 
@@ -78,9 +88,18 @@ Ngôn ngữ tự nhiên đã đủ để hoàn thành phần lớn tác vụ. L�
 ### Điều khiển phiên riêng của CLI
 
 - `/permissions`: điều chỉnh cách cấp quyền cho phiên hiện tại.
-- `/agent`: kiểm tra hoặc chuyển luồng Agent.
+- `/agents`: kiểm tra hoặc chuyển luồng Agent.
 - `/model`: chọn mô hình hiện tại.
 - `/status`: kiểm tra cài đặt phiên hiện tại.
+- `/pets` / `/pet`: Mở trình chọn thú cưng trên ứng dụng hoặc terminal có hỗ trợ
+- `/statusline`: Cấu hình thanh trạng thái
+- `/title`: Chọn các mục hiển thị trong tiêu đề cửa sổ hoặc thẻ terminal mà không đổi tên cuộc trò chuyện
+- `/rename`: Đổi tên lưu của cuộc trò chuyện hiện tại để dễ tìm lại ([Tài liệu tham chiếu lệnh CLI của OpenAI](https://learn.chatgpt.com/docs/developer-commands?surface=cli))
+- `/theme`: Chọn chủ đề giao diện
+- `/export`: Xuất phiên hiện tại
+- `/recap`: Tạo bản tóm tắt phiên
+- `/debug-config`: Kiểm tra cấu hình sau khi hợp nhất
+- `/keymap`: Xem hoặc cấu hình phím tắt
 
 ChatGPT Web có menu lệnh riêng trong ô soạn thảo. Đừng mặc định lệnh của ứng dụng máy tính hoặc CLI sẽ có cùng tên và dùng được trên Web.
 
@@ -119,3 +138,9 @@ Như vậy sẽ dễ thấy vai trò của hai cách: lệnh gạch chéo là l�
 Có thể xem lệnh gạch chéo là lối vào nhanh trong cuộc trò chuyện. Xem môi trường hiện tại thực sự cung cấp gì sẽ hữu ích hơn học thuộc tên lệnh.
 
 Xem các lệnh con CLI tại [Chế độ tương tác của CLI](/vi/guide/cli/interactive-mode/) và [Chế độ không tương tác](/vi/guide/cli/non-interactive-mode/). Bảng tham số đầy đủ nằm ở [Tài liệu tham khảo lệnh CLI](/vi/guide/reference/commands/).
+
+## Nguồn chính thức
+
+- [Developer commands](https://learn.chatgpt.com/docs/developer-commands)
+- [CLI reference](https://learn.chatgpt.com/docs/cli/reference)
+- [Commands](https://learn.chatgpt.com/docs/reference/commands)

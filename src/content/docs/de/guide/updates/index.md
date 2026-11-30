@@ -5,17 +5,25 @@ contentType: reference
 editorialStatus: review
 verification:
   kind: editorial
-  checkedAt: "2026-09-18"
+  checkedAt: "2026-11-30"
   summary: Aus aktuellem Repository-Inhalt und Laufprotokollen zusammengestellt. Dies ist ein Änderungsprotokoll des Handbuchs, keine OpenAI-Produktankündigung und kein Nachweis einer Veröffentlichung der Website.
 locale: de
 source_locale: zh-CN
-source_revision: '1686a65'
+source_revision: '7e55511'
 translation_status: reviewed
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 translated_at: 2026-09-20
 ---
 
 Hier steht, was sich am Handbuch geändert hat, welche Tätigkeiten betroffen sind und was geprüft wurde. Die Daten bezeichnen die redaktionelle Bearbeitung. Ob Änderungen tatsächlich veröffentlicht sind, erkennen Sie an der Version der Website, die Sie besuchen. Änderungen an Produktfunktionen werden durch die offiziellen Quellen in den jeweiligen Anleitungen belegt.
+
+## 2026-11-30 · Freigaben, Übungsordner und Funktionsvergleich
+
+- Bei der [ersten Aufgabe](/de/guide/getting-started/run-your-first-task/) vor dem Absenden Verzeichnis und Datei prüfen, danach den Diff ansehen. Nicht jeder Schreibvorgang löst eine Rückfrage aus. Die Unterschiede erklärt [Freigaben und Sandbox](/de/guide/cli/approvals-and-sandbox/).
+- Im [Warenkorbbeispiel](/de/cases/use-cases/software-development/fix-a-bug-with-verification/) und im [Entwicklerpfad](/de/guide/learning-paths/developer/) vom Stammverzeichnis der Übung aus arbeiten: `starter/` nach `work/` kopieren und vor sowie nach der Korrektur `work/cart.test.js` testen. Bei einer früheren Übung die eigenen Änderungen behalten und mit einer frischen Kopie beginnen, nichts überschreiben.
+- Das [Fallverzeichnis](/de/cases/) nennt die Vorbereitung; der [Einsteigerpfad](/de/guide/learning-paths/beginner/) listet nur den tatsächlichen Downloadinhalt. Der [Prompt-Vergleich](/de/prompts/comparison-lab/) trennt 12 dokumentierte Läufe von allgemeinen Leistungsurteilen.
+- Der [Funktionsvergleich](/de/cases/use-cases/research-and-learning/competitive-feature-matrix/) enthält Offline-Quellen, eine leere Tabelle und eine Musterlösung. Von sechs Feldern hat eines widersprüchliche Belege, bei einem fehlt die Information. Bei beiden angeben, was zur Klärung fehlt.
+- Die [CLI-Referenz](/de/guide/reference/commands/) unterscheidet Nachrichtenzustellung und Warteschlangenabfrage, die [Slash-Befehle](/de/guide/reference/slash-commands/) unterscheiden Terminaltitel und Chatnamen. Das [PR-Review](/de/cases/review-a-pr/) nennt den im Paket deklarierten Skill: `$scoped-review`.
 
 ## 2026-09-18: Nachvollziehbare Übungen und Prüfgrenzen
 

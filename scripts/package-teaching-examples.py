@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKS = ['sales-weekly-report', 'source-backed-article', 'article-to-slides']
+PACKS = ['sales-weekly-report', 'source-backed-article', 'article-to-slides', 'competitive-feature-matrix']
 for name in PACKS:
     source = ROOT / 'examples/complete-workflows/creator' / name
     destination = ROOT / 'public/downloads' / name

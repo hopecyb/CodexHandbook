@@ -8,10 +8,10 @@ title: การวิจัยและการเรียนรู้
 description: ทางเข้ากรณีค้นคว้า เปรียบเทียบ และเรียนรู้พร้อมแหล่งข้อมูล โดยเน้นการค้นหา การอ้างอิง และขอบเขตข้อสรุป
 locale: th
 source_locale: zh-CN
-source_revision: "a0be881"
+source_revision: "cdcc913"
 translation_status: reviewed
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 ความต่างสำคัญระหว่างงานวิจัยกับ “ถามตอบ” ทั่วไปคือ:
@@ -20,7 +20,7 @@ reviewed_at: 2026-11-19
 
 ## ทางเข้าของกลุ่มนี้
 
-- [ตารางเปรียบเทียบความสามารถคู่แข่ง](/th/cases/use-cases/research-and-learning/competitive-feature-matrix/)
+- [ตารางเปรียบเทียบความสามารถคู่แข่ง](/th/cases/use-cases/research-and-learning/competitive-feature-matrix/) — ดาวน์โหลดเอกสารและตารางเปล่าของผลิตภัณฑ์สมมติสองตัว กรอกทั้งหกช่อง แล้วเทียบข้อสรุปแต่ละข้อกับข้อความต้นฉบับ
 
 ## ประเด็นสำคัญของกลุ่มนี้
 

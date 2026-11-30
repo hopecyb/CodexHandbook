@@ -3,10 +3,10 @@ title: 最初のタスクを実行する
 description: 明確なプロンプトで小さな変更を 1 回完了する。
 locale: ja
 source_locale: zh-CN
-source_revision: 'f203611'
+source_revision: 'ab5f749'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 sidebar:
   order: 80
 legacyVerification:
@@ -34,7 +34,7 @@ legacyVerification:
 
 ## 例タスク
 
-練習プロジェクトで Codex に次のように伝えます。
+練習用ディレクトリを開き、そこにある `hello.md` が変更してよいコピーであることを確認してから、次のタスクを送ります。承認画面が出るまで確認を先延ばしにしないでください。
 
 ```text
 目標：hello.md の末尾に「今日の練習」セクションを追加し、3 行の要点リストを含める。
@@ -78,21 +78,7 @@ legacyVerification:
 
 ## 実行時の注意
 
-1. 短い計画を出させる（または自分から計画を求める）
-2. ファイル書き込みの承認時にパスが正しいか確認する
-3. 完了後 [結果の確認](/ja/guide/getting-started/review-the-result/) へ進む
-
-## 実行順序
-
-次の 5 ステップで進められます。
-
-1. 安全な練習プロジェクトを選ぶ
-2. 1 ファイルだけを変更する小さなタスクを出す
-3. 承認前にどこを変更するか確認する
-4. 完了後に範囲と結果を確認する
-5. 不満なら取り消すか、具体的な指示を出して修正を続ける
-
-この 5 ステップを終えると、協業のリズムがより身につきます。
+現在の権限や組織のポリシーによっては、ワークスペース内の通常の書き込みは確認なしで実行されます。承認を求められたら、この1ファイルの練習に合う操作だけを許可してください。画面が出なかった場合も、最後にファイルを開いて差分を確認します。[承認とサンドボックス](/ja/guide/cli/approvals-and-sandbox/) と [結果を確認する](/ja/guide/getting-started/review-the-result/) を参照してください。
 
 ## 完了後に確認すべきこと
 

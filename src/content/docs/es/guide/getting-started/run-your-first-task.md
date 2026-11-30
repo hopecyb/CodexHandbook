@@ -3,10 +3,10 @@ title: Ejecuta tu primera Tarea
 description: Completa un cambio pequeño con un Prompt claro.
 locale: es
 source_locale: zh-CN
-source_revision: 'f203611'
+source_revision: 'ab5f749'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: '2026-10-25'
+reviewed_at: "2026-11-30"
 sidebar:
   order: 80
 legacyVerification:
@@ -34,7 +34,7 @@ Por eso aquí usamos un ejemplo de práctica muy pequeño.
 
 ## Tarea de ejemplo
 
-En el proyecto de práctica dile a Codex:
+Abre la carpeta de práctica y asegúrate de que `hello.md` es una copia que puedes modificar. Hazlo antes de enviar la siguiente tarea, sin esperar a que aparezca una solicitud de aprobación.
 
 ```text
 Objetivo: al final de hello.md añade una sección «Práctica de hoy» con una lista de tres puntos.
@@ -78,21 +78,7 @@ La primera Tarea incluye también:
 
 ## Atención al ejecutar
 
-1. Haz que presente un plan breve; si no lo ofrece, pídeselo
-2. Al aprobar escritura de archivos, confirma que la ruta es correcta
-3. Al terminar, ve a [Revisa el resultado](/es/guide/getting-started/review-the-result/)
-
-## Orden de ejecución
-
-Puedes seguir estos 5 pasos:
-
-1. Elige un proyecto de práctica seguro
-2. Da una Tarea pequeña que cambie un solo archivo
-3. Antes de aprobar, mira con claridad qué va a tocar
-4. Al terminar, revisa el alcance y el resultado
-5. Si no te convence, deshaz o corrige con precisión
-
-Tras estos 5 pasos, el ritmo de colaboración te resultará más familiar.
+Según los permisos y la política de la organización, las escrituras normales en el espacio de trabajo pueden ejecutarse sin confirmación. Si se solicita aprobación, autoriza solo acciones que correspondan a este ejercicio de un solo archivo. En cualquier caso, abre el archivo después y revisa las diferencias. Consulta [Aprobaciones y sandbox](/es/guide/cli/approvals-and-sandbox/) y [Revisa el resultado](/es/guide/getting-started/review-the-result/).
 
 ## Qué debes comprobar al terminar
 

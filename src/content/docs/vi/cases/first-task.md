@@ -11,10 +11,10 @@ title: Tác vụ đầu tiên
 description: Dùng prompt rõ ràng để hoàn thành một thay đổi nhỏ và học cách kiểm tra kết quả.
 locale: vi
 source_locale: zh-CN
-source_revision: "38f925b"
+source_revision: '5d823cf'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -37,7 +37,7 @@ Ví dụ sau mặc định dùng **App máy tính**; CLI/IDE cũng có thể dù
 ## 2. Chuẩn bị
 
 - Đã cài client và đăng nhập
-- Đã tạo dự án luyện tập (có `hello.md` hoặc tệp tương tự)
+- Mở một thư mục thực hành có thể bỏ đi và kiểm tra xem có tệp `hello.md` bên trong không. Đây là tệp duy nhất bạn cho phép Codex sửa.
 
 ## 3. Prompt đề xuất
 
@@ -50,9 +50,9 @@ Nếu thiếu thông tin, hãy hỏi tôi trước; đừng đoán.
 
 ## 4. Thực thi và kiểm tra
 
-1. Trước hết yêu cầu nó đưa kế hoạch ngắn (hoặc bạn chủ động yêu cầu kế hoạch)
-2. Khi phê duyệt ghi tệp, xác nhận đường dẫn đúng
-3. Sau khi xong, đối chiếu từng tiêu chí nghiệm thu với diff
+1. Trước khi gửi tác vụ, kiểm tra thư mục làm việc và tên tệp. Giữ lại nội dung ban đầu để so sánh.
+2. Thao tác ghi thông thường có thể chạy mà không hỏi. Nếu có yêu cầu phê duyệt, hãy kiểm tra xem nó có nằm trong phạm vi bài tập không. Xem các chế độ tại [Phê duyệt và Sandbox](/vi/guide/cli/approvals-and-sandbox/).
+3. So sánh trước và sau: chỉ `hello.md` được thay đổi. Nội dung cũ phải còn nguyên; cuối tệp phải có tiêu đề đã yêu cầu và đúng ba mục trong danh sách.
 
 ## 5. Bước tiếp theo
 

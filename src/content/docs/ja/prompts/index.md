@@ -7,10 +7,10 @@ title: プロンプト
 description: タスク、背景、入力、制約、受け入れ基準を明確に伝える方法を学ぶ。
 locale: ja
 source_locale: zh-CN
-source_revision: "2280f53"
+source_revision: '7cf021d'
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 ---
 
 プロンプトの章では、Codexが目的、背景、範囲、完了条件を理解できるようにタスクを伝える方法を扱います。実行中に不確実な点を明らかにし、必要な確認を求め、検証できる結果を返せるようにすることも大切です。
@@ -33,7 +33,7 @@ reviewed_at: "2026-10-26"
 
 ## 固定入力による比較
 
-[3組のプロンプト比較](/ja/prompts/comparison-lab/)では、週次レポート、記事、バグ修正のA/B資料と共通の評価項目を提供します。これは実験設計であり、モデルの効果や所要時間についての結論はまだありません。
+[三つのタスクでのプロンプト比較](/ja/prompts/comparison-lab/)では、週報、記事、バグ修正について、同じ入力と採点基準で A/B を比べます。各タスクで A/B をそれぞれ 2 回、合計 12 回実行しました。[所要時間の記録](/downloads/prompt-comparison-results/runs.json)と[項目別の評価](/downloads/prompt-comparison-results/review.md)を確認できます。少数のサンプルで、どちらのプロンプトを使ったかを伏せた評価でもないため、どちらが常に速い、あるいは優れているとは言えません。
 
 ## 持ち帰れる資料
 

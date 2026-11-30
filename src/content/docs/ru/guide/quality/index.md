@@ -9,7 +9,7 @@ description: Проверяйте diff, запускайте тесты, под�
 locale: ru
 source_locale: zh-CN
 source_revision: '90d62fb'
-translation_status: reviewed
+translation_status: stale
 reviewed_at: 2026-11-19
 translated_at: 2026-11-19
 sidebar:

@@ -26,10 +26,10 @@ next:
   label: "검증을 포함한 버그 수정 시작"
 locale: ko
 source_locale: zh-CN
-source_revision: "22d8bd3"
+source_revision: "6740f00"
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 ---
 작은 장바구니 실습 하나로 코드 설명, 오류 수정, 차이 검토, 증거 인계라는 네 가지 작업을 합니다. 모든 클라이언트, 설정, 다중 에이전트 기능을 먼저 익힐 필요는 없습니다.
 
@@ -42,8 +42,8 @@ reviewed_at: "2026-10-26"
 실습 디렉터리에서 실행합니다.
 
 ```sh
-# work/는 아직 없어야 합니다. 기존 실습이 있다면 덮어쓰지 말고 다른 이름을 선택하세요.
-cp -R starter work
+# 사례 페이지에서 만든 work/가 있으면 그대로 사용하세요. 처음부터 다시 하려면 새 실습 디렉터리를 준비하세요.
+test ! -e work && cp -R starter work
 mkdir -p evidence
 ```
 
@@ -51,14 +51,14 @@ mkdir -p evidence
 
 | 단계 | 전제 | 산출물 | 완료 조건 |
 |---|---|---|---|
-| 1. 코드 읽기 | `brief.md`와 `starter/` | `code-map.md` | 입력, 데이터 경로, 실패, 원인에 파일 근거가 있음 |
+| 1. 코드 읽기 | `brief.md`와 `work/` | `code-map.md` | 입력, 데이터 경로, 실패, 원인에 파일 근거가 있음 |
 | 2. 수정과 검증 | 원인과 변경하지 않은 테스트 | `work/cart.js`, `red.txt`, `green.txt` | 실패를 먼저 재현한 뒤 같은 테스트 통과 |
 | 3. diff 검토 | 수정 내용과 두 테스트 출력 | `review.md`, 구현 차이 | 기대값과 API가 그대로이고 무관한 변경 없음 |
 | 4. 인계 | 앞 세 단계의 증거 | `handoff.md` | 다음 담당자가 현재 파일을 찾고 다음 단계를 다시 실행 가능 |
 
 ## 1. 코드를 읽고 검증 가능한 지도 만들기
 
-[코드 읽기 템플릿을 다운로드](/downloads/developer-path/code-map-template.md)하세요. Codex에게 `brief.md`, `starter/cart.js`, `starter/cart.test.js`를 읽히고 진입점, 데이터 경로, 실패를 일으키는 입력, 실제값과 기대값, 원인 줄, 범위 제한을 읽기 전용으로 설명하게 하세요.
+[코드 읽기 템플릿을 다운로드](/downloads/developer-path/code-map-template.md)하세요. Codex에게 `brief.md`, `work/cart.js`, `work/cart.test.js`를 읽히고 진입점, 데이터 경로, 실패를 일으키는 입력, 실제값과 기대값, 원인 줄, 범위 제한을 읽기 전용으로 설명하게 하세요.
 
 결과를 `evidence/code-map.md`에 기록합니다. 핵심 파일이 두 개뿐이므로 복잡한 아키텍처 그림은 필요하지 않습니다. `10`이 10퍼센트를 뜻하고, 잘못된 구현이 소계 40을 합계 -360으로 만드는 이유와 올바른 결과가 36인 이유를 설명할 수 있어야 완료입니다.
 
@@ -95,7 +95,7 @@ diff -u starter/cart.js work/cart.js
 diff -u starter/cart.test.js work/cart.test.js
 ```
 
-첫 명령은 퍼센트 변환 차이를 보여야 합니다. 종료 코드 1은 차이가 있다는 뜻이지 명령 오류가 아닙니다. 둘째 명령은 출력 없이 코드 0으로 끝나야 합니다. Codex에게 실제 diff와 빨강/초록 로그를 읽기 전용으로 검토하게 하고 발견, 증거, 미검증 항목, 결정을 `evidence/review.md`에 적으세요.
+첫 명령은 퍼센트 변환 차이를 보여야 합니다. 종료 코드 1은 차이가 있다는 뜻이지 명령 오류가 아닙니다. 둘째 명령은 출력 없이 코드 0으로 끝나야 합니다. Codex에게 실제 diff와 빨강/초록 로그를 읽기 전용으로 검토하게 하고 발견, 증거, 미검증 항목, 결정을 `evidence/review.md`에 적으세요. `node --test starter/cart.test.js`도 실행하세요. 원본에서는 여전히 1개가 실패해야 합니다. 모두 통과하면 기준으로 남겨 둔 원본을 잘못 수정했는지 확인하세요.
 
 테스트가 완화되지 않았고 API가 그대로이며 추가 의존성이나 무관한 변경이 없는지 확인하세요. 화폐 정밀도, 세금, 잘못된 입력은 이 실습 범위 밖입니다. 테스트 세 개의 통과를 운영 환경의 안전성으로 쓰지 마세요. [작성자의 검토 참고 자료](/downloads/developer-path/review-reference.md)와 대조할 수 있습니다.
 

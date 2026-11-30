@@ -1,17 +1,25 @@
 ---
-reviewed_at: 2026-10-25
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Checked that codex queue delivers text to an existing session, including against the local CLI 0.162.1 subcommand help. No message was sent."
+  evidence:
+    - label: "OpenAI CLI command reference"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+reviewed_at: "2026-11-30"
 title: CLI Command Reference
 description: Common Codex CLI subcommands and flags—learning index, not a substitute for official docs.
 locale: en
 source_locale: zh-CN
-source_revision: '6091bcc'
-translation_status: stale
+source_revision: 'ca94ce1'
+translation_status: reviewed
 translated_at: 2026-08-26
 legacyVerification:
   status: verified
   products: CLI
   basis: Compared with the maturity table in the official Developer commands documentation. Only Stable entry points are listed; --cd / -C, sandbox, and approval flags were checked. Experimental and deprecated commands are excluded from this basic reference.
-  checkedAt: '2026-08-26'
+  checkedAt: "2026-11-19"
 sidebar:
   order: 50
 ---
@@ -46,6 +54,18 @@ For new CLI users, that split solves most entry questions.
 | `codex resume` / `codex fork` | Continue or fork a saved session | [Handoff and resume](/en/guide/agent-work/handoff-and-resume/) |
 | `codex mcp` | Manage MCP servers | [Connect an MCP server](/en/skills/mcp/connect-an-mcp-server/) |
 | `codex plugin` | Install, list, and remove Plugins | [Plugins](/en/skills/plugins/) |
+| `codex agents` | Inspect and manage Agents | `codex agents --help` |
+| `codex app` | Open the desktop app | `codex app --help` |
+| `codex apply` | Apply a Codex-generated diff | `codex apply --help` |
+| `codex archive` / `codex unarchive` | Archive or restore a session | `codex archive --help` / `codex unarchive --help` |
+| `codex completion` | Generate shell completion scripts | `codex completion --help` |
+| `codex delete` | Delete a saved session | Read `codex delete --help` first and check which session you are targeting. |
+| `codex features` | Inspect feature flags | `codex features --help` |
+| `codex plugin marketplace` | Manage plugin marketplaces | `codex plugin marketplace --help` |
+| `codex queue` | Queue a text message for an existing session by UUID or exact name; this does not display the queue | `codex queue --help` · [OpenAI CLI command reference](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-queue) |
+| `codex review` | Start a code review | `codex review --help` |
+| `codex sandbox` | Run a command under the specified sandbox policy | `codex sandbox --help` |
+| `codex update` | Check for or install a client update | `codex update --help` |
 
 :::caution[Different maturity levels]
 The official reference also contains Experimental, Beta, and Deprecated commands. This beginner reference does not mix them into the Stable list; confirm maturity and risk before using one.

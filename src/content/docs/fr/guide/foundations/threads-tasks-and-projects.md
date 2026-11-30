@@ -9,7 +9,7 @@ description: Comprendre le lien entre conversations, tâches et espaces de trava
 locale: fr
 source_locale: zh-CN
 source_revision: "c360452"
-translation_status: reviewed
+translation_status: stale
 translated_at: '2026-09-20'
 sidebar:
   order: 60

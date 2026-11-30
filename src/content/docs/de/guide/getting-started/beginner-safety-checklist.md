@@ -8,10 +8,10 @@ title: Sicherheits-Checkliste für Anfänger
 description: "Sicherheitsprüfungen, die du vor der ersten Nutzung sehen solltest."
 locale: de
 source_locale: zh-CN
-source_revision: "75bfe4d"
+source_revision: '86dc9e7'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 sidebar:
   order: 120
 ---
@@ -24,7 +24,7 @@ Vor dem Start abhaken:
 
 - [ ] Ich nutze ein wegwerfbares Übungsverzeichnis — kein Produktions-Repo
 - [ ] Im Verzeichnis liegen keine echten Secrets, Passwörter, Kundendaten
-- [ ] Ich verstehe: Riskante Operationen brauchen meine Freigabe
+- [ ] Ich habe das Arbeitsverzeichnis und die zur Bearbeitung freigegebenen Dateien geprüft. Ich verlasse mich nicht auf eine Rückfrage, um Fehler zu verhindern.
 - [ ] Ich genehmige keine Befehle oder Netz-Anfragen, die ich nicht verstehe
 - [ ] Ich prüfe den Diff, bevor ich das Ergebnis annehme
 - [ ] Ich weiß, wie man [rückgängig macht](/de/guide/getting-started/undo-and-recover/)

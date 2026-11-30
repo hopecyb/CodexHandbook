@@ -4,7 +4,7 @@ description: 프로젝트 수준의 지속 지침 파일 — Codex를 위한 「
 locale: ko
 source_locale: zh-CN
 source_revision: '47c5866'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 sidebar:

@@ -1,5 +1,6 @@
 ---
 caseCategory: development
+casePreparation: own-input
 directoryOrder: 70
 contentType: case
 outputs: [markdown]
@@ -29,7 +30,7 @@ description: 合并前用 Codex 做结构化 diff 审查。
 ## 2. 推荐提示词
 
 ```text
-对比当前分支与 main 的 diff（先不要改代码）：
+先确认这个 PR 的实际目标分支，以它与当前分支的共同祖先为基线，只审查到 HEAD 的提交差异（不混入本地未提交改动，也不改文件）：
 1. 是否超出 issue 范围
 2. 是否有明显安全风险（密钥、注入、权限）
 3. 是否缺测试或文档
@@ -38,7 +39,7 @@ description: 合并前用 Codex 做结构化 diff 审查。
 
 ## 3. 团队沉淀
 
-- 使用 [`$pr-review`](/skills/examples/review-skill/) Skill
+- 使用本站的[审查 Skill 教学包](/skills/examples/review-skill/)时，安装后显式调用 `$scoped-review`，并写明 PR 的目标分支；目标不是 `main` 就使用实际分支。
 - CI 集成见 [代码审查自动化](/guide/developer-platform/ci-cd/code-review-automation/)
 
 ## 4. 相关

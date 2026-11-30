@@ -18,7 +18,7 @@ description: Comprende cómo se descubren y revisan los Hooks, sus controladores
 locale: es
 source_locale: zh-CN
 source_revision: '595bd2a'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-08-26
 reviewed_at: 2026-11-19
 legacyVerification:

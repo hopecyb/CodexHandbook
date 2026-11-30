@@ -1,5 +1,7 @@
 ---
 caseCategory: development
+casePreparation: repository
+level: beginner
 directoryOrder: 50
 contentType: case
 outputs: [code, tests, markdown]
@@ -12,13 +14,13 @@ title: "Cas pratique : corriger un bug avec vérification"
 description: Utilisez un bug exécutable de calcul de remise pour reproduire le rouge, localiser la cause racine, effectuer la correction minimale, vérifier le vert, lancer la régression et réviser le diff.
 locale: fr
 source_locale: zh-CN
-source_revision: 'c89a885'
+source_revision: "6562e47"
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 ---
 
-Il ne s'agit pas d'un modèle de prompt dans lequel il suffirait de remplacer des noms de fichiers. Vous allez exécuter un véritable code de départ, observer l'échec d'un test, puis examiner comment la correction de référence fait réussir la même suite.
+Travaillez sur votre propre copie du panier fourni dans le dépôt. Reproduisez d’abord l’échec d’un test, puis vérifiez que votre correction fait réussir cette même suite.
 
 ## Métadonnées
 
@@ -29,7 +31,7 @@ Il ne s'agit pas d'un modèle de prompt dans lequel il suffirait de remplacer de
 | Durée estimée | 25 à 45 minutes |
 | Prérequis | Savoir exécuter une commande Node.js et lire du JavaScript simple |
 | Dépendance | Module intégré `node:test` ; aucun paquet tiers |
-| Vérifié le | 2026-08-25 |
+| Vérification du cas d’origine | [Résultats antérieurs du code de départ et du corrigé](/downloads/developer-path/run-record.json) ; vérifiez votre copie séparément. |
 
 ## 1. Objectif et contexte
 
@@ -52,32 +54,32 @@ Les deux chemins de retour sont essentiels : l'échec d'un test concerné ramèn
 
 ## 2. Préparer le matériel
 
-Pour suivre tout le parcours, consultez le [parcours développeur](/fr/guide/learning-paths/developer/). Il relie cet exercice à la lecture du code, à la revue et aux modèles de transfert, et demande de travailler dans une copie `work/` séparée. Le nouveau [résumé d’exécution du 18 septembre 2026](/downloads/developer-path/run-record.json) consigne une nouvelle vérification du point de départ et de la solution de référence. La date du 25 août 2026 ci-dessous correspond à la vérification initiale du cas.
+Récupérez le code dans le [répertoire de l’exercice](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix). Si vous êtes à la racine du dépôt, placez-vous dans ce répertoire :
 
-```text
-examples/complete-workflows/developer/verified-bug-fix/
-├── brief.md
-├── starter/
-│   ├── cart.js
-│   └── cart.test.js
-├── prompts/
-│   ├── 01-explore.md
-│   ├── 02-fix-and-verify.md
-│   └── 03-review.md
-├── solution/
-│   ├── cart.js
-│   └── cart.test.js
-└── validation.md
+```sh
+cd examples/complete-workflows/developer/verified-bug-fix
 ```
 
-`starter/` contient volontairement le bug ; `solution/` est une référence exécutable indépendante. Ne vous exercez pas directement sur la solution.
+Ouvrez ce répertoire dans Codex : vous devez voir `brief.md` et `starter/`. Toutes les commandes suivantes s’y exécutent. Pour un premier essai, créez une copie de travail. Si le [parcours développeur](/fr/guide/learning-paths/developer/) vous a déjà fait créer `work/`, réutilisez-le sans refaire la copie.
+
+```sh
+test ! -e work && cp -R starter work
+```
+
+| Répertoire | Rôle |
+|---|---|
+| `starter/` | Code d’origine contenant le bug. Conservez-le intact pour la comparaison. |
+| `work/` | Votre copie : reproduisez le bug, corrigez-le et lancez les tests ici. |
+| `solution/` | Corrigé de l’auteur, à consulter en dernier. Ses tests ne valident pas votre copie. |
+
+Lisez d’abord `brief.md`. Si `work/` contient déjà des modifications et que vous souhaitez recommencer, prenez une copie neuve de tout l’exercice pour conserver le travail précédent.
 
 ## 3. Reproduire le rouge
 
-Exécutez cette commande à la racine du dépôt :
+À la racine de l’exercice, testez la copie encore intacte et conservez le bilan d’échec affiché dans le terminal :
 
 ```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+node --test work/cart.test.js
 ```
 
 Résultat attendu : code de sortie non nul et un échec sur trois tests. La preuve principale ressemble à ceci :
@@ -88,7 +90,7 @@ Expected values to be strictly equal:
 -360 !== 36
 ```
 
-Si le test n'échoue pas, arrêtez-vous. Vérifiez le chemin `starter/`, la version de Node.js et l'éventuelle modification préalable des fichiers. Sans rouge stable, vous ne disposez d'aucun état de référence pour le problème initial.
+Si le test réussit, arrêtez-vous. Vérifiez que vous n’avez pas testé `solution/` et comparez le code et les tests de `work/` à ceux de `starter/`. Avant toute correction, l’échec doit être reproductible.
 
 ## 4. Explorer en lecture seule
 
@@ -96,8 +98,9 @@ Si le test n'échoue pas, arrêtez-vous. Vérifiez le chemin `starter/`, la vers
 
 ```text
 Ne modifie aucun fichier. Lis :
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.js
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+- brief.md
+- work/cart.js
+- work/cart.test.js
 
 En six points au maximum, indique :
 1. l'entrée qui déclenche l'échec ;
@@ -113,12 +116,13 @@ Une explication correcte indique que l'appelant transmet `10` pour représenter 
 ## 5. Planifier et effectuer la correction minimale
 
 ```text
-Modifie uniquement la conversion du pourcentage dans starter/cart.js.
+Modifie uniquement la conversion du pourcentage dans work/cart.js.
+Laisse starter/ et solution/ intacts.
 Ne change ni le nom de la fonction, ni ses paramètres, ni les assertions,
 ni la structure des fichiers, et n'ajoute aucune dépendance.
 
 Ensuite :
-1. exécute starter/cart.test.js ;
+1. exécute node --test work/cart.test.js ;
 2. affiche le résumé réel des tests ;
 3. explique la ligne modifiée ;
 4. ne crée aucun commit et ne pousse rien.
@@ -134,13 +138,15 @@ Remplacer la valeur attendue `36` par `-360` ne ferait que réécrire l'attente 
 
 ## 6. Vérifier le vert
 
-Pour conserver le code de départ intact, exécutez la solution de référence :
+Toujours à la racine de l’exercice, relancez la commande qui échouait et comparez votre copie à l’original :
 
-```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
+```sh
+node --test work/cart.test.js
+diff -u starter/cart.js work/cart.js
+diff -u starter/cart.test.js work/cart.test.js
 ```
 
-Résultat attendu : les trois tests réussissent et le code de sortie vaut zéro.
+La première commande doit donner 3 tests réussis et un code de sortie 0. Le premier diff ne doit montrer que la conversion du pourcentage (code 1 : différence trouvée) ; le second ne doit rien afficher et doit sortir avec le code 0. Enfin, lancez `node --test starter/cart.test.js` : l’original doit toujours donner 2 réussites et 1 échec. Les tests du corrigé ne valident pas votre travail.
 
 Conservez au minimum les éléments suivants :
 
@@ -170,8 +176,8 @@ Vérifiez également qu'aucune dépendance, aucun journal de débogage, aucun fo
 
 | Problème | Réponse |
 |---|---|
-| Le code de départ ne produit pas d'échec | Exécuter `starter/cart.test.js` et restaurer le code de départ |
-| Le vert apparaît après modification du test | Restaurer l'assertion ; modifier uniquement la conversion du pourcentage |
+| Le code de départ ne produit pas d'échec | Vérifiez que vous avez testé `work/cart.test.js`. Conservez vos modifications et recommencez dans une autre copie intacte de l’exercice. |
+| Le vert apparaît après modification du test | Comparez votre test à l’original, rétablissez les assertions de la copie et ne corrigez que `work/cart.js`. |
 | Le test concerné échoue encore | Comparer les valeurs et l'emplacement de `/ 100` |
 | La suite complète présente de nouveaux échecs | Revenir à la cause racine, au comportement public et au périmètre |
 | Le test échoue de manière intermittente | Stabiliser l'environnement ; une seule exécution verte ne constitue pas une preuve |

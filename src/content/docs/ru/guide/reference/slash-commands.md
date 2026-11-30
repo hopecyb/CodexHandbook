@@ -1,19 +1,27 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Проверено различие между /title (заголовок терминала) и /rename (сохранённое имя чата) в CLI."
+  evidence:
+    - label: "Справочник OpenAI по командам CLI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 title: Слеш-команды и сокращения
 description: Учебный справочник по слеш-командам и вызовам Skill через $, а не полное руководство по параметрам.
 locale: ru
 source_locale: zh-CN
-source_revision: 'a34c90f'
-translation_status: stale
+source_revision: '98131db'
+translation_status: reviewed
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 sidebar:
   order: 40
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: Сверено с текущей официальной документацией по Slash commands Desktop App и Developer commands. Наборы команд различаются по рабочим поверхностям; доступность по-прежнему определяется автодополнением редактора.
-  checkedAt: '2026-08-26'
+  checkedAt: "2026-11-19"
 ---
 
 Первый список слеш-команд может выглядеть набором терминов, которые нужно заучить. Проще считать их сокращениями для явного входа в известный процесс.
@@ -65,7 +73,9 @@ legacyVerification:
 
 Для большинства задач достаточно естественного языка. Слеш-команды ускоряют знакомый процесс после того, как вы его освоили.
 
-## Распространённые текущие команды
+## Избранные команды по интерфейсам
+
+Это распространённые примеры, а не исчерпывающий список. Введите `/`, чтобы увидеть команды, доступные для вашего клиента, учётной записи и рабочей области.
 
 ### Desktop App / IDE
 
@@ -78,9 +88,18 @@ legacyVerification:
 ### Управление сеансом только в CLI
 
 - `/permissions`: изменить режим разрешений текущего сеанса.
-- `/agent`: просмотреть или переключить потоки Agent.
+- `/agents`: просмотреть или переключить потоки Agent.
 - `/model`: выбрать текущую модель.
 - `/status`: просмотреть настройки текущего сеанса.
+- `/pets` / `/pet`: Открыть выбор питомца в поддерживаемом клиенте или терминале
+- `/statusline`: Настроить строку состояния
+- `/title`: Выбрать, что отображается в заголовке окна или вкладки терминала, не меняя имя чата
+- `/rename`: Переименовать текущий сохранённый чат, чтобы было легче найти его позже ([Справочник OpenAI по командам CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli))
+- `/theme`: Выбрать тему интерфейса
+- `/export`: Экспортировать текущий сеанс
+- `/recap`: Создать сводку по сеансу
+- `/debug-config`: Проверить объединённую конфигурацию
+- `/keymap`: Посмотреть или настроить сочетания клавиш
 
 В ChatGPT Web есть собственное меню команд редактора. Не предполагайте, что команды App или CLI существуют там под теми же именами.
 
@@ -115,3 +134,9 @@ legacyVerification:
 Относитесь к слеш-командам как к сокращениям чата. Изучить текущее окружение полезнее, чем запоминать имена.
 
 См. [интерактивный режим CLI](/ru/guide/cli/interactive-mode/), [неинтерактивный режим](/ru/guide/cli/non-interactive-mode/) и [справочник команд CLI](/ru/guide/reference/commands/).
+
+## Официальные источники
+
+- [Developer commands](https://learn.chatgpt.com/docs/developer-commands)
+- [CLI reference](https://learn.chatgpt.com/docs/cli/reference)
+- [Commands](https://learn.chatgpt.com/docs/reference/commands)

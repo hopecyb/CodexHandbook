@@ -7,10 +7,10 @@ title: 프롬프트
 description: 작업, 배경, 입력, 제약, 완료 기준을 명확히 전달하는 방법을 배웁니다.
 locale: ko
 source_locale: zh-CN
-source_revision: "2280f53"
+source_revision: '7cf021d'
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 ---
 
 프롬프트 장은 Codex가 목표, 맥락, 범위와 완료 기준을 이해하도록 작업을 설명하는 방법을 다룹니다. 실행 중 불확실성을 드러내고 필요한 확인을 요청하며 검토할 수 있는 결과를 받는 방법도 포함합니다.
@@ -33,7 +33,7 @@ reviewed_at: "2026-10-26"
 
 ## 고정 입력으로 비교하기
 
-[세 가지 프롬프트 비교](/ko/prompts/comparison-lab/)는 주간 보고서, 기사, 버그 수정의 A/B 자료와 공통 채점 항목을 제공합니다. 현재는 실험 설계이며 모델의 효과나 소요 시간에 관한 결론은 아직 없습니다.
+[세 작업의 프롬프트 비교](/ko/prompts/comparison-lab/)는 주간 보고서, 기사, 버그 수정에 대해 동일한 입력과 채점 기준으로 A/B를 비교합니다. 과제마다 두 가지 안을 각각 두 번씩, 총 12회 실행했습니다. [소요 시간](/downloads/prompt-comparison-results/runs.json)과 [항목별 검토 결과](/downloads/prompt-comparison-results/review.md)를 볼 수 있습니다. 표본이 작고 블라인드 평가가 아니므로 어느 프롬프트가 일반적으로 더 빠르거나 낫다고 단정할 수 없습니다.
 
 ## 재사용할 수 있는 자료
 

@@ -3,9 +3,9 @@ title: "Corrigir um bug: por onde começar"
 description: Escolha o caminho adequado ao problema e siga para o caso completo com materiais executáveis.
 locale: pt
 source_locale: zh-CN
-source_revision: "405a687"
+source_revision: "b62a6dc"
 translation_status: reviewed
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 translated_at: 2026-09-20
 legacyVerification: {"status": "verified", "products": "CLI / IDE", "basis": "Esta página de entrada mantém apenas a escolha do caminho e um ciclo estável de engenharia. Os comandos de falha esperada e de sucesso do exemplo foram executados e verificados neste repositório.", "checkedAt": "2026-08-25"}
 ---
@@ -37,14 +37,4 @@ Cumprir o passo 4 sem o passo 1 não prova que o teste cobria o problema origina
 
 ## Exercício pronto para executar
 
-O repositório inclui um exemplo de desconto em carrinho de compras em JavaScript, sem dependências de terceiros:
-
-```bash
-# Código inicial: espera-se que um teste falhe
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
-
-# Correção de referência: espera-se que os três testes passem
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
-```
-
-O material completo está em [`examples/complete-workflows/developer/verified-bug-fix/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix).
+Obtenha o código do [exercício do carrinho](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) e siga o [caso completo](/pt/cases/use-cases/software-development/fix-a-bug-with-verification/) para copiar `starter/` para `work/`. Na raiz do exercício, teste a mesma cópia com `node --test work/cart.test.js`: no início, 2 testes devem passar e 1 falhar; depois de alterar apenas `work/cart.js`, os 3 devem passar. Consulte `solution/` apenas no fim, para comparar.

@@ -1,17 +1,25 @@
 ---
-reviewed_at: 2026-11-19
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Назначение codex queue — отправка текста в существующий сеанс — сверено в том числе с локальной справкой CLI 0.162.1. Сообщения не отправлялись."
+  evidence:
+    - label: "Справочник OpenAI по командам CLI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+reviewed_at: "2026-11-30"
 title: Справочник команд CLI
 description: Распространённые подкоманды и флаги Codex CLI — учебный индекс, а не замена официальной документации.
 locale: ru
 source_locale: zh-CN
-source_revision: '6091bcc'
-translation_status: stale
+source_revision: 'ca94ce1'
+translation_status: reviewed
 translated_at: 2026-11-19
 legacyVerification:
   status: verified
   products: CLI
   basis: Сверено с таблицей зрелости в официальной документации Developer commands. Перечислены только стабильные точки входа; проверены `--cd` / `-C`, песочница и флаги подтверждения. Экспериментальные и устаревшие команды исключены из базового справочника.
-  checkedAt: '2026-08-26'
+  checkedAt: "2026-11-19"
 sidebar:
   order: 50
 ---
@@ -46,6 +54,18 @@ sidebar:
 | `codex resume` / `codex fork` | Продолжить или ответвить сохранённый сеанс | [Передача работы и возобновление](/ru/guide/agent-work/handoff-and-resume/) |
 | `codex mcp` | Управление серверами MCP | [Подключение сервера MCP](/ru/skills/mcp/connect-an-mcp-server/) |
 | `codex plugin` | Установка, просмотр и удаление Plugin | [Plugin](/ru/skills/plugins/) |
+| `codex agents` | Просмотр и управление агентами | `codex agents --help` |
+| `codex app` | Открыть настольное приложение | `codex app --help` |
+| `codex apply` | Применить diff, созданный Codex | `codex apply --help` |
+| `codex archive` / `codex unarchive` | Архивировать или восстановить сеанс | `codex archive --help` / `codex unarchive --help` |
+| `codex completion` | Создать скрипты автодополнения для оболочки | `codex completion --help` |
+| `codex delete` | Удалить сохранённый сеанс | Сначала прочитайте `codex delete --help` и проверьте, какой сеанс будет удалён. |
+| `codex features` | Посмотреть флаги функций | `codex features --help` |
+| `codex plugin marketplace` | Управлять каталогами плагинов | `codex plugin marketplace --help` |
+| `codex queue` | Поставить текстовое сообщение в очередь существующего сеанса по UUID или точному имени; это не просмотр очереди | `codex queue --help` · [Справочник OpenAI по командам CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-queue) |
+| `codex review` | Запустить проверку кода | `codex review --help` |
+| `codex sandbox` | Выполнить команду с указанной политикой песочницы | `codex sandbox --help` |
+| `codex update` | Проверить наличие или установить обновление клиента | `codex update --help` |
 
 :::caution[Разные уровни зрелости]
 Официальный справочник также содержит экспериментальные, бета- и устаревшие команды. Этот базовый справочник не смешивает их со стабильным списком; перед использованием уточните зрелость и риски.

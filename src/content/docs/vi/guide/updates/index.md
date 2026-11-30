@@ -5,17 +5,25 @@ contentType: reference
 editorialStatus: review
 verification:
   kind: editorial
-  checkedAt: "2026-09-18"
+  checkedAt: "2026-11-30"
   summary: Tổng hợp từ nội dung kho mã và nhật ký chạy hiện tại. Đây là lịch sử thay đổi của cẩm nang, không phải thông báo sản phẩm OpenAI hay bằng chứng rằng website đã triển khai công khai.
 locale: vi
 source_locale: zh-CN
-source_revision: '1686a65'
+source_revision: '7e55511'
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 Trang này ghi cẩm nang đã thay đổi gì, tác vụ nào bị ảnh hưởng và đã xác minh đến đâu. Ngày tháng là ngày chuẩn bị nội dung; tình trạng xuất bản thực tế phụ thuộc vào phiên bản website bạn đang xem. Với thay đổi khả năng sản phẩm, hãy xem nguồn chính thức được dẫn trong bài hướng dẫn tương ứng.
+
+## 2026-11-30 · Phê duyệt, thư mục thực hành và bảng so sánh tính năng
+
+- Ở [tác vụ đầu tiên](/vi/guide/getting-started/run-your-first-task/), kiểm tra thư mục và tệp trước khi gửi yêu cầu, rồi xem phần thay đổi sau khi chạy. Không phải lần ghi tệp nào cũng hiện hộp thoại phê duyệt. Xem các chế độ trong [phê duyệt và sandbox](/vi/guide/cli/approvals-and-sandbox/).
+- [Bài sửa lỗi giỏ hàng](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/) và [lộ trình cho lập trình viên](/vi/guide/learning-paths/developer/) đều bắt đầu ở thư mục gốc của bài tập: sao chép `starter/` thành `work/` và chạy `work/cart.test.js` cả trước lẫn sau khi sửa. Nếu đã làm bài cũ, hãy giữ các thay đổi của mình và bắt đầu từ bản sao sạch, không ghi đè thư mục hiện có.
+- [Danh mục tình huống](/vi/cases/) ghi cách chuẩn bị; [lộ trình nhập môn](/vi/guide/learning-paths/beginner/) chỉ liệt kê những gì có trong gói tải xuống. Bài [so sánh prompt](/vi/prompts/comparison-lab/) phân biệt 12 lượt chạy được ghi lại với kết luận chung về hiệu quả.
+- [Bảng so sánh tính năng](/vi/cases/use-cases/research-and-learning/competitive-feature-matrix/) có tài liệu ngoại tuyến, bảng trống và đáp án tham khảo. Trong sáu ô, một ô có bằng chứng mâu thuẫn và một ô thiếu thông tin. Hãy chỉ rõ cần hỏi thêm gì để giải quyết từng trường hợp.
+- [Tra cứu lệnh CLI](/vi/guide/reference/commands/) phân biệt gửi tin nhắn với truy vấn hàng đợi; [lệnh dấu gạch chéo](/vi/guide/reference/slash-commands/) phân biệt tiêu đề terminal với tên cuộc trò chuyện. Bài [review PR](/vi/cases/review-a-pr/) dùng đúng tên Skill trong gói: `$scoped-review`.
 
 ## 2026-09-18: tài liệu có thể làm theo và giới hạn xác minh
 

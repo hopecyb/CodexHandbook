@@ -1,19 +1,27 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Vérification de la distinction entre /title (titre du terminal) et /rename (nom de la conversation enregistrée)."
+  evidence:
+    - label: "Référence OpenAI des commandes CLI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "Comparé aux listes officielles actuelles des commandes slash de l’application de bureau et des commandes de développement. Les commandes disponibles diffèrent selon l’interface ; la liste de complétion du composer reste la référence pour leur disponibilité."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Commandes slash et raccourcis
 description: Repères rapides sur les commandes `/` et l’invocation des Skills avec `$` ; ce n’est pas un manuel complet des paramètres.
 locale: fr
 source_locale: zh-CN
-source_revision: 'a34c90f'
-translation_status: stale
+source_revision: '98131db'
+translation_status: reviewed
 translated_at: "2026-09-20"
 sidebar:
   order: 40
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 ---
 
 La première fois qu’on voit des commandes slash, on peut croire qu’il faut mémoriser tout un jargon. Il est plus simple de les considérer comme des raccourcis que l’on choisit explicitement.
@@ -65,7 +73,9 @@ Si le processus sous-jacent écrit un fichier, exécute une commande ou accède 
 
 Le langage naturel suffit à la plupart des tâches. Les commandes slash servent surtout à gagner du temps une fois que vous connaissez les processus proposés.
 
-## Points d’entrée courants actuellement
+## Sélection de commandes par interface
+
+Il s’agit d’exemples courants, pas d’un catalogue exhaustif. Saisissez `/` pour afficher les commandes disponibles pour votre client, votre compte et votre espace de travail.
 
 ### Application de bureau / IDE
 
@@ -78,9 +88,18 @@ Le langage naturel suffit à la plupart des tâches. Les commandes slash servent
 ### Contrôles de session propres à la CLI
 
 - `/permissions` : ajuster le mode d’autorisation de la session en cours.
-- `/agent` : examiner les fils d’Agent ou passer de l’un à l’autre.
+- `/agents` : examiner les fils d’Agent ou passer de l’un à l’autre.
 - `/model` : choisir le modèle actuel.
 - `/status` : vérifier les paramètres de la session en cours.
+- `/pets` / `/pet` : Ouvrir le sélecteur d’animaux dans les clients ou terminaux compatibles
+- `/statusline` : Configurer la barre d’état
+- `/title` : Choisir les éléments du titre de la fenêtre ou de l’onglet du terminal, sans renommer la conversation
+- `/rename` : Renommer la conversation enregistrée pour la retrouver plus facilement ([Référence OpenAI des commandes CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli))
+- `/theme` : Choisir un thème d’interface
+- `/export` : Exporter la session en cours
+- `/recap` : Produire un récapitulatif de la session
+- `/debug-config` : Examiner la configuration fusionnée
+- `/keymap` : Afficher ou configurer les raccourcis clavier
 
 ChatGPT Web possède son propre menu de commandes dans le composer. Ne supposez pas que les commandes de l’application de bureau ou de la CLI y sont disponibles sous le même nom.
 
@@ -119,3 +138,9 @@ La répartition des rôles devient ainsi plus nette : les commandes slash offren
 Considérez les commandes slash comme des raccourcis de conversation. Vérifier ce que propose effectivement l’environnement actuel est plus utile que d’en mémoriser les noms.
 
 Pour les sous-commandes CLI, consultez le [mode interactif de la CLI](/fr/guide/cli/interactive-mode/) et le [mode non interactif](/fr/guide/cli/non-interactive-mode/). La liste complète des paramètres se trouve dans la [référence des commandes CLI](/fr/guide/reference/commands/).
+
+## Sources officielles
+
+- [Developer commands](https://learn.chatgpt.com/docs/developer-commands)
+- [CLI reference](https://learn.chatgpt.com/docs/cli/reference)
+- [Commands](https://learn.chatgpt.com/docs/reference/commands)

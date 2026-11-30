@@ -11,10 +11,10 @@ title: Première tâche
 description: Réalisez une petite modification avec un prompt clair et apprenez à vérifier le résultat.
 locale: fr
 source_locale: zh-CN
-source_revision: "38f925b"
+source_revision: '5d823cf'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -37,7 +37,7 @@ L'exemple ci-dessous suppose l'**application de bureau** par défaut ; le CLI et
 ## 2. Préparation
 
 - Client installé et connecté
-- Projet d'exercice créé (contenant `hello.md` ou un fichier similaire)
+- Ouvrez un dossier d’exercice jetable et vérifiez que `hello.md` s’y trouve. C’est le seul fichier que vous autorisez Codex à modifier.
 
 ## 3. Prompt recommandé
 
@@ -50,9 +50,9 @@ Si des informations manquent, demandez-moi d'abord, ne devinez pas.
 
 ## 4. Exécution et vérification
 
-1. Demandez d'abord un plan court (ou demandez-le activement)
-2. Lors de l'approbation de l'écriture de fichier, confirmez que le chemin est correct
-3. Une fois terminé, vérifiez le diff point par point selon les critères d'acceptation
+1. Avant d’envoyer la tâche, vérifiez le répertoire de travail et le nom du fichier. Gardez le texte original pour la comparaison.
+2. Une écriture ordinaire peut se faire sans demande d’approbation. Si une demande apparaît, vérifiez qu’elle se limite à l’exercice. Les différents modes sont décrits dans [Approbations et bac à sable](/fr/guide/cli/approvals-and-sandbox/).
+3. Comparez les deux versions : seul `hello.md` doit avoir changé. Le texte initial doit être intact, suivi du titre demandé et d’exactement trois éléments de liste.
 
 ## 5. Étapes suivantes
 

@@ -11,10 +11,10 @@ title: First task
 description: Complete a small change with a clear prompt and learn how to review results.
 locale: en
 source_locale: zh-CN
-source_revision: '38f925b'
+source_revision: '5d823cf'
 translation_status: reviewed
 translated_at: 2026-07-26
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -37,7 +37,7 @@ The example below assumes the **Desktop App** by default; CLI/IDE can use the sa
 ## 2. Preparation
 
 - Client installed and signed in
-- Practice project created (with `hello.md` or similar file)
+- Open a disposable practice folder and check that it contains `hello.md`. This is the only file you are authorizing Codex to edit.
 
 ## 3. Recommended prompt
 
@@ -50,9 +50,9 @@ If information is insufficient, ask me first; do not guess.
 
 ## 4. Execution and review
 
-1. Ask for a short plan first (or request one yourself)
-2. When approving file writes, confirm the path is correct
-3. After completion, check the diff against each acceptance criterion
+1. Before sending the task, check the working directory and filename. Keep the original text for comparison.
+2. An ordinary write may go ahead without a prompt. If a request does appear, check that it covers only this exercise. See [Approvals and sandbox](/en/guide/cli/approvals-and-sandbox/) for the different modes.
+3. Compare before and after: only `hello.md` should have changed. Its original text should still be there, followed by the requested heading and exactly three list items.
 
 ## 5. Next steps
 

@@ -9,7 +9,7 @@ description: Entiende qué es Codex, para quién sirve y elige tu ruta de aprend
 locale: es
 source_locale: zh-CN
 source_revision: '953fb89'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-25
 sidebar:

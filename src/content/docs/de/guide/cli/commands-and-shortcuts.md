@@ -1,14 +1,22 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Geprüft wurden ausschließlich die Angaben zu gewöhnlichen Schreibvorgängen, Befehlen und Genehmigungen im CLI-Arbeitsbereich."
+  evidence:
+    - label: "OpenAI-Übersicht zu Sandbox- und Genehmigungskombinationen"
+      href: https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations
 title: Befehle und Kurzbefehle
 description: CLI-Unterbefehle, Aktionen innerhalb einer Sitzung und Gewohnheiten bei der Tastaturbedienung. Die vollständigen Parameter stehen im Referenzbereich.
 sidebar:
   order: 50
 locale: de
 source_locale: zh-CN
-source_revision: "2896e32"
+source_revision: '6892373'
 translation_status: reviewed
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 legacyVerification:
   status: verified
   products: "CLI"
@@ -90,7 +98,7 @@ Gib am Prompt `/` ein, um integrierte Abläufe wie Review oder Kontextkomprimier
 
 ### Genehmigungen
 
-Wenn der Agent einen Shell-Befehl ausführen oder eine Datei schreiben möchte, kann die interaktive Oberfläche Optionen zum Genehmigen, Ablehnen oder dauerhaften Erlauben anzeigen. Lies vor einem unbeaufsichtigten Lauf unbedingt [Genehmigungen und Sandbox](/de/guide/cli/approvals-and-sandbox/).
+Prüfe vor dem Absenden das Arbeitsverzeichnis und die Dateien, die geändert werden dürfen. Im üblichen Auto-Modus können gewöhnliche Schreibvorgänge und lokale Befehle im Arbeitsbereich ohne Rückfrage ausgeführt werden. Erscheint eine Anfrage, prüfe Befehl, Ziel und Umfang. Kontrolliere anschließend die tatsächlichen Dateiänderungen, auch wenn keine Anfrage erschien. Weitere Modi und Organisationsrichtlinien: [Freigabe und Sandbox](/de/guide/cli/approvals-and-sandbox/) und [OpenAI-Übersicht zu Sandbox- und Genehmigungskombinationen](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations).
 
 ## Kurzbefehle auf Shell-Ebene (empfohlen)
 

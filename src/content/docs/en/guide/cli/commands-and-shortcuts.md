@@ -1,4 +1,12 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Checked only the guidance on ordinary workspace writes, commands, and approvals in the CLI."
+  evidence:
+    - label: "OpenAI sandbox and approval combinations"
+      href: https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations
 sidebar:
   order: 50
 legacyVerification:
@@ -6,12 +14,12 @@ legacyVerification:
   products: "CLI"
   basis: "Checked against the current official Developer commands and Non-interactive mode pages for `codex`, `codex exec`, `--cd` / `-C`, and in-session slash commands. Readers are still directed to current completion and `--help` for shortcuts."
   checkedAt: "2026-08-26"
-reviewed_at: "2026-10-25"
+reviewed_at: "2026-11-30"
 title: Commands and shortcuts
 description: CLI subcommands, in-session actions, and keyboard habits—product-oriented; full flags in reference.
 locale: en
 source_locale: zh-CN
-source_revision: '2896e32'
+source_revision: '6892373'
 translation_status: reviewed
 translated_at: 2026-08-26
 ---
@@ -84,7 +92,7 @@ Typing `/` at the prompt triggers built-in flows (review, compact context, etc.)
 
 ### Approvals
 
-When the Agent requests shell or file writes, the UI prompts approve/deny/always allow (if offered). Read [approvals and sandbox](/en/guide/cli/approvals-and-sandbox/) before unattended use.
+Before sending the task, check the working directory and the files that may be edited. In the common Auto mode, ordinary writes and local commands in the workspace can run without a prompt. If approval is requested, check the command, its target, and its scope. Whether prompted or not, inspect the actual file changes afterward. For other modes and organizational policies, see [Approvals and sandbox](/en/guide/cli/approvals-and-sandbox/) and [OpenAI sandbox and approval combinations](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations).
 
 ## Shell-layer shortcuts (recommended)
 

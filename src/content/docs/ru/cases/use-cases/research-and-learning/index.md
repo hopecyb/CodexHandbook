@@ -8,10 +8,10 @@ title: Исследование и обучение
 description: Точка входа для исследований, сравнений и учебных примеров со ссылками на источники, где основное внимание уделяется поиску, цитированию и границам выводов.
 locale: ru
 source_locale: zh-CN
-source_revision: 'a0be881'
+source_revision: "cdcc913"
 translation_status: reviewed
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 Главное отличие исследовательской задачи от обычного «вопроса и ответа»:
@@ -20,7 +20,7 @@ reviewed_at: 2026-11-19
 
 ## Пример в этом разделе
 
-- [Матрица функций конкурентов](/ru/cases/use-cases/research-and-learning/competitive-feature-matrix/)
+- [Матрица функций конкурентов](/ru/cases/use-cases/research-and-learning/competitive-feature-matrix/) — Скачайте материалы о двух вымышленных продуктах и пустую таблицу, заполните шесть ячеек и сверьте каждый вывод с исходной фразой.
 
 ## На что обратить внимание
 

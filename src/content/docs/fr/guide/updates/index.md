@@ -5,16 +5,24 @@ contentType: reference
 editorialStatus: review
 verification:
   kind: editorial
-  checkedAt: '2026-09-18'
+  checkedAt: "2026-11-30"
   summary: Rédigé d'après le contenu actuel du dépôt et les journaux d'exécution. Il s'agit des changements du manuel, pas des nouveautés produit d'OpenAI ni d'une confirmation de déploiement public.
 locale: fr
 source_locale: zh-CN
-source_revision: '1686a65'
+source_revision: '7e55511'
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 Cette page indique ce qui a changé dans le manuel, les opérations concernées et ce qui a été vérifié. Les dates correspondent à la préparation du contenu ; pour l'état réel de publication, référez-vous à la version du site que vous consultez. Pour les changements de fonctionnalités, consultez les sources officielles citées dans les tutoriels concernés.
+
+## 2026-11-30 · Approbations, dossiers d’exercice et tableau comparatif
+
+- Pour la [première tâche](/fr/guide/getting-started/run-your-first-task/), vérifiez le dossier et le fichier avant d’envoyer la demande, puis examinez les différences. Une écriture ne déclenche pas systématiquement une demande d’approbation. Voir les [modes d’approbation et le bac à sable](/fr/guide/cli/approvals-and-sandbox/).
+- Le [cas du panier](/fr/cases/use-cases/software-development/fix-a-bug-with-verification/) et le [parcours développeur](/fr/guide/learning-paths/developer/) partent de la racine de l’exercice : copiez `starter/` dans `work/` et testez `work/cart.test.js` avant et après la correction. Si vous avez suivi l’ancienne version, conservez vos modifications et repartez d’une copie intacte, sans écraser l’existant.
+- Le [répertoire des cas](/fr/cases/) précise le matériel à préparer ; le [parcours débutant](/fr/guide/learning-paths/beginner/) ne liste que le contenu à télécharger. La [comparaison de prompts](/fr/prompts/comparison-lab/) distingue les 12 exécutions observées de conclusions générales sur les performances.
+- Le [comparatif de fonctionnalités](/fr/cases/use-cases/research-and-learning/competitive-feature-matrix/) propose des sources hors ligne, un tableau vierge et un corrigé. Sur six cellules, une présente des sources contradictoires et une manque d’informations ; indiquez ce qu’il faudrait pour trancher dans chaque cas.
+- La [référence CLI](/fr/guide/reference/commands/) distingue l’envoi d’un message de la consultation d’une file ; les [commandes obliques](/fr/guide/reference/slash-commands/) distinguent le titre du terminal du nom du chat. La [revue de PR](/fr/cases/review-a-pr/) utilise le nom déclaré dans le paquet : `$scoped-review`.
 
 ## 2026-09-18 : exercices réalisables et limites de vérification
 

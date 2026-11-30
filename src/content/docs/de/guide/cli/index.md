@@ -4,7 +4,7 @@ description: Minimale Einstiegsbeschreibung für den Kommandozeilen-Zugang.
 locale: de
 source_locale: zh-CN
 source_revision: "a80ef7e"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 sidebar:

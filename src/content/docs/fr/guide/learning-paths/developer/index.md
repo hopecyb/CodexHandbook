@@ -26,10 +26,10 @@ next:
   label: "Commencer une correction de bug vérifiée"
 locale: fr
 source_locale: zh-CN
-source_revision: "22d8bd3"
+source_revision: "6740f00"
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 Utilisez un petit exercice de panier pour mener quatre activités : expliquer le code, corriger un défaut, examiner les différences et transmettre les preuves. Il n’est pas nécessaire de maîtriser d’abord tous les clients, réglages ou fonctions multi-agents.
 
@@ -42,8 +42,8 @@ Utilisez `examples/complete-workflows/developer/verified-bug-fix/` dans le [dép
 Dans le dossier de l’exercice :
 
 ```sh
-# work/ ne doit pas encore exister ; si vous avez déjà un exercice, choisissez un autre nom sans l’écraser.
-cp -R starter work
+# Réutilisez le dossier work/ créé sur la page du cas. Pour recommencer, prenez une copie neuve de l’exercice.
+test ! -e work && cp -R starter work
 mkdir -p evidence
 ```
 
@@ -51,14 +51,14 @@ Corrigez dans `work/`. Conservez `starter/` comme état initial en échec et `so
 
 | Étape | Prérequis | Production | Critère de réussite |
 |---|---|---|---|
-| 1. Lire le code | `brief.md` et `starter/` | `code-map.md` | Entrée, parcours des données, échec et cause étayés par des fichiers |
+| 1. Lire le code | `brief.md` et `work/` | `code-map.md` | Entrée, parcours des données, échec et cause étayés par des fichiers |
 | 2. Corriger et vérifier | Cause et tests inchangés | `work/cart.js`, `red.txt`, `green.txt` | Reproduire d’abord l’échec, puis réussir les mêmes tests |
 | 3. Examiner le diff | Modification et deux sorties de tests | `review.md`, diff du code | Attentes et API inchangées, aucun changement étranger |
 | 4. Transmettre | Preuves des trois premières étapes | `handoff.md` | Le successeur trouve les fichiers actuels et relance l’étape suivante |
 
 ## 1. Lire le code et créer une carte vérifiable
 
-[Téléchargez le modèle de lecture du code](/downloads/developer-path/code-map-template.md). Demandez à Codex de lire `brief.md`, `starter/cart.js` et `starter/cart.test.js`, puis d’expliquer en lecture seule le point d’entrée, le parcours des données, l’entrée déclenchante, les valeurs réelle et attendue, la ligne à l’origine du défaut et les limites du périmètre.
+[Téléchargez le modèle de lecture du code](/downloads/developer-path/code-map-template.md). Demandez à Codex de lire `brief.md`, `work/cart.js` et `work/cart.test.js`, puis d’expliquer en lecture seule le point d’entrée, le parcours des données, l’entrée déclenchante, les valeurs réelle et attendue, la ligne à l’origine du défaut et les limites du périmètre.
 
 Consignez le résultat dans `evidence/code-map.md`. L’exercice ne compte que deux fichiers principaux ; un diagramme d’architecture complexe n’est pas nécessaire. Pour terminer, expliquez que `10` signifie dix pour cent, pourquoi le code fautif transforme un sous-total de 40 en total de -360 et pourquoi le résultat attendu est 36.
 
@@ -95,7 +95,7 @@ diff -u starter/cart.js work/cart.js
 diff -u starter/cart.test.js work/cart.test.js
 ```
 
-La première commande doit montrer la conversion du pourcentage ; son code de sortie 1 signifie qu’il existe une différence, pas que la commande a échoué. La seconde ne doit rien afficher et doit sortir avec 0. Demandez à Codex d’examiner en lecture seule les vrais diffs et journaux rouge/vert, puis inscrivez constats, preuves, points non couverts et décisions dans `evidence/review.md`.
+La première commande doit montrer la conversion du pourcentage ; son code de sortie 1 signifie qu’il existe une différence, pas que la commande a échoué. La seconde ne doit rien afficher et doit sortir avec 0. Demandez à Codex d’examiner en lecture seule les vrais diffs et journaux rouge/vert, puis inscrivez constats, preuves, points non couverts et décisions dans `evidence/review.md`. Lancez aussi `node --test starter/cart.test.js` : l’original doit toujours présenter un échec attendu. Si tout passe, vérifiez que vous n’avez pas modifié le code de départ.
 
 Pour terminer, vérifiez que les tests n’ont pas été assouplis, que l’API reste identique et qu’aucune dépendance ou modification sans rapport n’a été ajoutée. La précision monétaire, les taxes et les entrées invalides ne sont pas couvertes ; trois tests réussis ne prouvent pas la sûreté en production. Consultez la [référence de revue de l’auteur](/downloads/developer-path/review-reference.md).
 

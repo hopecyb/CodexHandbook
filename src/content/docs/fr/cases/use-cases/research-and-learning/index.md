@@ -3,10 +3,10 @@ title: Recherche et apprentissage
 description: Point d'entrée des cas de recherche sourcée, de comparaison et d'apprentissage — recherche, citation et limites des conclusions.
 locale: fr
 source_locale: zh-CN
-source_revision: 'a0be881'
+source_revision: "cdcc913"
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 legacyVerification:
   status: verified
   products: App / CLI / Cloud
@@ -20,7 +20,7 @@ La différence majeure entre la recherche et une simple « question-réponse » 
 
 ## Entrées de ce groupe
 
-- [Matrice comparative de fonctionnalités](/fr/cases/use-cases/research-and-learning/competitive-feature-matrix/)
+- [Matrice comparative de fonctionnalités](/fr/cases/use-cases/research-and-learning/competitive-feature-matrix/) — Téléchargez les extraits et le tableau vierge pour les deux produits fictifs. Remplissez les six cases, puis confrontez chaque conclusion au texte cité.
 
 ## Points clés de ce groupe
 

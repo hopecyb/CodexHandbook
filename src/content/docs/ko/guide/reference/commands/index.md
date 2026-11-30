@@ -1,10 +1,18 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "codex queue가 기존 세션에 텍스트를 보내는 명령임을 로컬 CLI 0.162.1의 도움말과 대조했습니다. 메시지는 보내지 않았습니다."
+  evidence:
+    - label: "OpenAI 공식 CLI 명령 참조"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 title: CLI 명령 참고
 description: Codex CLI의 자주 쓰는 하위 명령과 파라미터 빠른 조회——학습용 색인이며 공식 매뉴얼을 대체하지 않습니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '6091bcc'
-translation_status: stale
+source_revision: 'ca94ce1'
+translation_status: reviewed
 translated_at: '2026-09-20'
 sidebar:
   order: 50
@@ -12,8 +20,8 @@ legacyVerification:
   status: verified
   products: CLI
   basis: 현재 공식 Developer commands 성숙도 표와 대조해 Stable 명령만 수록하고 --cd / -C, 샌드박스, 승인 매개변수를 확인했습니다. 실험적이거나 사용 중단이 권고된 명령은 기본 빠른 참조에서 제외했습니다.
-  checkedAt: '2026-08-26'
-reviewed_at: '2026-10-26'
+  checkedAt: "2026-11-19"
+reviewed_at: "2026-11-30"
 ---
 
 명령 참고 페이지는 실행 방식을 선택하는 데 쓰며, 처음부터 파라미터를 외울 필요는 없습니다.
@@ -48,6 +56,18 @@ CLI를 처음 쓰는 사람에게, 이 단계만으로도 실행 방식 선택�
 | `codex resume` / `codex fork` | 저장된 세션 이어가기 또는 분기 | [인계와 재개](/ko/guide/agent-work/handoff-and-resume/) |
 | `codex mcp` | MCP 서버 관리 | [MCP 연결](/ko/skills/mcp/connect-an-mcp-server/) |
 | `codex plugin` | Plugin 설치, 목록 확인, 제거 | [Plugins](/ko/skills/plugins/) |
+| `codex agents` | Agent 조회 및 관리 | `codex agents --help` |
+| `codex app` | 데스크톱 App 열기 | `codex app --help` |
+| `codex apply` | Codex가 생성한 diff 적용 | `codex apply --help` |
+| `codex archive` / `codex unarchive` | 세션 보관 또는 복원 | `codex archive --help` / `codex unarchive --help` |
+| `codex completion` | 셸 자동 완성 스크립트 생성 | `codex completion --help` |
+| `codex delete` | 저장된 세션 삭제 | 먼저 `codex delete --help`를 읽고 삭제 대상 세션을 확인하세요. |
+| `codex features` | 기능 플래그 확인 | `codex features --help` |
+| `codex plugin marketplace` | Plugin 마켓플레이스 관리 | `codex plugin marketplace --help` |
+| `codex queue` | UUID나 정확한 세션 이름으로 기존 세션에 텍스트 메시지를 대기열에 추가합니다. 대기열 조회 명령이 아닙니다 | `codex queue --help` · [OpenAI 공식 CLI 명령 참조](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-queue) |
+| `codex review` | 코드 리뷰 시작 | `codex review --help` |
+| `codex sandbox` | 지정된 샌드박스 정책으로 명령 실행 | `codex sandbox --help` |
+| `codex update` | 클라이언트 업데이트 확인 또는 설치 | `codex update --help` |
 
 :::caution[서로 다른 성숙도]
 공식 참조에는 Experimental, Beta, Deprecated 명령도 있습니다. 이 기본 빠른 참조에는 Stable 명령과 섞어 넣지 않았습니다. 사용 전 성숙도와 위험을 확인하세요.

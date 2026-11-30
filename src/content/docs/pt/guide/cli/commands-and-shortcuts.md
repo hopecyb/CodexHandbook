@@ -1,14 +1,22 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "A verificação abrangeu apenas a explicação sobre gravações comuns, comandos e aprovações no espaço de trabalho da CLI."
+  evidence:
+    - label: "Tabela da OpenAI com combinações de sandbox e aprovação"
+      href: https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations
 title: Comandos e atalhos
 description: Subcomandos da CLI, operações na sessão e hábitos de teclado — explicação orientada ao produto; parâmetros completos na zona de referência.
 locale: pt
 source_locale: zh-CN
-source_revision: "2896e32"
+source_revision: '6892373'
 translation_status: reviewed
 translated_at: 2026-08-26
 sidebar:
   order: 50
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 legacyVerification: {"status": "verified", "products": "CLI", "basis": "Conferido com as páginas oficiais atuais Developer commands e Non-interactive mode: codex, codex exec, --cd / -C e comandos de barra dentro da sessão. Para atalhos de teclado, o leitor deve consultar o preenchimento automático e --help da versão instalada.", "checkedAt": "2026-08-26"}
 ---
 
@@ -85,7 +93,7 @@ No prompt, digite `/` para disparar fluxos internos (revisão, compactar context
 
 ### Relacionados com aprovação
 
-Quando o Agent pede para correr shell ou escrever arquivos, a interface interativa pede aprovar / rejeitar / permitir sempre (se existir). Antes de deixar sem supervisão, leia [Aprovação e Sandbox](/pt/guide/cli/approvals-and-sandbox/).
+Antes de enviar a tarefa, confira o diretório de trabalho e os arquivos que podem ser modificados. No modo Auto habitual, gravações comuns e comandos locais no espaço de trabalho podem ser executados sem confirmação. Se aparecer uma solicitação, confira o comando, o alvo e o alcance. Sempre examine as alterações reais ao terminar. Para outros modos e políticas da organização, consulte [aprovação e Sandbox](/pt/guide/cli/approvals-and-sandbox/) e [Tabela da OpenAI com combinações de sandbox e aprovação](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations).
 
 ## Atalhos na camada Shell (recomendado)
 

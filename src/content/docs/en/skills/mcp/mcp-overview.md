@@ -8,7 +8,7 @@ description: Understand MCP clients, servers, tools, authentication, and securit
 locale: en
 source_locale: zh-CN
 source_revision: '98a0626'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-08-26
 reviewed_at: "2026-10-25"
 ---

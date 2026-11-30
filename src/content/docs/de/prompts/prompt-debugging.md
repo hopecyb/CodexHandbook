@@ -9,7 +9,7 @@ description: Bei abweichenden Ergebnissen Prompt-Probleme eingrenzen.
 locale: de
 source_locale: zh-CN
 source_revision: "efc3015"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 ---

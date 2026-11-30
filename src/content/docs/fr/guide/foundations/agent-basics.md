@@ -9,7 +9,7 @@ description: Comment un agent utilise des outils et progresse vers un objectif.
 locale: fr
 source_locale: zh-CN
 source_revision: "14ab120"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 sidebar:
   order: 20

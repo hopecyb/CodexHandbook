@@ -4,7 +4,7 @@ description: Choisir entre prompt, AGENTS.md, Skill, MCP, Hook, Plugin et Schedu
 locale: fr
 source_locale: zh-CN
 source_revision: 'ef86d5a'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 legacyVerification:
   status: verified

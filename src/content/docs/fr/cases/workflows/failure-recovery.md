@@ -4,7 +4,7 @@ description: Quand une tâche dévie, les tests passent au rouge ou le contexte 
 locale: fr
 source_locale: zh-CN
 source_revision: "847e22a"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 legacyVerification:

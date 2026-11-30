@@ -8,10 +8,10 @@ title: 'Fix a bug: where to start'
 description: Choose the bug-fix path that matches your situation and continue to the complete runnable case.
 locale: en
 source_locale: zh-CN
-source_revision: '405a687'
+source_revision: "b62a6dc"
 translation_status: reviewed
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 ---
 
 This is a short entry page. The complete steps, runnable code, red/green test evidence, and phase-specific prompts are maintained in [Verified bug fixing](/en/cases/use-cases/software-development/fix-a-bug-with-verification/) so the two pages do not drift.
@@ -41,14 +41,4 @@ Step 4 without step 1 does not prove that the test covers the original issue. A 
 
 ## Practice directly
 
-The repository includes a JavaScript shopping-cart discount example with no third-party dependencies:
-
-```bash
-# Starter: one test is expected to fail
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
-
-# Reference solution: all three tests are expected to pass
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
-```
-
-The complete materials are in [`examples/complete-workflows/developer/verified-bug-fix/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix).
+Get the code from the [shopping-cart exercise](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) and follow the [full case](/en/cases/use-cases/software-development/fix-a-bug-with-verification/) to copy `starter/` to `work/`. From the exercise root, run `node --test work/cart.test.js` against the same copy before and after the repair: expect 2 passes and 1 failure initially, then 3 passes after editing only `work/cart.js`. Use `solution/` for comparison afterwards.

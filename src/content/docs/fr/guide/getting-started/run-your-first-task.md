@@ -3,10 +3,10 @@ title: Exécuter votre première tâche
 description: Réaliser un petit changement avec un prompt clair.
 locale: fr
 source_locale: zh-CN
-source_revision: 'f203611'
+source_revision: 'ab5f749'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 sidebar:
   order: 80
 legacyVerification:
@@ -34,7 +34,7 @@ Cette page utilise donc un minuscule exemple d'entraînement.
 
 ## Exemple de tâche
 
-Dans votre projet d'entraînement, dites à Codex :
+Ouvrez le dossier d’exercice et vérifiez que `hello.md` est bien une copie que vous pouvez modifier. Faites-le avant d’envoyer la tâche ci-dessous, sans attendre une demande d’approbation.
 
 ```text
 Objectif : Ajouter une section « Pratique du jour » à la fin de hello.md avec une liste à puces de trois éléments.
@@ -78,21 +78,7 @@ La première tâche est censée inclure :
 
 ## Pendant l'exécution
 
-1. Laissez Codex proposer un court plan, ou demandez-lui d’en fournir un
-2. Lors de l'approbation des écritures de fichiers, confirmez que les chemins sont corrects
-3. Une fois terminé, allez à [Examiner le résultat](/fr/guide/getting-started/review-the-result/)
-
-## Ordre suggéré
-
-Suivez ces cinq étapes :
-
-1. Choisissez un projet d'entraînement sécurisé
-2. Donnez une petite tâche qui ne touche qu'un seul fichier
-3. Avant d'approuver, vérifiez ce qui va changer
-4. Après la fin, vérifiez portée et résultats
-5. Si vous n'êtes pas satisfait, annulez ou orientez avec une correction précise
-
-Après ces cinq étapes, le rythme de collaboration devient beaucoup plus clair.
+Selon les autorisations et les règles de votre organisation, une écriture ordinaire dans l’espace de travail peut s’effectuer sans confirmation. Si une demande apparaît, n’approuvez que les actions prévues sur ce fichier. Dans tous les cas, ouvrez ensuite le fichier et examinez les différences. Voir [Approbations et bac à sable](/fr/guide/cli/approvals-and-sandbox/) et [Examiner le résultat](/fr/guide/getting-started/review-the-result/).
 
 ## Ce qu'il faut vérifier à la fin
 

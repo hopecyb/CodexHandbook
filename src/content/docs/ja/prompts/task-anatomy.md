@@ -4,7 +4,7 @@ description: 目標、背景、入力、制約、受け入れ基準、権限の�
 locale: ja
 source_locale: zh-CN
 source_revision: 'b933eca'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-08-26
 reviewed_at: "2026-10-26"
 legacyVerification:

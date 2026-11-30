@@ -3,10 +3,10 @@ title: Bug 修正：どこから始めるか
 description: 現在の問題に合う Bug 修正経路を選び、実行可能な資料を使う完全な事例へ進みます。
 locale: ja
 source_locale: zh-CN
-source_revision: "405a687"
+source_revision: "b62a6dc"
 translation_status: reviewed
 translated_at: 2026-08-26
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 legacyVerification:
   status: verified
   products: CLI / IDE
@@ -41,14 +41,4 @@ legacyVerification:
 
 ## すぐに練習できる
 
-リポジトリには、外部パッケージに依存しない JavaScript のショッピングカート割引例があります。
-
-```bash
-# 開始コード：1 件のテストが予期どおり失敗
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
-
-# 参考修正：3 件のテストがすべて通過
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
-```
-
-完全な資料は [`examples/complete-workflows/developer/verified-bug-fix/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) にあります。
+[買い物かごの演習ディレクトリ](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)からコードを入手し、[詳しい手順](/ja/cases/use-cases/software-development/fix-a-bug-with-verification/)に沿って `starter/` を `work/` にコピーします。演習ルートから `node --test work/cart.test.js` を使って同じコピーをテストしてください。最初は 2 件成功・1 件失敗、`work/cart.js` だけを修正した後は 3 件すべて成功が期待値です。`solution/` は最後の答え合わせにのみ使います。

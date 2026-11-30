@@ -4,10 +4,10 @@ title: Sửa bug — bắt đầu từ đâu
 description: Chọn cách tiếp cận phù hợp với lỗi hiện tại và chuyển đến bài thực hành đầy đủ có tài liệu chạy được.
 locale: vi
 source_locale: zh-CN
-source_revision: "405a687"
+source_revision: "b62a6dc"
 translation_status: reviewed
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 Đây là trang vào ngắn. Các bước đầy đủ, mã có thể chạy, bằng chứng test đỏ/xanh và prompt theo từng giai đoạn được duy trì tập trung trong [Sửa bug có kiểm chứng](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/) để hai trang không lệch nhau theo thời gian.
@@ -37,14 +37,4 @@ Chỉ có bước 4 mà thiếu bước 1 thì chưa chứng minh được test 
 
 ## Thực hành trực tiếp
 
-Kho có sẵn ví dụ giảm giá giỏ hàng bằng JavaScript, không phụ thuộc gói bên thứ ba:
-
-```bash
-# Mã khởi đầu: dự kiến có 1 test thất bại
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
-
-# Lời giải tham chiếu: dự kiến cả 3 test đều pass
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
-```
-
-Tài liệu đầy đủ nằm trong [`examples/complete-workflows/developer/verified-bug-fix/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix).
+Lấy mã từ [bài tập giỏ hàng](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) và theo [hướng dẫn đầy đủ](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/) để sao chép `starter/` thành `work/`. Từ thư mục gốc của bài tập, chạy `node --test work/cart.test.js` trên cùng bản sao trước và sau khi sửa: ban đầu 2 phép thử đạt và 1 thất bại; sau khi chỉ sửa `work/cart.js` thì cả 3 phải đạt. Cuối cùng mới xem `solution/` để đối chiếu.

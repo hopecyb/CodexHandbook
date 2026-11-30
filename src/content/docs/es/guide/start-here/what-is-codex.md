@@ -9,7 +9,7 @@ description: Explica en lenguaje sencillo qué puede y qué no puede hacer Codex
 locale: es
 source_locale: zh-CN
 source_revision: '0f376b6'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-25
 sidebar:

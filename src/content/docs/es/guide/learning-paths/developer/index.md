@@ -26,10 +26,10 @@ next:
   label: "Iniciar una corrección de bug verificada"
 locale: es
 source_locale: zh-CN
-source_revision: '22d8bd3'
+source_revision: "6740f00"
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 ---
 Con un pequeño ejercicio de carrito completarás cuatro tareas: explicar el código, corregir un error, revisar las diferencias y entregar las pruebas. No necesitas aprender antes todos los clientes, ajustes ni funciones multiagente.
 
@@ -42,8 +42,8 @@ Usa `examples/complete-workflows/developer/verified-bug-fix/` del [repositorio f
 Desde el directorio del ejercicio:
 
 ```sh
-# work/ todavía no debe existir; si ya tienes un ejercicio, elige otro nombre y no lo sobrescribas.
-cp -R starter work
+# Si ya creaste work/ en la página del caso, reutilízalo. Para empezar de nuevo, usa un directorio de ejercicio limpio.
+test ! -e work && cp -R starter work
 mkdir -p evidence
 ```
 
@@ -51,14 +51,14 @@ Corrige el error en `work/`. Conserva `starter/` como estado inicial que falla y
 
 | Hito | Requisito previo | Resultado | Criterio de finalización |
 |---|---|---|---|
-| 1. Leer código | `brief.md` y `starter/` | `code-map.md` | Entrada, recorrido de datos, fallo y causa respaldados por archivos |
+| 1. Leer código | `brief.md` y `work/` | `code-map.md` | Entrada, recorrido de datos, fallo y causa respaldados por archivos |
 | 2. Corregir y verificar | Causa y pruebas sin modificar | `work/cart.js`, `red.txt`, `green.txt` | Reproducir el fallo antes de superar las mismas pruebas |
 | 3. Revisar el diff | Cambios y dos salidas de pruebas | `review.md`, diff de implementación | Expectativas y API intactas, sin cambios ajenos |
 | 4. Entregar | Pruebas de los tres hitos anteriores | `handoff.md` | La siguiente persona encuentra los archivos actuales y repite el paso siguiente |
 
 ## 1. Leer el código y crear un mapa verificable
 
-[Descarga la plantilla de lectura de código](/downloads/developer-path/code-map-template.md). Pide a Codex que lea `brief.md`, `starter/cart.js` y `starter/cart.test.js` y explique sin modificar nada el punto de entrada, el recorrido de datos, la entrada que activa el fallo, los valores real y esperado, la línea causante y los límites del alcance.
+[Descarga la plantilla de lectura de código](/downloads/developer-path/code-map-template.md). Pide a Codex que lea `brief.md`, `work/cart.js` y `work/cart.test.js` y explique sin modificar nada el punto de entrada, el recorrido de datos, la entrada que activa el fallo, los valores real y esperado, la línea causante y los límites del alcance.
 
 Guarda el resultado en `evidence/code-map.md`. Solo hay dos archivos principales, así que no hace falta un diagrama de arquitectura complejo. Para completar el paso, explica que `10` significa diez por ciento, por qué la implementación errónea convierte un subtotal de 40 en -360 y por qué debería dar 36.
 
@@ -95,7 +95,7 @@ diff -u starter/cart.js work/cart.js
 diff -u starter/cart.test.js work/cart.test.js
 ```
 
-El primer comando debería mostrar la conversión del porcentaje; código de salida 1 significa que hay diferencias, no un fallo del comando. El segundo no debería mostrar nada y debe devolver 0. Pide a Codex una revisión de solo lectura del diff real y de los registros rojo/verde; anota hallazgos, pruebas, aspectos no cubiertos y decisiones en `evidence/review.md`.
+El primer comando debería mostrar la conversión del porcentaje; código de salida 1 significa que hay diferencias, no un fallo del comando. El segundo no debería mostrar nada y debe devolver 0. Pide a Codex una revisión de solo lectura del diff real y de los registros rojo/verde; anota hallazgos, pruebas, aspectos no cubiertos y decisiones en `evidence/review.md`. Ejecuta también `node --test starter/cart.test.js`. El original debe conservar un fallo esperado; si pasa todo, comprueba que no hayas modificado la base de comparación.
 
 Comprueba que las pruebas no se hayan relajado, que la API siga igual y que no haya dependencias adicionales ni cambios ajenos. La precisión monetaria, los impuestos y las entradas inválidas quedan fuera del ejercicio; superar tres pruebas no demuestra seguridad en producción. Compara con la [referencia de revisión del autor](/downloads/developer-path/review-reference.md).
 

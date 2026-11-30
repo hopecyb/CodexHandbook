@@ -3,10 +3,10 @@ title: 初心者向け安全チェックリスト
 description: 初回利用前に必ず見る安全確認項目。
 locale: ja
 source_locale: zh-CN
-source_revision: '75bfe4d'
+source_revision: '86dc9e7'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 sidebar:
   order: 120
 legacyVerification:
@@ -24,7 +24,7 @@ legacyVerification:
 
 - [ ] 使っているのは捨てられる練習ディレクトリで、本番リポジトリではない
 - [ ] ディレクトリ内に実際のキー、パスワード、顧客のプライバシー情報がない
-- [ ] 高リスク操作には自分の承認が必要だと理解している
+- [ ] 作業ディレクトリと変更してよいファイルを確認した。誤操作を防ぐために承認画面が出ることを当てにしない。
 - [ ] 理解できないコマンドや外部通信リクエストは承認しない
 - [ ] 差分を確認してから結果を承認するつもりである
 - [ ] [取り消し](/ja/guide/getting-started/undo-and-recover/) の方法を知っている

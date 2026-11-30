@@ -23,10 +23,10 @@ assets:
   version: 1.0.0
 locale: fr
 source_locale: zh-CN
-source_revision: '7898f00'
+source_revision: '1cd6d28'
 translation_status: reviewed
 translated_at: '2026-09-20'
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 Utilisez des documents relatifs à un événement fictif pour vous exercer à passer de la lecture de fichiers à la livraison d’une annonce vérifiable. Vous n’avez pas besoin de connaître Git ou la programmation ni d’installer des dépendances au préalable.
@@ -45,7 +45,13 @@ Après décompression, copiez starter dans un nouveau dossier work, puis ouvrez 
 
 ## Contenu du dossier
 
-starter fournit les faits, un brouillon d’annonce et une note synthétique à ne pas modifier ; references fournit la référence de l’auteur et un exemple volontairement erroné ; templates contient les modèles de vérification et de transmission ; validation contient un script facultatif de reproduction et le compte rendu d’opérations réelles sur fichiers.
+L’archive ZIP contient `README.md`, `LICENSE.md` et trois dossiers :
+
+- `starter/` contient les faits, le brouillon d’annonce et une note fictive à laisser intacte. Copiez uniquement ce dossier dans `work/`.
+- `references/` contient les exemples de l’auteur et une annonce volontairement erronée. Consultez-les après l’étape correspondante.
+- `templates/` contient deux fiches vierges, pour la revue et la passation.
+
+Aucune des cinq étapes ne nécessite de script. Le dossier `validation/` utilisé par l’auteur pour ses contrôles ne figure pas dans le téléchargement.
 
 Tous les événements et lieux sont fictifs, et les documents sont sous licence CC0-1.0. L’exercice traite uniquement des fichiers locaux ; il ne réalise aucune inscription, publication ou envoi de message.
 

@@ -23,10 +23,10 @@ assets:
   version: 1.0.0
 locale: ko
 source_locale: zh-CN
-source_revision: '7898f00'
+source_revision: '1cd6d28'
 translation_status: reviewed
 translated_at: '2026-09-20'
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 ---
 
 가상의 행사 자료 한 묶음으로 파일 읽기부터 확인 가능한 안내문 전달까지 연습한다. Git이나 프로그래밍을 먼저 배우거나 의존성을 설치할 필요는 없다.
@@ -45,7 +45,13 @@ reviewed_at: "2026-10-26"
 
 ## 패키지 구성
 
-starter에는 사실 자료, 안내문 초안, 수정하면 안 되는 합성 메모가 있다. references에는 작성자 참고 자료와 의도적으로 오류를 넣은 예시가 있다. templates에는 검토 및 인계 템플릿이 있다. validation에는 선택적으로 실행할 수 있는 재현 스크립트와 실제 파일 작업 기록이 있다.
+ZIP에는 `README.md`, `LICENSE.md`와 다음 세 자료 폴더가 있습니다.
+
+- `starter/`: 사실 자료, 안내문 초안, 그대로 보존할 가상의 메모입니다. 이 폴더만 `work/`로 복사하세요.
+- `references/`: 작성자의 예시와 의도적으로 틀리게 작성한 안내문입니다. 해당 단계를 마친 뒤 대조하세요.
+- `templates/`: 검토 기록과 인수인계 기록을 작성할 빈 양식 두 개입니다.
+
+다섯 단계 모두 스크립트 없이 진행할 수 있습니다. 작성자가 자체 점검에 쓴 `validation/` 폴더는 공개 ZIP에 없습니다.
 
 행사와 장소는 모두 가상이며 자료에는 CC0-1.0이 적용된다. 실습은 로컬 파일만 다루고 실제 신청, 게시, 메시지 전송은 하지 않는다.
 

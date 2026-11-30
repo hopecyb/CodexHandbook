@@ -12,7 +12,7 @@ sidebar:
 locale: es
 source_locale: zh-CN
 source_revision: "a129229"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 reviewed_at: 2026-10-25
 ---Un plan es una ruta de ejecución que puedes examinar y ajustar. Ayuda a detectar pronto lagunas de alcance, dependencias y aceptación, pero una tarea más grande no implica esperar confirmación repetidamente.

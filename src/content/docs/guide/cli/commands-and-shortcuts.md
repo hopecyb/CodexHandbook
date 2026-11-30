@@ -4,6 +4,14 @@ legacyVerification:
   products: "CLI"
   basis: "已对照当前官方 Developer commands 与 Non-interactive mode 页面，核实 `codex`、`codex exec`、`--cd` / `-C` 和会话内斜杠入口；快捷键仍引导读者以当前补全和 `--help` 为准。"
   checkedAt: "2026-08-26"
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: 仅核对本页关于 CLI 工作区内普通写入、命令与审批的说明。
+  evidence:
+    - label: OpenAI 官方审批组合表
+      href: https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations
 title: 命令与快捷方式
 description: CLI 子命令、会话内操作与键盘习惯——产品向说明，完整参数见参考区。
 sidebar:
@@ -83,7 +91,7 @@ sidebar:
 
 ### 审批相关
 
-当 Agent 请求执行 shell 或写文件时，交互界面会提示批准/拒绝/始终允许（若提供）。无人值守前务必读 [审批与沙盒](/guide/cli/approvals-and-sandbox/)。
+发任务前先确认工作目录和允许修改的文件。常见的 Auto 模式下，工作区内的普通写入和本地命令可以直接执行，不一定弹窗。如果出现审批请求，先核对命令、目标和影响范围；完成后无论是否弹窗，都要看实际文件差异。其他模式和组织策略见[审批与沙盒](/guide/cli/approvals-and-sandbox/)及 [OpenAI 审批组合表](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations)。
 
 ## Shell 层快捷（推荐）
 

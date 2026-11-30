@@ -9,7 +9,7 @@ description: "Erklärt in verständlicher Sprache, was Codex kann, was nicht, un
 locale: de
 source_locale: zh-CN
 source_revision: "0f376b6"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 sidebar:

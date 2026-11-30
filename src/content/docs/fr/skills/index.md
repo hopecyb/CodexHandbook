@@ -8,7 +8,7 @@ description: Apprendre à utiliser, écrire, tester et maintenir les Codex Skill
 locale: fr
 source_locale: zh-CN
 source_revision: '2871994'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 reviewed_at: '2026-10-26'
 ---

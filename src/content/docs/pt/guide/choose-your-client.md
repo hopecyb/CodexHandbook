@@ -6,7 +6,7 @@ sidebar:
 locale: pt
 source_locale: zh-CN
 source_revision: 'efaef36'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-08-26
 reviewed_at: 2026-10-26
 legacyVerification: {"status": "verified", "products": "App / CLI / IDE / Cloud", "basis": "Conferido com as explicações oficiais atuais do App para desktop do ChatGPT, Codex CLI, IDE e Cloud. As recomendações seguem o local de trabalho e a forma de interação, distinguindo a extensão compatível com VS Code das integrações próprias de Xcode e JetBrains.", "checkedAt": "2026-08-26"}

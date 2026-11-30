@@ -8,7 +8,7 @@ description: Локализуйте сбой MCP по четырём уровн�
 locale: ru
 source_locale: zh-CN
 source_revision: 'de0bea5'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-11-19
 reviewed_at: 2026-11-19
 ---

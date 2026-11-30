@@ -14,7 +14,7 @@ description: 带来源的调研、对比和学习型案例入口，重点看检�
 
 ## 本组入口
 
-- [竞品功能对比表](/cases/use-cases/research-and-learning/competitive-feature-matrix/)
+- [竞品功能对比表](/cases/use-cases/research-and-learning/competitive-feature-matrix/)：下载两款虚构产品的资料和空表，填完六格，再用原句核对结论。
 
 ## 这组重点
 

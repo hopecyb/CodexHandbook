@@ -1,5 +1,7 @@
 ---
 caseCategory: development
+casePreparation: repository
+level: beginner
 directoryOrder: 50
 contentType: case
 outputs: [code, tests, markdown]
@@ -12,13 +14,13 @@ title: "Case: verified bug fixing"
 description: Use a runnable discount-calculation bug to reproduce red, locate the root cause, make the smallest fix, verify passing tests, run regression checks, and review the diff.
 locale: en
 source_locale: zh-CN
-source_revision: 'c89a885'
+source_revision: "6562e47"
 translation_status: reviewed
-reviewed_at: "2026-10-25"
+reviewed_at: "2026-11-30"
 translated_at: 2026-09-20
 ---
 
-This is not a prompt template that merely swaps filenames. You will run real starter code, observe a failing test, and inspect how the reference repair makes the same suite pass.
+Run the repository’s shopping-cart example in your own copy. First reproduce the failing test; then use the same tests to show that your change, not the author’s reference answer, fixes the bug.
 
 ## Metadata
 
@@ -29,7 +31,7 @@ This is not a prompt template that merely swaps filenames. You will run real sta
 | Estimated time | 25–45 minutes |
 | Prerequisite | Run one Node.js command and read simple JavaScript |
 | Dependency | Built-in `node:test`; no third-party package |
-| Verified | 2026-08-25 |
+| Original case record | [Earlier test results for the starter and reference solution](/downloads/developer-path/run-record.json); verify your own copy separately. |
 
 ## 1. Goal and background
 
@@ -52,32 +54,32 @@ The two return paths matter: a related-test failure returns to the minimal repai
 
 ## 2. Prepare material
 
-For the full learning sequence, follow the [developer path](/en/guide/learning-paths/developer/). It connects this exercise to code reading, review, and handoff templates, and asks you to work in a separate `work/` copy. The new [2026-09-18 run summary](/downloads/developer-path/run-record.json) records renewed checks of the reference starter and solution. The 2026-08-25 date below is the original case verification date.
+Get the code from the [exercise in the handbook repository](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix). If you start at the repository root, change to the exercise directory:
 
-```text
-examples/complete-workflows/developer/verified-bug-fix/
-├── brief.md
-├── starter/
-│   ├── cart.js
-│   └── cart.test.js
-├── prompts/
-│   ├── 01-explore.md
-│   ├── 02-fix-and-verify.md
-│   └── 03-review.md
-├── solution/
-│   ├── cart.js
-│   └── cart.test.js
-└── validation.md
+```sh
+cd examples/complete-workflows/developer/verified-bug-fix
 ```
 
-`starter/` intentionally contains the bug; `solution/` is an independently runnable reference. Do not practice on the solution.
+Open this directory in Codex; you should see `brief.md` and `starter/`. Run every command below here. On your first attempt, make a fresh working copy. If you already created `work/` on the [developer path](/en/guide/learning-paths/developer/), use it rather than copying again.
+
+```sh
+test ! -e work && cp -R starter work
+```
+
+| Directory | Purpose |
+|---|---|
+| `starter/` | Original code with the bug. Leave it untouched for comparison. |
+| `work/` | Your copy. Reproduce, fix, and test the bug here. |
+| `solution/` | The author’s reference answer. Look at it last; its tests do not verify your copy. |
+
+Read `brief.md` first. To start over when `work/` already contains edits, take a fresh copy of the whole exercise directory and keep your previous work.
 
 ## 3. Reproduce red
 
-Run from the repository root:
+From the exercise root, test the untouched working copy. Keep the failure summary from the terminal:
 
 ```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+node --test work/cart.test.js
 ```
 
 Expected: non-zero exit, one failure out of three. Key evidence resembles:
@@ -88,7 +90,7 @@ Expected values to be strictly equal:
 -360 !== 36
 ```
 
-If it does not fail, stop. Confirm the `starter/` path, Node.js version, and whether files were already modified. Without stable red, there is no baseline.
+If the test passes, stop. Check that you did not run `solution/`, and compare the implementation and tests in `work/` with `starter/`. Establish a reproducible failure before editing.
 
 ## 4. Read-only exploration
 
@@ -96,8 +98,9 @@ If it does not fail, stop. Confirm the `starter/` path, Node.js version, and whe
 
 ```text
 Do not edit. Read:
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.js
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+- brief.md
+- work/cart.js
+- work/cart.test.js
 
 In at most six points state:
 1. triggering input;
@@ -113,11 +116,12 @@ A valid explanation says callers pass `10` for 10%, but the implementation compu
 ## 5. Plan and make the smallest repair
 
 ```text
-Modify only percentage conversion in starter/cart.js.
+Modify only percentage conversion in work/cart.js.
+Leave starter/ and solution/ unchanged.
 Do not change the function name, parameters, assertions, file structure, or dependencies.
 
 Then:
-1. run starter/cart.test.js;
+1. run node --test work/cart.test.js;
 2. show the actual test summary;
 3. explain the changed line;
 4. do not commit or push.
@@ -133,13 +137,15 @@ Changing expected `36` to `-360` only rewrites the expectation; it does not repa
 
 ## 6. Verify green
 
-To preserve the starter, run the reference:
+From the same exercise root, rerun the command that failed and compare your files with the originals:
 
-```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
+```sh
+node --test work/cart.test.js
+diff -u starter/cart.js work/cart.js
+diff -u starter/cart.test.js work/cart.test.js
 ```
 
-Expected: all three pass and exit status is zero.
+The first command should report 3 passing tests and exit 0. The implementation diff should show only the percentage conversion (exit 1 means differences were found); the test diff should print nothing and exit 0. Finally run `node --test starter/cart.test.js`: the original should still have 2 passes and 1 failure. A passing `solution/` is not evidence for your fix.
 
 Keep at least:
 
@@ -169,8 +175,8 @@ Also confirm no dependency, debug log, whole-file format, or Git operation appea
 
 | Problem | Response |
 |---|---|
-| Starter does not fail | Run `starter/cart.test.js` and restore the starter |
-| Green after test change | Restore assertion; edit only percentage conversion |
+| Starter does not fail | Confirm you ran `work/cart.test.js`. Keep any edits and start in another exercise directory copied from an untouched original. |
+| Green after test change | Compare the test with the original, restore its assertions in the copy, and fix only `work/cart.js`. |
 | Related test still fails | Compare values and placement of `/ 100` |
 | Full suite gains failures | Return to root cause, public behavior, and scope |
 | Flaky test | Stabilize the environment; one green run is not evidence |

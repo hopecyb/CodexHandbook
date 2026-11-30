@@ -1,19 +1,27 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "ตรวจสอบว่า codex queue ใช้ส่งข้อความเข้าเซสชันที่มีอยู่ โดยเทียบกับคำอธิบายคำสั่งย่อยใน CLI 0.162.1 บนเครื่องด้วย ไม่ได้ส่งข้อความจริง"
+  evidence:
+    - label: "เอกสารอ้างอิงคำสั่ง CLI ของ OpenAI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 legacyVerification:
   status: "verified"
   products: "CLI"
   basis: "ตรวจสอบเทียบกับตารางระดับความพร้อมของ Developer commands อย่างเป็นทางการฉบับปัจจุบันแล้ว โดยระบุเฉพาะช่องทางการเรียกใช้งานระดับ Stable และตรวจสอบพารามิเตอร์ `--cd` / `-C` รวมถึงพารามิเตอร์แซนด์บ็อกซ์และการอนุมัติ คำสั่งระดับ Experimental และคำสั่งที่เลิกใช้แล้วจะไม่รวมอยู่ในคู่มืออ้างอิงด่วนพื้นฐาน"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: ข้อมูลอ้างอิงคำสั่ง CLI
 description: คู่มืออ้างอิงฉบับย่อสำหรับคำสั่งย่อยและพารามิเตอร์ที่ใช้บ่อยของ Codex CLI โดยเป็นดัชนีเพื่อการเรียนรู้ ไม่ได้ใช้แทนคู่มืออย่างเป็นทางการ
 sidebar:
   order: 50
 locale: th
 source_locale: zh-CN
-source_revision: "6091bcc"
-translation_status: stale
+source_revision: 'ca94ce1'
+translation_status: reviewed
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 หน้าข้อมูลอ้างอิงคำสั่งมีไว้ช่วยตัดสินใจว่าจะเริ่มใช้งานจากช่องทางใด คุณไม่จำเป็นต้องท่องพารามิเตอร์ทั้งหมดตั้งแต่แรก:
@@ -48,6 +56,18 @@ reviewed_at: 2026-11-19
 | `codex resume` / `codex fork` | ทำต่อหรือแยกแขนงจากเซสชันที่บันทึกไว้ | [การส่งต่องานและกลับมาทำต่อ](/th/guide/agent-work/handoff-and-resume/) |
 | `codex mcp` | จัดการเซิร์ฟเวอร์ MCP | [เชื่อมต่อ MCP](/th/skills/mcp/connect-an-mcp-server/) |
 | `codex plugin` | ติดตั้ง แสดงรายการ และนำ Plugin ออก | [Plugins](/th/skills/plugins/) |
+| `codex agents` | ดูและจัดการ Agent | `codex agents --help` |
+| `codex app` | เปิดแอปเดสก์ท็อป | `codex app --help` |
+| `codex apply` | นำ diff ที่ Codex สร้างมาใช้ | `codex apply --help` |
+| `codex archive` / `codex unarchive` | เก็บเซสชันเข้าคลังหรือนำกลับมาใช้ | `codex archive --help` / `codex unarchive --help` |
+| `codex completion` | สร้างสคริปต์เติมคำสั่งอัตโนมัติสำหรับ shell | `codex completion --help` |
+| `codex delete` | ลบเซสชันที่บันทึกไว้ | อ่าน `codex delete --help` ก่อน และตรวจว่าเลือกเซสชันที่จะลบถูกต้อง |
+| `codex features` | ดูแฟล็กเปิดปิดฟีเจอร์ | `codex features --help` |
+| `codex plugin marketplace` | จัดการตลาด Plugin | `codex plugin marketplace --help` |
+| `codex queue` | นำข้อความเข้าคิวของเซสชันที่มีอยู่โดยระบุ UUID หรือชื่อที่ตรงกันทุกตัว ไม่ใช่คำสั่งแสดงคิว | `codex queue --help` · [เอกสารอ้างอิงคำสั่ง CLI ของ OpenAI](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-queue) |
+| `codex review` | เริ่มตรวจทานโค้ด | `codex review --help` |
+| `codex sandbox` | รันคำสั่งตามนโยบาย sandbox ที่ระบุ | `codex sandbox --help` |
+| `codex update` | ตรวจหาอัปเดตหรือติดตั้งเวอร์ชันใหม่ของไคลเอนต์ | `codex update --help` |
 
 :::caution[ระดับความพร้อมแตกต่างกัน]
 ข้อมูลอ้างอิงอย่างเป็นทางการยังมีคำสั่งระดับ Experimental, Beta และ Deprecated หน้านี้ไม่ได้นำคำสั่งเหล่านั้นมาปะปนกับคู่มืออ้างอิงด่วนพื้นฐาน หากจำเป็นต้องใช้ ให้ตรวจสอบระดับความพร้อมและความเสี่ยงในตารางอย่างเป็นทางการก่อน

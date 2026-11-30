@@ -9,7 +9,7 @@ description: Juger si une tâche mérite un Skill, et la répartition avec comma
 locale: fr
 source_locale: zh-CN
 source_revision: '7b72e00'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 ---

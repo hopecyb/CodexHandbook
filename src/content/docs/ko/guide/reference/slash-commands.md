@@ -1,19 +1,27 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "CLI에서 /title은 터미널 제목을, /rename은 저장된 채팅 이름을 바꾼다는 점을 확인했습니다."
+  evidence:
+    - label: "OpenAI 공식 CLI 명령 참조"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 title: 슬래시 명령과 빠른 실행 메뉴
 description: / 명령과 $ Skill 호출을 처음 배울 때 쓰는 요약표입니다. 전체 인수 설명서는 아닙니다.
 legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "현재 공식 데스크톱 App Slash commands 및 Developer commands 문서와 대조했습니다. 작업 환경마다 명령 집합이 다르며, 나열한 명령은 모두 현재 공식 표에 있지만 최종 사용 가능 여부는 composer의 자동 완성으로 확인해야 합니다."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 locale: ko
 source_locale: zh-CN
-source_revision: 'a34c90f'
-translation_status: stale
+source_revision: '98131db'
+translation_status: reviewed
 translated_at: 2026-09-20
 sidebar:
   order: 40
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 ---
 
 슬래시 명령을 처음 보면 모두 외워야 하는 낯선 용어처럼 느껴질 수 있습니다. 필요한 기능을 이름으로 바로 불러오는 빠른 실행 메뉴라고 생각하면 이해하기 쉽습니다.
@@ -65,7 +73,9 @@ reviewed_at: '2026-10-26'
 
 대부분의 작업은 자연어만으로도 처리할 수 있습니다. 슬래시 명령은 어느 정도 익숙해진 뒤 속도를 높이고 정해진 진입점을 사용할 때 더 유용합니다.
 
-## 현재 자주 쓰이는 진입점
+## 인터페이스별 주요 명령
+
+자주 쓰는 예시이며 전체 목록은 아닙니다. `/`를 입력해 현재 클라이언트, 계정, 작업 공간에서 사용할 수 있는 명령을 확인하세요.
 
 ### 데스크톱 App / IDE
 
@@ -78,9 +88,18 @@ reviewed_at: '2026-10-26'
 ### CLI 전용 세션 제어
 
 - `/permissions`: 현재 세션의 권한 방식 조정
-- `/agent`: Agent 스레드 확인 또는 전환
+- `/agents`: Agent 스레드 확인 또는 전환
 - `/model`: 현재 모델 선택
 - `/status`: 현재 세션 설정 확인
+- `/pets` / `/pet`: 지원하는 클라이언트나 터미널에서 펫 선택 화면 열기
+- `/statusline`: 상태 표시줄 설정
+- `/title`: 터미널 창 또는 탭 제목에 표시할 항목 설정. 채팅 이름은 바뀌지 않음
+- `/rename`: 나중에 찾기 쉽도록 현재 채팅의 저장 이름 변경 ([OpenAI 공식 CLI 명령 참조](https://learn.chatgpt.com/docs/developer-commands?surface=cli))
+- `/theme`: 인터페이스 테마 선택
+- `/export`: 현재 세션 내보내기
+- `/recap`: 세션 요약 생성
+- `/debug-config`: 병합된 설정 확인
+- `/keymap`: 키보드 단축키 확인 또는 설정
 
 ChatGPT Web에는 자체 composer 명령 메뉴가 있습니다. 데스크톱 App이나 CLI의 명령을 Web에서 같은 이름으로 쓸 수 있다고 가정하지 마세요.
 
@@ -119,3 +138,9 @@ ChatGPT Web에는 자체 composer 명령 메뉴가 있습니다. 데스크톱 Ap
 슬래시 명령을 채팅의 빠른 진입점으로 생각하세요. 명령 이름을 무작정 외우기보다 현재 환경에서 실제로 제공하는 항목을 확인하는 편이 유용합니다.
 
 CLI 하위 명령은 [CLI 대화형 모드](/ko/guide/cli/interactive-mode/)와 [비대화형 모드](/ko/guide/cli/non-interactive-mode/)를 참고하세요. 전체 인수 표는 [CLI 명령 참조](/ko/guide/reference/commands/)에 있습니다.
+
+## 공식 출처
+
+- [Developer commands](https://learn.chatgpt.com/docs/developer-commands)
+- [CLI reference](https://learn.chatgpt.com/docs/cli/reference)
+- [Commands](https://learn.chatgpt.com/docs/reference/commands)

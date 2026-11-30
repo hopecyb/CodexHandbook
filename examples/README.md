@@ -43,6 +43,7 @@ examples/
 | `case.article-to-slides` | [creator/article-to-slides](complete-workflows/creator/article-to-slides/README.md) | 八页 PPTX、PDF、预览和来源记录 |
 | `case.sales-weekly-report` | [creator/sales-weekly-report](complete-workflows/creator/sales-weekly-report/README.md) | 46 行合成数据和独立核对脚本 |
 | `case.source-backed-article` | [creator/source-backed-article](complete-workflows/creator/source-backed-article/README.md) | 三份合成资料、事实映射和结构校验 |
+| `case.competitive-feature-matrix` | [creator/competitive-feature-matrix](complete-workflows/creator/competitive-feature-matrix/README.md) | 按七段资料填写六格，区分四个有依据的回答、一处冲突与一处缺失 |
 | `case.verified-bug-fix` | [developer/verified-bug-fix](complete-workflows/developer/verified-bug-fix/README.md) | 起始代码 1 个测试失败，参考修复 3 个测试通过 |
 | `case.issue-triage` | [team/issue-triage](complete-workflows/team/issue-triage/README.md) | 五份合成输入、schema 与人工队列；八项测试通过，无 GitHub 写入 |
 | `case.docs-link-audit` | [team/docs-link-audit](complete-workflows/team/docs-link-audit/README.md) | 故障数 2→1→0，七项测试通过；外链未检查 |

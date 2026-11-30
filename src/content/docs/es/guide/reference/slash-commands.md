@@ -1,10 +1,18 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Se comprobó la diferencia entre /title (título del terminal) y /rename (nombre guardado del chat) en la CLI."
+  evidence:
+    - label: "Referencia de comandos de la CLI de OpenAI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 title: Comandos de barra y accesos rápidos
 description: Guía rápida para aprender los comandos / y las llamadas a Skills con $, sin pretender ser un manual completo de parámetros.
 locale: es
 source_locale: zh-CN
-source_revision: 'a34c90f'
-translation_status: stale
+source_revision: '98131db'
+translation_status: reviewed
 translated_at: 2026-09-20
 sidebar:
   order: 40
@@ -12,8 +20,8 @@ legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: Contrastado con las páginas oficiales actuales de Slash commands para la aplicación de escritorio y Developer commands. Los conjuntos de comandos difieren entre interfaces; los comandos enumerados proceden de las tablas oficiales y su disponibilidad final depende de las sugerencias del campo de mensaje.
-  checkedAt: '2026-08-26'
-reviewed_at: '2026-10-25'
+  checkedAt: "2026-11-19"
+reviewed_at: "2026-11-30"
 ---
 
 La primera vez que aparecen los comandos de barra, es fácil pensar que hay que memorizar una jerga complicada. Resulta más sencillo verlos como accesos rápidos que puedes invocar expresamente.
@@ -65,7 +73,9 @@ Si desencadena escritura de archivos, ejecución de comandos o acceso a la red, 
 
 Puedes hacer la mayoría de las tareas con lenguaje natural. Los comandos de barra sirven sobre todo para acelerar flujos fijos cuando ya tienes algo de experiencia.
 
-## Accesos habituales en la actualidad
+## Selección de comandos por interfaz
+
+Estos son ejemplos habituales, no una lista exhaustiva. Escribe `/` para ver qué comandos están disponibles en tu cliente, cuenta y espacio de trabajo.
 
 ### Aplicación de escritorio / IDE
 
@@ -78,9 +88,18 @@ Puedes hacer la mayoría de las tareas con lenguaje natural. Los comandos de bar
 ### Control de sesión propio de la CLI
 
 - `/permissions`: ajusta el modo de permisos de la sesión actual.
-- `/agent`: consulta o cambia la conversación del agente.
+- `/agents`: consulta o cambia la conversación del agente.
 - `/model`: selecciona el modelo actual.
 - `/status`: comprueba la configuración de la sesión actual.
+- `/pets` / `/pet`: Abrir el selector de mascotas en clientes o terminales compatibles
+- `/statusline`: Configurar la barra de estado
+- `/title`: Elegir qué aparece en el título de la ventana o pestaña del terminal sin cambiar el nombre del chat
+- `/rename`: Cambiar el nombre guardado del chat para encontrarlo más adelante ([Referencia de comandos de la CLI de OpenAI](https://learn.chatgpt.com/docs/developer-commands?surface=cli))
+- `/theme`: Elegir un tema de interfaz
+- `/export`: Exportar la sesión actual
+- `/recap`: Generar un resumen de la sesión
+- `/debug-config`: Inspeccionar la configuración combinada
+- `/keymap`: Ver o configurar los atajos de teclado
 
 ChatGPT Web tiene su propio menú de comandos en el campo de mensaje. No supongas que los comandos de la aplicación de escritorio o la CLI estarán disponibles en Web con el mismo nombre.
 
@@ -119,3 +138,9 @@ Así se ve mejor la función de cada uno: los comandos de barra son accesos ráp
 Piensa en los comandos de barra como accesos rápidos del chat. Consultar qué ofrece realmente el entorno actual es más útil que memorizar nombres.
 
 Para los subcomandos de la CLI, consulta [Modo interactivo de la CLI](/es/guide/cli/interactive-mode/) y [Modo no interactivo](/es/guide/cli/non-interactive-mode/). La tabla completa de parámetros está en la [Referencia de comandos de la CLI](/es/guide/reference/commands/).
+
+## Fuentes oficiales
+
+- [Developer commands](https://learn.chatgpt.com/docs/developer-commands)
+- [CLI reference](https://learn.chatgpt.com/docs/cli/reference)
+- [Commands](https://learn.chatgpt.com/docs/reference/commands)

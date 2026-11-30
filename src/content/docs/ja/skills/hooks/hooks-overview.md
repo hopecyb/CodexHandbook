@@ -22,7 +22,7 @@ description: Hook の設定の検出、信頼審査、ハンドラー、安全�
 locale: ja
 source_locale: zh-CN
 source_revision: '595bd2a'
-translation_status: reviewed
+translation_status: stale
 translated_at: "2026-09-20"
 reviewed_at: 2026-11-19
 ---

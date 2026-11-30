@@ -9,7 +9,7 @@ description: เลือกระหว่าง Desktop App, CLI, ส่วน
 locale: th
 source_locale: zh-CN
 source_revision: "efaef36"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-11-19
 reviewed_at: 2026-11-19
 sidebar:

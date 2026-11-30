@@ -1,4 +1,12 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Se comprobó únicamente la explicación sobre escrituras normales, comandos y aprobaciones en el espacio de trabajo de la CLI."
+  evidence:
+    - label: "Tabla de OpenAI sobre combinaciones de sandbox y aprobación"
+      href: https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations
 legacyVerification:
   status: verified
   products: CLI
@@ -8,10 +16,10 @@ title: Comandos y atajos
 description: Subcomandos de la CLI, acciones dentro de la sesión y hábitos de teclado; una guía de producto cuyos parámetros completos están en la referencia.
 locale: es
 source_locale: zh-CN
-source_revision: "2896e32"
+source_revision: '6892373'
 translation_status: reviewed
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 sidebar:
   order: 50
 ---
@@ -84,7 +92,7 @@ Escribir `/` en el prompt activa flujos integrados, como revisar o compactar el 
 
 ### Aprobaciones
 
-Cuando el Agent solicita ejecutar shell o escribir archivos, la interfaz ofrece aprobar, rechazar o permitir siempre, si esa opción existe. Lee [Aprobaciones y sandbox](/es/guide/cli/approvals-and-sandbox/) antes de usar la CLI sin supervisión.
+Antes de enviar la tarea, comprueba el directorio de trabajo y los archivos que se permite modificar. En el modo Auto habitual, las escrituras normales y los comandos locales del espacio de trabajo pueden ejecutarse sin confirmación. Si aparece una solicitud, revisa el comando, su destino y su alcance. Comprueba siempre las diferencias reales al terminar. Para otros modos y políticas de la organización, consulta [Aprobaciones y sandbox](/es/guide/cli/approvals-and-sandbox/) y [Tabla de OpenAI sobre combinaciones de sandbox y aprobación](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations).
 
 ## Atajos en el nivel del shell
 

@@ -1,5 +1,6 @@
 ---
 caseCategory: development
+casePreparation: own-input
 directoryOrder: 70
 contentType: case
 outputs: [markdown]
@@ -12,10 +13,10 @@ title: ตรวจ PR
 description: ใช้ Codex ตรวจ diff อย่างเป็นระบบก่อน merge
 locale: th
 source_locale: zh-CN
-source_revision: "84638f0"
+source_revision: '632adcb'
 translation_status: reviewed
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 ## ข้อมูลเมตา
@@ -35,7 +36,7 @@ reviewed_at: 2026-11-19
 ## 2. พรอมป์ที่แนะนำ
 
 ```text
-เปรียบเทียบ diff ระหว่าง branch ปัจจุบันกับ main (ยังไม่ต้องแก้โค้ด):
+ตรวจสอบก่อนว่า PR นี้จะรวมเข้าบรานช์ใด รีวิวเฉพาะการเปลี่ยนแปลงที่คอมมิตแล้วตั้งแต่บรรพบุรุษร่วมของบรานช์เป้าหมายกับบรานช์ปัจจุบันจนถึง HEAD ไม่รวมการแก้ไขในเครื่องที่ยังไม่ได้คอมมิต และห้ามแก้โค้ด:
 1. มีส่วนใดเกินขอบเขตของ issue หรือไม่
 2. มีความเสี่ยงด้านความปลอดภัยที่เห็นได้ชัดหรือไม่ (secret, injection, permission)
 3. ขาดการทดสอบหรือเอกสารหรือไม่
@@ -44,7 +45,7 @@ reviewed_at: 2026-11-19
 
 ## 3. เก็บเป็นแนวปฏิบัติของทีม
 
-- ใช้ Skill [`$pr-review`](/th/skills/examples/review-skill/)
+- เมื่อติดตั้ง [Skill สำหรับรีวิวจากคู่มือ](/th/skills/examples/review-skill/) แล้ว ให้เรียก `$scoped-review` โดยตรงและระบุบรานช์เป้าหมายจริงของ PR ใช้ `main` เฉพาะเมื่อเป็นบรานช์เป้าหมายเท่านั้น
 - ดูการเชื่อมกับ CI ที่ [ระบบตรวจโค้ดอัตโนมัติ](/th/guide/developer-platform/ci-cd/code-review-automation/)
 
 ## 4. เนื้อหาที่เกี่ยวข้อง

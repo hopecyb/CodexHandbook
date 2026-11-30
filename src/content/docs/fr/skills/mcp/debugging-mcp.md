@@ -4,7 +4,7 @@ description: "Localiser une panne MCP parmi quatre niveaux : configuration, tran
 locale: fr
 source_locale: zh-CN
 source_revision: 'de0bea5'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 legacyVerification:
   status: verified

@@ -1,10 +1,18 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "A função de codex queue de enviar texto a uma sessão existente foi conferida também na ajuda local da CLI 0.162.1. Nenhuma mensagem foi enviada."
+  evidence:
+    - label: "Referência de comandos da CLI da OpenAI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 title: Referência de comandos CLI
 description: Consulta rápida de subcomandos e parâmetros habituais do CLI Codex — índice de aprendizagem, não substitui o manual oficial.
 locale: pt
 source_locale: zh-CN
-source_revision: "6091bcc"
-translation_status: stale
+source_revision: 'ca94ce1'
+translation_status: reviewed
 translated_at: '2026-09-20'
 sidebar:
   order: 50
@@ -12,8 +20,8 @@ legacyVerification:
   status: verified
   products: CLI
   basis: 'Conferido com a tabela oficial atual de Developer commands: só são listadas entradas Stable e foram verificados --cd / -C, sandbox e aprovação. Comandos experimentais ou obsoletos ficam fora.'
-  checkedAt: '2026-08-26'
-reviewed_at: '2026-10-26'
+  checkedAt: "2026-11-19"
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -49,6 +57,18 @@ Para quem começa com o CLI, isso já resolve a maior parte da escolha de entrad
 | `codex resume` / `codex fork` | Retomar ou bifurcar uma sessão guardada | [Passagem de contexto e retomada](/pt/guide/agent-work/handoff-and-resume/) |
 | `codex mcp` | Gerir servidores MCP | [Ligar MCP](/pt/skills/mcp/connect-an-mcp-server/) |
 | `codex plugin` | Instalar, listar e remover plugins | [Plugins](/pt/skills/plugins/) |
+| `codex agents` | Consultar e gerenciar Agents | `codex agents --help` |
+| `codex app` | Abrir o aplicativo de desktop | `codex app --help` |
+| `codex apply` | Aplicar um diff gerado pelo Codex | `codex apply --help` |
+| `codex archive` / `codex unarchive` | Arquivar ou restaurar uma sessão | `codex archive --help` / `codex unarchive --help` |
+| `codex completion` | Gerar scripts de autocompletar para o shell | `codex completion --help` |
+| `codex delete` | Excluir uma sessão salva | Consulte primeiro `codex delete --help` e confira qual sessão será excluída. |
+| `codex features` | Consultar os sinalizadores de recursos | `codex features --help` |
+| `codex plugin marketplace` | Gerenciar catálogos de plugins | `codex plugin marketplace --help` |
+| `codex queue` | Colocar uma mensagem de texto na fila de uma sessão existente pelo UUID ou nome exato; não exibe a fila | `codex queue --help` · [Referência de comandos da CLI da OpenAI](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-queue) |
+| `codex review` | Iniciar uma revisão de código | `codex review --help` |
+| `codex sandbox` | Executar um comando com a política de sandbox indicada | `codex sandbox --help` |
+| `codex update` | Verificar ou instalar uma atualização do cliente | `codex update --help` |
 
 :::caution[Níveis de maturidade diferentes]
 A referência oficial também contém comandos Experimental, Beta e Deprecated. Esta consulta básica não os mistura com os Stable; confirma a maturidade e os riscos antes de os usar.

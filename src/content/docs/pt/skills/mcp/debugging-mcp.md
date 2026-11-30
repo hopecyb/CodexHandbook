@@ -8,7 +8,7 @@ description: "Localiza falhas MCP em quatro camadas: configuração, transporte,
 locale: pt
 source_locale: zh-CN
 source_revision: 'de0bea5'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 reviewed_at: 2026-10-26
 ---

@@ -9,7 +9,7 @@ description: 'Utiliser Codex dans l''éditeur : installation, contexte, tâches 
 locale: fr
 source_locale: zh-CN
 source_revision: "c2fa50b"
-translation_status: reviewed
+translation_status: stale
 translated_at: '2026-09-20'
 sidebar:
   order: 12

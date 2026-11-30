@@ -23,10 +23,10 @@ assets:
   version: 1.0.0
 locale: de
 source_locale: zh-CN
-source_revision: '7898f00'
+source_revision: '1cd6d28'
 translation_status: reviewed
 translated_at: '2026-09-20'
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 Übe mit Unterlagen zu einer fiktiven Veranstaltung, wie du vom Lesen von Dateien zu einer überprüfbaren Mitteilung kommst. Du musst dafür weder Git noch Programmieren lernen oder Abhängigkeiten installieren.
@@ -45,7 +45,13 @@ Kopiere nach dem Entpacken starter in einen neuen Ordner work und öffne work mi
 
 ## Inhalt des Pakets
 
-starter enthält Fakten, einen Mitteilungsentwurf und eine synthetische Notiz, die nicht verändert werden darf; references enthält die Autorenreferenz und ein absichtlich fehlerhaftes Beispiel; templates enthält Vorlagen für Prüfung und Übergabe; validation enthält ein optionales Reproduktionsskript und ein Protokoll tatsächlicher Dateioperationen.
+Das ZIP-Archiv enthält `README.md`, `LICENSE.md` und drei Materialordner:
+
+- `starter/`: Fakten, ein Mitteilungsentwurf und eine fiktive Notiz, die unverändert bleiben soll. Nur diesen Ordner nach `work/` kopieren.
+- `references/`: Beispiele des Autors und eine absichtlich fehlerhafte Mitteilung. Erst nach dem jeweiligen Schritt zum Vergleich lesen.
+- `templates/`: zwei leere Vorlagen, eine für die Prüfung und eine für die Übergabe.
+
+Für keinen der fünf Schritte ist ein Skript nötig. Der Ordner `validation/` für die Eigenprüfung des Autors ist nicht im öffentlichen Paket enthalten.
 
 Alle Veranstaltungen und Orte sind fiktiv; das Material steht unter CC0-1.0. Die Übung bearbeitet nur lokale Dateien: Es findet keine echte Anmeldung, Veröffentlichung oder Nachrichtenübermittlung statt.
 

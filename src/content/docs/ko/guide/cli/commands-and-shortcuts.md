@@ -1,14 +1,22 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "CLI 작업 공간 안의 일반 쓰기, 명령 실행, 승인에 대한 설명만 확인했습니다."
+  evidence:
+    - label: "OpenAI 공식 샌드박스 및 승인 조합표"
+      href: https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations
 title: 명령과 단축 기능
 description: CLI 하위 명령, 세션 내 조작, 키보드 습관—제품 지향 설명. 전체 매개변수는 참고 구역을 보세요.
 locale: ko
 source_locale: zh-CN
-source_revision: '2896e32'
+source_revision: '6892373'
 translation_status: reviewed
 translated_at: 2026-08-26
 sidebar:
   order: 50
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 legacyVerification:
   status: verified
   products: CLI
@@ -89,7 +97,7 @@ legacyVerification:
 
 ### 승인 관련
 
-Agent가 shell 실행이나 파일 쓰기를 요청하면 대화형 UI가 승인/거부/항상 허용(제공 시)을 묻습니다. 무인 실행 전에 반드시 [승인과 샌드박스](/ko/guide/cli/approvals-and-sandbox/)를 읽으세요.
+작업을 보내기 전에 작업 디렉터리와 수정이 허용된 파일을 확인하세요. 일반적인 Auto 모드에서는 작업 공간 안의 일반 쓰기와 로컬 명령이 확인 없이 실행될 수 있습니다. 승인 요청이 나타나면 명령, 대상, 영향 범위를 확인하세요. 요청 유무와 관계없이 실행 뒤에는 실제 파일 차이를 확인하세요. 다른 모드와 조직 정책은 [승인과 샌드박스](/ko/guide/cli/approvals-and-sandbox/) 및 [OpenAI 공식 샌드박스 및 승인 조합표](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations) 문서를 참고하세요.
 
 ## Shell 층 단축(권장)
 

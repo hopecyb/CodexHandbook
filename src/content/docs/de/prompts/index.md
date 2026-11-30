@@ -7,9 +7,9 @@ title: Prompts
 description: 'Lerne, Aufgaben, Hintergrund, Eingaben, Constraints und Abnahmekriterien klar zu formulieren.'
 locale: de
 source_locale: zh-CN
-source_revision: "2280f53"
+source_revision: '7cf021d'
 translation_status: reviewed
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 translated_at: 2026-09-20
 ---
 
@@ -33,7 +33,7 @@ Der Prompt-Bereich zeigt, wie du Aufgaben so beschreibst, dass Codex Ziel, Konte
 
 ## Vergleich mit festen Eingaben
 
-Die [drei Prompt-Vergleiche](/de/prompts/comparison-lab/) bieten A/B-Material und gemeinsame Bewertungskriterien für einen Wochenbericht, einen Artikel und einen Bugfix. Es sind Versuchsdesigns; daraus lassen sich noch keine Schlüsse zur Modellwirkung oder Laufzeit ziehen.
+Der [Prompt-Vergleich für drei Aufgaben](/de/prompts/comparison-lab/) nutzt feste A/B-Eingaben und gemeinsame Bewertungskriterien für Wochenbericht, Artikel und Fehlerbehebung. Jedes Paar wurde je Aufgabe zweimal ausgeführt, insgesamt 12 Läufe. Die [Laufzeiten](/downloads/prompt-comparison-results/runs.json) und die [Einzelbewertungen](/downloads/prompt-comparison-results/review.md) stehen zur Einsicht bereit. Aus der kleinen, nicht verblindeten Stichprobe folgt nicht, welcher Prompt generell schneller oder besser ist.
 
 ## Wiederverwendbare Materialien
 

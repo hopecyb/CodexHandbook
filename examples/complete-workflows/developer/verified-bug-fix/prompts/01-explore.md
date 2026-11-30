@@ -1,7 +1,7 @@
 # 只读探索
 
 ```text
-先不要修改文件。阅读 starter/cart.js、starter/cart.test.js 和 brief.md。
+先不要修改文件。阅读 work/cart.js、work/cart.test.js 和 brief.md。
 
 请用不超过 6 条说明：
 1. 哪个输入触发失败；

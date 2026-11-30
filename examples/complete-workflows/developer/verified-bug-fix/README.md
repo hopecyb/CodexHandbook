@@ -13,7 +13,7 @@ verified-bug-fix/
 └── validation.md
 ```
 
-## 快速验证
+## 核对随仓库提供的原件与参考答案（选做）
 
 从仓库根目录运行：
 
@@ -32,9 +32,9 @@ node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart
 [开发者路径配套材料](path-materials/README.md)提供代码阅读、修复审查与交接模板，以及作者填写的参考和本次测试记录。它们配合本目录代码使用，不是另外一套练习。
 
 1. 阅读 [`brief.md`](brief.md)，不要先看 `solution/`。
-2. 用 [`prompts/01-explore.md`](prompts/01-explore.md) 让 Codex 只读定位根因。
-3. 复制 `starter/` 到你自己的临时练习目录，再执行修复提示词。
-4. 保存修复前失败和修复后通过的测试摘要。
+2. 在此练习根目录运行 `test ! -e work && cp -R starter work`；如果已有 `work/` 就沿用它，从头练请另取干净目录。
+3. 运行 `node --test work/cart.test.js` 保存红灯，再用 [`prompts/01-explore.md`](prompts/01-explore.md) 只读定位根因。
+4. 用[修复提示词](prompts/02-fix-and-verify.md)只改 `work/cart.js`，重跑同一条命令并保存绿灯。
 5. 用 Review 提示词检查是否通过修改测试“伪造绿灯”。
 6. 最后与 `solution/` 对照。
 

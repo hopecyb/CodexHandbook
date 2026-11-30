@@ -4,7 +4,7 @@ description: Plugin의 구성, 지원 환경, 설치 확인, 신뢰 경계를 �
 locale: ko
 source_locale: zh-CN
 source_revision: '4efe5a8'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 legacyVerification:
   status: verified

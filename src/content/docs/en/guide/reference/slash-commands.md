@@ -1,19 +1,27 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Checked the distinction between /title (terminal title) and /rename (saved chat name) in the CLI."
+  evidence:
+    - label: "OpenAI CLI command reference"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 title: Slash commands and shortcuts
 description: A learning-oriented reference for slash commands and $ Skill invocation, not a complete parameter manual.
 locale: en
 source_locale: zh-CN
-source_revision: 'a34c90f'
-translation_status: stale
+source_revision: '98131db'
+translation_status: reviewed
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 sidebar:
   order: 40
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: Compared with current official desktop App Slash commands and Developer commands. Command sets differ by work surface; availability still follows composer completion.
-  checkedAt: '2026-08-26'
+  checkedAt: "2026-11-19"
 ---
 
 A first list of slash commands can look like jargon to memorize. It is easier to treat them as shortcuts that explicitly enter a known flow.
@@ -65,7 +73,9 @@ Any underlying file write, command, or network action remains subject to current
 
 Natural language handles most tasks. Slash commands accelerate a known workflow after you become familiar with it.
 
-## Common current entries
+## Selected commands by interface
+
+These are common examples, not an exhaustive list. Type `/` to see the commands available for your client, account, and workspace.
 
 ### Desktop App / IDE
 
@@ -78,9 +88,18 @@ Natural language handles most tasks. Slash commands accelerate a known workflow 
 ### CLI-specific session controls
 
 - `/permissions`: adjust the current session's permission mode.
-- `/agent`: inspect or switch Agent threads.
+- `/agents`: inspect or switch Agent threads.
 - `/model`: choose the current model.
 - `/status`: inspect current session settings.
+- `/pets` / `/pet`: Open the pet picker in supported clients or terminals
+- `/statusline`: Configure the status bar
+- `/title`: Choose what appears in the terminal window or tab title without renaming the chat
+- `/rename`: Rename the saved chat so it is easier to find later ([OpenAI CLI command reference](https://learn.chatgpt.com/docs/developer-commands?surface=cli))
+- `/theme`: Choose an interface theme
+- `/export`: Export the current session
+- `/recap`: Generate a session recap
+- `/debug-config`: Inspect the merged configuration
+- `/keymap`: View or configure keyboard shortcuts
 
 ChatGPT Web has its own composer command menu. Do not assume App or CLI commands exist there under the same name.
 
@@ -115,3 +134,9 @@ Slash commands provide quick entry points; Skills preserve reusable workflows.
 Treat slash commands as chat shortcuts. Inspecting the current environment is more useful than memorizing names.
 
 See [CLI interactive mode](/en/guide/cli/interactive-mode/), [non-interactive mode](/en/guide/cli/non-interactive-mode/), and the [CLI command reference](/en/guide/reference/commands/).
+
+## Official sources
+
+- [Developer commands](https://learn.chatgpt.com/docs/developer-commands)
+- [CLI reference](https://learn.chatgpt.com/docs/cli/reference)
+- [Commands](https://learn.chatgpt.com/docs/reference/commands)

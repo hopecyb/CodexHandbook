@@ -35,14 +35,4 @@ description: 选择适合当前问题的 Bug 修复路径，并进入带可运�
 
 ## 可直接练习
 
-仓库提供一个不依赖第三方包的 JavaScript 购物车折扣示例：
-
-```bash
-# 起始代码：1 个测试预期失败
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
-
-# 参考修复：3 个测试预期全部通过
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
-```
-
-完整材料位于 [`examples/complete-workflows/developer/verified-bug-fix/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)。
+在[购物车练习目录](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)取得代码，按[完整案例](/cases/use-cases/software-development/fix-a-bug-with-verification/)从 `starter/` 建立 `work/` 副本。在练习根目录用 `node --test work/cart.test.js` 测同一个副本：修复前预期 2 过、1 败，只改 `work/cart.js` 后预期 3 过。作者的 `solution/` 只用于事后对照。

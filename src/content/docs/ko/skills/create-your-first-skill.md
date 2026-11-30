@@ -4,7 +4,7 @@ description: 커밋 가능한 pr-review Skill을 처음부터 만들고, 테스�
 locale: ko
 source_locale: zh-CN
 source_revision: 'aa4baf7'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 legacyVerification:

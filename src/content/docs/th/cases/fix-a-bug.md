@@ -8,10 +8,10 @@ title: แก้ Bug เริ่มจากตรงไหน
 description: เลือกเส้นทางแก้ Bug ให้เหมาะกับปัญหา แล้วไปยังกรณีศึกษาเต็มพร้อมสื่อที่รันได้
 locale: th
 source_locale: zh-CN
-source_revision: "405a687"
+source_revision: "b62a6dc"
 translation_status: reviewed
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 หน้านี้เป็นทางเข้าสั้น ๆ ขั้นตอนเต็ม โค้ดที่รันได้ หลักฐานการทดสอบแดง-เขียว และพรอมป์รายช่วงถูกรวมไว้ที่ [การแก้ Bug พร้อมการยืนยันผล](/th/cases/use-cases/software-development/fix-a-bug-with-verification/) เพื่อไม่ให้สองหน้าซ้ำกันและค่อย ๆ ขัดแย้งกัน
@@ -41,14 +41,4 @@ reviewed_at: 2026-11-19
 
 ## แบบฝึกที่รันได้ทันที
 
-repository มีตัวอย่างส่วนลดรถเข็น JavaScript ที่ไม่พึ่งแพ็กเกจภายนอก:
-
-```bash
-# โค้ดเริ่มต้น: คาดว่า 1 การทดสอบจะล้มเหลว
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
-
-# การแก้อ้างอิง: คาดว่าทั้ง 3 การทดสอบจะผ่าน
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
-```
-
-สื่อฉบับเต็มอยู่ที่ [`examples/complete-workflows/developer/verified-bug-fix/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)
+นำโค้ดจาก[แบบฝึกหัดตะกร้าสินค้า](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) แล้วทำตาม[กรณีศึกษาฉบับเต็ม](/th/cases/use-cases/software-development/fix-a-bug-with-verification/) เพื่อคัดลอก `starter/` เป็น `work/` จากรากของแบบฝึกหัด ใช้ `node --test work/cart.test.js` ทดสอบสำเนาเดิมทั้งก่อนและหลังแก้: ตอนแรกควรผ่าน 2 เทสต์และล้มเหลว 1 เทสต์ หลังแก้เฉพาะ `work/cart.js` ควรผ่านทั้ง 3 เทสต์ ใช้ `solution/` เปรียบเทียบตอนท้ายเท่านั้น

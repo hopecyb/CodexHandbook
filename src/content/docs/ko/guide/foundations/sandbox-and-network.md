@@ -4,7 +4,7 @@ description: 실행 격리·네트워크 접근과 위험 경계를 이해합니
 locale: ko
 source_locale: zh-CN
 source_revision: '2cf2c46'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 sidebar:

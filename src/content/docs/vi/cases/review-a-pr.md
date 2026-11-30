@@ -1,5 +1,6 @@
 ---
 caseCategory: development
+casePreparation: own-input
 directoryOrder: 70
 contentType: case
 outputs: [markdown]
@@ -12,10 +13,10 @@ title: Review PR
 description: Dùng Codex để review diff có cấu trúc trước khi merge.
 locale: vi
 source_locale: zh-CN
-source_revision: "84638f0"
+source_revision: '632adcb'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -36,7 +37,7 @@ reviewed_at: 2026-10-26
 ## 2. Prompt đề xuất
 
 ```text
-So sánh diff nhánh hiện tại với main (chưa sửa code):
+Xác định nhánh đích thực tế của PR này. Chỉ review phần thay đổi đã commit từ tổ tiên chung của nhánh đích và nhánh hiện tại đến HEAD. Bỏ qua các thay đổi cục bộ chưa commit và không chỉnh sửa mã:
 1. Có vượt phạm vi issue không
 2. Có rủi ro bảo mật rõ (bí mật, injection, quyền) không
 3. Có thiếu test hoặc tài liệu không
@@ -45,7 +46,7 @@ Xuất checklist, gắn P0/P1, kèm đường dẫn tệp.
 
 ## 3. Đóng gói cho nhóm
 
-- Dùng Skill [`$pr-review`](/vi/skills/examples/review-skill/)
+- Sau khi cài [Skill review của sổ tay](/vi/skills/examples/review-skill/), hãy gọi đích danh `$scoped-review` và nêu nhánh đích thực tế của PR. Chỉ dùng `main` nếu đó đúng là nhánh đích.
 - Tích hợp CI xem [tự động hóa code review](/vi/guide/developer-platform/ci-cd/code-review-automation/)
 
 ## 4. Liên quan

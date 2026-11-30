@@ -1,4 +1,12 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Проверены только сведения об обычной записи файлов, командах и одобрениях в рабочей области CLI."
+  evidence:
+    - label: "Таблица OpenAI для сочетаний песочницы и режима одобрения"
+      href: https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations
 legacyVerification:
   status: "verified"
   products: "CLI"
@@ -10,10 +18,10 @@ sidebar:
   order: 50
 locale: ru
 source_locale: zh-CN
-source_revision: '2896e32'
+source_revision: '6892373'
 translation_status: reviewed
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 Эффективность в терминале складывается из трёх частей: **способа запуска**, **быстрых действий внутри сеанса** и **взаимодействия со скриптами и редактором**. На этой странице рассматриваются практические приёмы; таблицы параметров см. в разделах [Справочник команд CLI](/ru/guide/reference/commands/) и [Сочетания клавиш](/ru/guide/reference/keyboard-shortcuts/).
@@ -89,7 +97,7 @@ reviewed_at: 2026-11-19
 
 ### Одобрения
 
-Когда Agent запрашивает выполнение shell-команды или запись файла, интерактивный интерфейс предлагает одобрить, отклонить или, если доступно, разрешать действие всегда. Перед запуском без оператора обязательно прочитайте раздел [Одобрения и песочница](/ru/guide/cli/approvals-and-sandbox/).
+Перед отправкой задания проверьте рабочий каталог и файлы, которые разрешено менять. В распространённом режиме Auto обычная запись и локальные команды в рабочей области могут выполняться без запроса. При запросе на одобрение проверьте команду, её цель и область действия. После выполнения проверьте фактические изменения файлов, независимо от того, появлялся ли запрос. О других режимах и политиках организации см. [Одобрения и песочница](/ru/guide/cli/approvals-and-sandbox/) и [Таблица OpenAI для сочетаний песочницы и режима одобрения](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations).
 
 ## Быстрые действия на уровне shell
 

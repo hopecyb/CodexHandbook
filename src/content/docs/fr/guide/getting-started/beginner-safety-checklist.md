@@ -12,8 +12,8 @@ locale: fr
 source_locale: zh-CN
 translation_status: reviewed
 translated_at: 2026-09-20
-source_revision: "75bfe4d"
-reviewed_at: '2026-10-26'
+source_revision: '86dc9e7'
+reviewed_at: "2026-11-30"
 ---
 Avant d'utiliser Codex pour la première fois, demandez-vous : « Si une erreur survient, son coût sera-t-il trop élevé ? » Cette liste réduit les enjeux de votre premier exercice.
 
@@ -21,7 +21,7 @@ Avant d'utiliser Codex pour la première fois, demandez-vous : « Si une erreur 
 
 - [ ] J'utilise un dossier d'exercice dont je peux me passer, et non un dépôt de production.
 - [ ] Le dossier ne contient aucune véritable clé, aucun mot de passe ni aucune donnée privée de clients.
-- [ ] Je comprends que les actions à haut risque peuvent nécessiter mon approbation.
+- [ ] J’ai vérifié le répertoire de travail et les fichiers modifiables ; je ne compte pas sur une demande d’approbation pour éviter une erreur.
 - [ ] Je n'approuverai pas une commande ou une requête réseau que je ne comprends pas.
 - [ ] Je compte examiner les différences avant d'accepter le résultat.
 - [ ] Je sais comment [annuler les changements](/fr/guide/getting-started/undo-and-recover/).

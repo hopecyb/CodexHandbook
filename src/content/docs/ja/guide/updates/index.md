@@ -5,17 +5,25 @@ contentType: reference
 editorialStatus: review
 verification:
   kind: editorial
-  checkedAt: "2026-09-18"
+  checkedAt: "2026-11-30"
   summary: 現在のリポジトリ内容と実行記録から整理しました。これはハンドブックの変更履歴であり、OpenAI 製品のリリース記録でも、公開サイトへのデプロイ完了を示すものでもありません。
 locale: ja
 source_locale: zh-CN
-source_revision: '1686a65'
+source_revision: '7e55511'
 translation_status: reviewed
 translated_at: "2026-09-20"
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 このページには、ハンドブックの変更点、影響する操作、検証した範囲を記録します。日付は内容を整理した日です。実際の公開状況は、閲覧中のサイトの版を基準にしてください。製品機能の変更は、対応するチュートリアルにある公式の出典を確認してください。
+
+## 2026-11-30 · 承認、演習ディレクトリ、機能比較表
+
+- [最初のタスク](/ja/guide/getting-started/run-your-first-task/)では、依頼を送る前にフォルダーとファイルを確認し、実行後に差分を見ます。書き込みのたびに承認画面が出るわけではありません。[承認とサンドボックス](/ja/guide/cli/approvals-and-sandbox/)でモードの違いを確認してください。
+- [買い物かごのバグ修正](/ja/cases/use-cases/software-development/fix-a-bug-with-verification/)と[開発者向け学習パス](/ja/guide/learning-paths/developer/)はどちらも演習のルートで作業します。`starter/` を `work/` にコピーし、修正の前後で同じ `work/cart.test.js` を実行します。旧版で作業した場合はその変更を残し、上書きせずに新しいコピーから始めてください。
+- [事例一覧](/ja/cases/)に準備方法を掲載し、[初心者向け学習パス](/ja/guide/learning-paths/beginner/)はダウンロードに含まれるものだけを列挙します。[プロンプト比較](/ja/prompts/comparison-lab/)では、12 回の実行記録と一般的な性能の主張を区別しています。
+- [競合製品の機能比較表](/ja/cases/use-cases/research-and-learning/competitive-feature-matrix/)に、オフラインの資料、空のワークシート、解答例を追加しました。六つのセルのうち、一つは資料が矛盾し、もう一つは情報不足です。それぞれ何を確認すれば解決するかを書きます。
+- [CLI コマンド](/ja/guide/reference/commands/)ではメッセージの送信とキューの照会を、[スラッシュコマンド](/ja/guide/reference/slash-commands/)では端末のタイトルとチャット名を区別します。[PR レビュー](/ja/cases/review-a-pr/)では配布パッケージに記載された `$scoped-review` を使います。
 
 ## 2026-09-18：実践できる資料と検証範囲
 

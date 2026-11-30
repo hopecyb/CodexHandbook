@@ -3,10 +3,10 @@ title: 첫 작업 실행
 description: 명확한 프롬프트로 작은 변경을 한 번 마칩니다.
 locale: ko
 source_locale: zh-CN
-source_revision: 'f203611'
+source_revision: 'ab5f749'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 sidebar:
   order: 80
 legacyVerification:
@@ -34,7 +34,7 @@ legacyVerification:
 
 ## 예시 작업
 
-연습 프로젝트에서 Codex에게 말하세요.
+연습 디렉터리를 열어 그 안의 `hello.md`가 수정해도 되는 복사본인지 먼저 확인한 뒤 다음 작업을 보내세요. 승인 창이 나타날 때까지 확인을 미루지 마세요.
 
 ```text
 목표：hello.md 끝에 「오늘의 연습」 절을 추가하고, 요점 목록 세 줄을 넣는다.
@@ -78,21 +78,7 @@ legacyVerification:
 
 ## 실행할 때 주의
 
-1. 짧은 계획을 제시하게 하거나, 당신이 먼저 계획을 요청
-2. 파일 쓰기 승인 시 경로가 맞는지 확인
-3. 끝나면 [결과 확인](/ko/guide/getting-started/review-the-result/)으로
-
-## 실행 순서
-
-이 5단계로:
-
-1. 안전한 연습 프로젝트를 고름
-2. 파일 하나만 고치는 작은 작업을 줌
-3. 승인 전에 어디를 건드릴지 봄
-4. 끝난 뒤 범위와 결과를 확인
-5. 마음에 안 들면 철회하거나 더 정밀하게 교정
-
-이 5단계를 마치면 협업 리듬이 더 익숙해집니다.
+현재 권한과 조직 정책에 따라 작업 공간 안의 일반 쓰기는 확인 없이 실행될 수 있습니다. 승인 요청이 있으면 이 파일 하나에 대한 연습 범위에 맞는 동작만 승인하세요. 창이 나타나지 않아도 마지막에 파일을 열고 변경 내역을 확인하세요. [승인과 샌드박스](/ko/guide/cli/approvals-and-sandbox/) 및 [결과 확인](/ko/guide/getting-started/review-the-result/) 문서를 참고하세요.
 
 ## 끝난 뒤 확인할 것
 

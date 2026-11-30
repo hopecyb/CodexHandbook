@@ -3,10 +3,10 @@ title: 초보자 안전 체크리스트
 description: 첫 사용 전에 반드시 볼 안전 점검 항목.
 locale: ko
 source_locale: zh-CN
-source_revision: '75bfe4d'
+source_revision: '86dc9e7'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 sidebar:
   order: 120
 legacyVerification:
@@ -24,7 +24,7 @@ legacyVerification:
 
 - [ ] 버려도 되는 연습 디렉터리를 쓰고, 프로덕션 저장소가 아님
 - [ ] 디렉터리에 실제 인증 키·비밀번호·고객 개인정보가 없음
-- [ ] 고위험 작업에는 승인이 필요함을 이해함
+- [ ] 작업 디렉터리와 수정해도 되는 파일을 확인했다. 실수를 막기 위해 승인 창이 뜨기만을 기다리지 않는다.
 - [ ] 이해하지 못한 명령이나 외부망 요청은 승인하지 않음
 - [ ] diff를 확인한 뒤 결과를 수락할 계획임
 - [ ] [실행 취소](/ko/guide/getting-started/undo-and-recover/) 방법을 앎

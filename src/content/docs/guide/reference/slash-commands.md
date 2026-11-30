@@ -1,4 +1,12 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: 核对 CLI 的 /title 与 /rename 分别操作终端标题和已保存聊天名称。
+  evidence:
+    - label: OpenAI CLI 命令参考
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
@@ -79,7 +87,8 @@ sidebar:
 - `/status`：核对当前会话设置
 - `/pets` / `/pet`：打开宠物入口（支持的客户端/终端）
 - `/statusline`：配置状态栏
-- `/title`：修改当前会话标题
+- `/title`：配置终端窗口或标签页标题中显示的项目，不改聊天名
+- `/rename`：修改当前聊天的保存名称，方便以后找回（[官方 CLI 命令参考](https://learn.chatgpt.com/docs/developer-commands?surface=cli)）
 - `/theme`：选择界面主题
 - `/export`：导出当前会话
 - `/recap`：生成会话回顾

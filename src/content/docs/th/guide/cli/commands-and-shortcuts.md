@@ -1,4 +1,12 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "ตรวจเฉพาะคำอธิบายเรื่องการเขียนไฟล์ตามปกติ การรันคำสั่ง และการอนุมัติในพื้นที่ทำงานของ CLI"
+  evidence:
+    - label: "ตารางของ OpenAI แสดงการจับคู่ sandbox กับรูปแบบการอนุมัติ"
+      href: https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations
 legacyVerification:
   status: "verified"
   products: "CLI"
@@ -8,10 +16,10 @@ title: คำสั่งและทางลัด
 description: คำสั่งย่อยของ CLI การทำงานภายในเซสชัน และแนวทางใช้แป้นพิมพ์ โดยดูพารามิเตอร์ครบถ้วนได้ในส่วนอ้างอิง
 locale: th
 source_locale: zh-CN
-source_revision: "2896e32"
+source_revision: '6892373'
 translation_status: reviewed
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 sidebar:
   order: 50
 ---
@@ -89,7 +97,7 @@ sidebar:
 
 ### การอนุมัติ
 
-เมื่อ Agent ขอรัน shell หรือเขียนไฟล์ UI แบบโต้ตอบจะให้อนุมัติ/ปฏิเสธ/อนุญาตเสมอ (ถ้ามี) ก่อนใช้งานแบบไร้ผู้ดูแล ต้องอ่าน [การอนุมัติและ Sandbox](/th/guide/cli/approvals-and-sandbox/)
+ก่อนส่งงาน ให้ตรวจไดเรกทอรีที่ทำงานและไฟล์ที่อนุญาตให้แก้ ในโหมด Auto ที่ใช้กันทั่วไป การเขียนไฟล์ตามปกติและคำสั่งภายในพื้นที่ทำงานอาจทำงานได้โดยไม่ถาม หากมีคำขออนุมัติ ให้ตรวจคำสั่ง เป้าหมาย และขอบเขตผลกระทบ หลังทำเสร็จให้ตรวจส่วนต่างของไฟล์จริงเสมอ ไม่ว่าจะมีหน้าต่างอนุมัติหรือไม่ ดูโหมดอื่นและนโยบายองค์กรได้ที่ [การอนุมัติและ Sandbox](/th/guide/cli/approvals-and-sandbox/) และ [ตารางของ OpenAI แสดงการจับคู่ sandbox กับรูปแบบการอนุมัติ](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations)
 
 ## ทางลัดระดับ Shell (แนะนำ)
 

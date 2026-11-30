@@ -9,7 +9,7 @@ description: Entenda o que é o Codex, para quem serve e escolha seu caminho de 
 locale: pt
 source_locale: zh-CN
 source_revision: "953fb89"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 sidebar:

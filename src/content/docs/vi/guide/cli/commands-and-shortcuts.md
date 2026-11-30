@@ -1,15 +1,23 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Chỉ đối chiếu phần giải thích về thao tác ghi thông thường, lệnh và phê duyệt trong không gian làm việc của CLI."
+  evidence:
+    - label: "Bảng kết hợp sandbox và phê duyệt của OpenAI"
+      href: https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations
 legacyVerification: {"status": "verified", "products": "CLI", "basis": "Đã đối chiếu các trang chính thức hiện tại Developer commands và Non-interactive mode, xác nhận codex, codex exec, --cd / -C và lệnh slash trong phiên. Với phím tắt, người đọc vẫn cần dựa vào gợi ý hoàn thành lệnh và --help hiện tại.", "checkedAt": "2026-08-26"}
 title: Lệnh và lối tắt
 description: Lệnh con CLI, thao tác trong phiên và thói quen bàn phím — hướng dẫn theo sản phẩm; tham số đầy đủ xem khu tham chiếu.
 locale: vi
 source_locale: zh-CN
-source_revision: "2896e32"
+source_revision: '6892373'
 translation_status: reviewed
 translated_at: 2026-08-26
 sidebar:
   order: 50
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 Hiệu quả trong terminal đến từ ba khối: **cách khởi**, **thao tác tắt trong phiên**, **phối hợp với script/trình soạn thảo**. Trang này nói cách dùng và thói quen; bảng tham số xem [Tham chiếu lệnh CLI](/vi/guide/reference/commands/) và [Phím tắt](/vi/guide/reference/keyboard-shortcuts/).
@@ -85,7 +93,7 @@ Gõ `/` tại dấu nhắc có thể kích hoạt quy trình tích hợp (rà so
 
 ### Liên quan phê duyệt
 
-Khi Agent yêu cầu chạy shell hoặc ghi tệp, giao diện tương tác sẽ hỏi phê duyệt / từ chối / luôn cho phép (nếu có). Trước khi không người canh hãy đọc [Phê duyệt và Sandbox](/vi/guide/cli/approvals-and-sandbox/).
+Trước khi gửi tác vụ, kiểm tra thư mục làm việc và các tệp được phép sửa. Ở chế độ Auto thường dùng, thao tác ghi thông thường và lệnh cục bộ trong không gian làm việc có thể chạy mà không hỏi. Nếu có yêu cầu phê duyệt, kiểm tra lệnh, đối tượng và phạm vi tác động. Dù có hộp thoại hay không, hãy kiểm tra thay đổi thực tế trên tệp sau khi chạy. Về các chế độ khác và chính sách của tổ chức, xem [Phê duyệt và Sandbox](/vi/guide/cli/approvals-and-sandbox/) và [Bảng kết hợp sandbox và phê duyệt của OpenAI](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations).
 
 ## Lối tắt tầng Shell (khuyến nghị)
 

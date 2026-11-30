@@ -5,17 +5,25 @@ contentType: reference
 editorialStatus: review
 verification:
   kind: editorial
-  checkedAt: "2026-09-18"
+  checkedAt: "2026-11-30"
   summary: Organizado a partir do conteúdo atual do repositório e dos registros de execução. É um histórico de mudanças do manual, não um anúncio de produto da OpenAI nem prova de publicação do site.
 locale: pt
 source_locale: zh-CN
-source_revision: '1686a65'
+source_revision: '7e55511'
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 ---
 
 Esta página registra o que mudou no manual, quais operações foram afetadas e até onde chegou a verificação. As datas indicam a preparação do conteúdo; para saber o estado real da publicação, confira a versão do site que está acessando. Mudanças em recursos do produto devem ser verificadas nas fontes oficiais citadas nos tutoriais correspondentes.
+
+## 2026-11-30 · Aprovações, pastas de exercícios e tabela de comparação
+
+- Na [primeira tarefa](/pt/guide/getting-started/run-your-first-task/), confira a pasta e o arquivo antes de enviar o pedido e examine as diferenças depois. Nem toda gravação abre um pedido de aprovação. Veja os [modos de aprovação e sandbox](/pt/guide/cli/approvals-and-sandbox/).
+- O [caso do carrinho](/pt/cases/use-cases/software-development/fix-a-bug-with-verification/) e a [trilha de desenvolvimento](/pt/guide/learning-paths/developer/) partem da raiz do exercício: copie `starter/` para `work/` e teste `work/cart.test.js` antes e depois da correção. Se já fez a versão anterior, preserve suas alterações e comece com uma cópia limpa, sem sobrescrever a existente.
+- O [diretório de casos](/pt/cases/) informa como obter os materiais; a [trilha inicial](/pt/guide/learning-paths/beginner/) lista apenas o conteúdo do download. A [comparação de prompts](/pt/prompts/comparison-lab/) distingue as 12 execuções registradas de conclusões gerais sobre desempenho.
+- A [comparação de recursos](/pt/cases/use-cases/research-and-learning/competitive-feature-matrix/) inclui fontes para consulta offline, uma tabela em branco e uma resposta de referência. Das seis células, uma tem evidências contraditórias e outra não tem informação suficiente. Explique o que falta para esclarecer cada caso.
+- A [referência da CLI](/pt/guide/reference/commands/) distingue enviar uma mensagem de consultar uma fila; os [comandos de barra](/pt/guide/reference/slash-commands/) distinguem o título do terminal do nome do chat. A [revisão de PR](/pt/cases/review-a-pr/) usa o nome declarado no pacote: `$scoped-review`.
 
 ## 2026-09-18: exercícios executáveis e limites da verificação
 

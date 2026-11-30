@@ -1,5 +1,7 @@
 ---
 caseCategory: development
+casePreparation: repository
+level: beginner
 directoryOrder: 50
 contentType: case
 outputs: [code, tests, markdown]
@@ -12,13 +14,13 @@ title: "Caso: corrección de bugs con verificación"
 description: Usa un bug ejecutable en el cálculo de descuentos para reproducir el rojo, localizar la causa raíz, aplicar la reparación mínima, verificar el verde, ejecutar la regresión y revisar el diff.
 locale: es
 source_locale: zh-CN
-source_revision: 'c89a885'
+source_revision: "6562e47"
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 ---
 
-No es una plantilla de prompt que se completa cambiando nombres de archivo. Ejecutarás código inicial real, observarás una prueba que falla y comprobarás cómo la reparación de referencia hace pasar la misma suite.
+Trabaja en tu propia copia del carrito del repositorio. Primero reproduce el fallo de la prueba y luego demuestra, con las mismas pruebas, que tu cambio corrige el error.
 
 ## Metadatos
 
@@ -29,7 +31,7 @@ No es una plantilla de prompt que se completa cambiando nombres de archivo. Ejec
 | Tiempo estimado | 25-45 minutos |
 | Requisito previo | Saber ejecutar un comando de Node.js y leer JavaScript sencillo |
 | Dependencia | `node:test` integrado; ningún paquete de terceros |
-| Verificado | 2026-08-25 |
+| Registro del caso original | [Resultados anteriores del código inicial y la solución de referencia](/downloads/developer-path/run-record.json); verifica tu copia por separado. |
 
 ## 1. Objetivo y contexto
 
@@ -52,32 +54,32 @@ Las dos rutas de retorno son importantes: si falla una prueba relacionada, se vu
 
 ## 2. Preparar los materiales
 
-Para seguir la secuencia completa, usa la [ruta para desarrolladores](/es/guide/learning-paths/developer/). Conecta este ejercicio con lectura de código, revisión y plantillas de entrega, y pide practicar en una copia `work/` separada. El nuevo [resumen de ejecución del 18-09-2026](/downloads/developer-path/run-record.json) documenta una nueva comprobación del punto de partida y la solución de referencia. La fecha 25-08-2026 que aparece más abajo corresponde a la verificación original del caso.
+Obtén el código en el [directorio del ejercicio](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix). Si empiezas en la raíz del repositorio, entra primero en ese directorio:
 
-```text
-examples/complete-workflows/developer/verified-bug-fix/
-├── brief.md
-├── starter/
-│   ├── cart.js
-│   └── cart.test.js
-├── prompts/
-│   ├── 01-explore.md
-│   ├── 02-fix-and-verify.md
-│   └── 03-review.md
-├── solution/
-│   ├── cart.js
-│   └── cart.test.js
-└── validation.md
+```sh
+cd examples/complete-workflows/developer/verified-bug-fix
 ```
 
-`starter/` contiene el bug de forma intencionada; `solution/` es una referencia que puede ejecutarse de manera independiente. No practiques sobre la solución.
+Abre este directorio en Codex: deberías ver `brief.md` y `starter/`. Ejecuta aquí todos los comandos siguientes. En el primer intento, crea una copia de trabajo limpia. Si ya creaste `work/` en la [ruta para desarrolladores](/es/guide/learning-paths/developer/), úsala sin repetir la copia.
+
+```sh
+test ! -e work && cp -R starter work
+```
+
+| Directorio | Función |
+|---|---|
+| `starter/` | Original con el error. Déjalo intacto para comparar. |
+| `work/` | Tu copia: reproduce el fallo, corrígelo y ejecuta las pruebas aquí. |
+| `solution/` | Solución de referencia del autor. Consúltala al final; sus pruebas no verifican tu copia. |
+
+Lee primero `brief.md`. Si ya modificaste `work/` y quieres empezar de nuevo, toma una copia limpia del directorio completo del ejercicio para no perder tu trabajo.
 
 ## 3. Reproducir el rojo
 
-Desde la raíz del repositorio, ejecuta:
+Desde la raíz del ejercicio, prueba la copia sin modificar y guarda el resumen del fallo que muestra el terminal:
 
 ```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+node --test work/cart.test.js
 ```
 
 Resultado esperado: salida con estado distinto de cero y un fallo de tres pruebas. La evidencia principal se parece a:
@@ -88,7 +90,7 @@ Expected values to be strictly equal:
 -360 !== 36
 ```
 
-Si no falla, detente. Comprueba la ruta `starter/`, la versión de Node.js y si los archivos ya se modificaron. Sin un rojo estable no existe una evidencia de referencia del problema original.
+Si la prueba pasa, detente. Comprueba que no hayas probado `solution/` y compara la implementación y las pruebas de `work/` con las de `starter/`. Reproduce el fallo antes de hacer cambios.
 
 ## 4. Exploración de solo lectura
 
@@ -96,8 +98,9 @@ Si no falla, detente. Comprueba la ruta `starter/`, la versión de Node.js y si 
 
 ```text
 No edites todavía. Lee:
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.js
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+- brief.md
+- work/cart.js
+- work/cart.test.js
 
 Explica en un máximo de seis puntos:
 1. qué entrada activa el fallo;
@@ -113,11 +116,12 @@ Una explicación correcta indica que el llamador pasa `10` para representar el 1
 ## 5. Planificar y aplicar la reparación mínima
 
 ```text
-Modifica únicamente la conversión del porcentaje en starter/cart.js.
+Modifica únicamente la conversión del porcentaje en work/cart.js.
+Deja starter/ y solution/ sin cambios.
 No cambies el nombre de la función, los parámetros, las aserciones, la estructura de archivos ni las dependencias.
 
 Después:
-1. ejecuta starter/cart.test.js;
+1. ejecuta node --test work/cart.test.js;
 2. muestra el resumen real de las pruebas;
 3. resume las líneas modificadas y explica el motivo;
 4. no hagas commit ni push.
@@ -133,13 +137,15 @@ Cambiar el valor esperado `36` por `-360` solo reescribe la expectativa; no corr
 
 ## 6. Verificar el verde
 
-Si quieres conservar intacto el código inicial, ejecuta la referencia:
+En la misma raíz del ejercicio, vuelve a ejecutar el comando que falló y compara los archivos con los originales:
 
-```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
+```sh
+node --test work/cart.test.js
+diff -u starter/cart.js work/cart.js
+diff -u starter/cart.test.js work/cart.test.js
 ```
 
-Resultado esperado: pasan las tres pruebas y el proceso termina con estado 0.
+El primer comando debe dar 3 pruebas superadas y código de salida 0. La primera comparación debe mostrar solo la conversión del porcentaje (el código 1 indica diferencias); la segunda no debe imprimir nada y debe terminar con 0. Por último, ejecuta `node --test starter/cart.test.js`: en el original deben seguir pasando 2 pruebas y fallando 1. Un resultado verde en `solution/` no valida tu corrección.
 
 Conserva al menos:
 
@@ -169,8 +175,8 @@ Confirma también que no aparecieron dependencias, registros de depuración, for
 
 | Problema | Respuesta |
 |---|---|
-| El código inicial no falla | Ejecuta `starter/cart.test.js` y restaura el punto de partida |
-| Se obtiene verde tras cambiar la prueba | Restaura la aserción; modifica solo la conversión del porcentaje |
+| El código inicial no falla | Comprueba que ejecutaste `work/cart.test.js`. Conserva tus cambios y empieza en otra copia del ejercicio tomada de un original intacto. |
+| Se obtiene verde tras cambiar la prueba | Compara la prueba con la original, restaura sus aserciones en la copia y corrige únicamente `work/cart.js`. |
 | La prueba relacionada sigue fallando | Compara los valores y la posición de `/ 100` |
 | La suite completa añade fallos | Vuelve a la causa raíz, al comportamiento público y al alcance |
 | La prueba falla de forma intermitente | Estabiliza el entorno; una única ejecución en verde no es evidencia |

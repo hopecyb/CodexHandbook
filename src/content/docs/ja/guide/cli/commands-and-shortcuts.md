@@ -1,14 +1,22 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "CLI のワークスペース内における通常の書き込み、コマンド実行、承認に関する記述のみを確認。"
+  evidence:
+    - label: "OpenAI 公式のサンドボックスと承認方式の組み合わせ表"
+      href: https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations
 title: コマンドとショートカット
 description: CLI サブコマンド、セッション内操作、キーボード習慣——製品向け説明。完全な引数はリファレンスへ。
 locale: ja
 source_locale: zh-CN
-source_revision: "2896e32"
+source_revision: '6892373'
 translation_status: reviewed
 translated_at: 2026-08-26
 sidebar:
   order: 50
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 legacyVerification:
   status: verified
   products: CLI
@@ -89,7 +97,7 @@ CLI を初めて見ると、「コマンドとショートカット」は構文�
 
 ### 承認関連
 
-Agent が shell やファイル書き込みを求めると、対話 UI で承認 / 拒否 / 常に許可（提供される場合）が出ます。無人実行前に必ず [承認とサンドボックス](/ja/guide/cli/approvals-and-sandbox/) を読んでください。
+タスクを送る前に、作業ディレクトリと変更を許可するファイルを確認します。一般的な Auto モードでは、ワークスペース内の通常の書き込みやローカルコマンドは確認なしで実行されることがあります。承認を求められたら、コマンド、その対象、影響範囲を確認してください。確認画面の有無にかかわらず、実行後は実際のファイル差分を確認します。他のモードや組織のポリシーは [承認とサンドボックス](/ja/guide/cli/approvals-and-sandbox/) と [OpenAI 公式のサンドボックスと承認方式の組み合わせ表](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations) を参照してください。
 
 ## Shell 層のショートカット（推奨）
 

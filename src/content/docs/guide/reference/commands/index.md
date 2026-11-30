@@ -1,4 +1,12 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: 核对 codex queue 是向已有会话排入文本；同时对照本机 CLI 0.162.1 的子命令帮助，未发送消息。
+  evidence:
+    - label: OpenAI CLI 命令参考
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 legacyVerification:
   status: "verified"
   products: "CLI"
@@ -50,7 +58,7 @@ sidebar:
 | `codex delete` | 删除已保存会话 | 先运行 `codex delete --help` 并核对目标 |
 | `codex features` | 查看功能开关 | 运行 `codex features --help` |
 | `codex plugin marketplace` | 管理 Plugin marketplace | 运行 `codex plugin marketplace --help` |
-| `codex queue` | 查看或管理队列 | 运行 `codex queue --help` |
+| `codex queue` | 向已有会话排入一条文本消息（会话 UUID 或确切名称），不是查询队列 | 只看参数请运行 `codex queue --help`；见[官方说明](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-queue) |
 | `codex review` | 启动代码审查 | 运行 `codex review --help` |
 | `codex sandbox` | 在指定沙箱策略下运行命令 | 运行 `codex sandbox --help` |
 | `codex update` | 检查或执行客户端更新 | 运行 `codex update --help` |

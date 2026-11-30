@@ -4,7 +4,7 @@ description: 작업, 규칙, 절차, 도구, 보호, 배포, 실행 시점, 병�
 locale: ko
 source_locale: zh-CN
 source_revision: '32771c6'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 legacyVerification:
   status: verified

@@ -9,7 +9,7 @@ description: How an agent uses tools and iterates toward a goal.
 locale: en
 source_locale: zh-CN
 source_revision: '14ab120'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 sidebar:
   order: 20

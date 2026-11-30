@@ -1,5 +1,6 @@
 ---
 caseCategory: development
+casePreparation: own-input
 directoryOrder: 70
 contentType: case
 outputs: [markdown]
@@ -12,10 +13,10 @@ title: Revisar um PR
 description: Use o Codex para uma revisão estruturada do diff antes de fundir.
 locale: pt
 source_locale: zh-CN
-source_revision: "84638f0"
+source_revision: '632adcb'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -36,7 +37,7 @@ reviewed_at: 2026-10-26
 ## 2. Prompt recomendado
 
 ```text
-Compare o diff do ramo atual com main (não altere código ainda):
+Confirme primeiro a branch de destino real deste PR. Revise apenas os commits entre o ancestral comum da branch de destino com a branch atual e HEAD. Exclua alterações locais sem commit e não edite o código:
 1. Sai do escopo do issue?
 2. Há riscos de segurança evidentes (segredos, injeção, permissões)?
 3. Faltam testes ou documentação?
@@ -45,7 +46,7 @@ Produza uma checklist, marque P0/P1 e inclua caminhos de arquivo.
 
 ## 3. Consolidação na equipe
 
-- Usar o Skill [`$pr-review`](/pt/skills/examples/review-skill/)
+- Depois de instalar o [Skill de revisão do manual](/pt/skills/examples/review-skill/), invoque `$scoped-review` explicitamente e indique a branch de destino do PR. Use `main` apenas se ela for o destino real.
 - Integração CI em [automatização de revisão de código](/pt/guide/developer-platform/ci-cd/code-review-automation/)
 
 ## 4. Relacionado

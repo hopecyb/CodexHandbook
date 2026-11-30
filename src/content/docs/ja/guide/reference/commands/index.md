@@ -1,10 +1,18 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "codex queue が既存セッションにテキストを送る操作であることを、CLI 0.162.1 のローカルヘルプとも照合。メッセージは未送信。"
+  evidence:
+    - label: "OpenAI 公式 CLI コマンドリファレンス"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 title: CLI コマンドリファレンス
 description: Codex CLI の主なサブコマンドと引数の早見表。学習用の索引であり、公式資料の代わりではありません。
 locale: ja
 source_locale: zh-CN
-source_revision: '6091bcc'
-translation_status: stale
+source_revision: 'ca94ce1'
+translation_status: reviewed
 translated_at: '2026-09-20'
 sidebar:
   order: 50
@@ -12,8 +20,8 @@ legacyVerification:
   status: verified
   products: CLI
   basis: 現行の公式 Developer commands の成熟度表と照合し、Stable の入口だけを列挙しました。--cd / -C、サンドボックス、承認の引数も確認済みです。Experimental や非推奨のコマンドは基本一覧に含めません。
-  checkedAt: '2026-08-26'
-reviewed_at: '2026-10-26'
+  checkedAt: "2026-11-19"
+reviewed_at: "2026-11-30"
 ---
 
 コマンドリファレンスは、どの実行方法を使うか判断するための索引です。引数を覚える前に、次を確認してください。
@@ -46,6 +54,18 @@ CLI 初心者なら、この区別で入口の選択はほぼできます。
 | `codex resume` / `codex fork` | 保存されたセッションを再開・分岐 | [引き継ぎと再開](/ja/guide/agent-work/handoff-and-resume/) |
 | `codex mcp` | MCP サーバーを管理 | [MCP の接続](/ja/skills/mcp/connect-an-mcp-server/) |
 | `codex plugin` | Plugin のインストール、一覧表示、削除 | [Plugins](/ja/skills/plugins/) |
+| `codex agents` | Agent の表示・管理 | `codex agents --help` |
+| `codex app` | デスクトップ App を開く | `codex app --help` |
+| `codex apply` | Codex が生成した差分を適用 | `codex apply --help` |
+| `codex archive` / `codex unarchive` | セッションをアーカイブ、または復元 | `codex archive --help` / `codex unarchive --help` |
+| `codex completion` | シェル補完用のスクリプトを生成 | `codex completion --help` |
+| `codex delete` | 保存済みセッションを削除 | 先に `codex delete --help` を読み、削除対象のセッションを確認。 |
+| `codex features` | 機能フラグを表示 | `codex features --help` |
+| `codex plugin marketplace` | Plugin マーケットプレイスを管理 | `codex plugin marketplace --help` |
+| `codex queue` | UUID または正確な名前で既存セッションを指定し、テキストメッセージをキューに追加。キューを表示する操作ではない | `codex queue --help` · [OpenAI 公式 CLI コマンドリファレンス](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-queue) |
+| `codex review` | コードレビューを開始 | `codex review --help` |
+| `codex sandbox` | 指定のサンドボックスポリシーでコマンドを実行 | `codex sandbox --help` |
+| `codex update` | クライアントの更新を確認、または適用 | `codex update --help` |
 
 :::caution[成熟度の違い]
 公式リファレンスには Experimental、Beta、Deprecated のコマンドもあります。この基本一覧には Stable と混在させていません。必要なときは成熟度とリスクを先に確認してください。

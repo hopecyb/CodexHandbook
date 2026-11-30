@@ -30,10 +30,10 @@ next:
   label: Começar uma correção de bug verificada
 locale: pt
 source_locale: zh-CN
-source_revision: "22d8bd3"
+source_revision: "6740f00"
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 ---
 Use um pequeno exercício de carrinho para fazer quatro coisas: explicar o código, corrigir um erro, revisar as diferenças e passar as evidências adiante. Não é preciso aprender todos os clientes, configurações ou recursos multiagente antes.
 
@@ -46,8 +46,8 @@ Use `examples/complete-workflows/developer/verified-bug-fix/` no [repositório d
 Na pasta do exercício:
 
 ```sh
-# work/ ainda não pode existir; se já tiver um exercício próprio, escolha outro nome em vez de sobrescrevê-lo.
-cp -R starter work
+# Reutilize work/ se já criou a cópia na página do caso. Para recomeçar, use um diretório de exercício limpo.
+test ! -e work && cp -R starter work
 mkdir -p evidence
 ```
 
@@ -55,14 +55,14 @@ Faça a correção em `work/`. Preserve `starter/` como o estado inicial com fal
 
 | Marco | Pré-requisito | Entrega | Critério de conclusão |
 |---|---|---|---|
-| 1. Ler código | `brief.md` e `starter/` | `code-map.md` | Entrada, percurso de dados, falha e causa têm base nos arquivos |
+| 1. Ler código | `brief.md` e `work/` | `code-map.md` | Entrada, percurso de dados, falha e causa têm base nos arquivos |
 | 2. Corrigir e verificar | Causa e testes inalterados | `work/cart.js`, `red.txt`, `green.txt` | Reproduzir a falha antes de passar nos mesmos testes |
 | 3. Revisar o diff | Mudança e duas saídas de teste | `review.md`, diff da implementação | Expectativas e API inalteradas, sem mudanças alheias |
 | 4. Passar adiante | Evidências das três primeiras etapas | `handoff.md` | Outra pessoa encontra os arquivos atuais e repete a próxima etapa |
 
 ## 1. Ler o código e criar um mapa verificável
 
-[Baixe o modelo de leitura de código](/downloads/developer-path/code-map-template.md). Peça ao Codex para ler `brief.md`, `starter/cart.js` e `starter/cart.test.js` e explicar, sem alterar nada, a entrada, o percurso dos dados, a entrada que dispara a falha, os valores real e esperado, a linha da causa e os limites do escopo.
+[Baixe o modelo de leitura de código](/downloads/developer-path/code-map-template.md). Peça ao Codex para ler `brief.md`, `work/cart.js` e `work/cart.test.js` e explicar, sem alterar nada, a entrada, o percurso dos dados, a entrada que dispara a falha, os valores real e esperado, a linha da causa e os limites do escopo.
 
 Registre em `evidence/code-map.md`. Este exercício tem só dois arquivos principais, portanto um diagrama de arquitetura complexo é desnecessário. Para concluir, explique que `10` significa dez por cento, por que a implementação errada transforma subtotal 40 em total -360 e por que o correto é 36.
 
@@ -99,7 +99,7 @@ diff -u starter/cart.js work/cart.js
 diff -u starter/cart.test.js work/cart.test.js
 ```
 
-O primeiro comando deve mostrar a conversão percentual; código de saída 1 indica diferença, não falha do comando. O segundo deve ficar sem saída e retornar 0. Peça ao Codex uma revisão somente de leitura do diff real e dos logs vermelho/verde; registre descobertas, evidências, lacunas e decisões em `evidence/review.md`.
+O primeiro comando deve mostrar a conversão percentual; código de saída 1 indica diferença, não falha do comando. O segundo deve ficar sem saída e retornar 0. Peça ao Codex uma revisão somente de leitura do diff real e dos logs vermelho/verde; registre descobertas, evidências, lacunas e decisões em `evidence/review.md`. Execute também `node --test starter/cart.test.js`. O original deve manter uma falha esperada; se tudo passar, verifique se o código de partida foi alterado por engano.
 
 Para concluir, confirme que testes não foram afrouxados, a API não mudou e não há dependências extras ou alterações alheias. Precisão monetária, impostos e entradas inválidas não são cobertos; três testes aprovados não comprovam segurança em produção. Compare com a [referência de revisão do autor](/downloads/developer-path/review-reference.md).
 

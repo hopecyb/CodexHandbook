@@ -3,10 +3,10 @@ title: "Corriger un bug : par où commencer"
 description: Choisissez le parcours de correction adapté à votre situation, puis poursuivez avec le cas complet et exécutable.
 locale: fr
 source_locale: zh-CN
-source_revision: "405a687"
+source_revision: "b62a6dc"
 translation_status: reviewed
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 legacyVerification:
   status: verified
   products: CLI / IDE
@@ -41,14 +41,4 @@ L'étape 4 sans l'étape 1 ne prouve pas que le test couvre le problème initial
 
 ## Pratiquer directement
 
-Le dépôt contient un exemple JavaScript de remise sur un panier, sans dépendance tierce :
-
-```bash
-# État initial : un test doit échouer
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
-
-# Solution de référence : les trois tests doivent réussir
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
-```
-
-Tous les fichiers se trouvent dans [`examples/complete-workflows/developer/verified-bug-fix/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix).
+Récupérez le code dans [l’exercice du panier](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) et suivez le [cas complet](/fr/cases/use-cases/software-development/fix-a-bug-with-verification/) pour copier `starter/` dans `work/`. À la racine de l’exercice, testez toujours cette copie avec `node --test work/cart.test.js` : attendez-vous à 2 réussites et 1 échec au départ, puis à 3 réussites après avoir modifié uniquement `work/cart.js`. Consultez `solution/` ensuite pour comparer.

@@ -4,7 +4,7 @@ description: 設定、通信、認証、ツールの四層に分けて MCP の�
 locale: ja
 source_locale: zh-CN
 source_revision: 'de0bea5'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 legacyVerification:
   status: verified

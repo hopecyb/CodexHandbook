@@ -4,7 +4,7 @@ description: Entiende la ventana de Contexto, su ocupación y la Compactación.
 locale: es
 source_locale: zh-CN
 source_revision: 'cd44efe'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-25'
 sidebar:

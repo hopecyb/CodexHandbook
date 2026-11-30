@@ -1,5 +1,7 @@
 ---
 caseCategory: development
+casePreparation: repository
+level: beginner
 directoryOrder: 50
 contentType: case
 outputs: [code, tests, markdown]
@@ -12,13 +14,13 @@ title: "Tình huống: sửa lỗi có kiểm chứng"
 description: Dùng lỗi tính chiết khấu có thể chạy thử để tái hiện phép thử thất bại, tìm nguyên nhân, sửa tối thiểu, chạy kiểm thử hồi quy và xem xét diff.
 locale: vi
 source_locale: zh-CN
-source_revision: 'c89a885'
+source_revision: "6562e47"
 translation_status: reviewed
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 translated_at: 2026-09-20
 ---
 
-Đây không phải mẫu câu lệnh chỉ cần thay tên tệp là xong. Bạn sẽ dùng mã khởi đầu thực tế trong kho lưu trữ: trước tiên quan sát một phép thử thất bại, rồi kiểm tra cách bản sửa tham khảo giúp cùng bộ phép thử đó chạy thành công.
+Hãy thực hành trên bản sao của ví dụ giỏ hàng trong kho mã. Trước tiên, tái hiện phép thử thất bại; sau đó dùng chính bộ kiểm thử ấy để chứng minh bản sửa của bạn khắc phục được lỗi.
 
 ## Thông tin cơ bản
 
@@ -29,7 +31,7 @@ translated_at: 2026-09-20
 | Thời gian dự kiến | 25–45 phút |
 | Kiến thức cần có | Chạy được một lệnh Node.js trong terminal và đọc được JavaScript cơ bản |
 | Phụ thuộc của ví dụ | `node:test` tích hợp trong Node.js; không cần cài gói bên thứ ba |
-| Ngày kiểm chứng | 2026-08-25 |
+| Hồ sơ của ví dụ gốc | [Kết quả kiểm thử trước đây của mã ban đầu và lời giải tham khảo](/downloads/developer-path/run-record.json); bạn cần kiểm chứng riêng bản sao của mình. |
 
 ## 1. Mục tiêu và bối cảnh
 
@@ -52,34 +54,32 @@ Hai đường quay lại trong sơ đồ là quan trọng nhất: nếu phép th
 
 ## 2. Chuẩn bị tài liệu
 
-Nếu muốn học theo một trình tự đầy đủ, hãy dùng [lộ trình dành cho lập trình viên](/vi/guide/learning-paths/developer/). Lộ trình này kết nối bài thực hành với việc đọc mã, xem xét thay đổi và mẫu bàn giao, đồng thời yêu cầu luyện tập trên bản sao `work/` riêng. [Bản tóm tắt lần chạy ngày 2026-09-18](/downloads/developer-path/run-record.json) mới được bổ sung ghi lại việc kiểm chứng lại điểm khởi đầu và đáp án tham khảo; ngày 2026-08-25 ở dưới là ngày kiểm chứng ban đầu của tình huống này.
+Lấy mã từ [thư mục bài tập trong kho](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix). Nếu đang ở thư mục gốc của kho, hãy chuyển vào thư mục bài tập:
 
-Thư mục ví dụ:
-
-```text
-examples/complete-workflows/developer/verified-bug-fix/
-├── brief.md
-├── starter/
-│   ├── cart.js
-│   └── cart.test.js
-├── prompts/
-│   ├── 01-explore.md
-│   ├── 02-fix-and-verify.md
-│   └── 03-review.md
-├── solution/
-│   ├── cart.js
-│   └── cart.test.js
-└── validation.md
+```sh
+cd examples/complete-workflows/developer/verified-bug-fix
 ```
 
-`starter/` là điểm bắt đầu bài thực hành và cố ý chứa một lỗi; `solution/` là đáp án tham khảo có thể chạy độc lập. Đừng thực hành trực tiếp trên đáp án.
+Mở thư mục này bằng Codex; bạn sẽ thấy `brief.md` và `starter/`. Chạy mọi lệnh dưới đây tại đây. Trong lần đầu, hãy tạo bản sao để thực hành. Nếu đã tạo `work/` trong [lộ trình cho lập trình viên](/vi/guide/learning-paths/developer/), hãy dùng lại, đừng sao chép lần nữa.
+
+```sh
+test ! -e work && cp -R starter work
+```
+
+| Thư mục | Mục đích |
+|---|---|
+| `starter/` | Mã gốc có lỗi. Giữ nguyên để đối chiếu. |
+| `work/` | Bản sao của bạn: tái hiện lỗi, sửa mã và chạy kiểm thử tại đây. |
+| `solution/` | Lời giải tham khảo của tác giả, chỉ xem ở cuối bài. Kiểm thử lời giải không thay thế kiểm thử bản sao của bạn. |
+
+Đọc `brief.md` trước. Nếu `work/` đã có thay đổi và bạn muốn làm lại từ đầu, hãy lấy một bản mới của toàn bộ thư mục bài tập để giữ nguyên phần đã làm.
 
 ## 3. Bước 1: tái hiện phép thử thất bại
 
-Chạy lệnh sau từ thư mục gốc của kho lưu trữ:
+Từ thư mục gốc của bài tập, chạy kiểm thử trên bản sao chưa chỉnh sửa và lưu lại phần tóm tắt lỗi trong terminal:
 
 ```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+node --test work/cart.test.js
 ```
 
 Kết quả mong đợi: lệnh thoát với mã khác 0; trong 3 phép thử có 1 phép thử thất bại. Bằng chứng chính có dạng:
@@ -90,7 +90,7 @@ Expected values to be strictly equal:
 -360 !== 36
 ```
 
-Nếu phép thử không thất bại, hãy dừng lại. Kiểm tra xem bạn có chạy đúng `starter/` hay không, phiên bản Node.js và liệu các tệp đã bị sửa trước đó chưa. Không có trạng thái thất bại ổn định thì không có bằng chứng cơ sở về lỗi ban đầu.
+Nếu không có phép thử nào thất bại, hãy dừng lại. Kiểm tra xem có chạy nhầm `solution/` không và so sánh mã triển khai cùng mã kiểm thử trong `work/` với `starter/`. Phải tái hiện được lỗi trước khi sửa.
 
 ## 4. Bước 2: khảo sát chỉ đọc
 
@@ -98,8 +98,9 @@ Nếu phép thử không thất bại, hãy dừng lại. Kiểm tra xem bạn c
 
 ```text
 Chưa sửa tệp nào. Hãy đọc:
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.js
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+- brief.md
+- work/cart.js
+- work/cart.test.js
 
 Trình bày trong tối đa 6 ý:
 1. Đầu vào nào gây ra lỗi;
@@ -115,11 +116,12 @@ Một lời giải thích nguyên nhân gốc đạt yêu cầu phải chỉ ra 
 ## 5. Bước 3: lên kế hoạch và thực hiện bản sửa tối thiểu
 
 ```text
-Chỉ sửa phép quy đổi phần trăm chiết khấu trong starter/cart.js.
+Chỉ sửa phép quy đổi phần trăm chiết khấu trong work/cart.js.
+Giữ nguyên starter/ và solution/.
 Không thay tên hàm, tham số, khẳng định kiểm thử hay cấu trúc tệp; không thêm phụ thuộc.
 
 Sau khi sửa, lần lượt:
-1. Chạy starter/cart.test.js;
+1. Chạy node --test work/cart.test.js;
 2. Hiển thị bản tóm tắt kết quả kiểm thử thực tế;
 3. Tóm tắt dòng đã sửa và lý do;
 4. Không commit hoặc push Git.
@@ -135,13 +137,15 @@ const discount = subtotal * (discountPercent / 100);
 
 ## 6. Bước 4: kiểm chứng phép thử thành công
 
-Nếu không muốn thay đổi mã khởi đầu của bài thực hành, bạn có thể chạy trực tiếp đáp án tham khảo:
+Vẫn ở thư mục gốc của bài tập, chạy lại lệnh vừa thất bại và đối chiếu các tệp với bản gốc:
 
-```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
+```sh
+node --test work/cart.test.js
+diff -u starter/cart.js work/cart.js
+diff -u starter/cart.test.js work/cart.test.js
 ```
 
-Kết quả mong đợi: cả 3 phép thử đều thành công và tiến trình thoát với mã 0.
+Lệnh đầu tiên phải cho kết quả cả 3 phép thử đều đạt, mã thoát 0. Lần so sánh mã triển khai chỉ được cho thấy thay đổi ở phép đổi phần trăm (mã thoát 1 nghĩa là có khác biệt); lần so sánh mã kiểm thử không in gì và trả về 0. Cuối cùng chạy `node --test starter/cart.test.js`: bản gốc vẫn phải có 2 phép thử đạt và 1 thất bại. Kết quả đạt trong `solution/` không chứng minh được bản sửa của bạn.
 
 Bản ghi kiểm chứng tối thiểu cần có:
 
@@ -171,8 +175,8 @@ Người xem xét cũng cần xác nhận không có phụ thuộc mới, log g�
 
 | Vấn đề | Cách xử lý |
 |---|---|
-| Phép thử ban đầu không thất bại | Xác nhận đã chạy `starter/cart.test.js` và khôi phục mã khởi đầu chưa bị sửa |
-| Đổi phép thử rồi mới có kết quả xanh | Khôi phục khẳng định kiểm thử; chỉ sửa phép quy đổi phần trăm trong mã triển khai |
+| Phép thử ban đầu không thất bại | Kiểm tra xem bạn đã chạy `work/cart.test.js` chưa. Giữ lại các thay đổi và bắt đầu lại trong một thư mục bài tập riêng lấy từ bản gốc chưa sửa. |
+| Đổi phép thử rồi mới có kết quả xanh | Đối chiếu mã kiểm thử với bản gốc, khôi phục các điều kiện kiểm tra trong bản sao và chỉ sửa `work/cart.js`. |
 | Phép thử liên quan vẫn thất bại | So sánh các giá trị thất bại và kiểm tra vị trí đặt `/ 100` |
 | Toàn bộ bộ phép thử xuất hiện lỗi mới | Quay lại phân tích nguyên nhân gốc, hành vi công khai và phạm vi thay đổi |
 | Phép thử thất bại không ổn định | Ổn định môi trường kiểm thử trước; một lần chạy xanh không đủ làm bằng chứng |

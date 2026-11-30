@@ -7,10 +7,10 @@ title: Prompts
 description: Học cách nêu rõ tác vụ, bối cảnh, đầu vào, ràng buộc và tiêu chí nghiệm thu.
 locale: vi
 source_locale: zh-CN
-source_revision: "2280f53"
+source_revision: '7cf021d'
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 Phần prompt hướng dẫn cách diễn đạt tác vụ để Codex hiểu mục tiêu, bối cảnh, ranh giới và tiêu chí hoàn thành. Một prompt hữu ích cũng giúp làm rõ điều chưa chắc chắn trong lúc thực hiện, yêu cầu xác nhận khi cần và trả về kết quả có thể kiểm tra.
@@ -33,7 +33,7 @@ Phần prompt hướng dẫn cách diễn đạt tác vụ để Codex hiểu m�
 
 ## Đối chiếu với đầu vào cố định
 
-[Ba cặp prompt đối chiếu](/vi/prompts/comparison-lab/) cung cấp tài liệu A/B và tiêu chí chấm điểm chung cho báo cáo tuần, bài viết và sửa lỗi. Đây là thiết kế thực nghiệm; hiện chưa có kết luận về hiệu quả mô hình hay thời gian thực hiện.
+Bài [so sánh prompt cho ba tác vụ](/vi/prompts/comparison-lab/) dùng đầu vào A/B cố định và tiêu chí chấm chung cho báo cáo tuần, viết bài và sửa lỗi. Với mỗi tác vụ, từng phương án được chạy hai lần, tổng cộng 12 lượt. Bạn có thể xem [thời gian đã ghi](/downloads/prompt-comparison-results/runs.json) và [đánh giá theo từng tiêu chí](/downloads/prompt-comparison-results/review.md). Mẫu nhỏ và người đánh giá biết phương án nào đã được dùng, nên không thể kết luận prompt nào nhìn chung nhanh hơn hay tốt hơn.
 
 ## Tài liệu có thể tái sử dụng
 

@@ -1,5 +1,7 @@
 ---
 caseCategory: development
+casePreparation: repository
+level: beginner
 directoryOrder: 50
 contentType: case
 outputs: [code, tests, markdown]
@@ -12,13 +14,13 @@ title: "Caso: correção de bug com verificação"
 description: "Use um bug executável no cálculo de descontos para reproduzir a falha, identificar a causa, fazer a menor correção, repetir os testes e revisar o diff."
 locale: pt
 source_locale: zh-CN
-source_revision: 'c89a885'
+source_revision: "6562e47"
 translation_status: reviewed
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 translated_at: 2026-09-20
 ---
 
-Isto não é um modelo de prompt que se completa apenas trocando nomes de arquivos. Você usará o código inicial real do repositório, verá um teste falhar e depois examinará como a correção de referência faz a mesma bateria de testes passar.
+Trabalhe em uma cópia do carrinho de compras do repositório. Primeiro reproduza o teste que falha; depois use os mesmos testes para demonstrar que a sua mudança corrige o problema.
 
 ## Metadados
 
@@ -29,7 +31,7 @@ Isto não é um modelo de prompt que se completa apenas trocando nomes de arquiv
 | Tempo estimado | 25–45 minutos |
 | Conhecimentos prévios | Saber executar um comando Node.js no terminal e ler JavaScript simples |
 | Dependências do exemplo | `node:test`, integrado ao Node.js; nenhum pacote de terceiros |
-| Data da verificação | 2026-08-25 |
+| Registro do caso original | [Resultados anteriores do código inicial e da solução de referência](/downloads/developer-path/run-record.json); verifique a sua cópia separadamente. |
 
 ## 1. Objetivo e contexto
 
@@ -52,34 +54,32 @@ Os dois caminhos de retorno do diagrama são os mais importantes: se o teste rel
 
 ## 2. Preparar o material
 
-Para seguir a sequência completa de aprendizagem, use a [trilha para desenvolvedores](/pt/guide/learning-paths/developer/): ela liga este exercício à leitura de código e aos modelos de revisão e passagem de contexto, e pede que você pratique em uma cópia separada de `work/`. O novo [resumo da execução de 2026-09-18](/downloads/developer-path/run-record.json) registra uma nova verificação do ponto de partida e da solução de referência; a data de 2026-08-25 abaixo é a verificação original deste caso.
+Obtenha o código no [diretório do exercício](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix). Se estiver na raiz do repositório, entre primeiro no diretório do exercício:
 
-Diretório do exemplo:
-
-```text
-examples/complete-workflows/developer/verified-bug-fix/
-├── brief.md
-├── starter/
-│   ├── cart.js
-│   └── cart.test.js
-├── prompts/
-│   ├── 01-explore.md
-│   ├── 02-fix-and-verify.md
-│   └── 03-review.md
-├── solution/
-│   ├── cart.js
-│   └── cart.test.js
-└── validation.md
+```sh
+cd examples/complete-workflows/developer/verified-bug-fix
 ```
 
-`starter/` é o ponto de partida do exercício e contém um bug intencional; `solution/` é a solução de referência, executável de forma independente. Não pratique diretamente na solução.
+Abra esse diretório no Codex; você deve ver `brief.md` e `starter/`. Execute aqui todos os comandos a seguir. Na primeira tentativa, crie uma cópia de trabalho limpa. Se já criou `work/` na [trilha de desenvolvimento](/pt/guide/learning-paths/developer/), use essa pasta sem repetir a cópia.
+
+```sh
+test ! -e work && cp -R starter work
+```
+
+| Diretório | Finalidade |
+|---|---|
+| `starter/` | Original que contém o bug. Mantenha-o intacto para comparação. |
+| `work/` | Sua cópia: reproduza, corrija e teste o problema aqui. |
+| `solution/` | Solução de referência do autor, para consultar no fim. Os testes dela não validam a sua cópia. |
+
+Leia `brief.md` primeiro. Se `work/` já contém mudanças e você quer recomeçar, use uma nova cópia de todo o diretório do exercício para preservar o trabalho anterior.
 
 ## 3. Primeiro passo: reproduzir o teste vermelho
 
-Execute na raiz do repositório:
+Na raiz do exercício, teste a cópia ainda intacta e guarde o resumo da falha exibido no terminal:
 
 ```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+node --test work/cart.test.js
 ```
 
 Resultado esperado: o comando termina com código de saída diferente de zero e um dos três testes falha. A evidência principal se parece com isto:
@@ -90,7 +90,7 @@ Expected values to be strictly equal:
 -360 !== 36
 ```
 
-Se nenhum teste falhar, pare primeiro. Verifique se executou o arquivo de `starter/`, qual é a versão do Node.js e se os arquivos foram alterados antes. Sem um teste vermelho reproduzível, não há evidência de referência para o problema original.
+Se o teste passar, pare. Confira se não executou `solution/` e compare a implementação e os testes de `work/` com os de `starter/`. Reproduza a falha antes de editar.
 
 ## 4. Segundo passo: pesquisa somente de leitura
 
@@ -98,8 +98,9 @@ Se nenhum teste falhar, pare primeiro. Verifique se executou o arquivo de `start
 
 ```text
 Não altere os arquivos ainda. Leia:
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.js
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+- brief.md
+- work/cart.js
+- work/cart.test.js
 
 Explique em até seis pontos:
 1. qual entrada provoca a falha;
@@ -115,11 +116,12 @@ Uma explicação correta da causa raiz deve apontar que a chamada passa `10` par
 ## 5. Terceiro passo: planejar e executar a correção mínima
 
 ```text
-Altere apenas a conversão da porcentagem de desconto em starter/cart.js.
+Altere apenas a conversão da porcentagem de desconto em work/cart.js.
+Preserve starter/ e solution/ sem alterações.
 Não mude o nome da função, os parâmetros, as asserções dos testes nem a estrutura dos arquivos. Não adicione dependências.
 
 Após a correção, faça nesta ordem:
-1. execute starter/cart.test.js;
+1. execute node --test work/cart.test.js;
 2. mostre o resumo real dos testes;
 3. explique a linha alterada e o motivo;
 4. não faça commit nem push no Git.
@@ -135,13 +137,15 @@ Não troque o `36` esperado no teste por `-360` só para obter verde. Isso reesc
 
 ## 6. Quarto passo: verificar o teste verde
 
-Se preferir não alterar o ponto de partida do exercício, execute diretamente a solução de referência:
+Na mesma raiz do exercício, rode novamente o comando que falhou e compare os arquivos com os originais:
 
-```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
+```sh
+node --test work/cart.test.js
+diff -u starter/cart.js work/cart.js
+diff -u starter/cart.test.js work/cart.test.js
 ```
 
-Resultado esperado: os três testes passam e o processo termina com código de saída `0`.
+O primeiro comando deve mostrar 3 testes aprovados e código de saída 0. A primeira comparação deve mostrar apenas a conversão da porcentagem (código 1 significa que há diferenças); a segunda não deve produzir saída e deve retornar 0. Por fim, execute `node --test starter/cart.test.js`: no original, 2 testes ainda devem passar e 1 deve falhar. O resultado de `solution/` não comprova a sua correção.
 
 O registro da verificação deve conter, no mínimo:
 
@@ -171,8 +175,8 @@ Uma pessoa também deve confirmar que não foram adicionadas dependências nem m
 
 | Problema | Ação |
 |---|---|
-| O teste inicial não falha | Confirme que executou `starter/cart.test.js` e restaure o ponto de partida sem alterações |
-| O teste fica verde após uma mudança no próprio teste | Restaure a asserção; altere apenas a conversão da porcentagem na implementação |
+| O teste inicial não falha | Confirme que executou `work/cart.test.js`. Preserve as alterações existentes e recomece em outra cópia de um original intacto. |
+| O teste fica verde após uma mudança no próprio teste | Compare o teste com o original, restaure as asserções na cópia e corrija apenas `work/cart.js`. |
 | O teste relacionado ainda falha | Compare os valores da falha e verifique onde colocou `/ 100` |
 | Surgem novas falhas na bateria completa | Volte à análise da causa raiz e confira o comportamento público e o alcance da mudança |
 | O teste falha de modo intermitente | Primeiro estabilize o ambiente de testes; uma única execução verde não é evidência suficiente |

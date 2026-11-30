@@ -8,10 +8,10 @@ title: Investigación y aprendizaje
 description: Entrada a casos de investigación, comparación y aprendizaje con fuentes — énfasis en búsqueda, citas y límites de las conclusiones.
 locale: es
 source_locale: zh-CN
-source_revision: "a0be881"
+source_revision: "cdcc913"
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 ---
 
 La mayor diferencia entre una tarea de investigación y un intercambio normal de preguntas y respuestas es:
@@ -20,7 +20,7 @@ La mayor diferencia entre una tarea de investigación y un intercambio normal de
 
 ## Entradas de este grupo
 
-- [Matriz de funciones de productos competidores](/es/cases/use-cases/research-and-learning/competitive-feature-matrix/)
+- [Matriz de funciones de productos competidores](/es/cases/use-cases/research-and-learning/competitive-feature-matrix/) — Descarga los fragmentos y la plantilla de dos productos ficticios, completa las seis celdas y contrasta cada conclusión con la frase original.
 
 ## Enfoque del grupo
 

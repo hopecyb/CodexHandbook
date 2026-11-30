@@ -7,10 +7,10 @@ title: prompts
 description: Apprenez à formuler clairement la tâche, le contexte, les entrées, les contraintes et les critères d'acceptation.
 locale: fr
 source_locale: zh-CN
-source_revision: "2280f53"
+source_revision: '7cf021d'
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 La section sur les prompts explique comment formuler une tâche pour que Codex comprenne l’objectif, le contexte, les limites et les critères de fin. Un bon prompt laisse aussi apparaître les incertitudes pendant l’exécution, prévoit les confirmations nécessaires et demande un résultat vérifiable.
@@ -33,7 +33,7 @@ La section sur les prompts explique comment formuler une tâche pour que Codex c
 
 ## Comparaison avec entrées fixes
 
-Les [trois comparaisons de prompts](/fr/prompts/comparison-lab/) fournissent du matériel A/B et des critères de notation communs pour un rapport hebdomadaire, un article et une correction de bug. Il s’agit de plans d’expérience ; ils ne permettent pas encore de conclure sur l’efficacité du modèle ou la durée.
+[Comparez les prompts sur trois tâches](/fr/prompts/comparison-lab/) : rapport hebdomadaire, article et correction de bug, avec les mêmes entrées A/B et critères de notation. Chaque paire a été exécutée deux fois par tâche, soit 12 exécutions. Consultez les [durées enregistrées](/downloads/prompt-comparison-results/runs.json) et la [revue critère par critère](/downloads/prompt-comparison-results/review.md). Cet échantillon restreint, évalué sans procédure en aveugle, ne permet pas de généraliser sur la vitesse ou la qualité des prompts.
 
 ## Ressources réutilisables
 

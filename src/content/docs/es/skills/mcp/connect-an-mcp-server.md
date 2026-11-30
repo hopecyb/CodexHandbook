@@ -8,7 +8,7 @@ description: Configura, autentica y verifica el primer servidor MCP mediante la 
 locale: es
 source_locale: zh-CN
 source_revision: '67b417d'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-08-26
 reviewed_at: 2026-10-25
 ---

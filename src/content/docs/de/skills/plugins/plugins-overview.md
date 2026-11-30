@@ -8,7 +8,7 @@ description: Verstehe Bestandteile, unterstützte Oberflächen, Installationspr�
 locale: de
 source_locale: zh-CN
 source_revision: "4efe5a8"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-08-26
 reviewed_at: 2026-10-26
 ---

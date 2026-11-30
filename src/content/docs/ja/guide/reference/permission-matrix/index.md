@@ -4,7 +4,7 @@ description: ローカルの Permission Profile、従来のサンドボックス
 locale: ja
 source_locale: zh-CN
 source_revision: 'c38e374'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-08-26
 sidebar:
   order: 70

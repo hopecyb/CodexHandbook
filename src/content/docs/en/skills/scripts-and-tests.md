@@ -9,7 +9,7 @@ description: Add deterministic scripts to a Skill and verify their behavior.
 locale: en
 source_locale: zh-CN
 source_revision: '05a2f68'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-26
 reviewed_at: "2026-10-25"
 ---

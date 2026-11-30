@@ -9,7 +9,7 @@ description: Introduction pratique à l'utilisation de Codex en ligne de command
 locale: fr
 source_locale: zh-CN
 source_revision: 'a80ef7e'
-translation_status: reviewed
+translation_status: stale
 translated_at: '2026-09-20'
 sidebar:
   order: 11

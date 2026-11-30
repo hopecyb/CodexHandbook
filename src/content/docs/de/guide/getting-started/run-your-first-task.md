@@ -8,10 +8,10 @@ title: Erste Aufgabe ausführen
 description: "Mit klaren Prompts eine kleine Änderung abschließen."
 locale: de
 source_locale: zh-CN
-source_revision: "f203611"
+source_revision: 'ab5f749'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 sidebar:
   order: 80
 ---
@@ -34,7 +34,7 @@ Deshalb hier ein sehr kleines Übungsbeispiel.
 
 ## Beispielaufgabe
 
-Im Übungsprojekt zu Codex sagen:
+Öffne den Übungsordner und stelle sicher, dass die darin enthaltene `hello.md` eine Kopie ist, die du ändern darfst. Prüfe das vor dem Absenden der folgenden Aufgabe, nicht erst bei einer Rückfrage.
 
 ```text
 Ziel: Am Ende von hello.md einen Abschnitt «Heutige Übung» mit einer dreizeiligen Stichpunktliste anhängen.
@@ -78,21 +78,7 @@ Zur ersten Aufgabe gehört auch:
 
 ## Während der Ausführung
 
-1. Codex einen kurzen Plan vorstellen lassen oder ausdrücklich darum bitten
-2. Beim Freigeben von Dateischreiben den Pfad prüfen
-3. Danach zu [Ergebnis prüfen](/de/guide/getting-started/review-the-result/)
-
-## Ausführungsreihenfolge
-
-Diese 5 Schritte:
-
-1. Sicheres Übungsprojekt wählen
-2. Kleine Aufgabe mit nur einer Datei geben
-3. Vor der Freigabe klar sehen, was es anfassen will
-4. Danach Umfang und Ergebnis prüfen
-5. Unzufrieden → rückgängig oder präzise nachsteuern
-
-Nach diesen 5 Schritten sitzt der Kollaborationsrhythmus schon besser.
+Je nach Berechtigungen und Organisationsrichtlinie können gewöhnliche Schreibvorgänge im Arbeitsbereich ohne Rückfrage erfolgen. Erscheint eine Anfrage, erlaube nur Aktionen, die zu dieser Übung mit einer Datei gehören. Öffne die Datei anschließend in jedem Fall und prüfe den Diff. Siehe [Freigabe und Sandbox](/de/guide/cli/approvals-and-sandbox/) und [Ergebnis prüfen](/de/guide/getting-started/review-the-result/).
 
 ## Was du danach prüfen solltest
 

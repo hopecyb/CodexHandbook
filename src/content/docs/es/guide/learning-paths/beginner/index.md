@@ -23,10 +23,10 @@ assets:
   version: 1.0.0
 locale: es
 source_locale: zh-CN
-source_revision: '7898f00'
+source_revision: '1cd6d28'
 translation_status: reviewed
 translated_at: '2026-09-20'
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 ---
 
 Practica con materiales de un evento ficticio, desde leer archivos hasta entregar un aviso verificable. No necesitas aprender Git ni programación, ni instalar dependencias antes.
@@ -45,7 +45,13 @@ Tras descomprimirlo, copia starter en una carpeta nueva llamada work y abre work
 
 ## Qué contiene el paquete
 
-starter contiene los hechos, un borrador del aviso y una nota sintética que no debe modificarse; references incluye la referencia del autor y una muestra deliberadamente errónea; templates contiene plantillas de revisión y entrega; validation guarda un script opcional de reproducción y un registro de operaciones reales con archivos.
+El ZIP contiene `README.md`, `LICENSE.md` y tres carpetas:
+
+- `starter/`: los hechos, un borrador del aviso y una nota ficticia que debe permanecer intacta. Copia solo esta carpeta a `work/`.
+- `references/`: ejemplos del autor y un aviso con errores intencionados. Consúltalos después de completar el paso correspondiente.
+- `templates/`: dos fichas en blanco, una para la revisión y otra para la entrega.
+
+Ninguno de los cinco pasos requiere un script. La carpeta `validation/` que usa el autor para sus comprobaciones no forma parte de la descarga pública.
 
 Todos los eventos y lugares son ficticios; los materiales tienen licencia CC0-1.0. El ejercicio solo trata archivos locales: no se realiza ninguna inscripción, publicación ni envío de mensajes reales.
 

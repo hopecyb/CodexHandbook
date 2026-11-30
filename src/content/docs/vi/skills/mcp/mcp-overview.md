@@ -8,7 +8,7 @@ description: Tìm hiểu MCP client, máy chủ, công cụ, xác thực và ran
 locale: vi
 source_locale: zh-CN
 source_revision: "98a0626"
-translation_status: reviewed
+translation_status: stale
 translated_at: "2026-09-20"
 reviewed_at: 2026-10-26
 ---

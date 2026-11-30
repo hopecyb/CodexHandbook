@@ -1,5 +1,7 @@
 ---
 caseCategory: development
+casePreparation: repository
+level: beginner
 directoryOrder: 50
 contentType: case
 outputs: [code, tests, markdown]
@@ -12,13 +14,13 @@ title: 'Fallbeispiel: Bugfix mit Verifikation'
 description: Behebe einen ausführbaren Fehler in einer Rabattberechnung anhand einer roten Reproduktion, Ursachenanalyse, minimalen Korrektur, grünen Regressionstests und einer Diff-Prüfung.
 locale: de
 source_locale: zh-CN
-source_revision: 'c89a885'
+source_revision: "6562e47"
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
-Dies ist keine Prompt-Vorlage, die allein durch das Austauschen von Dateinamen vollständig wird. Du arbeitest mit echtem Ausgangscode aus dem Repository, beobachtest zunächst einen fehlschlagenden Test und prüfst anschließend, wie die Referenzkorrektur dieselbe Testsuite zum Bestehen bringt.
+Arbeite mit einer eigenen Kopie des Warenkorb-Beispiels aus dem Repository. Reproduziere zuerst den fehlgeschlagenen Test und zeige dann mit denselben Tests, dass deine Änderung den Fehler behebt.
 
 ## Metadaten
 
@@ -29,7 +31,7 @@ Dies ist keine Prompt-Vorlage, die allein durch das Austauschen von Dateinamen v
 | Geschätzte Dauer | 25–45 Minuten |
 | Vorkenntnisse | Einen Node.js-Befehl im Terminal ausführen und einfaches JavaScript lesen können |
 | Abhängigkeiten des Beispiels | Das integrierte Node.js-Modul `node:test`; keine Drittanbieterpakete erforderlich |
-| Prüfdatum | 2026-08-25 |
+| Früherer Prüflauf | [Testergebnisse für Ausgangscode und Musterlösung](/downloads/developer-path/run-record.json); prüfe deine Arbeitskopie separat. |
 
 ## 1. Ziel und Kontext
 
@@ -52,34 +54,32 @@ Die beiden Rückwege im Diagramm sind entscheidend: Schlagen die relevanten Test
 
 ## 2. Materialien vorbereiten
 
-Für die vollständige Lernreihenfolge nutze den [Entwicklerpfad](/de/guide/learning-paths/developer/). Er verbindet diese Übung mit Codelektüre, Review und Übergabevorlagen und verlangt eine separate `work/`-Kopie. Die neue [Laufzusammenfassung vom 18.09.2026](/downloads/developer-path/run-record.json) dokumentiert die erneute Prüfung von Referenz-Ausgangsstand und Lösung. Das Datum 25.08.2026 weiter unten gehört zur ursprünglichen Fallprüfung.
+Hole den Code aus dem [Übungsverzeichnis im Repository](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix). Wenn du im Stammverzeichnis des Repositorys beginnst, wechsle zuerst ins Übungsverzeichnis:
 
-Beispielverzeichnis:
-
-```text
-examples/complete-workflows/developer/verified-bug-fix/
-├── brief.md
-├── starter/
-│   ├── cart.js
-│   └── cart.test.js
-├── prompts/
-│   ├── 01-explore.md
-│   ├── 02-fix-and-verify.md
-│   └── 03-review.md
-├── solution/
-│   ├── cart.js
-│   └── cart.test.js
-└── validation.md
+```sh
+cd examples/complete-workflows/developer/verified-bug-fix
 ```
 
-`starter/` ist der Ausgangspunkt der Übung und enthält absichtlich einen Bug. `solution/` ist eine separat ausführbare Referenzlösung. Übe nicht direkt an der Referenzlösung.
+Öffne dieses Verzeichnis in Codex; `brief.md` und `starter/` müssen sichtbar sein. Führe hier alle folgenden Befehle aus. Lege beim ersten Durchgang eine frische Arbeitskopie an. Hast du `work/` im [Entwickler-Lernpfad](/de/guide/learning-paths/developer/) bereits angelegt, verwende es weiter, ohne erneut zu kopieren.
+
+```sh
+test ! -e work && cp -R starter work
+```
+
+| Verzeichnis | Zweck |
+|---|---|
+| `starter/` | Fehlerhafter Ausgangscode. Für den Vergleich unverändert lassen. |
+| `work/` | Deine Arbeitskopie: Hier reproduzierst, behebst und prüfst du den Fehler. |
+| `solution/` | Musterlösung zum abschließenden Vergleich. Ihre Tests prüfen nicht deine Arbeitskopie. |
+
+Lies zuerst `brief.md`. Wenn `work/` bereits Änderungen enthält und du neu anfangen willst, nimm eine frische Kopie des gesamten Übungsverzeichnisses und behalte deine bisherige Arbeit.
 
 ## 3. Schritt 1: Den roten Test reproduzieren
 
-Führe im Stammverzeichnis des Repositorys diesen Befehl aus:
+Teste vom Übungsverzeichnis aus die noch unveränderte Arbeitskopie. Bewahre die Fehlerzusammenfassung aus dem Terminal auf:
 
 ```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+node --test work/cart.test.js
 ```
 
 Erwartung: Der Befehl endet mit einem von null verschiedenen Status; 1 von 3 Tests schlägt fehl. Der entscheidende Nachweis sieht ungefähr so aus:
@@ -90,7 +90,7 @@ Expected values to be strictly equal:
 -360 !== 36
 ```
 
-Wenn der Test nicht fehlschlägt, halte an. Prüfe, ob du tatsächlich `starter/` ausführst, welche Node.js-Version aktiv ist und ob die Dateien bereits verändert wurden. Ohne zuverlässig roten Test fehlt der Ausgangsnachweis für das ursprüngliche Problem.
+Ist der Test grün, halte an. Prüfe, ob du versehentlich `solution/` getestet hast, und vergleiche Implementierung und Tests in `work/` mit `starter/`. Reproduziere den Fehler, bevor du etwas änderst.
 
 ## 4. Schritt 2: Schreibgeschützte Untersuchung
 
@@ -98,8 +98,9 @@ Wenn der Test nicht fehlschlägt, halte an. Prüfe, ob du tatsächlich `starter/
 
 ```text
 Ändere noch keine Dateien. Lies:
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.js
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+- brief.md
+- work/cart.js
+- work/cart.test.js
 
 Erläutere in höchstens 6 Punkten:
 1. Welche Eingabe den Fehler auslöst;
@@ -115,11 +116,12 @@ Eine zutreffende Ursachenanalyse muss festhalten: Der Aufrufer übergibt `10` al
 ## 5. Schritt 3: Den minimalen Fix planen und ausführen
 
 ```text
-Ändere ausschließlich die Umrechnung des prozentualen Rabatts in starter/cart.js.
+Ändere ausschließlich die Umrechnung des prozentualen Rabatts in work/cart.js.
+Lass starter/ und solution/ unverändert.
 Ändere weder Funktionsname, Parameter, Test-Assertions noch Dateistruktur und füge keine Abhängigkeiten hinzu.
 
 Führe nach dem Fix der Reihe nach Folgendes aus:
-1. starter/cart.test.js ausführen;
+1. node --test work/cart.test.js ausführen;
 2. die tatsächliche Testzusammenfassung zeigen;
 3. die geänderte Zeile und ihren Grund zusammenfassen;
 4. nichts committen und nichts pushen.
@@ -135,13 +137,15 @@ const discount = subtotal * (discountPercent / 100);
 
 ## 6. Schritt 4: Den grünen Test verifizieren
 
-Wenn du den Übungsausgangspunkt nicht verändern möchtest, kannst du direkt die Referenzlösung ausführen:
+Starte im selben Übungsverzeichnis erneut den zuvor fehlgeschlagenen Befehl und vergleiche die Dateien mit den Originalen:
 
-```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
+```sh
+node --test work/cart.test.js
+diff -u starter/cart.js work/cart.js
+diff -u starter/cart.test.js work/cart.test.js
 ```
 
-Erwartung: Alle 3 Tests bestehen und der Prozess endet mit Status 0.
+Der erste Befehl sollte drei bestandene Tests und Exitcode 0 melden. Der erste Diff darf nur die Prozentumrechnung zeigen (Exitcode 1 bedeutet: Unterschiede gefunden). Der zweite sollte nichts ausgeben und mit 0 enden. Führe zum Schluss `node --test starter/cart.test.js` aus: Im Original müssen zwei Tests bestehen und einer fehlschlagen. Grüne Tests in `solution/` belegen nicht, dass deine Änderung funktioniert.
 
 Die Verifikationsaufzeichnung muss mindestens Folgendes enthalten:
 
@@ -171,8 +175,8 @@ Prüfe außerdem manuell, dass keine zusätzlichen Abhängigkeiten, Debug-Protok
 
 | Problem | Vorgehen |
 |---|---|
-| Der Ausgangstest schlägt nicht fehl | Stelle sicher, dass du `starter/cart.test.js` ausführst, und setze einen bereits veränderten Ausgangspunkt zurück |
-| Der Test wird nach seiner Änderung grün | Stelle die Test-Assertion wieder her und ändere nur die Prozentumrechnung in der Implementierung |
+| Der Ausgangstest schlägt nicht fehl | Prüfe, ob du `work/cart.test.js` getestet hast. Behalte bestehende Änderungen und beginne in einer separaten, unveränderten Kopie der Übung neu. |
+| Der Test wird nach seiner Änderung grün | Vergleiche den Test mit dem Original, stelle die ursprünglichen Assertions in der Kopie wieder her und korrigiere nur `work/cart.js`. |
 | Der relevante Test schlägt weiter fehl | Vergleiche den fehlerhaften Wert und prüfe, ob `/ 100` an der falschen Stelle steht |
 | Die vollständige Testsuite weist neue Fehler auf | Kehre zur Ursachenanalyse zurück und prüfe öffentliches Verhalten sowie Änderungsumfang |
 | Ein Test schlägt nur gelegentlich fehl | Stabilisiere zuerst die Testumgebung; ein einzelner grüner Lauf ist kein Nachweis |

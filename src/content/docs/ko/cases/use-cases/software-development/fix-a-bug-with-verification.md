@@ -1,5 +1,7 @@
 ---
 caseCategory: development
+casePreparation: repository
+level: beginner
 directoryOrder: 50
 contentType: case
 outputs: [code, tests, markdown]
@@ -12,13 +14,13 @@ title: "사례: 검증을 동반한 버그 수정"
 description: 실행 가능한 할인 계산 버그를 통해 실패 재현, 원인 파악, 최소 수정, 테스트 통과, 회귀 검사, diff 검토를 수행합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: 'c89a885'
+source_revision: "6562e47"
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 ---
 
-이 문서는 파일 이름만 바꿔 넣는 프롬프트 템플릿이 아닙니다. 저장소의 실제 시작 코드를 실행해 테스트 하나가 실패하는 것을 확인하고, 참고 수정안이 같은 테스트 묶음을 어떻게 통과시키는지 살펴봅니다.
+저장소의 장바구니 예제를 복사해 실습합니다. 먼저 복사본에서 테스트 실패를 재현하고, 직접 코드를 수정한 뒤 같은 테스트가 통과하는지 확인하세요.
 
 ## 메타 정보
 
@@ -29,7 +31,7 @@ reviewed_at: '2026-10-26'
 | 예상 소요 시간 | 25~45분 |
 | 사전 지식 | 터미널에서 Node.js 명령을 실행하고 간단한 JavaScript를 읽을 수 있음 |
 | 예제 의존성 | Node.js 내장 `node:test`; 별도 패키지 설치 불필요 |
-| 검증 날짜 | 2026-08-25 |
+| 기존 검증 기록 | [초기 코드와 참고 답안의 과거 실행 결과](/downloads/developer-path/run-record.json). 자신의 복사본은 별도로 검증해야 합니다. |
 
 ## 1. 목표와 배경
 
@@ -52,34 +54,32 @@ reviewed_at: '2026-10-26'
 
 ## 2. 준비 자료
 
-전체 학습 순서가 필요하다면 [개발자 학습 경로](/ko/guide/learning-paths/developer/)를 참고하세요. 이 실습을 코드 읽기, 검토, 인수인계 템플릿과 연결하며, 별도의 `work/` 사본에서 연습하도록 안내합니다. 새로 추가된 [2026-09-18 실행 요약](/downloads/developer-path/run-record.json)에는 시작 코드와 참고 해법을 다시 검증한 결과가 있습니다. 아래의 2026-08-25는 원래 사례의 검증 날짜입니다.
+[저장소의 실습 디렉터리](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)에서 코드를 준비하세요. 저장소 루트에서 시작한다면 먼저 실습 디렉터리로 이동합니다.
 
-예제 디렉터리:
-
-```text
-examples/complete-workflows/developer/verified-bug-fix/
-├── brief.md
-├── starter/
-│   ├── cart.js
-│   └── cart.test.js
-├── prompts/
-│   ├── 01-explore.md
-│   ├── 02-fix-and-verify.md
-│   └── 03-review.md
-├── solution/
-│   ├── cart.js
-│   └── cart.test.js
-└── validation.md
+```sh
+cd examples/complete-workflows/developer/verified-bug-fix
 ```
 
-`starter/`는 의도적으로 버그를 남겨 둔 실습 시작점이고, `solution/`은 별도로 실행할 수 있는 참고 해법입니다. 참고 해법을 직접 수정하며 실습하지 마세요.
+Codex에서 이 디렉터리를 열어 `brief.md`와 `starter/`가 보이는지 확인하세요. 이후의 명령은 모두 여기서 실행합니다. 처음이라면 작업용 복사본을 만드세요. [개발자 학습 경로](/ko/guide/learning-paths/developer/)에서 이미 `work/`를 만들었다면 다시 복사하지 말고 그대로 사용합니다.
+
+```sh
+test ! -e work && cp -R starter work
+```
+
+| 디렉터리 | 용도 |
+|---|---|
+| `starter/` | 버그가 있는 원본입니다. 비교할 수 있도록 수정하지 않습니다. |
+| `work/` | 작업용 복사본입니다. 여기서 실패를 재현하고 코드를 수정한 뒤 테스트합니다. |
+| `solution/` | 작성자의 참고 답안입니다. 마지막에 비교할 때만 보세요. 답안의 테스트 결과가 내 복사본의 결과는 아닙니다. |
+
+먼저 `brief.md`를 읽으세요. `work/`에 기존 수정 사항이 있고 처음부터 다시 하고 싶다면 이전 작업은 보존하고 실습 디렉터리 전체를 새로 준비하세요.
 
 ## 3. 첫 번째 단계: 실패 재현
 
-저장소 루트에서 실행하세요.
+실습 루트에서 아직 수정하지 않은 복사본을 테스트하고 터미널에 표시되는 실패 요약을 남기세요.
 
 ```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+node --test work/cart.test.js
 ```
 
 예상 결과는 명령이 0이 아닌 종료 코드로 끝나고 테스트 3개 중 1개가 실패하는 것입니다. 핵심 증거는 다음과 비슷합니다.
@@ -90,7 +90,7 @@ Expected values to be strictly equal:
 -360 !== 36
 ```
 
-테스트가 실패하지 않는다면 일단 멈추세요. `starter/`의 파일을 실행했는지, Node.js 버전은 무엇인지, 파일이 이미 수정되지는 않았는지 확인합니다. 실패 상태가 안정적으로 재현되지 않으면 원래 문제의 기준선이 되는 증거도 없습니다.
+테스트가 통과하면 멈추세요. `solution/`을 실행한 것은 아닌지 확인하고 `work/`의 구현과 테스트를 `starter/`와 비교하세요. 먼저 실패가 재현되어야 수정 결과를 검증할 수 있습니다.
 
 ## 4. 두 번째 단계: 읽기 전용 탐색
 
@@ -98,8 +98,9 @@ Expected values to be strictly equal:
 
 ```text
 아직 파일을 수정하지 마세요. 다음 파일을 읽으세요.
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.js
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+- brief.md
+- work/cart.js
+- work/cart.test.js
 
 다음 내용을 6개 항목 이내로 설명해 주세요.
 1. 어떤 입력에서 실패하는가?
@@ -115,11 +116,12 @@ Expected values to be strictly equal:
 ## 5. 세 번째 단계: 최소 수정 계획 및 실행
 
 ```text
-starter/cart.js의 할인율 백분율 변환 부분만 수정하세요.
+work/cart.js의 할인율 백분율 변환 부분만 수정하세요.
+starter/와 solution/은 변경하지 마세요.
 함수 이름, 인자, 테스트 단언, 파일 구조는 바꾸지 말고 의존성도 추가하지 마세요.
 
 수정한 뒤 순서대로 다음을 수행하세요.
-1. starter/cart.test.js를 실행합니다.
+1. node --test work/cart.test.js를 실행합니다.
 2. 실제 테스트 결과 요약을 보여 줍니다.
 3. 수정한 줄과 수정 이유를 정리합니다.
 4. Git 커밋이나 푸시는 하지 않습니다.
@@ -135,13 +137,15 @@ const discount = subtotal * (discountPercent / 100);
 
 ## 6. 네 번째 단계: 통과 확인
 
-실습 시작 코드를 수정하고 싶지 않다면 참고 해법을 바로 실행해도 됩니다.
+같은 실습 루트에서 조금 전 실패한 명령을 다시 실행하고 파일을 원본과 비교합니다.
 
-```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
+```sh
+node --test work/cart.test.js
+diff -u starter/cart.js work/cart.js
+diff -u starter/cart.test.js work/cart.test.js
 ```
 
-예상 결과는 테스트 3개가 모두 통과하고 프로세스가 종료 코드 0으로 끝나는 것입니다.
+첫 명령에서는 테스트 3개가 모두 통과하고 종료 코드는 0이어야 합니다. 구현 비교에서는 백분율 환산 한 곳만 달라야 하고(차이가 있으면 종료 코드 1), 테스트 비교에서는 출력 없이 종료 코드 0이어야 합니다. 마지막으로 `node --test starter/cart.test.js`를 실행하세요. 원본은 여전히 2개 통과, 1개 실패여야 합니다. `solution/`의 통과만으로는 내 수정을 검증할 수 없습니다.
 
 검증 기록에는 적어도 다음 항목이 있어야 합니다.
 
@@ -171,8 +175,8 @@ node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart
 
 | 문제 | 대응 |
 |---|---|
-| 시작 코드의 테스트가 실패하지 않음 | `starter/cart.test.js`를 실행했는지 확인하고, 수정되지 않은 시작 코드를 복원합니다. |
-| 테스트를 수정한 뒤 통과함 | 테스트 단언을 복원하고 구현의 백분율 변환만 수정합니다. |
+| 시작 코드의 테스트가 실패하지 않음 | `work/cart.test.js`를 실행했는지 확인하세요. 기존 수정 사항을 보존하고 변경되지 않은 원본으로 별도의 실습 디렉터리를 준비하세요. |
+| 테스트를 수정한 뒤 통과함 | 테스트를 원본과 비교해 복사본의 단언을 복원하고 `work/cart.js`만 수정하세요. |
 | 관련 테스트가 계속 실패함 | 실패 값을 비교하고 `/ 100`을 잘못된 위치에 넣지 않았는지 확인합니다. |
 | 전체 테스트에서 새 실패가 발생함 | 원인 분석으로 돌아가 공개 동작과 변경 범위를 확인합니다. |
 | 테스트가 간헐적으로 실패함 | 먼저 테스트 환경을 안정화합니다. 한 번 통과한 결과만으로는 증거가 되지 않습니다. |

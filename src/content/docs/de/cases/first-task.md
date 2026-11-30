@@ -11,10 +11,10 @@ title: Erste Aufgabe
 description: Mit einem klaren Prompt eine kleine Änderung abschließen und das Ergebnis prüfen lernen.
 locale: de
 source_locale: zh-CN
-source_revision: "38f925b"
+source_revision: '5d823cf'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -37,7 +37,7 @@ Das folgende Beispiel geht standardmäßig von der **Desktop-App** aus; CLI und 
 ## 2. Vorbereitung
 
 - Client installiert und angemeldet
-- Übungsprojekt angelegt (mit `hello.md` oder einer ähnlichen Datei)
+- Öffne einen entbehrlichen Übungsordner und prüfe, ob `hello.md` darin liegt. Nur diese Datei darf Codex ändern.
 
 ## 3. Empfohlener Prompt
 
@@ -50,9 +50,9 @@ Wenn Informationen fehlen, frag mich zuerst; rate nicht.
 
 ## 4. Ausführung und Prüfung
 
-1. Zuerst einen kurzen Plan anfordern (oder selbst danach fragen)
-2. Bei der Freigabe zum Schreiben von Dateien den Pfad bestätigen
-3. Danach den Diff Zeile für Zeile mit den Akzeptanzkriterien abgleichen
+1. Prüfe vor dem Absenden das Arbeitsverzeichnis und den Dateinamen. Bewahre den ursprünglichen Text zum Vergleich auf.
+2. Ein gewöhnlicher Schreibvorgang kann ohne Rückfrage erfolgen. Erscheint eine Anfrage, prüfe, ob sie sich auf diese Übung beschränkt. Die verschiedenen Modi erklärt [Freigabe und Sandbox](/de/guide/cli/approvals-and-sandbox/).
+3. Vergleiche die beiden Stände: Nur `hello.md` darf sich geändert haben. Der ursprüngliche Text bleibt erhalten; am Ende stehen die gewünschte Überschrift und genau drei Listenpunkte.
 
 ## 5. Nächste Schritte
 

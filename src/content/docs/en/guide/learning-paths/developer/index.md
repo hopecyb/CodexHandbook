@@ -26,10 +26,10 @@ next:
   label: "Start a bug fix with verification"
 locale: en
 source_locale: zh-CN
-source_revision: '22d8bd3'
+source_revision: "6740f00"
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 ---
 Use one small shopping-cart exercise to do four things: explain code, fix a bug, review the diff, and hand off evidence. You do not need to learn every client, configuration option, or multi-agent feature first.
 
@@ -42,8 +42,8 @@ Use `examples/complete-workflows/developer/verified-bug-fix/` in the [handbook s
 Run these commands in the exercise directory:
 
 ```sh
-# work/ must not exist yet. If you already have your own exercise, choose a new name instead of overwriting it.
-cp -R starter work
+# Reuse work/ if you created it on the case page. To start again, use a fresh exercise directory.
+test ! -e work && cp -R starter work
 mkdir -p evidence
 ```
 
@@ -51,14 +51,14 @@ Make the fix in `work/`. Keep `starter/` as the original failing state and `solu
 
 | Milestone | Prerequisite | Output | Completion criteria |
 |---|---|---|---|
-| 1. Read code | `brief.md` and `starter/` | `code-map.md` | File evidence for the input, data path, failure, and root cause |
+| 1. Read code | `brief.md` and `work/` | `code-map.md` | File evidence for the input, data path, failure, and root cause |
 | 2. Fix and verify | Root cause and unchanged tests | `work/cart.js`, `red.txt`, `green.txt` | Reproduce the failure first, then pass the same tests |
 | 3. Review diff | Changes and both test outputs | `review.md`, implementation diff | Expectations unchanged, API unchanged, no unrelated edits |
 | 4. Hand off | Evidence from the first three steps | `handoff.md` | The next person can find current files and rerun the next step |
 
 ## 1. Read the code and make a checkable map
 
-[Download the code-reading template](/downloads/developer-path/code-map-template.md). Have Codex read `brief.md`, `starter/cart.js`, and `starter/cart.test.js`, then explain the entry point, data path, triggering input, actual and expected values, root-cause line, and scope limits without changing files.
+[Download the code-reading template](/downloads/developer-path/code-map-template.md). Have Codex read `brief.md`, `work/cart.js`, and `work/cart.test.js`, then explain the entry point, data path, triggering input, actual and expected values, root-cause line, and scope limits without changing files.
 
 Save the result in `evidence/code-map.md`. This exercise has only two core files, so a complex architecture diagram is unnecessary. To complete this step, explain that `10` means ten percent, why the faulty implementation turns a subtotal of 40 into a total of -360, and why the result should be 36.
 
@@ -95,7 +95,7 @@ diff -u starter/cart.js work/cart.js
 diff -u starter/cart.test.js work/cart.test.js
 ```
 
-The first command should show the percentage conversion change; exit code 1 means a diff exists, not that the command failed. The second should have no output and exit code 0. Ask Codex to review the real diff and red/green logs in read-only mode, then record findings, evidence, uncovered areas, and decisions in `evidence/review.md`.
+The first command should show the percentage conversion change; exit code 1 means a diff exists, not that the command failed. The second should have no output and exit code 0. Ask Codex to review the real diff and red/green logs in read-only mode, then record findings, evidence, uncovered areas, and decisions in `evidence/review.md`. Run `node --test starter/cart.test.js` as well. The original should still have one expected failure; if it passes, check whether you accidentally edited the baseline.
 
 To finish, confirm the tests were not weakened, the API did not change, and there are no extra dependencies or unrelated edits. State that currency precision, taxes, and invalid inputs are outside this exercise; three passing tests do not establish production safety. Compare with the [author’s review reference](/downloads/developer-path/review-reference.md).
 

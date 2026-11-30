@@ -4,7 +4,7 @@ description: Distingue entre los Permission Profiles locales, el sandbox anterio
 locale: es
 source_locale: zh-CN
 source_revision: 'c38e374'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 sidebar:
   order: 70

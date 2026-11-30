@@ -4,7 +4,7 @@ description: 세션을 넘어 미완료 작업을 이어갑니다.
 locale: ko
 source_locale: zh-CN
 source_revision: '1ee17e9'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: '2026-10-26'
 sidebar:

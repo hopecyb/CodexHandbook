@@ -1,20 +1,16 @@
 # 验证说明
 
-## 修复前
+以下命令都在 `verified-bug-fix/` 练习根目录执行。先按 README 准备 `work/`，不要修改 `starter/` 和 `solution/`。
 
-```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+## 修复前后跑同一份测试
+
+```sh
+node --test work/cart.test.js
 ```
 
-预期：退出状态非零；3 个测试中 2 个通过、1 个失败；折扣测试显示实际值 `-360`，期望值 `36`。
+修复前预期退出码 1：2 过、1 败，折扣结果 `-360`，期望 `36`。只修正 `work/cart.js` 后，重跑同一命令，预期退出码 0、3 过。
 
-## 修复后
-
-```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
-```
-
-预期：退出状态为 0；3 个测试全部通过。
+再用 `diff -u starter/cart.test.js work/cart.test.js` 确认测试未变（无输出、退出码 0）。运行 `node --test starter/cart.test.js` 应仍有 1 个预期失败。作者答案在 `solution/`，只用来对照。
 
 ## 参考 diff
 

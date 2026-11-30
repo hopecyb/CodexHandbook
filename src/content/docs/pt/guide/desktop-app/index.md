@@ -6,7 +6,7 @@ sidebar:
 locale: pt
 source_locale: zh-CN
 source_revision: "d1a9007"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 legacyVerification: {"status": "verified", "products": "App", "basis": "A documentação atual do OpenAI Help Center, *Moving to the new ChatGPT desktop app* e *ChatGPT Work and Codex*, indica que a aplicação de desktop inclui Chat/Work e Codex, e que o Codex mantém uma vista independente; esta página só serve de navegação do capítulo App de desktop e centra-se em introduzir tarefas, ver mudanças e gerir aprovações.", "checkedAt": "2026-07-26"}

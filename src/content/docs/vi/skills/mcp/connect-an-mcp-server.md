@@ -8,7 +8,7 @@ description: Dùng CLI hoặc config.toml để cấu hình, xác thực và ki�
 locale: vi
 source_locale: zh-CN
 source_revision: '67b417d'
-translation_status: reviewed
+translation_status: stale
 translated_at: "2026-09-20"
 reviewed_at: 2026-10-26
 ---

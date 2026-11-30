@@ -5,11 +5,19 @@ contentType: reference
 editorialStatus: review
 verification:
   kind: editorial
-  checkedAt: "2026-09-18"
+  checkedAt: "2026-11-30"
   summary: 根据当前仓库内容与运行记录整理。这是手册内容变更记录，不是 OpenAI 产品发布日志，也不代表线上部署已完成。
 ---
 
 这里记录手册改了什么、影响哪些操作，以及验证到哪一步。日期是内容整理日期；实际发布进度以你正在访问的站点版本为准。产品能力变化请看对应教程中的官方来源。
+
+## 2026-11-30：审批、练习目录与竞品对比表
+
+- [第一次任务](/guide/getting-started/run-your-first-task/)改为发任务前确认目录和文件，完成后看差异；不再把审批弹窗当作每次写入的必经步骤。各模式见[审批与沙盒](/guide/cli/approvals-and-sandbox/)。
+- [购物车 Bug 案例](/cases/use-cases/software-development/fix-a-bug-with-verification/)与[开发者路径](/guide/learning-paths/developer/)都在练习根目录操作：先复制 `starter/` 为 `work/`，前后都测 `work/cart.test.js`。已经做过旧版练习的读者应先保留自己的改动，另取干净原件开始，不覆盖现有目录。
+- [案例目录](/cases/)标明准备方式；[新手路径](/guide/learning-paths/beginner/)的清单只列实际下载材料；[提示词对照](/prompts/comparison-lab/)入口区分 12 次样本记录与一般效果结论。
+- [竞品功能表](/cases/use-cases/research-and-learning/competitive-feature-matrix/)新增离线资料、空表和参考答案。六格中有一处证据冲突和一处资料不足，验收时要说明各自缺什么。
+- [命令参考](/guide/reference/commands/)区分投递消息与查询，[斜杠命令](/guide/reference/slash-commands/)区分终端标题与聊天名；[审查 PR](/cases/review-a-pr/)改为调用下载包声明的 `$scoped-review`。
 
 ## 2026-09-18：可跟做的材料与验证边界
 

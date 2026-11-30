@@ -5,7 +5,7 @@ description: Tệp chỉ dẫn lâu dài ở cấp dự án — «hợp đồng 
 locale: vi
 source_locale: zh-CN
 source_revision: "47c5866"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: 2026-10-26
 sidebar:

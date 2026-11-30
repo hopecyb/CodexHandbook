@@ -7,10 +7,10 @@ title: Prompts
 description: Learn how to state tasks, context, inputs, constraints, and acceptance criteria clearly.
 locale: en
 source_locale: zh-CN
-source_revision: '2280f53'
+source_revision: '7cf021d'
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 ---
 
 The prompts section explains how to state a task so Codex knows its goal, context, boundaries, and completion criteria. A useful prompt also lets uncertainty surface during execution, makes room for necessary confirmation, and asks for a result you can inspect.
@@ -33,7 +33,7 @@ The prompts section explains how to state a task so Codex knows its goal, contex
 
 ## Fixed-input comparison
 
-[Three prompt comparisons](/en/prompts/comparison-lab/) provide A/B materials and shared scoring dimensions for a weekly report, an article, and a bug fix. These are experimental designs; they do not yet establish conclusions about model effectiveness or elapsed time.
+[Compare prompts on three tasks](/en/prompts/comparison-lab/) using fixed A/B inputs and common scoring criteria for a weekly report, an article and a bug fix. Each pair was run twice per task: 12 runs in total. Inspect the [elapsed times](/downloads/prompt-comparison-results/runs.json) and [criterion-by-criterion review](/downloads/prompt-comparison-results/review.md). This small, unblinded sample does not establish which prompt is generally faster or better.
 
 ## Reusable resources
 

@@ -1,5 +1,7 @@
 ---
 caseCategory: development
+casePreparation: repository
+level: beginner
 directoryOrder: 50
 contentType: case
 outputs:
@@ -15,13 +17,13 @@ title: 事例：検証付き Bug 修正
 description: 実行可能な割引計算の Bug で、RED の再現、根本原因、最小修正、GREEN、回帰、diff レビューを行います。
 locale: ja
 source_locale: zh-CN
-source_revision: 'c89a885'
+source_revision: "6562e47"
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 ---
 
-これはファイル名を置き換えるだけのプロンプトテンプレートではありません。リポジトリにある実際の開始コードを使い、まずテスト失敗を確認し、同じテストが参考修正によって通過する過程を追います。
+リポジトリにある買い物かごのコードをコピーして使います。まず手元のコピーでテストの失敗を再現し、自分の修正後に同じテストが通ることを確かめます。
 
 ## メタ情報
 
@@ -32,7 +34,7 @@ reviewed_at: '2026-10-26'
 | 想定時間 | 25〜45 分 |
 | 前提知識 | ターミナルで Node.js コマンドを 1 つ実行し、簡単な JavaScript を読めること |
 | サンプルの依存関係 | Node.js 組み込みの `node:test`。外部パッケージは不要 |
-| 検証日 | 2026-08-25 |
+| 過去の検証記録 | [初期コードと参考解答のテスト結果](/downloads/developer-path/run-record.json)。自分のコピーは別途検証してください。 |
 
 ## 1. 目標と背景
 
@@ -55,34 +57,32 @@ reviewed_at: '2026-10-26'
 
 ## 2. 準備する資料
 
-学習の全体の順序は[開発者向け学習パス](/ja/guide/learning-paths/developer/)を参照してください。この演習をコード読解、レビュー、引き継ぎテンプレートにつなぎ、独立した`work/`コピーで練習するよう求めています。新しい[2026-09-18実行概要](/downloads/developer-path/run-record.json)には、参照用の初期状態と解答を再検証した記録があります。以下の2026-08-25は元のケースの検証日です。
+[リポジトリの演習ディレクトリ](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)からコードを入手します。リポジトリのルートにいる場合は、先に演習ディレクトリへ移動します。
 
-サンプルのディレクトリ：
-
-```text
-examples/complete-workflows/developer/verified-bug-fix/
-├── brief.md
-├── starter/
-│   ├── cart.js
-│   └── cart.test.js
-├── prompts/
-│   ├── 01-explore.md
-│   ├── 02-fix-and-verify.md
-│   └── 03-review.md
-├── solution/
-│   ├── cart.js
-│   └── cart.test.js
-└── validation.md
+```sh
+cd examples/complete-workflows/developer/verified-bug-fix
 ```
 
-`starter/` は意図的に Bug を残した練習の開始点、`solution/` は独立して実行できる参考解答です。参考解答を直接使って練習しないでください。
+このディレクトリを Codex で開き、`brief.md` と `starter/` が見えることを確認します。以降のコマンドはすべてここで実行します。初回は作業用コピーを作ります。[開発者向け学習パス](/ja/guide/learning-paths/developer/)で `work/` を作成済みなら、コピーし直さずそのまま使ってください。
+
+```sh
+test ! -e work && cp -R starter work
+```
+
+| ディレクトリ | 用途 |
+|---|---|
+| `starter/` | バグを含む元のコード。比較用にそのまま残します。 |
+| `work/` | 自分の作業用コピー。失敗の再現、修正、テストはここで行います。 |
+| `solution/` | 著者の参考解答。最後に比較するためのもので、ここでテストが通っても自分のコピーを検証したことにはなりません。 |
+
+まず `brief.md` を読みます。以前の `work/` に変更があり、最初からやり直したい場合は、演習ディレクトリ全体を別に用意し、既存の成果を残してください。
 
 ## 3. 第 1 歩：RED を再現する
 
-リポジトリのルートで実行します。
+演習ディレクトリのルートから未変更の作業用コピーをテストし、端末に出る失敗の概要を控えます。
 
 ```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+node --test work/cart.test.js
 ```
 
 期待される結果：コマンドは非ゼロで終了し、3 件中 1 件が失敗します。重要な証拠は次のようになります。
@@ -93,7 +93,7 @@ Expected values to be strictly equal:
 -360 !== 36
 ```
 
-テストが失敗しない場合は停止してください。`starter/` を実行しているか、Node.js のバージョン、ファイルが事前に変更されていないかを確認します。安定した RED がなければ、元の問題の基準となる証拠もありません。
+失敗しなければ、先に進まないでください。誤って `solution/` をテストしていないか確認し、`work/` の実装とテストを `starter/` と比較します。修正前に失敗を再現できることが前提です。
 
 ## 4. 第 2 歩：読み取り専用で探索する
 
@@ -101,8 +101,9 @@ Expected values to be strictly equal:
 
 ```text
 まずファイルを変更しないでください。次を読んでください。
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.js
-- examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
+- brief.md
+- work/cart.js
+- work/cart.test.js
 
 次の 6 点以内で説明してください。
 1. どの入力が失敗を引き起こすか
@@ -118,11 +119,12 @@ Expected values to be strictly equal:
 ## 5. 第 3 歩：計画して最小修正を実行する
 
 ```text
-starter/cart.js の割引率変換だけを変更してください。
+work/cart.js の割引率変換だけを変更してください。
+starter/ と solution/ は変更しないでください。
 関数名、引数、テストのアサーション、ファイル構造は変更せず、依存関係も追加しないでください。
 
 修正後、次の順で実行してください。
-1. starter/cart.test.js を実行する
+1. node --test work/cart.test.js を実行する
 2. 実際のテスト概要を表示する
 3. 変更した行と理由をまとめる
 4. Git の commit や push はしない
@@ -138,13 +140,15 @@ const discount = subtotal * (discountPercent / 100);
 
 ## 6. 第 4 歩：GREEN を検証する
 
-練習の開始点を変更したくない場合は、参考解答を直接実行できます。
+演習ディレクトリのルートで先ほど失敗したコマンドをもう一度実行し、元のファイルと比較します。
 
-```bash
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
+```sh
+node --test work/cart.test.js
+diff -u starter/cart.js work/cart.js
+diff -u starter/cart.test.js work/cart.test.js
 ```
 
-期待される結果：3 件のテストがすべて通過し、プロセスの終了コードは 0 です。
+最初のコマンドでは 3 件すべて成功し、終了コードは 0 です。実装の差分は百分率の換算だけ（差分ありは終了コード 1）、テストの差分は出力なしで終了コード 0 のはずです。最後に `node --test starter/cart.test.js` を実行し、元のコードは依然として 2 件成功・1 件失敗であることを確認します。`solution/` の成功は自分の修正の証拠になりません。
 
 検証記録には少なくとも次を含めます。
 
@@ -174,8 +178,8 @@ node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart
 
 | 問題 | 対処 |
 |---|---|
-| 開始テストが失敗しない | `starter/cart.test.js` を実行しているか確認し、変更前の開始点を復元する |
-| テストを変更したら GREEN になった | テストのアサーションを復元し、実装の割引率変換だけを変更する |
+| 開始テストが失敗しない | 実行したのが `work/cart.test.js` か確認します。変更済みのファイルを残し、未変更の原本から別の演習ディレクトリを用意します。 |
+| テストを変更したら GREEN になった | 元のテストと比較してコピー内のアサーションを元に戻し、`work/cart.js` だけを修正します。 |
 | 関連テストがまだ失敗する | 失敗値を比較し、`/ 100` の位置を確認する |
 | 全テストで新しい失敗が出る | 根本原因分析に戻り、公開動作と変更範囲を確認する |
 | テストが時々失敗する | まずテスト環境を安定させ、1 回の GREEN を証拠にしない |

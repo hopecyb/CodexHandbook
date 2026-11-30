@@ -1,10 +1,18 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Đã đối chiếu chức năng gửi văn bản vào phiên hiện có của codex queue với trợ giúp cục bộ của CLI 0.162.1. Không gửi tin nhắn nào."
+  evidence:
+    - label: "Tài liệu tham chiếu lệnh CLI của OpenAI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 title: "Tham chiếu lệnh CLI"
 description: "Lệnh con và flag Codex CLI phổ biến — chỉ mục học, không thay tài liệu chính thức."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "6091bcc"
-translation_status: stale
+source_revision: 'ca94ce1'
+translation_status: reviewed
 translated_at: "2026-09-20"
 sidebar:
   order: 50
@@ -12,8 +20,8 @@ legacyVerification:
   status: "verified"
   products: "CLI"
   basis: "Đã đối chiếu bảng mức độ trưởng thành hiện tại của Developer commands chính thức, chỉ liệt kê mục Stable và kiểm tra --cd / -C, sandbox, tham số phê duyệt. Lệnh thử nghiệm hoặc đã ngừng dùng không nằm trong bảng cơ bản."
-  checkedAt: "2026-08-26"
-reviewed_at: "2026-10-26"
+  checkedAt: "2026-11-19"
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -47,6 +55,18 @@ Với người mới CLI, phân chia này giải hầu hết câu hỏi lối v�
 | `codex resume` / `codex fork` | Tiếp tục hoặc phân nhánh phiên đã lưu | [Bàn giao và tiếp tục](/vi/guide/agent-work/handoff-and-resume/) |
 | `codex mcp` | Quản lý máy chủ MCP | [Kết nối MCP](/vi/skills/mcp/connect-an-mcp-server/) |
 | `codex plugin` | Cài đặt, liệt kê và gỡ Plugin | [Plugins](/vi/skills/plugins/) |
+| `codex agents` | Xem và quản lý Agent | `codex agents --help` |
+| `codex app` | Mở ứng dụng desktop | `codex app --help` |
+| `codex apply` | Áp dụng diff do Codex tạo | `codex apply --help` |
+| `codex archive` / `codex unarchive` | Lưu trữ hoặc khôi phục một phiên | `codex archive --help` / `codex unarchive --help` |
+| `codex completion` | Tạo tập lệnh tự hoàn thành cho shell | `codex completion --help` |
+| `codex delete` | Xóa phiên đã lưu | Đọc `codex delete --help` trước và kiểm tra đúng phiên cần xóa. |
+| `codex features` | Xem các cờ tính năng | `codex features --help` |
+| `codex plugin marketplace` | Quản lý các kho plugin | `codex plugin marketplace --help` |
+| `codex queue` | Đưa tin nhắn văn bản vào hàng đợi của phiên hiện có theo UUID hoặc tên chính xác; không phải lệnh xem hàng đợi | `codex queue --help` · [Tài liệu tham chiếu lệnh CLI của OpenAI](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-queue) |
+| `codex review` | Bắt đầu review mã | `codex review --help` |
+| `codex sandbox` | Chạy lệnh theo chính sách sandbox chỉ định | `codex sandbox --help` |
+| `codex update` | Kiểm tra hoặc cập nhật ứng dụng khách | `codex update --help` |
 
 :::caution[Các mức độ trưởng thành khác nhau]
 Tài liệu chính thức còn có lệnh Experimental, Beta và Deprecated. Bảng cơ bản này không trộn chúng với lệnh Stable; hãy xác nhận mức độ trưởng thành và rủi ro trước khi dùng.

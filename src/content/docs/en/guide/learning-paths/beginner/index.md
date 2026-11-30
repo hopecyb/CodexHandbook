@@ -23,10 +23,10 @@ assets:
   version: 1.0.0
 locale: en
 source_locale: zh-CN
-source_revision: '7898f00'
+source_revision: '1cd6d28'
 translation_status: reviewed
 translated_at: '2026-09-20'
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 ---
 
 Use one set of fictional event materials to practice going from reading files to delivering a verifiable notice. You do not need to learn Git or programming or install dependencies first.
@@ -45,7 +45,13 @@ After extracting the archive, copy starter into a new work folder and open work 
 
 ## What is in the package
 
-starter contains the facts, a draft notice, and a synthetic note that must not be changed; references contains the author reference and an intentionally faulty sample; templates contains review and handoff templates; validation contains an optional reproduction script and a record of real file operations.
+The ZIP contains `README.md`, `LICENSE.md` and three materials folders:
+
+- `starter/`: the facts, a draft notice and a fictional note to leave untouched. Copy only this folder to `work/`.
+- `references/`: the author’s examples and a deliberately incorrect notice. Compare them after you finish the corresponding step.
+- `templates/`: two blank records, one for review and one for handoff.
+
+None of the five steps requires a script. The author’s `validation/` directory is not part of the public download.
 
 All events and places are fictional, and the materials use CC0-1.0. The exercise handles only local files; it does not actually register anyone, publish anything, or send messages.
 

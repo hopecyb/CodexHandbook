@@ -37,8 +37,8 @@ next:
 在该练习目录中操作：
 
 ```sh
-# work/ 必须尚不存在；如果已有自己的练习，换一个新名称，不覆盖它。
-cp -R starter work
+# 已从案例页建好副本时沿用它；重新练习请另取一个干净的练习目录。
+test ! -e work && cp -R starter work
 mkdir -p evidence
 ```
 
@@ -46,14 +46,14 @@ mkdir -p evidence
 
 | 里程碑 | 前置 | 产物 | 完成条件 |
 |---|---|---|---|
-| 1. 读代码 | brief 与 starter | code-map.md | 输入、数据路径、失败与根因都有文件依据 |
+| 1. 读代码 | brief 与 work 副本 | code-map.md | 输入、数据路径、失败与根因都有文件依据 |
 | 2. 修复并验证 | 根因和未改动的测试 | work/cart.js、red.txt、green.txt | 先复现失败，再通过同一组测试 |
 | 3. 审查差异 | 修改与两次测试输出 | review.md、实现差异 | 未修改期望、未改变 API、没有无关改动 |
 | 4. 交接 | 已完成的前三项证据 | handoff.md | 接手者能找到当前文件并重跑下一步 |
 
 ## 1. 先读代码，形成可检查的地图
 
-[下载代码阅读模板](/downloads/developer-path/code-map-template.md)。让 Codex 阅读 `brief.md`、`starter/cart.js`、`starter/cart.test.js`，先只读解释入口、数据路径、触发输入、实际与期望值、根因行和范围限制。
+[下载代码阅读模板](/downloads/developer-path/code-map-template.md)。让 Codex 阅读 `brief.md`、`work/cart.js`、`work/cart.test.js`，先只读解释入口、数据路径、触发输入、实际与期望值、根因行和范围限制。
 
 把结果写入 `evidence/code-map.md`。这份练习只有两个核心文件，不必生成复杂架构图。完成条件：解释清楚 `10` 表示百分之十，为什么错误实现把小计 40 算成总额 -360，以及应该得到 36。
 
@@ -90,7 +90,7 @@ diff -u starter/cart.js work/cart.js
 diff -u starter/cart.test.js work/cart.test.js
 ```
 
-第一条预期显示百分比换算差异，退出码 1 表示存在差异，并非命令故障；第二条应无输出、退出码 0。让 Codex 结合真实差异与红绿日志做只读审查，把发现、证据、未覆盖项和决定写入 `evidence/review.md`。
+第一条预期显示百分比换算差异，退出码 1 表示存在差异，并非命令故障；第二条应无输出、退出码 0。再运行 `node --test starter/cart.test.js`：原件应仍有 1 个预期失败；若它也全绿，先查是否误改了基线。让 Codex 结合真实差异与红绿日志做只读审查，把发现、证据、未覆盖项和决定写入 `evidence/review.md`。
 
 完成条件：测试未被放宽，API 没变，没有额外依赖或无关修改。明确练习未覆盖的货币精度、税费、非法输入；不要把三条测试通过写成生产环境已安全。可对照[作者审查参考](/downloads/developer-path/review-reference.md)。
 

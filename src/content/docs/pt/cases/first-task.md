@@ -11,10 +11,10 @@ title: Primeira tarefa
 description: Conclua uma pequena alteração com um prompt claro e aprenda a rever o resultado.
 locale: pt
 source_locale: zh-CN
-source_revision: "38f925b"
+source_revision: '5d823cf'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -37,7 +37,7 @@ Os exemplos abaixo pressupõem a **App para desktop**; o mesmo prompt funciona n
 ## 2. Preparação
 
 - Cliente instalado e sessão iniciada
-- Projeto de prática criado (com `hello.md` ou arquivo semelhante)
+- Abra uma pasta de prática descartável e confirme que ela contém `hello.md`. Esse é o único arquivo que você autoriza o Codex a modificar.
 
 ## 3. Prompt recomendado
 
@@ -50,9 +50,9 @@ Se faltar informação, pergunte-me primeiro — não invente.
 
 ## 4. Execução e revisão
 
-1. Peça primeiro um plano breve (ou exija um plano)
-2. Ao aprovar a escrita do arquivo, confirme que o caminho está correto
-3. No fim, verifique o diff ponto a ponto face aos critérios de aceitação
+1. Antes de enviar a tarefa, confira o diretório de trabalho e o nome do arquivo. Guarde o texto original para comparar.
+2. Uma gravação comum pode ocorrer sem confirmação. Se aparecer uma solicitação, confira se ela abrange apenas este exercício. Veja os diferentes modos em [aprovação e Sandbox](/pt/guide/cli/approvals-and-sandbox/).
+3. Compare as duas versões: apenas `hello.md` deve ter mudado. O texto original deve permanecer intacto, seguido do título solicitado e de exatamente três itens de lista.
 
 ## 5. Próximos passos
 

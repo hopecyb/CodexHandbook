@@ -1,12 +1,20 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "La vérification porte uniquement sur les écritures ordinaires, les commandes et les approbations dans l’espace de travail de la CLI."
+  evidence:
+    - label: "Tableau OpenAI des combinaisons de bac à sable et d’approbation"
+      href: https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations
 title: Commandes et raccourcis
 description: Sous-commandes CLI, actions en session et habitudes clavier — orienté produit ; drapeaux complets dans la référence.
 locale: fr
 source_locale: zh-CN
-source_revision: '2896e32'
+source_revision: '6892373'
 translation_status: reviewed
 translated_at: 2026-08-26
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 legacyVerification:
   status: verified
   products: CLI
@@ -84,7 +92,7 @@ Taper `/` au prompt déclenche des flux intégrés (revue, compaction du context
 
 ### approbations
 
-Quand l'Agent demande shell ou écritures fichier, l'interface propose approuver/refuser/toujours autoriser (si offert). Lisez [approbations et bac à sable](/fr/guide/cli/approvals-and-sandbox/) avant usage sans surveillance.
+Avant d’envoyer une tâche, vérifiez le répertoire de travail et les fichiers modifiables. En mode Auto, les écritures ordinaires et les commandes locales dans l’espace de travail peuvent s’exécuter sans confirmation. Si une demande apparaît, vérifiez la commande, sa cible et sa portée. Examinez toujours les modifications réelles après l’exécution. Pour les autres modes et les règles de l’organisation, consultez [Approbations et bac à sable](/fr/guide/cli/approvals-and-sandbox/) et [Tableau OpenAI des combinaisons de bac à sable et d’approbation](https://learn.chatgpt.com/docs/agent-approvals-security#common-sandbox-and-approval-combinations).
 
 ## Raccourcis couche shell (recommandés)
 

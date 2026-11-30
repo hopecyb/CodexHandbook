@@ -1,17 +1,25 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "ตรวจสอบว่าใน CLI นั้น /title ใช้ตั้งชื่อที่แสดงบนเทอร์มินัล ส่วน /rename ใช้เปลี่ยนชื่อแชตที่บันทึกไว้"
+  evidence:
+    - label: "เอกสารอ้างอิงคำสั่ง CLI ของ OpenAI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "ตรวจเทียบกับเอกสาร Slash commands และ Developer commands ของ App เดสก์ท็อปอย่างเป็นทางการฉบับปัจจุบันแล้ว โดยระบุชัดว่าชุดคำสั่งของแต่ละพื้นที่ทำงานไม่เหมือนกัน คำสั่งที่แสดงทั้งหมดมาจากตารางทางการปัจจุบัน แต่ความพร้อมใช้งานจริงให้ยึดรายการเติมคำอัตโนมัติใน composer เป็นหลัก"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: คำสั่ง Slash และทางลัด
 description: คำสั่ง / และการเรียก Skill ด้วย $ — เอกสารอ้างอิงฉบับย่อเพื่อการเรียนรู้ ไม่ใช่คู่มือพารามิเตอร์ฉบับสมบูรณ์
 locale: th
 source_locale: zh-CN
-source_revision: "a34c90f"
-translation_status: stale
+source_revision: '98131db'
+translation_status: reviewed
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+reviewed_at: "2026-11-30"
 sidebar:
   order: 40
 ---
@@ -65,7 +73,9 @@ sidebar:
 
 ภาษาธรรมชาติเพียงอย่างเดียวก็ทำงานส่วนใหญ่ได้ คำสั่ง Slash มีไว้ช่วยเพิ่มความเร็วและเข้าถึงขั้นตอนตายตัวเมื่อคุณคุ้นเคยขึ้นแล้วเป็นหลัก
 
-## ทางลัดที่พบบ่อยในปัจจุบัน
+## ตัวอย่างคำสั่งแยกตามอินเทอร์เฟซ
+
+รายการนี้คัดเฉพาะตัวอย่างที่ใช้บ่อย ไม่ใช่รายการทั้งหมด พิมพ์ `/` เพื่อดูคำสั่งที่ไคลเอนต์ บัญชี และพื้นที่ทำงานของคุณใช้ได้จริง
 
 ### App เดสก์ท็อป / IDE
 
@@ -78,9 +88,18 @@ sidebar:
 ### การควบคุมเซสชันเฉพาะ CLI
 
 - `/permissions`: ปรับวิธีจัดการสิทธิ์ของเซสชันปัจจุบัน
-- `/agent`: ตรวจสอบหรือสลับเธรด Agent
+- `/agents`: ตรวจสอบหรือสลับเธรด Agent
 - `/model`: เลือกโมเดลปัจจุบัน
 - `/status`: ตรวจสอบการตั้งค่าของเซสชันปัจจุบัน
+- `/pets` / `/pet`: เปิดหน้าต่างเลือกสัตว์เลี้ยงในไคลเอนต์หรือเทอร์มินัลที่รองรับ
+- `/statusline`: ตั้งค่าแถบสถานะ
+- `/title`: เลือกสิ่งที่จะแสดงในชื่อหน้าต่างหรือแท็บเทอร์มินัล โดยไม่เปลี่ยนชื่อแชต
+- `/rename`: เปลี่ยนชื่อที่บันทึกไว้ของแชตปัจจุบันเพื่อให้ค้นหาได้ง่าย ([เอกสารอ้างอิงคำสั่ง CLI ของ OpenAI](https://learn.chatgpt.com/docs/developer-commands?surface=cli))
+- `/theme`: เลือกธีมของอินเทอร์เฟซ
+- `/export`: ส่งออกเซสชันปัจจุบัน
+- `/recap`: สร้างสรุปเซสชัน
+- `/debug-config`: ตรวจการตั้งค่าหลังรวมจากทุกแหล่ง
+- `/keymap`: ดูหรือตั้งค่าแป้นพิมพ์ลัด
 
 ChatGPT Web มีเมนูคำสั่งใน composer ของตัวเอง จึงไม่ควรสมมติว่าคำสั่งของ App เดสก์ท็อปหรือ CLI จะมีชื่อเดียวกันและใช้งานได้บน Web
 
@@ -119,3 +138,9 @@ ChatGPT Web มีเมนูคำสั่งใน composer ของตั�
 มองคำสั่ง Slash เป็นทางลัดในแชตได้ การดูว่าสภาพแวดล้อมปัจจุบันมีอะไรให้ใช้จริงย่อมมีประโยชน์กว่าการท่องชื่อคำสั่ง
 
 ดูคำสั่งย่อย CLI ได้ที่ [โหมดโต้ตอบของ CLI](/th/guide/cli/interactive-mode/) และ [โหมดไม่โต้ตอบ](/th/guide/cli/non-interactive-mode/) ส่วนตารางพารามิเตอร์ฉบับสมบูรณ์อยู่ที่ [เอกสารอ้างอิงคำสั่ง CLI](/th/guide/reference/commands/)
+
+## แหล่งข้อมูลทางการ
+
+- [Developer commands](https://learn.chatgpt.com/docs/developer-commands)
+- [CLI reference](https://learn.chatgpt.com/docs/cli/reference)
+- [Commands](https://learn.chatgpt.com/docs/reference/commands)

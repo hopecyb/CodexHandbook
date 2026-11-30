@@ -3,10 +3,10 @@ title: 'Einen Bug beheben: Wo anfangen?'
 description: Wähle den passenden Weg zur Behebung des aktuellen Bugs und öffne ein vollständiges Beispiel mit ausführbaren Materialien.
 locale: de
 source_locale: zh-CN
-source_revision: "405a687"
+source_revision: "b62a6dc"
 translation_status: reviewed
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 legacyVerification:
   status: verified
   products: "CLI / IDE"
@@ -42,14 +42,4 @@ Schritt 4 ohne Schritt 1 beweist nicht, dass der Test das ursprüngliche Problem
 
 ## Direkt ausprobieren
 
-Das Repository enthält ein JavaScript-Beispiel für Warenkorbrabatte, das keine Drittanbieterpakete benötigt:
-
-```bash
-# Ausgangscode: 1 Test schlägt erwartungsgemäß fehl
-node --test examples/complete-workflows/developer/verified-bug-fix/starter/cart.test.js
-
-# Referenzlösung: Alle 3 Tests bestehen erwartungsgemäß
-node --test examples/complete-workflows/developer/verified-bug-fix/solution/cart.test.js
-```
-
-Alle Materialien befinden sich unter [`examples/complete-workflows/developer/verified-bug-fix/`](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix).
+Hole den Code aus der [Warenkorb-Übung](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) und lege nach der [vollständigen Anleitung](/de/cases/use-cases/software-development/fix-a-bug-with-verification/) eine Kopie von `starter/` in `work/` an. Teste vom Übungsverzeichnis aus dieselbe Kopie mit `node --test work/cart.test.js`: Anfangs bestehen zwei Tests und einer schlägt fehl; nach der Korrektur ausschließlich in `work/cart.js` bestehen alle drei. `solution/` dient erst danach zum Vergleich.

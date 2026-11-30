@@ -1,19 +1,27 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "CLI の /title が端末タイトルを、/rename が保存済みチャット名を対象にすることを確認。"
+  evidence:
+    - label: "OpenAI 公式 CLI コマンドリファレンス"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 title: スラッシュコマンドとショートカット入口
 description: / コマンドと $ Skill 呼び出し——学習向け早見。引数を網羅したマニュアルの代替ではない。
 locale: ja
 source_locale: zh-CN
-source_revision: 'a34c90f'
-translation_status: stale
+source_revision: '98131db'
+translation_status: reviewed
 translated_at: 2026-08-26
 sidebar:
   order: 40
-reviewed_at: '2026-10-26'
+reviewed_at: "2026-11-30"
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: 現在の公式 Desktop App Slash commands と Developer commands を照合し、作業面ごとにコマンドの集合が異なることを明確にしました。掲載したコマンドは現在の公式一覧に基づきますが、最終的な利用可否は composer の補完を基準にしてください。
-  checkedAt: '2026-08-26'
+  checkedAt: "2026-11-19"
 ---
 
 初見のスラッシュコマンドは、覚えるべき呪文のように感じられます。名前を指定して呼び出せるショートカット入口と考えると分かりやすいです。
@@ -65,7 +73,9 @@ legacyVerification:
 
 自然言語で大半のタスクは可能。スラッシュコマンドは慣れてからの高速化と固定入口向きです。
 
-## 現在よく使われる入口
+## 操作画面別の主なコマンド
+
+以下はよく使う例で、網羅的な一覧ではありません。まず `/` を入力し、利用中のクライアント、アカウント、ワークスペースで使えるコマンドを確認してください。
 
 ### デスクトップ App / IDE
 
@@ -78,9 +88,18 @@ legacyVerification:
 ### CLI 固有のセッション制御
 
 - `/permissions`：現在のセッションの権限方式を調整する
-- `/agent`：Agent スレッドを確認または切り替える
+- `/agents`：Agent スレッドを確認または切り替える
 - `/model`：現在のモデルを選択する
 - `/status`：現在のセッション設定を確認する
+- `/pets` / `/pet`：対応クライアントや端末でペット選択画面を開く
+- `/statusline`：ステータスバーを設定
+- `/title`：端末のウィンドウやタブのタイトルに表示する項目を設定。チャット名は変わらない
+- `/rename`：後から探しやすいよう、現在のチャットの保存名を変更 ([OpenAI 公式 CLI コマンドリファレンス](https://learn.chatgpt.com/docs/developer-commands?surface=cli))
+- `/theme`：画面のテーマを選択
+- `/export`：現在のセッションをエクスポート
+- `/recap`：セッションの要約を生成
+- `/debug-config`：統合後の設定を確認
+- `/keymap`：キーボードショートカットを表示・設定
 
 ChatGPT Web には独自の composer コマンドメニューがあります。デスクトップ App や CLI のコマンドが Web でも同じ名前で使えるとは限りません。
 
@@ -115,3 +134,9 @@ ChatGPT Web には独自の composer コマンドメニューがあります。�
 スラッシュコマンドはチャット内ショートカット入口。現在環境の実際の提供を見る方が、コマンド名の暗記より有用です。
 
 CLI サブコマンドは [CLI 対話モード](/ja/guide/cli/interactive-mode/) と [非対話モード](/ja/guide/cli/non-interactive-mode/)。完全パラメータ表は [CLI コマンドリファレンス](/ja/guide/reference/commands/)。
+
+## 公式資料
+
+- [Developer commands](https://learn.chatgpt.com/docs/developer-commands)
+- [CLI reference](https://learn.chatgpt.com/docs/cli/reference)
+- [Commands](https://learn.chatgpt.com/docs/reference/commands)

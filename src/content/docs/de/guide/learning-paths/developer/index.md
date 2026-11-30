@@ -26,10 +26,10 @@ next:
   label: "Fehlerbehebung mit Überprüfung beginnen"
 locale: de
 source_locale: zh-CN
-source_revision: "22d8bd3"
+source_revision: "6740f00"
 translation_status: reviewed
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 Mit einer kleinen Warenkorbübung erledigst du vier Dinge: Code erklären, Fehler beheben, Unterschiede prüfen und Belege übergeben. Dafür musst du nicht vorher alle Clients, Konfigurationen oder Multi-Agent-Funktionen lernen.
 
@@ -37,13 +37,13 @@ Voraussetzung: einfaches JavaScript lesen und Node.js-Tests im lokalen Terminal 
 
 ## Code und Belegverzeichnis vorbereiten
 
-Verwende `examples/complete-workflows/developer/verified-bug-fix/` im [Quellrepository des Handbuchs](https://github.com/hopecyb/CodexHandbuch). Lies zuerst `brief.md` und `README.md`, ohne `solution/` anzusehen. Die vollständigen Schritte stehen in [Fehler mit Überprüfung beheben](/de/cases/use-cases/software-development/fix-a-bug-with-verification/).
+Verwende `examples/complete-workflows/developer/verified-bug-fix/` im [Quellrepository des Handbuchs](https://github.com/hopecyb/CodexHandbook). Lies zuerst `brief.md` und `README.md`, ohne `solution/` anzusehen. Die vollständigen Schritte stehen in [Fehler mit Überprüfung beheben](/de/cases/use-cases/software-development/fix-a-bug-with-verification/).
 
 Im Übungsverzeichnis:
 
 ```sh
-# work/ darf noch nicht existieren. Falls du schon eine Übung hast, wähle einen neuen Namen und überschreibe sie nicht.
-cp -R starter work
+# Benutze ein im Fallbeispiel angelegtes work/ weiter. Für einen Neustart nimm ein frisches Übungsverzeichnis.
+test ! -e work && cp -R starter work
 mkdir -p evidence
 ```
 
@@ -51,14 +51,14 @@ Behebe den Fehler in `work/`. Bewahre `starter/` als fehlgeschlagenen Ausgangszu
 
 | Meilenstein | Voraussetzung | Ergebnis | Abschlusskriterium |
 |---|---|---|---|
-| 1. Code lesen | `brief.md` und `starter/` | `code-map.md` | Eingabe, Datenweg, Fehler und Ursache sind anhand von Dateien belegt |
+| 1. Code lesen | `brief.md` und `work/` | `code-map.md` | Eingabe, Datenweg, Fehler und Ursache sind anhand von Dateien belegt |
 | 2. Beheben und prüfen | Ursache und unveränderte Tests | `work/cart.js`, `red.txt`, `green.txt` | Erst Fehler reproduzieren, dann dieselben Tests bestehen |
 | 3. Diff prüfen | Änderung und beide Testausgaben | `review.md`, Implementierungs-Diff | Erwartungen und API unverändert, keine sachfremden Änderungen |
 | 4. Übergeben | Belege der ersten drei Schritte | `handoff.md` | Nachfolgende Person findet aktuelle Dateien und kann den nächsten Schritt erneut ausführen |
 
 ## 1. Code lesen und eine überprüfbare Übersicht erstellen
 
-[Lade die Vorlage zur Codelektüre herunter](/downloads/developer-path/code-map-template.md). Lass Codex `brief.md`, `starter/cart.js` und `starter/cart.test.js` lesen und zunächst nur lesend Einstiegspunkt, Datenweg, auslösende Eingabe, tatsächlichen und erwarteten Wert, Ursache in einer Codezeile und Umfangsgrenzen erklären.
+[Lade die Vorlage zur Codelektüre herunter](/downloads/developer-path/code-map-template.md). Lass Codex `brief.md`, `work/cart.js` und `work/cart.test.js` lesen und zunächst nur lesend Einstiegspunkt, Datenweg, auslösende Eingabe, tatsächlichen und erwarteten Wert, Ursache in einer Codezeile und Umfangsgrenzen erklären.
 
 Speichere das Ergebnis in `evidence/code-map.md`. Die Übung hat nur zwei Kerndateien; ein komplexes Architekturdiagramm ist unnötig. Erkläre zum Abschluss, dass `10` zehn Prozent bedeutet, warum der fehlerhafte Code aus Zwischensumme 40 den Gesamtwert -360 macht und warum 36 richtig ist.
 
@@ -95,7 +95,7 @@ diff -u starter/cart.js work/cart.js
 diff -u starter/cart.test.js work/cart.test.js
 ```
 
-Der erste Befehl soll die Prozentumrechnung zeigen; Exit-Code 1 bedeutet eine Differenz, keinen Befehlsfehler. Der zweite soll ohne Ausgabe mit Code 0 enden. Lass Codex den echten Diff und die Rot-Grün-Logs nur lesend prüfen und notiere Befunde, Belege, ungedeckte Punkte und Entscheidungen in `evidence/review.md`.
+Der erste Befehl soll die Prozentumrechnung zeigen; Exit-Code 1 bedeutet eine Differenz, keinen Befehlsfehler. Der zweite soll ohne Ausgabe mit Code 0 enden. Lass Codex den echten Diff und die Rot-Grün-Logs nur lesend prüfen und notiere Befunde, Belege, ungedeckte Punkte und Entscheidungen in `evidence/review.md`. Führe auch `node --test starter/cart.test.js` aus. Im Original muss weiterhin genau ein Test fehlschlagen; sind alle grün, prüfe, ob du den Ausgangscode verändert hast.
 
 Prüfe zum Abschluss, dass Tests nicht abgeschwächt, API nicht geändert und keine zusätzlichen Abhängigkeiten oder irrelevanten Änderungen eingeführt wurden. Genauigkeit von Geldbeträgen, Steuern und ungültige Eingaben sind nicht abgedeckt; drei bestandene Tests beweisen keine Produktionssicherheit. Vergleiche mit der [Prüfreferenz des Autors](/downloads/developer-path/review-reference.md).
 

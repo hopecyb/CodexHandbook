@@ -1,5 +1,6 @@
 ---
 caseCategory: development
+casePreparation: own-input
 directoryOrder: 70
 contentType: case
 outputs: [markdown]
@@ -12,10 +13,10 @@ title: Examiner une PR
 description: Utiliser Codex pour une revue structurée du diff avant la fusion.
 locale: fr
 source_locale: zh-CN
-source_revision: "84638f0"
+source_revision: '632adcb'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 
@@ -36,7 +37,7 @@ reviewed_at: 2026-10-26
 ## 2. Prompt recommandé
 
 ```text
-Comparez le diff de la branche actuelle avec main (ne modifiez pas encore le code) :
+Vérifie d’abord la branche cible réelle de la PR. Examine uniquement les changements validés entre son ancêtre commun avec la branche courante et HEAD, sans inclure les modifications locales non validées ni modifier le code :
 1. Dépasse-t-il le périmètre de l'issue ?
 2. Y a-t-il des risques de sécurité évidents (clés, injection, permissions) ?
 3. Manque-t-il des tests ou de la documentation ?
@@ -45,7 +46,7 @@ Produisez une checklist, marquez P0/P1, avec les chemins de fichiers.
 
 ## 3. Capitalisation d'équipe
 
-- Utiliser le Skill [`$pr-review`](/fr/skills/examples/review-skill/)
+- Après installation du [Skill de revue du manuel](/fr/skills/examples/review-skill/), appelez explicitement `$scoped-review` et précisez la branche cible de la PR. N’indiquez `main` que si c’est bien la cible.
 - Intégration CI : voir [Automatisation de la revue de code](/fr/guide/developer-platform/ci-cd/code-review-automation/)
 
 ## 4. Voir aussi

@@ -3,10 +3,10 @@ title: Lista de seguridad para principiantes
 description: Comprobaciones de seguridad obligatorias antes del primer uso.
 locale: es
 source_locale: zh-CN
-source_revision: '75bfe4d'
+source_revision: '86dc9e7'
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: '2026-10-25'
+reviewed_at: "2026-11-30"
 sidebar:
   order: 120
 legacyVerification:
@@ -24,7 +24,7 @@ Marca antes de empezar:
 
 - [ ] Uso un directorio de práctica descartable, no un repositorio de producción
 - [ ] En el directorio no hay claves reales, contraseñas ni datos privados de clientes
-- [ ] Entiendo que las operaciones de alto riesgo requieren mi Aprobación
+- [ ] He comprobado el directorio de trabajo y qué archivos se pueden modificar. No confío en que aparezca una solicitud de aprobación para evitar un error.
 - [ ] No aprobaré comandos o peticiones de red que no entienda
 - [ ] Revisaré el Diff antes de aceptar el resultado
 - [ ] Sé cómo [deshacer](/es/guide/getting-started/undo-and-recover/)

@@ -4,7 +4,7 @@ description: 결과가 어긋날 때 프롬프트 문제를 어떻게 찾는지�
 locale: ko
 source_locale: zh-CN
 source_revision: "efc3015"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-07-28
 reviewed_at: "2026-10-26"
 legacyVerification:

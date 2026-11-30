@@ -9,7 +9,7 @@ description: Comprendre la fenêtre de contexte, son occupation et la compaction
 locale: fr
 source_locale: zh-CN
 source_revision: "cd44efe"
-translation_status: reviewed
+translation_status: stale
 translated_at: '2026-09-20'
 sidebar:
   order: 100

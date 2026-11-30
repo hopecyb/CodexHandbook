@@ -4,10 +4,10 @@ title: Nghiên cứu và học
 description: Lối vào case khảo sát, so sánh và học có nguồn — trọng tâm truy xuất, trích dẫn và ranh giới kết luận.
 locale: vi
 source_locale: zh-CN
-source_revision: "a0be881"
+source_revision: "cdcc913"
 translation_status: reviewed
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 Khác biệt lớn nhất giữa tác vụ nghiên cứu và «hỏi-đáp» thường là:
@@ -16,7 +16,7 @@ Khác biệt lớn nhất giữa tác vụ nghiên cứu và «hỏi-đáp» th�
 
 ## Lối vào nhóm này
 
-- [Bảng so sánh tính năng đối thủ](/vi/cases/use-cases/research-and-learning/competitive-feature-matrix/)
+- [Bảng so sánh tính năng đối thủ](/vi/cases/use-cases/research-and-learning/competitive-feature-matrix/) — Tải các đoạn trích và bảng trống của hai sản phẩm giả định, điền đủ sáu ô rồi đối chiếu từng kết luận với câu gốc.
 
 ## Trọng tâm nhóm này
 

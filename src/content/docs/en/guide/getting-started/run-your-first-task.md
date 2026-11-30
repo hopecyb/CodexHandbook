@@ -3,10 +3,10 @@ title: Run your first task
 description: Complete a small change with a clear prompt.
 locale: en
 source_locale: zh-CN
-source_revision: 'f203611'
+source_revision: 'ab5f749'
 translation_status: reviewed
 translated_at: 2026-07-26
-reviewed_at: 2026-10-25
+reviewed_at: "2026-11-30"
 sidebar:
   order: 80
 legacyVerification:
@@ -34,7 +34,7 @@ So this page uses a tiny practice example.
 
 ## Example task
 
-In your practice project, tell Codex:
+Open the practice directory and make sure its `hello.md` is a copy you are willing to change. Do this before sending the task below, not when an approval prompt appears.
 
 ```text
 Goal: Append a section "Today's practice" at the end of hello.md with a three-item bullet list.
@@ -78,21 +78,7 @@ The first task is supposed to include:
 
 ## While it runs
 
-1. Have Codex provide a short plan; ask for one if needed
-2. When approving file writes, confirm paths are correct
-3. When done, go to [Review the result](/en/guide/getting-started/review-the-result/)
-
-## Suggested order
-
-Follow these five steps:
-
-1. Pick a safe practice project
-2. Give a small task that touches only one file
-3. Before approving, check what it will change
-4. After it finishes, check scope and results
-5. If you are unhappy, undo or steer with a precise correction
-
-After these five steps, the collaboration rhythm feels much clearer.
+Ordinary writes in the workspace may go ahead without a prompt, depending on permissions and organizational policy. If prompted, approve only actions that fit this one-file exercise. Even if there is no prompt, open the file afterward and inspect the diff. See [Approvals and sandbox](/en/guide/cli/approvals-and-sandbox/) and [Review the result](/en/guide/getting-started/review-the-result/).
 
 ## What to check when it finishes
 

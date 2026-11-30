@@ -9,7 +9,7 @@ description: "Gérer le contexte du projet, des fichiers et de la conversation."
 locale: fr
 source_locale: zh-CN
 source_revision: 'd2baf42'
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 sidebar:
   order: 16

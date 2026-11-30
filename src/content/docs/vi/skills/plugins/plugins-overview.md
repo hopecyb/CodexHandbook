@@ -8,7 +8,7 @@ description: Tìm hiểu thành phần, nền tảng hỗ trợ, cách cài đ�
 locale: vi
 source_locale: zh-CN
 source_revision: "4efe5a8"
-translation_status: reviewed
+translation_status: stale
 translated_at: "2026-09-20"
 reviewed_at: 2026-10-26
 ---

@@ -30,10 +30,10 @@ next:
   label: "Bắt đầu sửa bug có kiểm chứng"
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "22d8bd3"
-translation_status: "reviewed"
+source_revision: "6740f00"
+translation_status: reviewed
 translated_at: "2026-09-20"
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 ---
 Dùng một bài tập giỏ hàng nhỏ để làm bốn việc: giải thích mã, sửa lỗi, rà soát thay đổi và bàn giao bằng chứng. Bạn không cần học trước mọi ứng dụng khách, cấu hình hoặc tính năng nhiều Agent.
 
@@ -46,8 +46,8 @@ Dùng `examples/complete-workflows/developer/verified-bug-fix/` trong [kho mã n
 Chạy trong thư mục bài tập:
 
 ```sh
-# work/ phải chưa tồn tại; nếu đã có bài tập của mình, chọn tên mới thay vì ghi đè.
-cp -R starter work
+# Nếu đã tạo work/ theo trang ví dụ, hãy dùng lại. Muốn làm lại từ đầu, hãy dùng một thư mục bài tập mới.
+test ! -e work && cp -R starter work
 mkdir -p evidence
 ```
 
@@ -55,14 +55,14 @@ Sửa trong `work/`, giữ `starter/` làm trạng thái ban đầu thất bại
 
 | Mốc | Điều kiện trước | Sản phẩm | Điều kiện hoàn thành |
 |---|---|---|---|
-| 1. Đọc mã | `brief.md` và `starter/` | `code-map.md` | Đầu vào, luồng dữ liệu, lỗi và nguyên nhân có căn cứ trong tệp |
+| 1. Đọc mã | `brief.md` và `work/` | `code-map.md` | Đầu vào, luồng dữ liệu, lỗi và nguyên nhân có căn cứ trong tệp |
 | 2. Sửa và kiểm chứng | Nguyên nhân và kiểm thử chưa sửa | `work/cart.js`, `red.txt`, `green.txt` | Tái hiện thất bại trước, rồi cho cùng bộ kiểm thử đạt |
 | 3. Rà soát diff | Thay đổi và hai đầu ra kiểm thử | `review.md`, diff triển khai | Không đổi kỳ vọng hay API, không có thay đổi ngoài phạm vi |
 | 4. Bàn giao | Bằng chứng ba bước đầu | `handoff.md` | Người tiếp nhận tìm được tệp hiện tại và chạy lại bước tiếp theo |
 
 ## 1. Đọc mã và lập bản đồ có thể kiểm chứng
 
-[Tải mẫu đọc mã](/downloads/developer-path/code-map-template.md). Cho Codex đọc `brief.md`, `starter/cart.js` và `starter/cart.test.js`, rồi giải thích theo chế độ chỉ đọc điểm vào, luồng dữ liệu, đầu vào gây lỗi, giá trị thực tế và mong đợi, dòng gây lỗi và giới hạn phạm vi.
+[Tải mẫu đọc mã](/downloads/developer-path/code-map-template.md). Cho Codex đọc `brief.md`, `work/cart.js` và `work/cart.test.js`, rồi giải thích theo chế độ chỉ đọc điểm vào, luồng dữ liệu, đầu vào gây lỗi, giá trị thực tế và mong đợi, dòng gây lỗi và giới hạn phạm vi.
 
 Ghi kết quả vào `evidence/code-map.md`. Bài tập chỉ có hai tệp cốt lõi, không cần vẽ sơ đồ kiến trúc phức tạp. Điều kiện hoàn thành là giải thích được `10` nghĩa là mười phần trăm, vì sao cách tính sai biến tổng phụ 40 thành tổng -360 và vì sao kết quả đúng là 36.
 
@@ -99,7 +99,7 @@ diff -u starter/cart.js work/cart.js
 diff -u starter/cart.test.js work/cart.test.js
 ```
 
-Lệnh đầu phải hiện phần thay đổi quy đổi phần trăm; mã thoát 1 nghĩa là có khác biệt, không phải lệnh lỗi. Lệnh thứ hai phải không có đầu ra và có mã thoát 0. Cho Codex rà soát chỉ đọc diff thực và log đỏ/xanh, rồi ghi phát hiện, bằng chứng, phần chưa bao phủ và quyết định vào `evidence/review.md`.
+Lệnh đầu phải hiện phần thay đổi quy đổi phần trăm; mã thoát 1 nghĩa là có khác biệt, không phải lệnh lỗi. Lệnh thứ hai phải không có đầu ra và có mã thoát 0. Cho Codex rà soát chỉ đọc diff thực và log đỏ/xanh, rồi ghi phát hiện, bằng chứng, phần chưa bao phủ và quyết định vào `evidence/review.md`. Chạy thêm `node --test starter/cart.test.js`. Bản gốc vẫn phải còn một phép thử thất bại như dự kiến; nếu tất cả đều đạt, hãy kiểm tra xem bạn có vô tình sửa bản gốc không.
 
 Xác nhận kiểm thử không bị nới lỏng, API không đổi, không thêm thư viện phụ thuộc hoặc sửa ngoài phạm vi. Độ chính xác tiền tệ, thuế và đầu vào không hợp lệ chưa được bao phủ; ba kiểm thử đạt không có nghĩa hệ thống an toàn cho production. Đối chiếu với [tài liệu rà soát tham khảo của tác giả](/downloads/developer-path/review-reference.md).
 

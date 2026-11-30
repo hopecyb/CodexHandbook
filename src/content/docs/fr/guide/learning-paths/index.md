@@ -8,7 +8,7 @@ description: Ordre de lecture organisé par rôle, avec liens vers le contenu de
 locale: fr
 source_locale: zh-CN
 source_revision: "2f7ff71"
-translation_status: reviewed
+translation_status: stale
 translated_at: 2026-09-20
 sidebar:
   order: 5

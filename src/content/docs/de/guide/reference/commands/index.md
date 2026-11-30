@@ -1,19 +1,27 @@
 ---
+editorialStatus: review
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-30"
+  summary: "Dass codex queue Text an eine bestehende Sitzung sendet, wurde auch mit der lokalen Hilfe von CLI 0.162.1 abgeglichen. Es wurde keine Nachricht versandt."
+  evidence:
+    - label: "OpenAI-Befehlsreferenz für die CLI"
+      href: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 legacyVerification:
   status: "verified"
   products: "CLI"
   basis: "Mit der aktuellen Reifegradtabelle unter Developer commands abgeglichen. Die Seite listet nur stabile Einstiege und verifiziert `--cd` / `-C` sowie Sandbox- und Genehmigungsparameter. Experimentelle und veraltete Befehle bleiben außerhalb der Grundlagenübersicht."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Referenz der CLI-Befehle
 description: Kurzübersicht häufiger Codex-CLI-Unterbefehle und Parameter als Lernindex, nicht als Ersatz für das offizielle Handbuch.
 sidebar:
   order: 50
 locale: de
 source_locale: zh-CN
-source_revision: "6091bcc"
-translation_status: stale
+source_revision: 'ca94ce1'
+translation_status: reviewed
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+reviewed_at: "2026-11-30"
 ---
 
 Eine Befehlsreferenz hilft vor allem bei der Wahl des Einstiegs. Du musst nicht sofort alle Parameter auswendig lernen:
@@ -48,6 +56,18 @@ Für Einsteiger beantwortet diese Unterscheidung bereits die meisten Fragen zur 
 | `codex resume` / `codex fork` | Gespeicherte Sitzung fortsetzen oder verzweigen | [Übergabe und Fortsetzung](/de/guide/agent-work/handoff-and-resume/) |
 | `codex mcp` | MCP-Server verwalten | [MCP verbinden](/de/skills/mcp/connect-an-mcp-server/) |
 | `codex plugin` | Plugins installieren, auflisten und entfernen | [Plugins](/de/skills/plugins/) |
+| `codex agents` | Agents anzeigen und verwalten | `codex agents --help` |
+| `codex app` | Desktop-App öffnen | `codex app --help` |
+| `codex apply` | Einen von Codex erzeugten Diff anwenden | `codex apply --help` |
+| `codex archive` / `codex unarchive` | Sitzung archivieren oder wiederherstellen | `codex archive --help` / `codex unarchive --help` |
+| `codex completion` | Skripte für die Shell-Vervollständigung erzeugen | `codex completion --help` |
+| `codex delete` | Gespeicherte Sitzung löschen | Lies zuerst `codex delete --help` und prüfe, welche Sitzung du löschen würdest. |
+| `codex features` | Funktionsschalter anzeigen | `codex features --help` |
+| `codex plugin marketplace` | Plugin-Marktplätze verwalten | `codex plugin marketplace --help` |
+| `codex queue` | Einer bestehenden Sitzung per UUID oder exaktem Namen eine Textnachricht zustellen; der Befehl zeigt keine Warteschlange an | `codex queue --help` · [OpenAI-Befehlsreferenz für die CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-queue) |
+| `codex review` | Code-Review starten | `codex review --help` |
+| `codex sandbox` | Befehl unter der angegebenen Sandbox-Richtlinie ausführen | `codex sandbox --help` |
+| `codex update` | Nach Client-Updates suchen oder ein Update ausführen | `codex update --help` |
 
 :::caution[Unterschiedliche Reifegrade]
 Die offizielle Referenz enthält außerdem experimentelle, Beta- und veraltete Befehle. Diese Grundlagenübersicht vermischt sie nicht mit stabilen Einstiegen. Prüfe bei Bedarf zuerst Reifegrad und Risiko in der offiziellen Tabelle.

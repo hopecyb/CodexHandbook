@@ -23,10 +23,10 @@ assets:
     version: "1.0.0"
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: '7898f00'
-translation_status: "reviewed"
+source_revision: '1cd6d28'
+translation_status: reviewed
 translated_at: "2026-09-20"
-reviewed_at: "2026-10-26"
+reviewed_at: "2026-11-30"
 ---
 
 Dùng một bộ tài liệu về sự kiện hư cấu để luyện từ đọc tệp đến bàn giao một thông báo có thể kiểm tra. Bạn không cần học Git, lập trình hay cài phụ thuộc trước.
@@ -45,7 +45,13 @@ Sau khi giải nén, sao chép starter thành thư mục work mới rồi mở w
 
 ## Trong bộ tài liệu có gì
 
-starter cung cấp các sự thật, bản nháp thông báo và một ghi chú giả lập không được sửa; references cung cấp bản tham khảo của tác giả và mẫu được cố ý làm sai; templates cung cấp mẫu rà soát và bàn giao; validation lưu script tái hiện tùy chọn và biên bản thao tác tệp thực tế.
+Gói ZIP chứa `README.md`, `LICENSE.md` và ba thư mục tài liệu:
+
+- `starter/`: dữ kiện, bản nháp thông báo và một ghi chú giả lập cần giữ nguyên. Chỉ sao chép thư mục này thành `work/`.
+- `references/`: bài mẫu của tác giả và một thông báo cố ý viết sai. Hoàn thành bước tương ứng rồi mới đối chiếu.
+- `templates/`: hai biểu mẫu trống để ghi kết quả kiểm tra và bàn giao.
+
+Cả năm bước đều không cần script. Thư mục `validation/` mà tác giả dùng để tự kiểm tra không có trong gói công khai.
 
 Mọi sự kiện và địa điểm đều hư cấu; tài liệu sử dụng CC0-1.0. Bài tập chỉ xử lý tệp cục bộ, không thực sự đăng ký, xuất bản hay gửi tin nhắn.
 
