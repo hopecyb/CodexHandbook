@@ -1,0 +1,68 @@
+---
+title: GPT-6 系列模型对比
+description: 并排比较 GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Terra 和 GPT-6 Luna 的推理定位、运行速度与成本。
+contentType: reference
+audiences: [beginner, creator, developer, team]
+level: beginner
+editorialStatus: review
+sidebar:
+  order: 6
+verification:
+  kind: source-checked
+  checkedAt: "2026-12-01"
+  summary: 核对官方模型定位、公开评测、速度档位和单位费率。本站没有在同条件下实测模型性能。
+  evidence:
+    - label: Work 与 Codex 模型
+      href: https://learn.chatgpt.com/docs/models
+    - label: Fast 与 Ultrafast
+      href: https://learn.chatgpt.com/docs/agent-configuration/speed
+    - label: Work 与 Codex 积分费率
+      href: https://learn.chatgpt.com/docs/pricing
+    - label: API 定价
+      href: https://developers.openai.com/api/docs/pricing
+    - label: GPT-6.2 发布评测
+      href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+---
+
+import ModelRates from '/src/components/ModelRates.astro';
+
+**多数多步骤任务从 Sol 开始。** 高频、明确的小任务先试 Luna；主要在看图表、截图或操作界面时试 Terra；复杂任务的验收反复过不了，再试 Astra。本页比较 **ChatGPT Work、Codex 与 API** 的通用工作模型；普通 Chat 的档位见[模型选型指南](/guide/reference/model-selection/#chat)。
+
+**资料核对：2026-12-01。** 速度数据和评测来自公开资料，本站未在同一条件下实测。
+
+## 四款模型速查
+
+| 模型 | 推理能力与适用任务 | Work / Codex 速度档 | 成本控制 |
+| --- | --- | --- | --- |
+| **GPT-6.2 Astra** | 复杂推理：跨模块排查、多来源研究、约束严格的交付 | Standard、Fast、Ultrafast | 单价最高；留给难题，比较能否减少重试和返工 |
+| **GPT-6.2 Sol** | 多步骤日常工作：修复常见问题、改代码、综合资料 | Standard、Fast、Ultrafast | 多数任务的基线；先用 Standard |
+| **GPT-6.1 Terra** | 视觉推理：读截图或图表、操作界面、做可验证的小修复 | Standard、Fast | 视觉任务先测；同样的 API 输入和输出 token 单价为 Sol 的一半 |
+| **GPT-6 Luna** | 范围明确的高频任务：字段提取、格式转换、小改写 | Standard、Fast | 本表单位费率最低；先检查批量输出是否达标 |
+
+任务建议依据[官方模型定位](https://learn.chatgpt.com/docs/model-selection)。公开评测例子：OpenAI 发布页引用 Cognition 的 FrontierCode 2.0，Sol 与 Astra 都用 `max` 档时，Sol 与 Astra 的分差在 0.5 分以内，评测成本约为 Astra 的 1/5。这是一个代码评测的结果，不代表日常任务也能得到相同差距。[OpenAI 发布评测](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
+## 速度：生成快不等于任务做完快
+
+[官方速度文档](https://learn.chatgpt.com/docs/agent-configuration/speed)称，在 Work / Codex 中，Astra 的 Fast 约为其 Standard 的 **1.5 倍**；Astra 和 Sol 的 Ultrafast 最多为各自 Standard 的 **4.5 倍**。这些是**同一模型的 token 生成速度**，不代表跨模型排名或端到端耗时。模式可用性取决于套餐、客户端和工作区；加速会增加额度或积分消耗。
+
+## 成本：API 美元与订阅积分分开看
+
+### API 标准费率
+
+按 [OpenAI API 定价](https://developers.openai.com/api/docs/pricing)列出 Standard 的短上下文费率。示例固定为 **10,000 个未缓存输入 token + 2,000 个计费输出 token**，不含缓存写入、工具费或重试；不代表一次真实任务的账单。长上下文与其他服务档位另查定价。
+
+<ModelRates kind="api" caption="Standard API · 美元 / 百万 token（示例列除外）" headers={['模型', '输入', '缓存命中输入', '输出']} exampleLabel="示例费用" />
+
+### Work / Codex 标准积分费率
+
+下表用于[适用的积分计费用量](https://learn.chatgpt.com/docs/pricing)，不等于月费、API 美元或套餐内额度百分比。开 Fast / Ultrafast 前，按你的计费方式核对消耗倍数。
+
+<ModelRates kind="credits" caption="Work / Codex Standard · 积分 / 百万 token" headers={['模型', '输入', '缓存命中输入', '输出']} />
+
+## 用自己的任务做决定
+
+1. 用相同的输入、工具和验收标准，以 Standard 建立基线，每轮只改变模型、推理档位或速度模式中的一项。
+2. 记录验收通过情况、从提交到可用结果的总耗时、实际用量和返工；失败与重试也计入。
+3. 在能稳定通过验收的设置中，选总成本较低的一个。只有确认等待主要耗在生成、且确实影响交付时，再测试加速档。
+
+[下载用量记录模板](/guide/quality/usage-time-and-model-choice/) · [返回模型选型指南](/guide/reference/model-selection/)

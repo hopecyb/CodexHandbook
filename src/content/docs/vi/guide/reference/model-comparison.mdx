@@ -1,0 +1,74 @@
+---
+title: "So sánh các mô hình GPT-6"
+description: "So sánh GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra và GPT-6 Luna về suy luận, tốc độ và chi phí."
+contentType: reference
+audiences: [beginner, creator, developer, team]
+level: beginner
+editorialStatus: review
+sidebar:
+  order: 6
+verification:
+  kind: source-checked
+  checkedAt: "2026-12-01"
+  summary: "Đã đối chiếu tài liệu chính thức, đánh giá công bố, chế độ tốc độ và đơn giá. Trang này không đo các mô hình trong cùng điều kiện."
+  evidence:
+    - label: "Hướng dẫn mô hình chính thức"
+      href: https://learn.chatgpt.com/docs/model-selection
+    - label: "Đánh giá công bố"
+      href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+    - label: "Hướng dẫn tốc độ chính thức"
+      href: https://learn.chatgpt.com/docs/agent-configuration/speed
+    - label: "Bảng giá API"
+      href: https://developers.openai.com/api/docs/pricing
+    - label: "Đơn giá tín dụng"
+      href: https://learn.chatgpt.com/docs/pricing
+locale: vi
+source_locale: zh-CN
+translation_status: reviewed
+reviewed_at: 2026-12-01
+translated_at: 2026-12-01
+source_revision: '12ce077'
+---
+
+import ModelRates from '/src/components/ModelRates.astro';
+
+Bắt đầu với Sol cho công việc nhiều bước. Thử Luna cho tác vụ định kỳ có yêu cầu rõ, Terra để đọc hình và thao tác ứng dụng, Astra khi tác vụ khó liên tục không đạt tiêu chí. Bảng áp dụng cho Work, Codex và API; với chat thông thường, xem [hướng dẫn chọn mô hình](/vi/guide/reference/model-selection/#chat).
+
+**Đối chiếu nguồn: 2026-12-01.** Số liệu tốc độ và kết quả đánh giá lấy từ nguồn công bố, không phải do trang này đo.
+
+## Tổng quan bốn mô hình
+
+| Mô hình | Suy luận và tác vụ phù hợp | Chế độ tốc độ Work / Codex | Kiểm soát chi phí |
+| --- | --- | --- | --- |
+| **GPT-6.2 Astra** | Suy luận phức tạp: truy tìm lỗi qua nhiều mô-đun, đối chiếu nguồn và đáp ứng yêu cầu nghiêm ngặt. | Standard / Fast / Ultrafast | Đơn giá cao nhất; kiểm tra xem có giảm số lần thử lại và sửa lại hay không. |
+| **GPT-6.2 Sol** | Công việc nhiều bước thường ngày: sửa mã, xử lý lỗi phổ biến, tổng hợp nguồn. | Standard / Fast / Ultrafast | Mốc cho đa số tác vụ; bắt đầu ở Standard. |
+| **GPT-6.1 Terra** | Suy luận hình ảnh: đọc ảnh chụp và biểu đồ, dùng ứng dụng, sửa lỗi nhỏ. | Standard / Fast | Thử trước cho tác vụ thị giác. Đơn giá đầu vào và đầu ra API bằng một nửa Sol. |
+| **GPT-6 Luna** | Tác vụ lặp có phạm vi rõ: trích trường dữ liệu, đổi định dạng hoặc chỉnh nhẹ. | Standard / Fast | Đơn giá thấp nhất; kiểm tra đầu ra trước khi chạy hàng loạt. |
+
+[Hướng dẫn mô hình chính thức](https://learn.chatgpt.com/docs/model-selection) · Theo OpenAI, trong FrontierCode 2.0 của Cognition, Sol cách Astra không quá 0,5 điểm với khoảng một phần năm chi phí khi cả hai ở mức max. Kết quả chỉ áp dụng cho phép đánh giá mã đó. [Đánh giá công bố](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
+## Tốc độ sinh token và tổng thời gian
+
+Trong Work / Codex, Astra ở Fast sinh token nhanh khoảng 1,5 lần so với Standard. Ultrafast trên Astra và Sol đạt tối đa 4,5 lần tốc độ Standard của từng mô hình. Đây không phải là so sánh tổng thời gian giữa các mô hình. Tính sẵn có tùy gói, ứng dụng và không gian làm việc; tăng tốc dùng nhiều hạn mức hoặc tín dụng hơn. [Hướng dẫn tốc độ chính thức](https://learn.chatgpt.com/docs/agent-configuration/speed)
+
+## Chi phí: USD của API và tín dụng gói đăng ký
+
+### Đơn giá API Standard
+
+Đơn giá Standard áp dụng cho ngữ cảnh ngắn. Ví dụ dùng 10.000 token đầu vào không lưu đệm và 2.000 token đầu ra tính phí; không tính ghi bộ đệm, công cụ hoặc thử lại. Xem bảng giá API cho ngữ cảnh dài và các cấp khác. [Bảng giá API](https://developers.openai.com/api/docs/pricing)
+
+<ModelRates kind="api" caption={"API Standard · USD trên một triệu token (trừ ví dụ)"} headers={["Mô hình", "Đầu vào", "Đầu vào lưu đệm", "Đầu ra"]} exampleLabel={"Chi phí ví dụ"} />
+
+### Đơn giá tín dụng Standard cho Work / Codex
+
+Áp dụng cho mức sử dụng đủ điều kiện thanh toán bằng tín dụng, không phải phí tháng, USD API hay tỷ lệ hạn mức kèm gói. Kiểm tra hệ số Fast và Ultrafast theo hình thức thanh toán. [Đơn giá tín dụng](https://learn.chatgpt.com/docs/pricing)
+
+<ModelRates kind="credits" caption={"Work / Codex Standard · Tín dụng trên một triệu token"} headers={["Mô hình", "Đầu vào", "Đầu vào lưu đệm", "Đầu ra"]} />
+
+## Quyết định bằng tác vụ của bạn
+
+1. Giữ nguyên đầu vào, công cụ và tiêu chí nghiệm thu. Lấy Standard làm mốc và chỉ đổi mô hình, mức suy luận hoặc tốc độ mỗi lượt.
+2. Ghi kết quả nghiệm thu, thời gian đến khi có đầu ra dùng được, mức sử dụng và công sửa lại. Tính cả lần lỗi và thử lại.
+3. Chọn thiết lập có tổng chi phí thấp nhất trong số những thiết lập đạt ổn định. Thử tăng tốc nếu quá trình sinh token làm chậm việc bàn giao.
+
+[Mẫu ghi mức sử dụng](/vi/guide/quality/usage-time-and-model-choice/) · [Hướng dẫn chọn mô hình](/vi/guide/reference/model-selection/)

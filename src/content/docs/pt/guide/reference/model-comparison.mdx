@@ -1,0 +1,74 @@
+---
+title: "Comparação dos modelos GPT-6"
+description: "Compare GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra e GPT-6 Luna em raciocínio, velocidade e custo."
+contentType: reference
+audiences: [beginner, creator, developer, team]
+level: beginner
+editorialStatus: review
+sidebar:
+  order: 6
+verification:
+  kind: source-checked
+  checkedAt: "2026-12-01"
+  summary: "Foram conferidos a documentação oficial, as avaliações publicadas, os modos de velocidade e os preços. O site não mediu os modelos em condições idênticas."
+  evidence:
+    - label: "Guia oficial de modelos"
+      href: https://learn.chatgpt.com/docs/model-selection
+    - label: "Avaliação publicada"
+      href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+    - label: "Guia oficial de velocidade"
+      href: https://learn.chatgpt.com/docs/agent-configuration/speed
+    - label: "Preços da API"
+      href: https://developers.openai.com/api/docs/pricing
+    - label: "Tarifas de créditos"
+      href: https://learn.chatgpt.com/docs/pricing
+locale: pt
+source_locale: zh-CN
+translation_status: reviewed
+reviewed_at: 2026-12-01
+translated_at: 2026-12-01
+source_revision: '12ce077'
+---
+
+import ModelRates from '/src/components/ModelRates.astro';
+
+Comece com Sol para tarefas de várias etapas. Teste Luna em rotinas bem definidas, Terra em tarefas visuais e uso de aplicativos, e Astra em tarefas difíceis que falham repetidamente na validação. A comparação abrange Work, Codex e API; para o chat comum, consulte [o guia de seleção](/pt/guide/reference/model-selection/#chat).
+
+**Fontes verificadas em 2026-12-01.** Os números de velocidade e as avaliações são dados publicados, não medições deste site.
+
+## Quatro modelos em resumo
+
+| Modelo | Raciocínio e tarefas adequadas | Modos de velocidade em Work / Codex | Controle de custos |
+| --- | --- | --- | --- |
+| **GPT-6.2 Astra** | Raciocínio complexo: investigar problemas entre módulos, confrontar fontes e cumprir requisitos rigorosos. | Standard / Fast / Ultrafast | Maior tarifa; verifique se há menos tentativas e retrabalho. |
+| **GPT-6.2 Sol** | Trabalho cotidiano em várias etapas: alterar código, corrigir erros comuns e sintetizar informações. | Standard / Fast / Ultrafast | Referência para a maioria das tarefas; comece no Standard. |
+| **GPT-6.1 Terra** | Raciocínio visual: interpretar capturas e gráficos, usar aplicativos e fazer correções pontuais. | Standard / Fast | Teste primeiro em tarefas visuais. Entrada e saída na API custam metade das do Sol. |
+| **GPT-6 Luna** | Rotinas bem delimitadas: extrair campos, converter formatos ou fazer pequenas edições. | Standard / Fast | Menor tarifa; valide a saída antes de processar em escala. |
+
+[Guia oficial de modelos](https://learn.chatgpt.com/docs/model-selection) · No FrontierCode 2.0 da Cognition, segundo a OpenAI, Sol ficou a até 0,5 ponto de Astra com cerca de um quinto do custo, ambos em max. O resultado se limita a essa avaliação de código. [Avaliação publicada](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
+## Velocidade de geração e tempo total
+
+Em Work / Codex, Astra em Fast gera tokens a cerca de 1,5 vez a velocidade Standard. Astra e Sol em Ultrafast chegam a até 4,5 vezes a velocidade Standard de cada modelo. Esses números não comparam o tempo total entre modelos. A disponibilidade varia por plano, cliente e espaço de trabalho; acelerar consome mais franquia ou créditos. [Guia oficial de velocidade](https://learn.chatgpt.com/docs/agent-configuration/speed)
+
+## Custos: dólares da API e créditos da assinatura
+
+### Tarifas Standard da API
+
+São tarifas Standard para contextos curtos. O exemplo usa 10.000 tokens de entrada sem cache e 2.000 de saída faturados, sem gravações no cache, taxas de ferramentas ou novas tentativas. Consulte os preços da API para contextos longos e outros níveis. [Preços da API](https://developers.openai.com/api/docs/pricing)
+
+<ModelRates kind="api" caption={"API Standard · USD por milhão de tokens (exceto o exemplo)"} headers={["Modelo", "Entrada", "Entrada em cache", "Saída"]} exampleLabel={"Custo do exemplo"} />
+
+### Tarifas Standard de créditos em Work / Codex
+
+Valem para o uso elegível cobrado em créditos, não para a mensalidade, dólares da API ou percentuais da franquia. Confira os multiplicadores de Fast e Ultrafast para sua modalidade de cobrança. [Tarifas de créditos](https://learn.chatgpt.com/docs/pricing)
+
+<ModelRates kind="credits" caption={"Work / Codex Standard · Créditos por milhão de tokens"} headers={["Modelo", "Entrada", "Entrada em cache", "Saída"]} />
+
+## Decida com suas próprias tarefas
+
+1. Mantenha entradas, ferramentas e critérios de aceitação iguais. Use Standard como referência e altere somente o modelo, o nível de raciocínio ou a velocidade a cada rodada.
+2. Registre aprovação, tempo total até um resultado utilizável, consumo e retrabalho. Inclua falhas e novas tentativas.
+3. Escolha a opção de menor custo total que passe consistentemente na validação. Teste um modo mais rápido se a geração de tokens atrasar a entrega.
+
+[Modelo de registro de uso](/pt/guide/quality/usage-time-and-model-choice/) · [Guia de seleção de modelos](/pt/guide/reference/model-selection/)

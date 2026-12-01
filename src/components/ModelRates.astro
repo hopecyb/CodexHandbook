@@ -1,0 +1,80 @@
+---
+interface Props {
+	kind: 'api' | 'credits';
+	caption: string;
+	headers: [model: string, input: string, cachedInput: string, output: string];
+	exampleLabel?: string;
+}
+
+const { kind, caption, headers, exampleLabel } = Astro.props;
+const showExample = kind === 'api' && Boolean(exampleLabel);
+
+// Standard rates per million tokens, in input / cached input / output order.
+// https://developers.openai.com/api/docs/pricing
+// https://learn.chatgpt.com/docs/pricing
+const models = [
+	{ name: 'GPT-6.2 Astra', api: [8, 0.4, 40], credits: [200, 10, 1000] },
+	{ name: 'GPT-6.2 Sol', api: [2, 0.1, 10], credits: [50, 2.5, 250] },
+	{ name: 'GPT-6.1 Terra', api: [1, 0.05, 5], credits: [25, 1.25, 125] },
+	{ name: 'GPT-6 Luna', api: [0.1, 0.01, 0.5], credits: [2.5, 0.25, 12.5] },
+] as const;
+
+const usd = new Intl.NumberFormat('en-US', {
+	style: 'currency',
+	currency: 'USD',
+	maximumFractionDigits: 3,
+});
+const locale = Astro.locals.starlightRoute.locale;
+const credits = new Intl.NumberFormat(locale && locale !== 'root' ? locale : 'zh-CN');
+const format = kind === 'api' ? usd : credits;
+---
+
+<div class="model-rates" role="region" aria-label={caption} tabindex="0">
+	<table>
+		<caption>{caption}</caption>
+		<thead>
+			<tr>
+				{headers.map((header) => <th scope="col">{header}</th>)}
+				{showExample && <th scope="col">{exampleLabel}</th>}
+			</tr>
+		</thead>
+		<tbody>
+			{models.map((model) => (
+				<tr>
+					<th scope="row">{model.name}</th>
+					{model[kind].map((rate) => <td>{format.format(rate)}</td>)}
+					{showExample && <td>{usd.format((10_000 * model.api[0] + 2_000 * model.api[2]) / 1_000_000)}</td>}
+				</tr>
+			))}
+		</tbody>
+	</table>
+</div>
+
+<style>
+	.model-rates {
+		max-width: 100%;
+		overflow-x: auto;
+		overscroll-behavior-inline: contain;
+	}
+	.model-rates:focus-visible {
+		outline: 2px solid var(--sl-color-text-accent);
+		outline-offset: -2px;
+	}
+	.model-rates table {
+		display: table;
+		width: 100%;
+		font-variant-numeric: tabular-nums;
+	}
+	caption {
+		padding-block-end: 0.5rem;
+		text-align: start;
+		font-size: var(--sl-text-sm);
+	}
+	th[scope='row'] {
+		white-space: nowrap;
+	}
+	th:not(:first-child),
+	td {
+		text-align: end;
+	}
+</style>

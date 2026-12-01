@@ -32,7 +32,7 @@ source_revision: "20eb508"
 
 **Hãy thử GPT‑6.1 Sol cho công việc phức tạp, Luna cho tác vụ nhỏ và rõ ràng, Astra cho bài toán khó. Trong Chat thông thường, chọn Instant, Thinking hoặc Pro.** Xác định sản phẩm đang dùng trước khi tra bảng tương ứng.
 
-[Work / Codex](#work-codex) · [Chat thông thường](#chat) · [Gói và giá](/vi/chatgpt-pricing/) · [Ghi mức sử dụng thực tế](/vi/guide/quality/usage-time-and-model-choice/)
+[Work / Codex](#work-codex) · [Chat thông thường](#chat) · [Gói và giá](/vi/chatgpt-pricing/) · [Ghi mức sử dụng thực tế](/vi/guide/quality/usage-time-and-model-choice/) · [So sánh các mô hình GPT-6](/vi/guide/reference/model-comparison/)
 
 :::note[Phạm vi · 2026-10-24]
 Model, thiết lập và hạn mức thay đổi theo tài khoản, ứng dụng khách, không gian làm việc và đợt triển khai. Đây là tài liệu tham khảo có ghi ngày; khuyến nghị là điểm bắt đầu, không bảo đảm tài khoản có quyền truy cập. Hãy kiểm tra riêng menu và quy tắc sử dụng của Chat, Work và Codex.

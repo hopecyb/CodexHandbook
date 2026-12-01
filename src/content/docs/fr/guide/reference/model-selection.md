@@ -28,7 +28,7 @@ source_revision: '20eb508'
 
 **Essayez GPT‑6.1 Sol pour les tâches complexes, Luna pour les petites tâches bien définies et Astra pour les problèmes particulièrement exigeants. Dans Chat, choisissez Instant, Thinking ou Pro.** Identifiez d’abord le produit utilisé, puis consultez le tableau correspondant.
 
-[Work / Codex](#work-codex) · [Chat](#chat) · [Offres et prix](/fr/chatgpt-pricing/) · [Mesurer l’utilisation réelle](/fr/guide/quality/usage-time-and-model-choice/)
+[Work / Codex](#work-codex) · [Chat](#chat) · [Offres et prix](/fr/chatgpt-pricing/) · [Mesurer l’utilisation réelle](/fr/guide/quality/usage-time-and-model-choice/) · [Comparatif des modèles GPT-6](/fr/guide/reference/model-comparison/)
 
 :::note[Périmètre · 2026-10-24]
 Les modèles, réglages et quotas varient selon le compte, le client, l’espace de travail et le déploiement. Cette référence est datée ; les recommandations sont des points de départ et ne garantissent pas l’accès de votre compte. Vérifiez séparément les menus et les règles d’utilisation de Chat, Work et Codex.

@@ -28,7 +28,7 @@ source_revision: "20eb508"
 
 **Probiere GPT‑6.1 Sol für komplexe Aufgaben, Luna für klar umrissene kleine Aufgaben und Astra für besonders anspruchsvolle Probleme. Wähle im normalen Chat Instant, Thinking oder Pro.** Kläre zuerst, welches Produkt du verwendest, und lies dann die passende Tabelle.
 
-[Work / Codex](#work-codex) · [Normaler Chat](#chat) · [Tarife und Preise](/de/chatgpt-pricing/) · [Tatsächliche Nutzung erfassen](/de/guide/quality/usage-time-and-model-choice/)
+[Work / Codex](#work-codex) · [Normaler Chat](#chat) · [Tarife und Preise](/de/chatgpt-pricing/) · [Tatsächliche Nutzung erfassen](/de/guide/quality/usage-time-and-model-choice/) · [GPT-6-Modelle im Vergleich](/de/guide/reference/model-comparison/)
 
 :::note[Geltungsbereich · 2026-10-24]
 Modelle, Einstellungen und Kontingente hängen von Konto, Client, Workspace und Einführungsstand ab. Dies ist eine datierte Referenz; Empfehlungen sind Ausgangspunkte und garantieren nicht, dass die empfohlenen Modelle für dein Konto freigeschaltet sind. Prüfe die Menüs und Nutzungsregeln von Chat, Work und Codex jeweils separat.

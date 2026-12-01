@@ -1,0 +1,74 @@
+---
+title: "GPT-6 シリーズのモデル比較"
+description: "GPT-6.2 Astra、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna の推論、速度、コストを比較します。"
+contentType: reference
+audiences: [beginner, creator, developer, team]
+level: beginner
+editorialStatus: review
+sidebar:
+  order: 6
+verification:
+  kind: source-checked
+  checkedAt: "2026-12-01"
+  summary: "公式のモデル説明、公開評価、速度モード、単価を確認しました。当サイトでは同一条件での実測は行っていません。"
+  evidence:
+    - label: "公式モデル選択"
+      href: https://learn.chatgpt.com/docs/model-selection
+    - label: "公開評価"
+      href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+    - label: "公式速度ガイド"
+      href: https://learn.chatgpt.com/docs/agent-configuration/speed
+    - label: "API 料金"
+      href: https://developers.openai.com/api/docs/pricing
+    - label: "クレジット単価"
+      href: https://learn.chatgpt.com/docs/pricing
+locale: ja
+source_locale: zh-CN
+translation_status: reviewed
+reviewed_at: 2026-12-01
+translated_at: 2026-12-01
+source_revision: '12ce077'
+---
+
+import ModelRates from '/src/components/ModelRates.astro';
+
+複数ステップの作業は Sol から。定型処理には Luna、画面や図表の読み取りには Terra、難しい作業で検証に繰り返し失敗するなら Astra を試します。対象は Work、Codex、API の汎用モデルです。通常のチャットは[モデル選択ガイド](/ja/guide/reference/model-selection/#chat)を参照してください。
+
+**出典確認日：2026-12-01。** 速度と評価は公開データであり、当サイトの実測ではありません。
+
+## 4 モデルの早見表
+
+| モデル | 推論と適した作業 | Work / Codex の速度モード | コスト管理 |
+| --- | --- | --- | --- |
+| **GPT-6.2 Astra** | 高度な推論：モジュールをまたぐ問題の調査、複数の資料の突き合わせ、厳しい要件への対応。 | Standard / Fast / Ultrafast | 単価は最高。再試行や手戻りが減るか確かめます。 |
+| **GPT-6.2 Sol** | 日常の複数ステップ作業：コード変更、一般的なバグ修正、情報の整理。 | Standard / Fast / Ultrafast | 多くの作業の基準。まず Standard で試します。 |
+| **GPT-6.1 Terra** | 視覚的な推論：画面や図表の読み取り、アプリ操作、小規模な修正。 | Standard / Fast | 視覚タスクで先に試す候補。API の入力・出力単価は Sol の半分です。 |
+| **GPT-6 Luna** | 手順が明確な定型作業：項目の抽出、形式の変換、小規模な編集。 | Standard / Fast | 単価は最低。大量処理の前に出力を検証します。 |
+
+[公式モデル選択](https://learn.chatgpt.com/docs/model-selection) · OpenAI が紹介した Cognition の FrontierCode 2.0 では、両方を max にしたとき、Sol と Astra の点差は 0.5 ポイント以内で、Sol の費用は約 5 分の 1 でした。この結果は同評価に限られます。 [公開評価](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
+## 生成速度と作業全体の時間
+
+Work / Codex では Astra の Fast は同モデルの Standard の約 1.5 倍、Astra と Sol の Ultrafast はそれぞれの Standard の最大 4.5 倍の速度でトークンを生成します。モデル間の総所要時間ではありません。利用可否はプラン、クライアント、ワークスペースで異なり、高速化は利用枠やクレジットの消費を増やします。 [公式速度ガイド](https://learn.chatgpt.com/docs/agent-configuration/speed)
+
+## コスト：API の米ドルと利用クレジットを分ける
+
+### API Standard の単価
+
+短いコンテキストの Standard 単価です。例ではキャッシュされていない入力 10,000 トークン、課金対象の出力 2,000 トークンを使用し、キャッシュ書き込み、ツール、再試行を除きます。長いコンテキストや別の処理モードは API 料金を参照してください。 [API 料金](https://developers.openai.com/api/docs/pricing)
+
+<ModelRates kind="api" caption={"API Standard · 100 万トークンあたりの米ドル（例を除く）"} headers={["モデル", "入力", "キャッシュ済み入力", "出力"]} exampleLabel={"費用の例"} />
+
+### Work / Codex Standard のクレジット単価
+
+対象のクレジット課金向けです。月額料金、API の米ドル、利用枠の割合とは異なります。Fast と Ultrafast の消費倍率は課金方式ごとに確認してください。 [クレジット単価](https://learn.chatgpt.com/docs/pricing)
+
+<ModelRates kind="credits" caption={"Work / Codex Standard · 100 万トークンあたりのクレジット"} headers={["モデル", "入力", "キャッシュ済み入力", "出力"]} />
+
+## 自分のタスクで判断する
+
+1. 入力、ツール、合格基準をそろえます。Standard を基準に、モデル、推論の強さ、速度モードのうち一つだけを変更します。
+2. 合否、使える結果までの総時間、実使用量、手戻りを記録します。失敗や再試行も含めます。
+3. 安定して合格する設定の中から総コストが低いものを選びます。生成が作業時間を押し上げる場合に高速化を試します。
+
+[利用記録テンプレート](/ja/guide/quality/usage-time-and-model-choice/) · [モデル選択ガイド](/ja/guide/reference/model-selection/)

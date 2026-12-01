@@ -28,7 +28,7 @@ source_revision: '20eb508'
 
 **Try GPT‑6.1 Sol for complex work, Luna for clear small tasks, and Astra for demanding problems. In ordinary Chat, choose Instant, Thinking, or Pro.** Identify your product surface before using the relevant table.
 
-[Work / Codex](#work-codex) · [Ordinary Chat](#chat) · [Plans and prices](/en/chatgpt-pricing/) · [Track actual usage](/en/guide/quality/usage-time-and-model-choice/)
+[Work / Codex](#work-codex) · [Ordinary Chat](#chat) · [Plans and prices](/en/chatgpt-pricing/) · [Track actual usage](/en/guide/quality/usage-time-and-model-choice/) · [Compare GPT-6 models](/en/guide/reference/model-comparison/)
 
 :::note[Scope · 2026-10-24]
 Models, settings, and limits vary by account, client, workspace, and rollout. This is a dated reference; recommendations are starting points, not a guarantee of account access. Check Chat, Work, and Codex menus and usage rules separately.

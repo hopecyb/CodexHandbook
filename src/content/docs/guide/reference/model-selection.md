@@ -22,7 +22,7 @@ verification:
 
 **做复杂任务先试 GPT‑6.2 Sol，明确的小任务可试 Luna，要求严格的难题再考虑 GPT‑6.2 Astra。普通 Chat 按 Instant、Thinking 或 Pro 选择。** 先确认使用入口，再看下面对应的表格。
 
-[Work / Codex 选型](#work-codex) · [普通 Chat 选型](#chat) · [套餐与价格](/chatgpt-pricing/) · [记录实际用量](/guide/quality/usage-time-and-model-choice/)
+[Work / Codex 选型](#work-codex) · [普通 Chat 选型](#chat) · [套餐与价格](/chatgpt-pricing/) · [记录实际用量](/guide/quality/usage-time-and-model-choice/) · [GPT-6 系列模型对比](/guide/reference/model-comparison/)
 
 :::note[适用范围 · 2026-11-19]
 模型、档位和额度随账号、客户端、工作区与发布进度变化。本文是带日期的参考；推荐是尝试起点，不能保证你的账号已开放对应模型。Chat、Work 和 Codex 的菜单与用量规则需要分别核对。

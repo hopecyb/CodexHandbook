@@ -1,0 +1,74 @@
+---
+title: "เปรียบเทียบโมเดลตระกูล GPT-6"
+description: "เปรียบเทียบการให้เหตุผล ความเร็ว และค่าใช้จ่ายของ GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra และ GPT-6 Luna"
+contentType: reference
+audiences: [beginner, creator, developer, team]
+level: beginner
+editorialStatus: review
+sidebar:
+  order: 6
+verification:
+  kind: source-checked
+  checkedAt: "2026-12-01"
+  summary: "ตรวจสอบคำอธิบายโมเดล ผลประเมินที่เผยแพร่ โหมดความเร็ว และอัตราค่าบริการแล้ว เว็บไซต์นี้ไม่ได้ทดสอบโมเดลภายใต้เงื่อนไขเดียวกัน"
+  evidence:
+    - label: "คู่มือโมเดลทางการ"
+      href: https://learn.chatgpt.com/docs/model-selection
+    - label: "ผลประเมินที่เผยแพร่"
+      href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+    - label: "คู่มือความเร็วทางการ"
+      href: https://learn.chatgpt.com/docs/agent-configuration/speed
+    - label: "ราคา API"
+      href: https://developers.openai.com/api/docs/pricing
+    - label: "อัตราเครดิต"
+      href: https://learn.chatgpt.com/docs/pricing
+locale: th
+source_locale: zh-CN
+translation_status: reviewed
+reviewed_at: 2026-12-01
+translated_at: 2026-12-01
+source_revision: '12ce077'
+---
+
+import ModelRates from '/src/components/ModelRates.astro';
+
+งานหลายขั้นตอนให้เริ่มด้วย Sol ลอง Luna กับงานประจำที่ชัดเจน Terra กับงานอ่านภาพหรือใช้งานแอป และ Astra กับงานยากที่ตรวจไม่ผ่านซ้ำ ๆ หน้านี้ครอบคลุม Work, Codex และ API ส่วนแชตทั่วไปให้ดู[คู่มือเลือกโมเดล](/th/guide/reference/model-selection/#chat)
+
+**ตรวจสอบแหล่งข้อมูลเมื่อ 2026-12-01** ตัวเลขความเร็วและผลประเมินมาจากข้อมูลที่เผยแพร่ ไม่ใช่การวัดของเว็บไซต์นี้
+
+## สรุปโมเดลทั้งสี่
+
+| โมเดล | การให้เหตุผลและงานที่เหมาะ | โหมดความเร็ว Work / Codex | การควบคุมค่าใช้จ่าย |
+| --- | --- | --- | --- |
+| **GPT-6.2 Astra** | งานซับซ้อน: ไล่ปัญหาข้ามโมดูล ตรวจเทียบหลายแหล่ง และทำตามข้อกำหนดที่เข้มงวด | Standard / Fast / Ultrafast | อัตราสูงสุด ให้ดูว่าช่วยลดการลองใหม่และการแก้งานหรือไม่ |
+| **GPT-6.2 Sol** | งานทั่วไปหลายขั้นตอน: ปรับโค้ด แก้บั๊กทั่วไป และสรุปข้อมูลจากหลายแหล่ง | Standard / Fast / Ultrafast | ใช้เป็นตัวตั้งต้นสำหรับงานส่วนใหญ่ โดยเริ่มที่ Standard |
+| **GPT-6.1 Terra** | การให้เหตุผลจากภาพ: อ่านภาพหน้าจอและกราฟ ใช้แอป และแก้ปัญหาเฉพาะจุด | Standard / Fast | ลองก่อนในงานที่ใช้ภาพ ราคาอินพุตและเอาต์พุต API เป็นครึ่งหนึ่งของ Sol |
+| **GPT-6 Luna** | งานประจำที่ขอบเขตชัด: ดึงฟิลด์ แปลงรูปแบบ หรือแก้ไขเล็กน้อย | Standard / Fast | อัตราต่ำสุด ตรวจผลก่อนประมวลผลจำนวนมาก |
+
+[คู่มือโมเดลทางการ](https://learn.chatgpt.com/docs/model-selection) · OpenAI รายงานว่าในการประเมิน FrontierCode 2.0 ของ Cognition ซึ่งตั้งทั้งสองโมเดลไว้ที่ max คะแนนของ Sol ต่างจาก Astra ไม่เกิน 0.5 คะแนน โดยมีค่าใช้จ่ายประมาณหนึ่งในห้า ผลนี้จำกัดอยู่ที่การประเมินโค้ดดังกล่าว [ผลประเมินที่เผยแพร่](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
+## ความเร็วในการสร้างโทเคนกับเวลาทำงานทั้งหมด
+
+ใน Work / Codex โหมด Fast ของ Astra สร้างโทเคนเร็วประมาณ 1.5 เท่าของ Standard ส่วน Ultrafast ของ Astra และ Sol เร็วสูงสุด 4.5 เท่าของ Standard ของแต่ละโมเดล ไม่ใช่การเปรียบเทียบเวลารวมข้ามโมเดล โหมดที่ใช้ได้ขึ้นอยู่กับแพ็กเกจ ไคลเอนต์ และพื้นที่ทำงาน และการเร่งจะใช้โควตาหรือเครดิตเพิ่ม [คู่มือความเร็วทางการ](https://learn.chatgpt.com/docs/agent-configuration/speed)
+
+## ค่าใช้จ่าย: แยกดอลลาร์ของ API ออกจากเครดิตสมาชิก
+
+### อัตรา Standard ของ API
+
+เป็นอัตรา Standard สำหรับบริบทสั้น ตัวอย่างใช้อินพุตที่ไม่แคช 10,000 โทเคนและเอาต์พุตที่คิดเงิน 2,000 โทเคน ไม่รวมการเขียนแคช ค่าเครื่องมือ หรือการลองใหม่ ดูราคาของ API สำหรับบริบทยาวและระดับบริการอื่น [ราคา API](https://developers.openai.com/api/docs/pricing)
+
+<ModelRates kind="api" caption={"API Standard · ดอลลาร์สหรัฐต่อล้านโทเคน (ยกเว้นตัวอย่าง)"} headers={["โมเดล", "อินพุต", "อินพุตที่แคช", "เอาต์พุต"]} exampleLabel={"ค่าใช้จ่ายตัวอย่าง"} />
+
+### อัตราเครดิต Standard ของ Work / Codex
+
+ใช้กับการใช้งานที่คิดเป็นเครดิตตามเงื่อนไข ไม่ใช่ค่ารายเดือน ดอลลาร์ของ API หรือเปอร์เซ็นต์โควตาในแพ็กเกจ ตรวจตัวคูณ Fast และ Ultrafast ตามวิธีคิดเงิน [อัตราเครดิต](https://learn.chatgpt.com/docs/pricing)
+
+<ModelRates kind="credits" caption={"Work / Codex Standard · เครดิตต่อล้านโทเคน"} headers={["โมเดล", "อินพุต", "อินพุตที่แคช", "เอาต์พุต"]} />
+
+## ตัดสินใจจากงานของคุณเอง
+
+1. ใช้อินพุต เครื่องมือ และเกณฑ์ตรวจรับชุดเดิม ตั้ง Standard เป็นฐานแล้วเปลี่ยนเพียงอย่างเดียวต่อรอบ: โมเดล ระดับการให้เหตุผล หรือความเร็ว
+2. บันทึกผลตรวจรับ เวลาจนได้ผลที่ใช้ได้ ปริมาณการใช้จริง และงานแก้ไข รวมครั้งที่ล้มเหลวและลองใหม่ด้วย
+3. เลือกตัวเลือกที่ผ่านการตรวจรับอย่างสม่ำเสมอและมีต้นทุนรวมต่ำที่สุด ทดสอบโหมดเร็วขึ้นเมื่อการสร้างโทเคนเป็นเหตุที่ทำให้ส่งงานช้า
+
+[แม่แบบบันทึกการใช้งาน](/th/guide/quality/usage-time-and-model-choice/) · [คู่มือเลือกโมเดล](/th/guide/reference/model-selection/)

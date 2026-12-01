@@ -28,7 +28,7 @@ source_revision: '20eb508'
 
 **복잡한 작업에는 GPT‑6.1 Sol을, 명확하고 작은 작업에는 Luna를 먼저 사용해 보세요. 결과 요구가 엄격한 어려운 문제라면 Astra를 고려하세요. 일반 Chat에서는 Instant, Thinking, Pro 중에서 선택합니다.** 먼저 사용하는 제품을 확인한 뒤 해당 표를 참고하세요.
 
-[Work / Codex](#work-codex) · [일반 Chat](#chat) · [요금제와 가격](/ko/chatgpt-pricing/) · [실제 사용량 기록](/ko/guide/quality/usage-time-and-model-choice/)
+[Work / Codex](#work-codex) · [일반 Chat](#chat) · [요금제와 가격](/ko/chatgpt-pricing/) · [실제 사용량 기록](/ko/guide/quality/usage-time-and-model-choice/) · [GPT-6 시리즈 모델 비교](/ko/guide/reference/model-comparison/)
 
 :::note[적용 범위 · 2026-10-24]
 모델, 설정, 한도는 계정, 클라이언트, 작업 공간, 배포 단계에 따라 다릅니다. 이 문서는 특정 날짜 기준의 참고 자료입니다. 추천은 시작점이며 계정의 접근 권한을 보장하지 않습니다. Chat, Work, Codex의 메뉴와 사용량 규칙을 각각 확인하세요.
