@@ -19,7 +19,9 @@
     "i18n:status": "node scripts/i18n-status.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "check:downloads": "node scripts/check-rendered-downloads.mjs"
+    "check:downloads": "node scripts/check-rendered-downloads.mjs",
+    "fetch:chatgpt-prices": "node scripts/fetch-chatgpt-regional-prices.mjs",
+    "test:chatgpt-prices": "node scripts/test-fetch-chatgpt-regional-prices.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.0",

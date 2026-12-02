@@ -1,0 +1,1581 @@
+{
+  "meta": {
+    "fetchedAt": "2026-11-30T11:29:00Z",
+    "fxDate": "2026-11-29T15:22:00Z",
+    "fxSource": "OpenTheRank (CNY display; USD column = the page's data-otr-usd)",
+    "pppSource": "IMF World Economic Outlook, April 2026 (via OpenTheRank)",
+    "pppYear": 2026,
+    "product": "ChatGPT",
+    "sourceUrlTemplate": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+    "source": {
+      "name": "OpenTheRank",
+      "url": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+      "fetchedFrom": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+      "importedAt": "2026-12-02T15:45:14.445Z",
+      "license": "third-party data; published at the site owner's decision"
+    }
+  },
+  "plans": [
+    "Plus",
+    "Pro 5x",
+    "Pro 20x",
+    "Pro 500"
+  ],
+  "rows": [
+    {
+      "cc": "PH",
+      "name": "菲律宾",
+      "continent": "AS",
+      "currency": "PHP",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 999,
+          "raw": "₱999",
+          "usd": 15.66,
+          "cny": 104.53,
+          "vsUsPct": -22,
+          "pppUsd": 51.34,
+          "pppPremiumPct": 157,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 6.1
+        },
+        "Pro 5x": {
+          "local": 6490,
+          "raw": "₱6490",
+          "usd": 101.72,
+          "cny": 678.98,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 9990,
+          "raw": "₱9,990",
+          "usd": 156.58,
+          "cny": 1045.17,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 32490,
+          "raw": "₱32490",
+          "usd": 509.23,
+          "cny": 3399.11,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 12% 增值税",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "CA",
+      "name": "加拿大",
+      "continent": "NA",
+      "currency": "CAD",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 24.99,
+          "raw": "CA$24.99",
+          "usd": 17.54,
+          "cny": 117.08,
+          "vsUsPct": -12,
+          "pppUsd": 20.64,
+          "pppPremiumPct": 3,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 17
+        },
+        "Pro 5x": {
+          "local": 152.99,
+          "raw": "CA$152.99",
+          "usd": 107.36,
+          "cny": 716.63,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 249,
+          "raw": "CA$249",
+          "usd": 174.73,
+          "cny": 1166.32,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 759.99,
+          "raw": "CA$759.99",
+          "usd": 533.3,
+          "cny": 3559.77,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "各省 5-15% GST/HST 不同；加拿大 App Store 标价不含税，结账时按省另加",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "PK",
+      "name": "巴基斯坦",
+      "continent": "AS",
+      "currency": "PKR",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 4900,
+          "raw": "Rs4,900",
+          "usd": 17.72,
+          "cny": 118.28,
+          "vsUsPct": -11,
+          "pppUsd": 69.49,
+          "pppPremiumPct": 248,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 5.1
+        },
+        "Pro 5x": {
+          "local": 27999,
+          "raw": "Rs27,999",
+          "usd": 101.27,
+          "cny": 675.98,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 49900,
+          "raw": "Rs49,900",
+          "usd": 180.48,
+          "cny": 1204.7,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 139999,
+          "raw": "Rs139,999",
+          "usd": 506.35,
+          "cny": 3379.88,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "数字服务销售税按省份 15-16% 不同",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "BR",
+      "name": "巴西",
+      "continent": "SA",
+      "currency": "BRL",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 99.9,
+          "raw": "R$99.9",
+          "usd": 18.02,
+          "cny": 120.28,
+          "vsUsPct": -10,
+          "pppUsd": 35.33,
+          "pppPremiumPct": 77,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 10.2
+        },
+        "Pro 5x": {
+          "local": 524.9,
+          "raw": "R$524.9",
+          "usd": 94.7,
+          "cny": 632.12,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 999.9,
+          "raw": "R$999.9",
+          "usd": 180.4,
+          "cny": 1204.17,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 2599.9,
+          "raw": "R$2599.9",
+          "usd": 469.06,
+          "cny": 3130.97,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "州税（ICMS）7-25% 不同",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "JP",
+      "name": "日本",
+      "continent": "AS",
+      "currency": "JPY",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 3000,
+          "raw": "¥3,000",
+          "usd": 18.8,
+          "cny": 125.49,
+          "vsUsPct": -6,
+          "pppUsd": 30.82,
+          "pppPremiumPct": 54,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 12.2
+        },
+        "Pro 5x": {
+          "local": 16800,
+          "raw": "¥16,800",
+          "usd": 105.3,
+          "cny": 702.88,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 30000,
+          "raw": "¥30,000",
+          "usd": 188.04,
+          "cny": 1255.17,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 84000,
+          "raw": "¥84,000",
+          "usd": 526.51,
+          "cny": 3514.45,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 10% 消费税",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "TR",
+      "name": "土耳其",
+      "continent": "EU",
+      "currency": "TRY",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 999.99,
+          "raw": "₺999.99",
+          "usd": 19.69,
+          "cny": 131.43,
+          "vsUsPct": -2,
+          "pppUsd": 47.45,
+          "pppPremiumPct": 137,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 8.3
+        },
+        "Pro 5x": {
+          "local": 5299.99,
+          "raw": "₺5299.99",
+          "usd": 104.34,
+          "cny": 696.47,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 9999.99,
+          "raw": "₺9,999.99",
+          "usd": 196.87,
+          "cny": 1314.11,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 26499,
+          "raw": "₺26499",
+          "usd": 521.69,
+          "cny": 3482.28,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 20% 增值税",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "AU",
+      "name": "澳大利亚",
+      "continent": "OC",
+      "currency": "AUD",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 29.99,
+          "raw": "A$29.99",
+          "usd": 19.93,
+          "cny": 133.03,
+          "vsUsPct": 0,
+          "pppUsd": 19.16,
+          "pppPremiumPct": -4,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 20.8
+        },
+        "Pro 5x": {
+          "local": 154.99,
+          "raw": "A$154.99",
+          "usd": 103,
+          "cny": 687.52,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 300,
+          "raw": "A$300",
+          "usd": 199.36,
+          "cny": 1330.73,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 769.99,
+          "raw": "A$769.99",
+          "usd": 511.69,
+          "cny": 3415.53,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 10% GST",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "AR",
+      "name": "阿根廷",
+      "continent": "SA",
+      "currency": "USD",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 19.99,
+          "raw": "US$19.99",
+          "usd": 19.99,
+          "cny": 133.43,
+          "vsUsPct": 0,
+          "pppUsd": 41.65,
+          "pppPremiumPct": 108,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 9.6
+        },
+        "Pro 5x": {
+          "local": 100,
+          "raw": "US$100",
+          "usd": 100,
+          "cny": 667.5,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 200,
+          "raw": "US$200",
+          "usd": 200,
+          "cny": 1335,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 500,
+          "raw": "US$500",
+          "usd": 500,
+          "cny": 3337.5,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "21% IVA",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "US",
+      "name": "美国",
+      "continent": "NA",
+      "currency": "USD",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 19.99,
+          "raw": "$19.99",
+          "usd": 19.99,
+          "cny": 133.43,
+          "vsUsPct": 0,
+          "pppUsd": 19.99,
+          "pppPremiumPct": 0,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 20
+        },
+        "Pro 5x": {
+          "local": 100,
+          "raw": "$100",
+          "usd": 100,
+          "cny": 667.5,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 200,
+          "raw": "$200",
+          "usd": 200,
+          "cny": 1335,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 500,
+          "raw": "$500",
+          "usd": 500,
+          "cny": 3337.5,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "各州销售税 0-10% 不同",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "BO",
+      "name": "玻利维亚",
+      "continent": "SA",
+      "currency": "USD",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 19.99,
+          "raw": "US$19.99",
+          "usd": 19.99,
+          "cny": 133.43,
+          "vsUsPct": 0,
+          "pppUsd": 72.69,
+          "pppPremiumPct": 264,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 5.5
+        },
+        "Pro 5x": {
+          "local": 100,
+          "raw": "US$100",
+          "usd": 100,
+          "cny": 667.5,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 200,
+          "raw": "US$200",
+          "usd": 200,
+          "cny": 1335,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 500,
+          "raw": "US$500",
+          "usd": 500,
+          "cny": 3337.5,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "13% IVA included",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "MX",
+      "name": "墨西哥",
+      "continent": "NA",
+      "currency": "MXN",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 399,
+          "raw": "MXN399",
+          "usd": 20.32,
+          "cny": 135.64,
+          "vsUsPct": 2,
+          "pppUsd": 32.77,
+          "pppPremiumPct": 64,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 12.4
+        },
+        "Pro 5x": {
+          "local": 1989,
+          "raw": "MXN1989",
+          "usd": 101.3,
+          "cny": 676.18,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 3999,
+          "raw": "MXN3,999",
+          "usd": 203.68,
+          "cny": 1359.56,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 9899,
+          "raw": "MXN9899",
+          "usd": 504.17,
+          "cny": 3365.33,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 16% IVA",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "TH",
+      "name": "泰国",
+      "continent": "AS",
+      "currency": "THB",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 699,
+          "raw": "฿699",
+          "usd": 20.61,
+          "cny": 137.57,
+          "vsUsPct": 3,
+          "pppUsd": 68.7,
+          "pppPremiumPct": 244,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 6
+        },
+        "Pro 5x": {
+          "local": 3350,
+          "raw": "฿3350",
+          "usd": 98.76,
+          "cny": 659.22,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 6990,
+          "raw": "฿6990",
+          "usd": 206.07,
+          "cny": 1375.52,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 16490,
+          "raw": "฿16490",
+          "usd": 486.13,
+          "cny": 3244.91,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "含 7% 增值税",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "TW",
+      "name": "台湾",
+      "continent": "AS",
+      "currency": "TWD",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 690,
+          "raw": "NT$690",
+          "usd": 20.93,
+          "cny": 139.71,
+          "vsUsPct": 5,
+          "pppUsd": 49.83,
+          "pppPremiumPct": 149,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 8.4
+        },
+        "Pro 5x": {
+          "local": 3300,
+          "raw": "NT$3,300",
+          "usd": 100.11,
+          "cny": 668.23,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 6990,
+          "raw": "NT$6,990",
+          "usd": 212.04,
+          "cny": 1415.36,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 16500,
+          "raw": "NT$16,500",
+          "usd": 500.53,
+          "cny": 3341.03,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "含 5% 增值税",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "IN",
+      "name": "印度",
+      "continent": "AS",
+      "currency": "INR",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 1999,
+          "raw": "₹1,999",
+          "usd": 21.46,
+          "cny": 143.25,
+          "vsUsPct": 7,
+          "pppUsd": 99.81,
+          "pppPremiumPct": 399,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 4.3
+        },
+        "Pro 5x": {
+          "local": 10699,
+          "raw": "₹10,699",
+          "usd": 114.85,
+          "cny": 766.62,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 19900,
+          "raw": "₹19,900",
+          "usd": 213.62,
+          "cny": 1425.91,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 52900,
+          "raw": "₹52,900",
+          "usd": 567.87,
+          "cny": 3790.53,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 18% GST",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "KR",
+      "name": "韩国",
+      "continent": "AS",
+      "currency": "KRW",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 29000,
+          "raw": "₩29,000",
+          "usd": 21.73,
+          "cny": 145.05,
+          "vsUsPct": 9,
+          "pppUsd": 36.83,
+          "pppPremiumPct": 84,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 11.8
+        },
+        "Pro 5x": {
+          "local": 159000,
+          "raw": "₩159,000",
+          "usd": 119.17,
+          "cny": 795.46,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 299000,
+          "raw": "₩299,000",
+          "usd": 224.09,
+          "cny": 1495.8,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 790000,
+          "raw": "₩790,000",
+          "usd": 592.08,
+          "cny": 3952.13,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 10% 增值税",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "NG",
+      "name": "尼日利亚",
+      "continent": "AF",
+      "currency": "NGN",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 31500,
+          "raw": "₦31,500",
+          "usd": 23.16,
+          "cny": 154.59,
+          "vsUsPct": 16,
+          "pppUsd": 140.36,
+          "pppPremiumPct": 602,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 3.3
+        },
+        "Pro 5x": {
+          "local": 144900,
+          "raw": "₦144,900",
+          "usd": 106.55,
+          "cny": 711.22,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 299900,
+          "raw": "₦299,900",
+          "usd": 220.53,
+          "cny": 1472.04,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 699900,
+          "raw": "₦699,900",
+          "usd": 514.67,
+          "cny": 3435.42,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 7.5% 增值税",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "SG",
+      "name": "新加坡",
+      "continent": "AS",
+      "currency": "SGD",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 29.98,
+          "raw": "S$29.98",
+          "usd": 23.23,
+          "cny": 155.06,
+          "vsUsPct": 16,
+          "pppUsd": 37.17,
+          "pppPremiumPct": 86,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 12.5
+        },
+        "Pro 5x": {
+          "local": 137.98,
+          "raw": "S$137.98",
+          "usd": 106.91,
+          "cny": 713.62,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 299.98,
+          "raw": "S$299.98",
+          "usd": 232.42,
+          "cny": 1551.4,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 689.98,
+          "raw": "S$689.98",
+          "usd": 534.59,
+          "cny": 3568.38,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "含 9% 消费税",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "DE",
+      "name": "德国",
+      "continent": "EU",
+      "currency": "EUR",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 22.99,
+          "raw": "€22.99",
+          "usd": 25.14,
+          "cny": 167.81,
+          "vsUsPct": 26,
+          "pppUsd": 29.93,
+          "pppPremiumPct": 50,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 16.8
+        },
+        "Pro 5x": {
+          "local": 102.99,
+          "raw": "€102.99",
+          "usd": 112.64,
+          "cny": 751.87,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 229,
+          "raw": "€229",
+          "usd": 250.46,
+          "cny": 1671.82,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 509.99,
+          "raw": "€509.99",
+          "usd": 557.78,
+          "cny": 3723.18,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 19% 增值税",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "FR",
+      "name": "法国",
+      "continent": "EU",
+      "currency": "EUR",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 22.99,
+          "raw": "€22.99",
+          "usd": 25.14,
+          "cny": 167.81,
+          "vsUsPct": 26,
+          "pppUsd": 33.52,
+          "pppPremiumPct": 68,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 15
+        },
+        "Pro 5x": {
+          "local": 102.99,
+          "raw": "€102.99",
+          "usd": 112.64,
+          "cny": 751.87,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 229,
+          "raw": "€229",
+          "usd": 250.46,
+          "cny": 1671.82,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 509.99,
+          "raw": "€509.99",
+          "usd": 557.78,
+          "cny": 3723.18,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 20% 增值税",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "GB",
+      "name": "英国",
+      "continent": "EU",
+      "currency": "GBP",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 19.99,
+          "raw": "£19.99",
+          "usd": 26.18,
+          "cny": 174.75,
+          "vsUsPct": 31,
+          "pppUsd": 29.09,
+          "pppPremiumPct": 46,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 18
+        },
+        "Pro 5x": {
+          "local": 88.9,
+          "raw": "£88.9",
+          "usd": 116.45,
+          "cny": 777.3,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 200,
+          "raw": "£200",
+          "usd": 261.97,
+          "cny": 1748.65,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 444.99,
+          "raw": "£444.99",
+          "usd": 582.87,
+          "cny": 3890.65,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 20% 增值税",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    },
+    {
+      "cc": "DK",
+      "name": "丹麦",
+      "continent": "EU",
+      "currency": "DKK",
+      "status": "ok",
+      "prices": {
+        "Plus": {
+          "local": 179,
+          "raw": "179",
+          "usd": 26.24,
+          "cny": 175.15,
+          "vsUsPct": 31,
+          "pppUsd": 28.68,
+          "pppPremiumPct": 43,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/",
+          "pppIndex": 18.3
+        },
+        "Pro 5x": {
+          "local": 789,
+          "raw": "789",
+          "usd": 115.64,
+          "cny": 771.9,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 20x": {
+          "local": 1799,
+          "raw": "1799",
+          "usd": 263.67,
+          "cny": 1759.99,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        },
+        "Pro 500": {
+          "local": 3899,
+          "raw": "3899",
+          "usd": 571.46,
+          "cny": 3814.49,
+          "vsUsPct": null,
+          "pppUsd": null,
+          "pppPremiumPct": null,
+          "sourceUrl": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+        }
+      },
+      "note": {
+        "tax": "已含 25% 增值税",
+        "risk": "low",
+        "riskNote": null
+      },
+      "fetchedAt": "2026-11-30T11:29:00Z"
+    }
+  ],
+  "play": [
+    {
+      "cc": "ID",
+      "name": "印度尼西亚",
+      "continent": "AS",
+      "currency": "IDR",
+      "minUsd": 4.09,
+      "maxUsd": 460.89,
+      "rawRange": "Rp 75.000 – 8.445.000",
+      "vsUsPct": -49,
+      "note": {
+        "tax": "已含 11% 增值税",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      }
+    },
+    {
+      "cc": "LK",
+      "name": "斯里兰卡",
+      "continent": "AS",
+      "currency": "LKR",
+      "minUsd": 4.51,
+      "maxUsd": 464.64,
+      "rawRange": "LKR 1,499.00 – 154,495.00",
+      "vsUsPct": -44,
+      "note": {
+        "tax": "已含 18% 增值税",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      }
+    },
+    {
+      "cc": "BR",
+      "name": "巴西",
+      "continent": "SA",
+      "currency": "BRL",
+      "minUsd": 7.16,
+      "maxUsd": 465.35,
+      "rawRange": "R$39.99 – 2,599.90",
+      "vsUsPct": -10,
+      "note": {
+        "tax": "各州税率不同；无全国统一增值税",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "CA",
+      "name": "加拿大",
+      "continent": "NA",
+      "currency": "CAD",
+      "minUsd": 7.72,
+      "maxUsd": 477.43,
+      "rawRange": "$11.00 – $679.99",
+      "vsUsPct": -4,
+      "note": {
+        "tax": "各省 5-15% GST/HST 不同",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "EG",
+      "name": "埃及",
+      "continent": "AF",
+      "currency": "EGP",
+      "minUsd": 4.01,
+      "maxUsd": 492.5,
+      "rawRange": "EGP 220.00 – 26,999.99",
+      "vsUsPct": -50,
+      "note": {
+        "tax": "已含 14% 增值税",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      }
+    },
+    {
+      "cc": "US",
+      "name": "美国",
+      "continent": "NA",
+      "currency": "USD",
+      "minUsd": 8,
+      "maxUsd": 500,
+      "rawRange": "$8.00 – $500.00",
+      "vsUsPct": 0,
+      "note": {
+        "tax": "各州销售税 0-10% 不同",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "VN",
+      "name": "越南",
+      "continent": "AS",
+      "currency": "VND",
+      "minUsd": 4.65,
+      "maxUsd": 503.07,
+      "rawRange": "₫120,000 – ₫12,995,000",
+      "vsUsPct": -42,
+      "note": {
+        "tax": "已含 10% 增值税",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      }
+    },
+    {
+      "cc": "BO",
+      "name": "玻利维亚",
+      "continent": "SA",
+      "currency": "BOB",
+      "minUsd": 5.03,
+      "maxUsd": 503.76,
+      "rawRange": "BOB 59.40 – 5,952.40",
+      "vsUsPct": -37,
+      "note": {
+        "tax": "13% IVA included",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      }
+    },
+    {
+      "cc": "MX",
+      "name": "墨西哥",
+      "continent": "NA",
+      "currency": "MXN",
+      "minUsd": 6.57,
+      "maxUsd": 504.33,
+      "rawRange": "MX$129.00 – 9,899.00",
+      "vsUsPct": -18,
+      "note": {
+        "tax": "已含 16% IVA",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "PK",
+      "name": "巴基斯坦",
+      "continent": "AS",
+      "currency": "PKR",
+      "minUsd": 5.06,
+      "maxUsd": 506.26,
+      "rawRange": "Rs 1,400.00 – 139,999.00",
+      "vsUsPct": -37,
+      "note": {
+        "tax": "数字服务销售税按省份 15-16% 不同",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      }
+    },
+    {
+      "cc": "CO",
+      "name": "哥伦比亚",
+      "continent": "SA",
+      "currency": "COP",
+      "minUsd": 6.97,
+      "maxUsd": 509.11,
+      "rawRange": "COP 24,900 – 1,819,900",
+      "vsUsPct": -13,
+      "note": {
+        "tax": "19% IVA included",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      }
+    },
+    {
+      "cc": "PH",
+      "name": "菲律宾",
+      "continent": "AS",
+      "currency": "PHP",
+      "minUsd": 4.71,
+      "maxUsd": 509.61,
+      "rawRange": "₱300.00 – ₱32,490.00",
+      "vsUsPct": -41,
+      "note": {
+        "tax": "已含 12% 增值税",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      }
+    },
+    {
+      "cc": "AU",
+      "name": "澳大利亚",
+      "continent": "OC",
+      "currency": "AUD",
+      "minUsd": 8.65,
+      "maxUsd": 512.3,
+      "rawRange": "$13.00 – $769.99",
+      "vsUsPct": 8,
+      "note": {
+        "tax": "已含 10% GST",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "NG",
+      "name": "尼日利亚",
+      "continent": "AF",
+      "currency": "NGN",
+      "minUsd": 5.14,
+      "maxUsd": 513.46,
+      "rawRange": "₦7,000.00 – ₦699,900.00",
+      "vsUsPct": -36,
+      "note": {
+        "tax": "已含 7.5% 增值税",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      }
+    },
+    {
+      "cc": "TR",
+      "name": "土耳其",
+      "continent": "EU",
+      "currency": "TRY",
+      "minUsd": 4.92,
+      "maxUsd": 521.7,
+      "rawRange": "TRY 249.99 – 26,499.00",
+      "vsUsPct": -38,
+      "note": {
+        "tax": "已含 20% 增值税",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      }
+    },
+    {
+      "cc": "JP",
+      "name": "日本",
+      "continent": "AS",
+      "currency": "JPY",
+      "minUsd": 8.78,
+      "maxUsd": 526.59,
+      "rawRange": "¥1,400 – ¥84,000",
+      "vsUsPct": 10,
+      "note": {
+        "tax": "已含 10% 消费税",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "ZA",
+      "name": "南非",
+      "continent": "AF",
+      "currency": "ZAR",
+      "minUsd": 8.58,
+      "maxUsd": 529.67,
+      "rawRange": "R 149,00 – 9 199,00",
+      "vsUsPct": 7,
+      "note": {
+        "tax": "已含 15% 增值税",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "PL",
+      "name": "波兰",
+      "continent": "EU",
+      "currency": "PLN",
+      "minUsd": 8.57,
+      "maxUsd": 538.76,
+      "rawRange": "34,99 PLN – 2.199,00 PLN",
+      "vsUsPct": 7,
+      "note": {
+        "tax": "已含 23% 增值税",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "BG",
+      "name": "保加利亚",
+      "continent": "EU",
+      "currency": "BGN",
+      "minUsd": 14.22,
+      "maxUsd": 558.2,
+      "rawRange": "€12.99 – €509.99",
+      "vsUsPct": 78,
+      "note": {
+        "tax": "已含 20% 增值税",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "FR",
+      "name": "法国",
+      "continent": "EU",
+      "currency": "EUR",
+      "minUsd": 8.75,
+      "maxUsd": 558.2,
+      "rawRange": "€7.99 – €509.99",
+      "vsUsPct": 9,
+      "note": {
+        "tax": "已含 20% 增值税",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "DE",
+      "name": "德国",
+      "continent": "EU",
+      "currency": "EUR",
+      "minUsd": 8.75,
+      "maxUsd": 558.2,
+      "rawRange": "€7.99 – €509.99",
+      "vsUsPct": 9,
+      "note": {
+        "tax": "已含 19% 增值税",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "IN",
+      "name": "印度",
+      "continent": "AS",
+      "currency": "INR",
+      "minUsd": 4.29,
+      "maxUsd": 569.16,
+      "rawRange": "₹399.00 – ₹52,900.00",
+      "vsUsPct": -46,
+      "note": {
+        "tax": "已含 18% GST",
+        "risk": "medium",
+        "riskNote": "可能需要本地账单地址、IP 和礼品卡"
+      }
+    },
+    {
+      "cc": "DK",
+      "name": "丹麦",
+      "continent": "EU",
+      "currency": "DKK",
+      "minUsd": 9.39,
+      "maxUsd": 571.84,
+      "rawRange": "64,00 kr. – 3.899,00 kr.",
+      "vsUsPct": 17,
+      "note": {
+        "tax": "已含 25% 增值税",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "GB",
+      "name": "英国",
+      "continent": "EU",
+      "currency": "GBP",
+      "minUsd": 9.16,
+      "maxUsd": 583.11,
+      "rawRange": "£6.99 – £444.99",
+      "vsUsPct": 15,
+      "note": {
+        "tax": "已含 20% 增值税",
+        "risk": "low",
+        "riskNote": null
+      }
+    },
+    {
+      "cc": "HU",
+      "name": "匈牙利",
+      "continent": "EU",
+      "currency": "HUF",
+      "minUsd": 8.84,
+      "maxUsd": 591.56,
+      "rawRange": "2 990 HUF – 199 990 HUF",
+      "vsUsPct": 10,
+      "note": {
+        "tax": "27% VAT included",
+        "risk": "low",
+        "riskNote": null
+      }
+    }
+  ],
+  "playFetchedAt": "2026-11-29T13:45:00Z",
+  "failures": []
+}

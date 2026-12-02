@@ -1,0 +1,95 @@
+---
+import { flag, priceBand, interpolate, type RegionalView } from '../../data/chatgptRegional';
+import RegionalTable from './RegionalTable.astro';
+interface Props { view: RegionalView; }
+const {view:v}=Astro.props;
+const continents=Object.entries(v.r.continents).filter(([code])=>v.rows.some(row=>row.continent===code));
+const baseline=v.pppRows.find(row=>row.cc==='US')?.prices[v.summaryPlan].pppUsd ?? null;
+// Baseline can still be observed as an auxiliary US anchor on a --only run.
+const anchor=v.pppRows[0]?.prices[v.summaryPlan];
+const usBaseline=baseline ?? (anchor && anchor.pppUsd!==null && anchor.pppPremiumPct!==null ? anchor.pppUsd/(1+anchor.pppPremiumPct/100) : null);
+const max=Math.max(1,usBaseline || 0,...v.pppRows.flatMap(row=>[row.prices[v.summaryPlan].usd!,row.prices[v.summaryPlan].pppUsd!]));
+const x=(value:number)=>12+value/max*576;
+const historyItem=(change:RegionalView['history'][number])=>{
+  const currency=change.currency || v.rows.find(row=>row.cc===change.cc)?.currency;
+  return {label:change.kind==='new'?v.r.listed:change.kind==='up'?v.r.up:v.r.down,currency};
+};
+---
+<section class="plan-section" id="regional-prices" aria-labelledby="regional-heading" data-regional-root>
+  <header class="section-heading"><span class="section-number" aria-hidden="true"></span><p class="eyebrow">App Store</p><h2 id="regional-heading">{v.r.regional}</h2></header>
+  <div class="regional-controls" data-regional-controls hidden>
+    <div class="continent-chips" role="group" aria-label={v.r.all}>
+      <button type="button" data-continent-filter="all" aria-pressed="true">{v.r.all}</button>
+      {continents.map(([code,label])=><button type="button" data-continent-filter={code} aria-pressed="false">{label}</button>)}
+    </div>
+    <label>{v.r.sort}<select data-regional-sort><option value="asc">{v.r.ascending}</option><option value="desc">{v.r.descending}</option></select></label>
+  </div>
+  <p class="regional-no-results" role="status" data-no-results hidden>{v.r.noResults}</p>
+  <RegionalTable view={v} rows={v.rows.slice(0,5)} />
+  <details class="regional-more" data-remaining-details hidden={v.rows.length<=5}>
+    <summary data-remaining-label data-template={v.r.showRemaining}>{interpolate(v.r.showRemaining,{count:Math.max(0,v.rows.length-5)})}</summary>
+    <RegionalTable view={v} rows={v.rows.slice(5)} remaining />
+  </details>
+</section>
+{v.play.length>0 && <section class="plan-section" id="play-prices" aria-labelledby="play-heading">
+  <header class="section-heading"><span class="section-number" aria-hidden="true"></span><p class="eyebrow">Google Play</p><h2 id="play-heading">{v.r.play}</h2></header>
+  <p class="section-note">{v.r.playIntro}</p>
+  <div class="snapshot-table regional-table" tabindex="0" role="region" aria-label={v.r.play}><table>
+    <caption>{v.r.play} · USD</caption>
+    <thead><tr><th scope="col">{v.r.region}</th><th scope="col" class="numeric-cell">{v.r.playRange}</th><th scope="col">{v.r.playVs}</th>{v.language==='zh-CN' && <th scope="col">税费 / 风险</th>}</tr></thead>
+    <tbody>{v.play.map(row=><tr data-cc={row.cc}>
+      <th scope="row"><span aria-hidden="true">{flag(row.cc)}</span> {v.name(row.cc)} <small>{row.cc}</small></th>
+      <td class="numeric-cell"><span class:list={['regional-price',`tone-${priceBand(row.vsUsPct)}`]}>{v.usd(row.minUsd)}{row.maxUsd!==null && <> – {v.usd(row.maxUsd)}</>}</span><small class="local-price">≈ {row.rawRange}</small></td>
+      <td><span class:list={['regional-badge',`tone-${priceBand(row.vsUsPct)}`]}>{v.pct(row.vsUsPct)}</span></td>
+      {v.language==='zh-CN' && <td class="regional-note">{row.note?.tax && <span>{row.note.tax}</span>}{row.note?.risk && <span class={`risk risk--${row.note.risk}`}>风险：{({low:'低',medium:'中',high:'高'} as Record<string,string>)[row.note.risk] ?? row.note.risk}</span>}{row.note?.riskNote && <small>{row.note.riskNote}</small>}</td>}
+    </tr>)}</tbody>
+  </table></div>
+</section>}
+{v.pppRows.length>0 && <section class="plan-section" id="ppp-chart" aria-labelledby="ppp-heading" data-ppp-root>
+  <header class="section-heading"><span class="section-number" aria-hidden="true"></span><p class="eyebrow">{v.summaryPlan} · IMF WEO</p><h2 id="ppp-heading">{v.r.ppp}</h2></header>
+  <p class="section-note">{interpolate(v.r.pppIntro,{plan:v.summaryPlan})}</p>
+  <div class="continent-chips" data-ppp-controls hidden role="group" aria-label={v.r.all}>
+    <button type="button" data-ppp-filter="all" aria-pressed="true">{v.r.all}</button>
+    {continents.filter(([code])=>v.pppRows.some(row=>row.continent===code)).map(([code,label])=><button type="button" data-ppp-filter={code} aria-pressed="false">{label}</button>)}
+  </div>
+  <ul class="ppp-legend">
+    <li><span class="dot dot--hollow" aria-hidden="true"></span>{v.r.listPrice}</li>
+    <li><span class="dot" aria-hidden="true"></span>{v.r.pppPrice}</li>
+    <li><span class="baseline-symbol" aria-hidden="true"></span>{v.r.baseline}: {v.number(usBaseline || 0)}</li>
+  </ul>
+  <ul class="ppp-bands">{['severe','moderate','fair','friendly'].map(band=><li class={`tone-${band}`}>{v.r[band as 'severe'|'moderate'|'fair'|'friendly']}</li>)}</ul>
+  <div class="ppp-plot">
+    {v.pppRows.map(row=>{const p=row.prices[v.summaryPlan];const label=`${v.name(row.cc)}: ${v.r.listPrice} ${v.usd(p.usd)}; ${v.r.pppPrice} ${v.number(p.pppUsd!)}; ${v.pct(p.pppPremiumPct)}`;return <div class:list={['ppp-row',`tone-${priceBand(p.pppPremiumPct)}`]} data-ppp-row data-continent={row.continent}>
+      <h3><span aria-hidden="true">{flag(row.cc)}</span> {v.name(row.cc)}</h3>
+      <svg class="ppp-dumbbell" viewBox="0 0 600 44" role="img" aria-label={label}>
+        <title>{label}</title>
+        <line x1="12" x2="588" y1="22" y2="22" class="ppp-track" />
+        {usBaseline!==null && <line x1={x(usBaseline)} x2={x(usBaseline)} y1="0" y2="44" class="ppp-baseline" />}
+        <line x1={x(p.usd!)} x2={x(p.pppUsd!)} y1="22" y2="22" class="ppp-connector" />
+        <circle cx={x(p.usd!)} cy="22" r="6" class="ppp-list-dot" />
+        <circle cx={x(p.pppUsd!)} cy="22" r="6" class="ppp-spend-dot" />
+      </svg>
+      <div class="ppp-values"><span>{v.r.listPrice}: <b>{v.usd(p.usd)}</b></span><span>{v.r.pppPrice}: <b>{v.number(p.pppUsd!)}</b></span><strong>{v.pct(p.pppPremiumPct)}</strong></div>
+    </div>;})}
+  </div>
+  <details class="regional-more"><summary>{v.r.fallback}</summary>
+    <div class="snapshot-table" tabindex="0" role="region" aria-label={v.r.fallback}><table>
+      <caption>{v.summaryPlan} · {v.r.ppp} · {v.meta.pppYear}</caption>
+      <thead><tr><th scope="col">{v.r.region}</th><th scope="col" class="numeric-cell">{v.r.listPrice}</th><th scope="col" class="numeric-cell">{v.r.pppPrice}</th><th scope="col" class="numeric-cell">{v.r.pppPremium}</th></tr></thead>
+      <tbody>{v.pppRows.map(row=><tr data-ppp-row data-continent={row.continent}><th scope="row">{v.name(row.cc)}</th><td class="numeric-cell">{v.usd(row.prices[v.summaryPlan].usd)}</td><td class="numeric-cell">{v.number(row.prices[v.summaryPlan].pppUsd!)}</td><td class="numeric-cell">{v.pct(row.prices[v.summaryPlan].pppPremiumPct)}</td></tr>)}</tbody>
+    </table></div>
+  </details>
+</section>}
+{v.history.length>0 && <section class="plan-section" id="price-changes" aria-labelledby="changes-heading">
+  <header class="section-heading"><span class="section-number" aria-hidden="true"></span><p class="eyebrow">{[...new Set(v.history.map(c=>(c as {store?:string}).store ?? "App Store"))].join(" · ")}</p><h2 id="changes-heading">{v.r.changes}</h2></header>
+  <ol class="regional-change-list">{v.history.slice(0,5).map(change=>{const item=historyItem(change);return <li>
+    <time datetime={change.date}>{change.date.slice(0,10)}</time><span>{v.name(change.cc)} · {change.plan}</span><strong>{item.label}</strong>
+    <span>{change.from===null?'—':item.currency?v.local(change.from,item.currency):change.from} → {item.currency?v.local(change.to,item.currency):change.to}</span>
+    {change.pct!==null && <span>{v.pct(change.pct)}</span>}
+  </li>;})}</ol>
+  {v.history.length>5 && <details class="regional-more"><summary>{v.r.viewAll}</summary><ol class="regional-change-list" start="6">{v.history.slice(5).map(change=>{const item=historyItem(change);return <li>
+    <time datetime={change.date}>{change.date.slice(0,10)}</time><span>{v.name(change.cc)} · {change.plan}</span><strong>{item.label}</strong>
+    <span>{change.from===null?'—':item.currency?v.local(change.from,item.currency):change.from} → {item.currency?v.local(change.to,item.currency):change.to}</span>
+    {change.pct!==null && <span>{v.pct(change.pct)}</span>}
+  </li>;})}</ol></details>}
+</section>}

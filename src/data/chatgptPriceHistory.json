@@ -1,0 +1,77 @@
+[
+  {
+    "date": "2026-09-30",
+    "cc": "KR",
+    "plan": "Pro 200",
+    "currency": "KRW",
+    "from": 159000,
+    "to": 310000,
+    "pct": 95,
+    "kind": "new",
+    "store": "Google Play",
+    "source": {
+      "name": "OpenTheRank",
+      "url": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+    }
+  },
+  {
+    "date": "2026-09-30",
+    "cc": "LK",
+    "plan": "Pro 500",
+    "currency": "LKR",
+    "from": 30899,
+    "to": 154495,
+    "pct": 400,
+    "kind": "new",
+    "store": "Google Play",
+    "source": {
+      "name": "OpenTheRank",
+      "url": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+    }
+  },
+  {
+    "date": "2026-09-30",
+    "cc": "ID",
+    "plan": "Pro 500",
+    "currency": "IDR",
+    "from": 1689000,
+    "to": 8445000,
+    "pct": 400,
+    "kind": "new",
+    "store": "Google Play",
+    "source": {
+      "name": "OpenTheRank",
+      "url": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+    }
+  },
+  {
+    "date": "2026-09-30",
+    "cc": "CA",
+    "plan": "Pro 500",
+    "currency": "CAD",
+    "from": 135.99,
+    "to": 679.99,
+    "pct": 400,
+    "kind": "new",
+    "store": "Google Play",
+    "source": {
+      "name": "OpenTheRank",
+      "url": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+    }
+  },
+  {
+    "date": "2026-09-30",
+    "cc": "BO",
+    "plan": "Pro 500",
+    "currency": "BOB",
+    "from": 1190.48,
+    "to": 5952.4,
+    "pct": 400,
+    "kind": "new",
+    "store": "Google Play",
+    "source": {
+      "name": "OpenTheRank",
+      "url": "https://opentherank.com/zh/ai-pricing/chatgpt/"
+    }
+  }
+]

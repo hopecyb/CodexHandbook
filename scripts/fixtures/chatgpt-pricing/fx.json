@@ -1,0 +1,12 @@
+{
+  "fixture": true,
+  "date": "2025-01-02",
+  "rates": {
+    "USD": 1,
+    "PHP": 60,
+    "JPY": 150,
+    "EUR": 1,
+    "BRL": 6,
+    "INR": 100
+  }
+}

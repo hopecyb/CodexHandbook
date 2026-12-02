@@ -6,6 +6,8 @@ import planQuotes from '../../data/chatgptPlanQuotes.json';
 import planCopy from '../../data/chatgptPlanCopy.json';
 import snapshotCopy from '../../data/chatgptSnapshotCopy.json';
 import Analytics from '../Analytics.astro';
+import { regionalView, flag, priceBand } from '../../data/chatgptRegional';
+import RegionalPrices from './RegionalPrices.astro';
 import PricingFooter from './PricingFooter.astro';
 import {
 	standaloneHref,
@@ -27,19 +29,6 @@ const languageRoutes = Object.fromEntries(
 );
 const currentPath = standaloneHref('chatgpt-pricing', currentLocale);
 const canonicalUrl = `https://codexhandbook.com${currentPath}`;
-const structuredData = {
-	'@context': 'https://schema.org',
-	'@type': 'WebPage',
-	name: planCopy[initialLanguage].title,
-	description: planCopy[initialLanguage].subtitle,
-	url: canonicalUrl,
-	inLanguage: initialLanguage,
-	isPartOf: {
-		'@type': 'WebSite',
-		name: 'Codex Handbook',
-		url: 'https://codexhandbook.com/',
-	},
-};
 
 function localizedPath(path: string, locale: StandaloneLocaleCode = currentLocale) {
 	if (locale === 'root') return path;
@@ -68,18 +57,60 @@ const planCheckedAt = planQuotes.reduce(
 );
 const officialNote = plan.officialNote.replace(/\d{4}-\d{2}-\d{2}/, planCheckedAt);
 
-function formatPlanPrice(quote: (typeof planQuotes)[number]) {
-	if (quote.period !== 'user-month' || !('billing' in quote)) {
-		return `${quote.currency} ${quote.amount} / ${plan.month}`;
-	}
-	if (initialLanguage === 'zh-CN') {
-		return `${quote.currency} ${quote.amount} / 用户 / 月（${quote.billing === 'annual' ? '年付' : '月付'}，至少 2 人）`;
-	}
-	if (initialLanguage === 'zh-TW') {
-		return `${quote.currency} ${quote.amount} / 使用者 / 月（${quote.billing === 'annual' ? '年付' : '月付'}，至少 2 人）`;
-	}
-	return `${quote.currency} ${quote.amount} / user / ${plan.month} · ${quote.billing} billing · minimum 2 users`;
+const ui = plan.redesign;
+const regional = regionalView(initialLanguage);
+const hasRegional = regional.rows.length > 0;
+const snapshotCheckedAt = quotes.reduce((latest, quote) => quote.checkedAt > latest ? quote.checkedAt : latest, '0000-00-00');
+const freshness = ui.freshness.replace('{official}', planCheckedAt).replace('{snapshot}', snapshotCheckedAt);
+const maxPrice = Math.max(...planQuotes.map(quote => quote.amount));
+const statQuotes = ['Plus', 'Pro 100', 'Pro 200', 'Pro 500'].map(name => planQuotes.find(quote => quote.plan === name)!);
+const sectionLinks = [
+	...(hasRegional ? [['regional-prices', regional.r.regional]] : []),
+	...(regional.play.length ? [['play-prices', regional.r.play]] : []),
+	...(regional.pppRows.length ? [['ppp-chart', regional.r.ppp]] : []),
+	...(regional.history.length ? [['price-changes', regional.r.changes]] : []),
+	['plan-selection', ui.navPlans], ['official-prices', plan.official],
+	['channel-history', ui.snapshot], ['timeline', ui.timeline],
+	['notes-heading', ui.method], ['faq', ui.faq],
+];
+const faqs = [
+	[ui.faqPlanQuestion, ui.faqPlanAnswer],
+	[ui.faqGoQuestion, ui.faqGoAnswer],
+	[ui.faqApiQuestion, ui.faqApiAnswer],
+	[ui.faqStoreQuestion, `${plan.historyNote} ${copy.unknown} ${copy.ambiguity}`],
+	...regional.faqs,
+];
+
+function billingBasis(quote: (typeof planQuotes)[number]) {
+	return quote.period === 'user-month'
+		? `${quote.billing === 'annual' ? ui.annualBasis : ui.monthlyBilling} · ${ui.perUser.replace('{minimum}', String(quote.minimumUsers))}`
+		: ui.monthlyBasis;
 }
+
+// Match item names only: never equate Pro 5x / 20x with an official Pro tier.
+// Keep every same-name Plus amount; the source specifies no billing periods.
+function snapshotPrices(name: string) {
+	return quotes.filter(quote => quote.label === `ChatGPT ${name}`)
+		.map(quote => `${quote.currency} ${quote.amount}`).join(' · ');
+}
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': ['WebPage', 'FAQPage'],
+	mainEntity: faqs.map(([question, answer]) => ({
+		'@type': 'Question', name: question,
+		acceptedAnswer: { '@type': 'Answer', text: answer },
+	})),
+	name: planCopy[initialLanguage].title,
+	description: planCopy[initialLanguage].subtitle,
+	url: canonicalUrl,
+	inLanguage: initialLanguage,
+	isPartOf: {
+		'@type': 'WebSite',
+		name: 'Codex Handbook',
+		url: 'https://codexhandbook.com/',
+	},
+};
 
 ---
 
@@ -144,75 +175,132 @@ function formatPlanPrice(quote: (typeof planQuotes)[number]) {
 				</div>
 			</nav>
 
-            <div lang={initialLanguage}>
-            <section class="hero">
-                <div>
-                    <p class="eyebrow">{copy.sourceChecked} · {planCheckedAt}</p>
-                    <h1>{plan.title}</h1>
-                    <p>{plan.subtitle}</p>
-                </div>
-            </section>
-            <nav class="snapshot-languages" aria-label={t('language')}>
-                {languages.map(language => <a href={languageRoutes[language.code]} aria-current={language.code === initialLanguage ? 'page' : undefined}>{language.label}</a>)}
-            </nav>
-            <nav class="snapshot-languages section-links" aria-label={plan.navigation}>
-                <a href="#plan-selection">{plan.plans}</a>
-                <a href="#official-prices">{plan.official}</a>
-                <a href="#channel-history">{plan.history}</a>
-                <a href="#notes-heading">{plan.notes}</a>
-            </nav>
-            <p class="model-guide-link"><a href={guideHref}>{plan.guide}</a></p>
-            <section class="plan-section" id="plan-selection" aria-labelledby="plan-heading">
-                <h2 id="plan-heading">{plan.plans}</h2>
-                <p>{plan.editorial}</p>
-                <div class="snapshot-table plan-table" tabindex="0" role="region" aria-label={plan.plans}>
-                    <table>
-                        <caption>{plan.plans}</caption>
-                        <thead><tr><th scope="col">{plan.plan}</th><th scope="col">{plan.fit}</th><th scope="col">{plan.upgrade}</th></tr></thead>
-                        <tbody>{plan.rows.map(row => <tr><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td></tr>)}</tbody>
-                    </table>
-                </div>
-                <p>{plan.limit}</p>
-                <p><a href="https://chatgpt.com/pricing/">{plan.more} ↗</a></p>
-            </section>
-            <section class="plan-section" id="official-prices" aria-labelledby="official-heading">
-                <h2 id="official-heading">{plan.official}</h2>
-                <p>{officialNote}</p>
-                <div class="snapshot-table" tabindex="0" role="region" aria-label={plan.official}>
-                    <table>
-                        <caption>USD · {plan.month} · {planCheckedAt}</caption>
-                        <thead><tr><th scope="col">{plan.plan}</th><th scope="col">{plan.monthly}</th><th scope="col">{plan.coverage}</th><th scope="col">{plan.date}</th><th scope="col">{plan.source}</th></tr></thead>
-                        <tbody>{planQuotes.map(quote => <tr><th scope="row">{quote.plan}</th><td>{formatPlanPrice(quote)}</td><td>{plan.unknown}</td><td><time datetime={quote.checkedAt}>{quote.checkedAt}</time></td><td><a href={quote.source}>{plan.source} ↗</a></td></tr>)}</tbody>
-                    </table>
-                </div>
-            </section>
-            <section class="plan-section" id="channel-history" aria-labelledby="history-heading">
-                <h2 id="history-heading">{plan.history}</h2>
-                <p>{plan.historyNote}</p>
-            </section>
-            <p class="snapshot-notice">{copy.scope}</p>
-            <div class="snapshot-filter" hidden>
-                <label for="quote-scope">{copy.filter}</label>
-                <select id="quote-scope"><option value="US">{copy.us}</option><option value="other">{copy.other}</option></select>
-            </div>
-            <section id="verified-quotes" aria-labelledby="quotes-heading">
-                <h2 id="quotes-heading">{copy.heading}</h2>
-                <div class="snapshot-table" tabindex="0" role="region" aria-label={copy.heading}>
-                    <table>
-                        <caption>{copy.us} · USD · 2026-09-18</caption>
-                        <thead><tr><th scope="col">{copy.item}</th><th scope="col">{copy.price}</th><th scope="col">{copy.region}</th><th scope="col">{copy.date}</th><th scope="col">{copy.source}</th></tr></thead>
-                        <tbody>{quotes.map(quote => <tr><th scope="row">{quote.label}</th><td>{quote.currency} {quote.amount}</td><td>{copy.us}</td><td><time datetime={quote.checkedAt}>{quote.checkedAt}</time></td><td><a href={quote.source} target="_blank" rel="noopener noreferrer">App Store ↗</a></td></tr>)}</tbody>
-                    </table>
-                </div>
-            </section>
-            <section id="missing-quotes" hidden aria-live="polite"><h2>{copy.missing}</h2><p>{copy.noData}</p></section>
-            <section class="snapshot-notes" aria-labelledby="notes-heading">
-                <h2 id="notes-heading">{copy.notes}</h2>
-                <p>{copy.historical}</p><p>{copy.unknown}</p><p>{copy.ambiguity}</p>
-                <p><a href="https://apps.apple.com/us/app/chatgpt/id6448311069" target="_blank" rel="noopener noreferrer">{copy.source} · Apple App Store</a></p>
-            </section>
+			<div class="pricing-content" lang={initialLanguage}>
+				<section class="hero" aria-labelledby="pricing-title">
+					<p class="eyebrow">{copy.sourceChecked} · {planCheckedAt}</p>
+					<h1 id="pricing-title">{plan.title}</h1>
+					<p class="hero-subtitle">{plan.subtitle}</p>
+					<p class="developer-line">{ui.developer}</p>
+					<p class="freshness-stamp">{freshness}</p>
+				</section>
+				<nav class="snapshot-languages" aria-label={t('language')}>
+					{languages.map(language => <a href={languageRoutes[language.code]} aria-current={language.code === initialLanguage ? 'page' : undefined}>{language.label}</a>)}
+				</nav>
+				{hasRegional && <>
+				  {regional.summary && <p class="regional-summary">{regional.summary}</p>}
+				  {regional.meta.source && <p class="regional-credit">{regional.r.sourceCredit.replace('{date}', (regional.meta.source.importedAt||'').slice(0,10))} <a href={regional.meta.source.url} rel="noopener" target="_blank">{regional.meta.source.name} ↗</a></p>}
+				  {regional.cards.length > 0 && <>
+					<h2 class="stats-label">{regional.r.cheapest}</h2>
+					<div class="stats-grid">{regional.cards.map(({plan,row})=><article class="stat-card regional-stat">
+					  <h3>{plan}</h3><p class="stat-price"><span>USD</span> {regional.number(row.prices[plan].usd!)}</p>
+					  <p class="stat-basis">{row.prices[plan].raw}{regional.r.monthly}</p>
+					  <p><span aria-hidden="true">{flag(row.cc)}</span> {regional.name(row.cc)}</p>
+					  {row.prices[plan].vsUsPct !== null && <span class:list={['regional-badge',`tone-${priceBand(row.prices[plan].vsUsPct)}`]}>{regional.pct(row.prices[plan].vsUsPct)} {regional.r.vsUs}</span>}
+					</article>)}</div>
+				  </>}
+				  <h2 class="stats-label">{regional.r.officialUsd}</h2>
+				</>}
+				<div class="stats-grid">
+					{statQuotes.map(quote => (
+						<article class="stat-card">
+							<h2>{quote.plan}</h2>
+							<p class="stat-price"><span>USD</span> {quote.amount}</p>
+							<p class="stat-basis">{plan.monthly} · {ui.monthlyBasis}</p>
+							{snapshotPrices(quote.plan) && <p class="stat-snapshot">{ui.snapshotLabel.replace('{prices}', snapshotPrices(quote.plan))}</p>}
+						</article>
+					))}
+				</div>
+				<nav class="section-links" aria-label={plan.navigation}>
+					{sectionLinks.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+				</nav>
+				<p class="model-guide-link"><a href={guideHref}>{plan.guide}</a></p>
 
-            </div>
+				{hasRegional && <RegionalPrices view={regional} />}
+
+				<section class="plan-section" id="plan-selection" aria-labelledby="plan-heading">
+					<header class="section-heading"><p class="eyebrow section-number" aria-hidden="true">01</p><h2 id="plan-heading">{plan.plans}</h2></header>
+					<p class="editorial-note">{plan.editorial}</p>
+					<div class="plan-grid">
+						{plan.rows.map(row => (
+							<article class="plan-card">
+								<h3>{row[0]}</h3>
+								<div class="plan-prices">
+									{row[0] === 'Enterprise' ? <span class="price-pill">{ui.contactSales}</span> : planQuotes.filter(quote => quote.plan === row[0]).map(quote => (
+										<span class="price-pill">{quote.currency} {quote.amount} / {plan.month}{quote.period === 'user-month' && <small>{billingBasis(quote)}</small>}</span>
+									))}
+								</div>
+								<dl><dt>{plan.fit}</dt><dd>{row[1]}</dd><dt>{plan.upgrade}</dt><dd>{row[2]}</dd></dl>
+							</article>
+						))}
+					</div>
+					<p class="section-note">{plan.limit}</p>
+					<p><a href="https://chatgpt.com/pricing/">{plan.more} ↗</a></p>
+				</section>
+
+				<section class="plan-section" id="official-prices" aria-labelledby="official-heading">
+					<header class="section-heading"><p class="eyebrow section-number" aria-hidden="true">02</p><h2 id="official-heading">{plan.official}</h2></header>
+					<p class="section-note">{officialNote}</p>
+					<div class="snapshot-table" tabindex="0" role="region" aria-label={plan.official}>
+						<table>
+							<caption>USD · {plan.month} · {planCheckedAt}</caption>
+							<thead><tr><th scope="col">{plan.plan}</th><th scope="col" class="numeric-cell">{plan.monthly}</th><th scope="col">{ui.billingBasis}</th><th scope="col">{plan.date}</th><th scope="col">{plan.source}</th></tr></thead>
+							<tbody>{planQuotes.map(quote => <tr>
+								<th scope="row">{quote.plan}</th>
+								<td class="price-cell"><span class="price-amount">{quote.currency} {quote.amount}</span><span class:list={['price-bar', { 'price-bar--per-user': quote.period === 'user-month' }]} aria-hidden="true"><span style={`--bar-width: ${quote.amount / maxPrice * 100}%`}></span></span></td>
+								<td class="billing-cell">{billingBasis(quote)}</td>
+								<td><time datetime={quote.checkedAt}>{quote.checkedAt}</time></td>
+								<td><a href={quote.source}>{plan.source} ↗</a></td>
+							</tr>)}</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="plan-section" id="channel-history" aria-labelledby="history-heading">
+					<header class="section-heading"><p class="eyebrow section-number" aria-hidden="true">03</p><h2 id="history-heading">{ui.snapshot}</h2></header>
+					<p class="channel-chip">{copy.us} · <time datetime={snapshotCheckedAt}>{snapshotCheckedAt}</time></p>
+					<div class="snapshot-layout">
+						<div class="snapshot-table" tabindex="0" role="region" aria-label={copy.heading}>
+							<table>
+								<caption>{copy.heading} · USD</caption>
+								<thead><tr><th scope="col">{copy.item}</th><th scope="col" class="numeric-cell">{copy.price}</th><th scope="col">{copy.source}</th></tr></thead>
+								<tbody>{quotes.map(quote => <tr><th scope="row">{quote.label}</th><td class="price-amount">{quote.currency} {quote.amount}</td><td><a href={quote.source}>{copy.source} ↗</a></td></tr>)}</tbody>
+							</table>
+						</div>
+						<aside class="snapshot-context"><h3>{ui.whySeparate}</h3><p>{plan.historyNote}</p><p>{copy.scope}</p></aside>
+					</div>
+				</section>
+
+				<section class="plan-section" id="timeline" aria-labelledby="timeline-heading">
+					<header class="section-heading"><p class="eyebrow section-number" aria-hidden="true">04</p><h2 id="timeline-heading">{ui.timeline}</h2></header>
+					<ol class="timeline">
+						<li><time datetime={snapshotCheckedAt}>{snapshotCheckedAt}</time><h3>{ui.snapshot}</h3><p>{ui.timelineSnapshot}</p><a href={quotes[0].source}>{copy.source} · App Store ↗</a></li>
+						<li><time datetime={planCheckedAt}>{planCheckedAt}</time><h3>{plan.official}</h3><p>{ui.timelineOfficial}</p><div class="timeline-sources">{[...new Set(planQuotes.map(quote => quote.source))].map(source => <a href={source}>{plan.source} · {new URL(source).hostname} ↗</a>)}</div></li>
+					</ol>
+					{!regional.history.length && <p class="empty-state">{ui.timelineEmpty}</p>}
+				</section>
+
+				<section class="plan-section trust-section" aria-labelledby="notes-heading">
+					<header class="section-heading"><p class="eyebrow section-number" aria-hidden="true">05</p><h2 id="notes-heading">{plan.notes}</h2></header>
+					<dl class:list={['trust-grid', {'trust-grid--regional':hasRegional}]}>
+						<div><dt>{ui.dataSource}</dt><dd><a href={planQuotes[0].source}>{plan.source} ↗</a><a href={quotes[0].source}>{copy.us} ↗</a></dd></div>
+						<div><dt>{ui.status}</dt><dd>{ui.statusValue}</dd></div>
+						<div><dt>{ui.checkedTimes}</dt><dd>{freshness}</dd></div>
+						<div><dt>{ui.method}</dt><dd>{ui.methodValue}</dd></div>
+						{hasRegional && <>
+						  {regional.meta.source && <div><dt>{regional.r.sourceLabel}</dt><dd>{regional.meta.source.name} · <a href={regional.meta.source.url} rel="noopener" target="_blank">{regional.meta.source.url.replace('https://','')} ↗</a></dd></div>}
+						  <div><dt>{regional.r.collection}</dt><dd><time datetime={regional.meta.fetchedAt || undefined}>{regional.meta.fetchedAt || regional.r.unavailable}</time></dd></div>
+						  <div><dt>{regional.r.fxUpdated}</dt><dd>{regional.meta.fxDate || regional.r.unavailable}{regional.meta.fxSource?.startsWith('https://') && <a href={regional.meta.fxSource}>{plan.source} ↗</a>}</dd></div>
+						  <div><dt>{regional.r.pppSource}</dt><dd>{regional.meta.pppYear || regional.r.unavailable} · <a href="https://www.imf.org/external/datamapper/PPPEX@WEO">IMF WEO ↗</a></dd></div>
+						</>}
+					</dl>
+					<ul class="caveats"><li>{copy.historical}</li><li>{copy.unknown}</li><li>{copy.ambiguity}</li>{hasRegional && <><li>{regional.r.developerCaveat}</li><li>{regional.r.channelCaveat}</li><li>{regional.r.matchingCaveat}</li></>}</ul>
+				</section>
+
+				<section class="plan-section faq-section" id="faq" aria-labelledby="faq-heading">
+					<header class="section-heading"><p class="eyebrow section-number" aria-hidden="true">06</p><h2 id="faq-heading">{ui.faq}</h2></header>
+					{faqs.map(([question, answer]) => <details class="faq-item"><summary>{question}</summary><p>{answer}</p></details>)}
+				</section>
+			</div>
 		</main>
 
 		<PricingFooter year={currentYear} locale={currentLocale} lang={initialLanguage} />
@@ -221,26 +309,3 @@ function formatPlanPrice(quote: (typeof planQuotes)[number]) {
 		<script src="/scripts/chatgpt-pricing.js" defer></script>
 	</body>
 </html>
-
-<style>
-.plan-section { margin-block: 2.5rem 1rem; line-height: 1.8; scroll-margin-top: 1rem; }
-.plan-table td { white-space: normal; min-width: 12rem; }
-.plan-table th { white-space: nowrap; }
-.model-guide-link { padding: 1.2rem; border: 1px solid var(--brand); border-radius: 12px; background: var(--brand-soft); line-height: 1.7; }
-.model-guide-link a { color: var(--brand-deep); font-weight: 700; }
-.section-links { padding-block: 1rem; border-block: 1px solid var(--line); }
-a:focus-visible, .snapshot-table:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
-.snapshot-languages { display:flex; flex-wrap:wrap; gap:.6rem 1rem; margin-block:1rem; }
-.snapshot-languages a[aria-current="page"] { font-weight:700; text-decoration-thickness:3px; }
-.snapshot-notice { padding:1rem; border-left:3px solid var(--brand); background:white; line-height:1.8; }
-.snapshot-filter { margin:1.5rem 0; }
-.snapshot-filter label { margin-inline-end:1rem; }
-.snapshot-filter select { max-width:100%; padding:.5rem; }
-.snapshot-table { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:white; }
-table { width:100%; border-collapse:collapse; text-align:left; }
-caption { text-align:left; padding:1rem; font-weight:600; }
-th, td { padding:1rem; border-top:1px solid var(--line); white-space:nowrap; }
-.snapshot-notes { line-height:1.8; max-width:60rem; margin-top:2rem; }
-[hidden] { display:none !important; }
-@media(max-width:600px) { th,td { padding:.75rem; } }
-</style>

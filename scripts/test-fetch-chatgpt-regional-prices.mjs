@@ -1,0 +1,62 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {COUNTRIES,parseAmount,parseStorefront,selectCandidate,collect,historyChanges,latestPpp} from './fetch-chatgpt-regional-prices.mjs';
+const fixture=path.resolve('scripts/fixtures/chatgpt-pricing');
+const country=cc=>COUNTRIES.find(c=>c.cc===cc);
+for(const [cc,raw,expected] of [['US','$1,299.99',1299.99],['DE','1.299,99 €',1299.99],['FR','1 299,99 €',1299.99],['JP','¥3,000',3000],['IN','₹1,09,999.00',109999],['ID','Rp 1.299.000',1299000],['HU','1 299,00 Ft',1299],['TW','NT$690',690],['PK','Rs 2,000',2000]]) assert.equal(parseAmount(raw,country(cc)),expected,raw);
+assert.equal(parseAmount('USD 20',country('PH')),null);
+assert.equal(parseAmount('20',country('US')),null);
+const html=await fs.readFile(path.join(fixture,'ph.html'),'utf8');
+const parsed=parseStorefront(html,country('PH'),'https://apps.apple.com/ph/app/chatgpt/id6448311069');
+assert.equal(parsed.length,6);
+const variants=parseStorefront(`<script id='serialized-server-data' type='application/json'>${JSON.stringify({arbitrary:{entries:[{title:{text:'ChatGPT Pro 100 monthly'},offers:[{price:'$100.00'}]},{label:'ChatGPT Pro 200',displayPrice:'$200.00'},{displayName:'ChatGPT Pro 20X',subtitle:'$210.00'},{name:'ChatGPT Plus',billingPeriod:'P1M',price:'$20.00'},{name:'ChatGPT Plus',billingPeriod:'P1Y',price:'$200.00'}]}})}</script>`,country('US'),'https://apps.apple.com/us/app/chatgpt/id6448311069');
+assert.ok(variants.some(c=>c.plan==='Pro 100'));assert.ok(variants.some(c=>c.plan==='Pro 200'));assert.ok(variants.some(c=>c.plan==='Pro 20x'));
+assert.equal(selectCandidate(variants.filter(c=>c.plan==='Plus')).local,20);
+assert.equal(selectCandidate(parsed.filter(p=>p.plan==='Plus'),20,60).local,1200);
+assert.equal(selectCandidate(parsed.filter(p=>p.title.includes('Annual')),20,60),null);
+assert.throws(()=>parseStorefront('<html></html>',country('US'),'x'),/missing/);
+assert.throws(()=>parseStorefront('<script id="serialized-server-data">bad</script>',country('US'),'x'));
+assert.deepEqual(latestPpp({values:{PPPEX:{USA:{2024:1,2025:1},PHL:{2024:20}}}},[country('US'),country('PH')],2026),{year:2024,rates:{US:1,PH:20}});
+const result=await collect({countries:['US','PH','JP','DE','FR','BR','IN','CA','PK'].map(country),fixture,now:'2026-01-01T00:00:00.000Z'});
+assert.equal(result.rows.length,7);
+assert.equal(result.failures.find(f=>f.cc==='CA').status,'redirected');
+assert.equal(result.failures.find(f=>f.cc==='PK').status,'failed');
+const ph=result.rows.find(r=>r.cc==='PH').prices.Plus;
+assert.equal(ph.usd,20);assert.equal(ph.vsUsPct,0);assert.equal(ph.pppUsd,60);assert.equal(ph.pppPremiumPct,200);
+assert.equal(result.rows.find(r=>r.cc==='US').prices.Plus.pppPremiumPct,0);
+const old=[{cc:'PH',currency:'PHP',prices:{Plus:{local:1000}}}];
+assert.deepEqual(historyChanges(old,[result.rows.find(r=>r.cc==='PH')],'today').find(c=>c.plan==='Plus'),{date:'today',cc:'PH',plan:'Plus',currency:'PHP',from:1000,to:1200,pct:20,kind:'up'});
+assert.equal(historyChanges(result.rows,result.rows,'today').length,0);
+assert.equal(historyChanges([{cc:'PH',currency:'PHP',prices:{Plus:{local:1400}}}],[result.rows.find(r=>r.cc==='PH')],'today')[0].kind,'down');
+// Exercise actual redirect rejection, missing US anchor, FX fallback and PPP failure offline.
+const mockFetch=async url=>{
+ if(url.includes('apps.apple.com')) return {url:'https://apps.apple.com/cn/iphone/today',ok:true};
+ if(url.includes('open.er-api')) throw new Error('fixture outage');
+ if(url.includes('frankfurter')) return {ok:true,json:async()=>({base:'USD',date:'2025-01-02',rates:{PHP:60}})};
+ throw new Error('PPP fixture outage');
+};
+const failed=await collect({countries:[country('PH')],fetcher:mockFetch});
+assert.equal(failed.rows.length,0);assert.ok(failed.failures.every(f=>f.status==='redirected'));
+assert.ok(failed.meta.fxSource.includes('frankfurter'));assert.equal(failed.meta.pppYear,null);
+const noAnchor=await collect({countries:[country('PH')],fetcher:async url=> url.includes('/ph/') ? {url,ok:true,text:async()=>html} : url.includes('apps.apple.com') ? {url:'https://apps.apple.com/cn/iphone/today',ok:true} : (()=>{throw new Error('offline');})()});
+assert.equal(noAnchor.rows.length,1);assert.equal(noAnchor.rows[0].prices.Plus.usd,null);assert.equal(noAnchor.rows[0].prices.Plus.vsUsPct,null);
+const temp=await fs.mkdtemp(path.join(os.tmpdir(),'chatgpt-prices-test-'));
+const out=path.join(temp,'prices.json');
+const run=(...args)=>spawnSync(process.execPath,['scripts/fetch-chatgpt-regional-prices.mjs',`--fixture=${fixture}`,`--out=${out}`,...args],{encoding:'utf8'});
+try {
+ let r=run('--only=us,ph,jp,de,fr,br,in,ca');assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/7\/8 storefronts/);
+ const before=await fs.readFile(out,'utf8');const log=await fs.readFile(path.join(temp,'chatgptPriceHistory.json'),'utf8');
+ r=run('--only=ph','--dry-run');assert.equal(r.status,0);assert.equal(await fs.readFile(out,'utf8'),before);assert.equal(await fs.readFile(path.join(temp,'chatgptPriceHistory.json'),'utf8'),log);
+ r=run('--only=ph');assert.equal(r.status,0);assert.equal(JSON.parse(await fs.readFile(out,'utf8')).rows.length,1);assert.equal(await fs.readFile(path.join(temp,'chatgptPriceHistory.json'),'utf8'),log,'unchanged prices do not append history');
+ r=run('--only=ca');assert.equal(r.status,1);assert.equal(JSON.parse(await fs.readFile(out,'utf8')).rows.length,0,'failed subset never retains stale observations');
+ r=run('--only=xx');assert.equal(r.status,1);
+ r=run('--only','us','--dry-run');assert.equal(r.status,0);
+ r=run('--out',out,'--only','us','--dry-run');assert.equal(r.status,0);
+ r=run('--only');assert.equal(r.status,1);
+ const blocked=spawnSync(process.execPath,['scripts/fetch-chatgpt-regional-prices.mjs',`--fixture=${fixture}`],{encoding:'utf8'});assert.equal(blocked.status,1);assert.match(blocked.stderr,/outside src\/data/);
+ console.log('PASS: parser, locale amounts, candidate selection, metrics, redirects, failures, FX fallback, history, subset snapshots, dry-run and fixture isolation.');
+} finally {await fs.rm(temp,{recursive:true,force:true});}

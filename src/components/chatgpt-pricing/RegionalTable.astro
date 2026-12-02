@@ -1,0 +1,26 @@
+---
+import {flag, priceBand, finite, type RegionalRow, type RegionalView} from '../../data/chatgptRegional';
+interface Props { view: RegionalView; rows: RegionalRow[]; remaining?: boolean; }
+const { view: v, rows, remaining = false }=Astro.props;
+const showNotes = v.language === 'zh-CN' && rows.some(row=>row.note?.tax || row.note?.risk);
+const riskLabel: Record<string,string> = {low:'低',medium:'中',high:'高'};
+---
+<div class="snapshot-table regional-table" tabindex="0" role="region" aria-label={v.r.regional}>
+  <table>
+    <caption>{v.r.regional} · USD{remaining && ` · ${v.r.showRemaining.replace('{count}',String(rows.length))}`}</caption>
+    <thead><tr><th scope="col">{v.r.region}</th>{v.plans.map(plan=><th scope="col">{plan}</th>)}<th scope="col">{v.r.versus}</th><th scope="col">{v.r.snapshot}</th>{showNotes && <th scope="col">税费 / 风险</th>}</tr></thead>
+    <tbody data-regional-body={remaining?'remaining':'first'}>
+      {rows.map(row=><tr data-region-row data-cc={row.cc} data-continent={row.continent} data-price={row.prices.Plus?.usd ?? ''}>
+        <th scope="row"><span aria-hidden="true">{flag(row.cc)}</span> {v.name(row.cc)} <small>{row.cc}</small></th>
+        {v.plans.map(plan=>{const p=row.prices[plan];return <td>{p ? <>
+          <a class:list={['regional-price',`tone-${priceBand(p.vsUsPct)}`]} href={p.sourceUrl}>{v.usd(p.usd)}</a>
+          <small class="local-price">≈ {p.raw}{v.r.monthly}</small>
+          {finite(p.vsUsPct) && <small class="relative-price">{v.pct(p.vsUsPct)}</small>}
+        </> : <span class="missing-price">{v.r.missing}</span>}</td>;})}
+        <td><span class:list={['regional-badge',`tone-${priceBand(row.prices.Plus?.vsUsPct ?? null)}`]}>{v.pct(row.prices.Plus?.vsUsPct ?? null)}</span></td>
+        <td><time datetime={row.fetchedAt}>{row.fetchedAt.slice(0,10)}</time></td>
+        {showNotes && <td class="regional-note">{row.note?.tax && <span>{row.note.tax}</span>}{row.note?.risk && <span class={`risk risk--${row.note.risk}`}>风险：{riskLabel[row.note.risk] ?? row.note.risk}</span>}{row.note?.riskNote && <small>{row.note.riskNote}</small>}</td>}
+      </tr>)}
+    </tbody>
+  </table>
+</div>
