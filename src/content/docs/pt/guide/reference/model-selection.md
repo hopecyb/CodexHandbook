@@ -13,7 +13,7 @@ sidebar:
   order: 5
 verification:
   kind: source-checked
-  checkedAt: '2026-10-24'
+  checkedAt: '2026-12-16'
   summary: Os modelos, níveis de pensamento do Chat e planos foram conferidos na documentação oficial. As recomendações são editoriais, sem testes de desempenho, velocidade ou custo.
   evidence:
   - label: Modelos do Work e Codex
@@ -22,6 +22,8 @@ verification:
     href: https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt
   - label: Planos e uso
     href: https://learn.chatgpt.com/docs/pricing
+  - label: Anúncio do GPT-6.3 Astra
+    href: https://openai.com/index/introducing-gpt-6-3-astra/
 locale: pt
 source_locale: zh-CN
 translation_status: stale
@@ -30,11 +32,11 @@ reviewed_at: '2026-10-26'
 source_revision: "20eb508"
 ---
 
-**Experimente GPT‑6.1 Sol para trabalhos complexos, Luna para tarefas pequenas e bem definidas e Astra para problemas exigentes. No Chat, escolha Instant, Thinking ou Pro.** Identifique primeiro onde está trabalhando e consulte a tabela correspondente.
+**Experimente GPT‑6.2 Sol para trabalhos complexos, Luna para tarefas pequenas e bem definidas e GPT‑6.3 Astra para problemas exigentes. No Chat, escolha Instant, Thinking ou Pro.** Identifique primeiro onde está trabalhando e consulte a tabela correspondente.
 
 [Work / Codex](#work-codex) · [Chat](#chat) · [Planos e preços](/pt/chatgpt-pricing/) · [Registrar o uso real](/pt/guide/quality/usage-time-and-model-choice/) · [Comparação dos modelos GPT-6](/pt/guide/reference/model-comparison/)
 
-:::note[Escopo · 2026-10-24]
+:::note[Escopo · 2026-12-16]
 Os modelos, configurações e limites variam conforme a conta, o cliente, o espaço de trabalho e a disponibilização gradual. Esta referência tem data: as recomendações são pontos de partida e não garantem acesso na sua conta. Verifique separadamente os menus e as regras de uso do Chat, Work e Codex.
 :::
 
@@ -47,21 +49,22 @@ Estes cenários são recomendações editoriais. Comece pelo nível de raciocín
 | tarefa | Ponto de partida sugerido | Quando aumentar o raciocínio ou mudar de modelo | Prática e verificação |
 |---|---|---|---|
 | Extrair campos, converter formatos, fazer pequenas reescritas | GPT‑6 Luna | Experimente Sol se, com entradas claras, continuarem a faltar campos ou a falhar casos limite | [Registrar uso e retrabalho](/pt/guide/quality/usage-time-and-model-choice/) |
-| Escrever a partir de várias fontes | GPT‑6.1 Sol | Considere Astra se o modelo não conseguir lidar com conflitos entre fontes ou continuar omitindo requisitos | [Escrever um artigo](/pt/cases/write-an-article/) |
-| Analisar vendas e preparar um relatório semanal | GPT‑6.1 Sol | Aumente o nível se persistirem erros no tratamento de reembolsos, na remoção de duplicatas ou nos cálculos de variação em relação ao período anterior; verifique os resultados com cálculos independentes | [Relatório de vendas](/pt/cases/analyze-a-spreadsheet/) |
-| Corrigir um bug ou alterar vários arquivos | GPT‑6.1 Sol | Considere Astra para dependências entre arquivos difíceis de localizar ou correções que falham repetidamente | [Corrigir e verificar um bug](/pt/cases/use-cases/software-development/fix-a-bug-with-verification/) |
-| Investigar várias fontes com requisitos rigorosos | GPT‑6.1 Sol; considere Astra para problemas difíceis | Aumente o nível se não conseguir integrar evidências contraditórias ou continuar ignorando restrições | [Verificar o resultado](/pt/guide/quality/) |
+| Escrever a partir de várias fontes | GPT‑6.2 Sol | Considere GPT‑6.3 Astra se o modelo não conseguir lidar com conflitos entre fontes ou continuar omitindo requisitos | [Escrever um artigo](/pt/cases/write-an-article/) |
+| Analisar vendas e preparar um relatório semanal | GPT‑6.2 Sol | Aumente o nível se persistirem erros no tratamento de reembolsos, na remoção de duplicatas ou nos cálculos de variação em relação ao período anterior; verifique os resultados com cálculos independentes | [Relatório de vendas](/pt/cases/analyze-a-spreadsheet/) |
+| Corrigir um bug ou alterar vários arquivos | GPT‑6.2 Sol | Considere GPT‑6.3 Astra para dependências entre arquivos difíceis de localizar ou correções que falham repetidamente | [Corrigir e verificar um bug](/pt/cases/use-cases/software-development/fix-a-bug-with-verification/) |
+| Investigar várias fontes com requisitos rigorosos | GPT‑6.2 Sol; considere GPT‑6.3 Astra para problemas difíceis | Aumente o nível se não conseguir integrar evidências contraditórias ou continuar ignorando restrições | [Verificar o resultado](/pt/guide/quality/) |
 
 ## Características e limitações dos modelos
 
 | Modelo | Função principal | Vantagens e limitações |
 |---|---|---|
 | GPT‑6 Luna | Eficiência em tarefas claras, repetitivas e frequentes | Útil para tarefas pequenas; decisões complexas exigem uma revisão mais cuidadosa |
-| GPT‑6.1 Sol | Equilíbrio entre capacidade e custo para trabalhos complexos | O posicionamento oficial é próximo de Astra a um custo inferior, sem equivalência em todas as tarefas |
-| GPT‑6 Astra | A opção de maior capacidade para trabalhos difíceis com vários passos | Considere quando a qualidade do resultado for prioritária; o consumo adicional pode acrescentar pouco em tarefas simples |
-| GPT‑6 Sol e modelos GPT‑5.6 | Opções anteriores que podem continuar no cliente | Mantenha fluxos já validados se funcionarem; compare as recomendações atuais para tarefas novas |
+| GPT‑6.2 Sol | Ponto de partida geral atual para trabalhos complexos | Primeira escolha para a maioria das tarefas com vários passos; compare mesmo assim com seus próprios critérios de aceitação |
+| GPT‑6.3 Astra | O modelo Astra atual para o trabalho mais difícil: depurar entre serviços, criar interfaces a partir de designs, testar hipóteses de pesquisa com código | Mesmo preço do GPT‑6.2 Astra, com mais uso no Plus / Pro / Business; apenas Standard e Fast. O consumo adicional pode acrescentar pouco em tarefas simples |
+| GPT‑6.2 Astra | Astra da geração anterior, para programação e pesquisa complexas | Pode continuar em fluxos já validados ou quando precisar de Ultrafast; para novos problemas difíceis, compare primeiro com o GPT‑6.3 Astra |
+| GPT‑6.1 Sol, GPT‑6 Astra / Sol e modelos GPT‑5.6 | Opções anteriores que podem continuar no cliente | Mantenha fluxos já validados se funcionarem; compare as recomendações atuais para tarefas novas |
 
-O [guia oficial de modelos](https://learn.chatgpt.com/docs/models) apresenta 6.1 Sol no Work e no Codex. Não deduza que existe uma opção com o mesmo nome no Chat. As descrições do Work/Codex e a designação GPT‑6 no Chat devem ser interpretadas nas respectivas interfaces.
+O [guia oficial de modelos](https://learn.chatgpt.com/docs/models) apresenta os modelos disponíveis atualmente no Work e no Codex. Não deduza que existe uma opção com o mesmo nome no Chat. As descrições do Work/Codex e a designação GPT‑6 no Chat devem ser interpretadas nas respectivas interfaces.
 
 <span id="chat"></span>
 
@@ -110,4 +113,6 @@ Verifique se está no Chat, Work ou Codex; depois confirme a versão do cliente,
 
 Os fatos sobre o produto provêm das fontes oficiais no início; as recomendações por tarefa são juízo editorial. Esta página não contém testes de desempenho dos modelos. Os preços são mantidos separadamente na página de preços: confirme as informações na página de pagamento antes de comprar.
 
+- 2026-12-16: GPT‑6.3 Astra adicionado como opção para problemas difíceis; GPT‑6.2 Astra passa a ser o Astra anterior.
+- 2026-11-19: GPT‑6.2 Sol / Astra adicionados; 6.1 e modelos anteriores passam a opções de compatibilidade ou históricas.
 - 2026-10-24: Primeiro guia que distingue Chat de Work/Codex, com links a exercícios, registros de uso e fontes de preços.

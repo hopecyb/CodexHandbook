@@ -1,6 +1,6 @@
 ---
 title: "So sánh các mô hình GPT-6"
-description: "So sánh GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra và GPT-6 Luna về suy luận, tốc độ và chi phí."
+description: "So sánh GPT-6.2 Sol, GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol và GPT-6 Luna về suy luận, tốc độ và chi phí."
 contentType: reference
 audiences: [beginner, creator, developer, team]
 level: beginner
@@ -9,13 +9,15 @@ sidebar:
   order: 6
 verification:
   kind: source-checked
-  checkedAt: "2026-12-01"
+  checkedAt: "2026-12-16"
   summary: "Đã đối chiếu tài liệu chính thức, đánh giá công bố, chế độ tốc độ và đơn giá. Trang này không đo các mô hình trong cùng điều kiện."
   evidence:
     - label: "Hướng dẫn mô hình chính thức"
       href: https://learn.chatgpt.com/docs/model-selection
     - label: "Đánh giá công bố"
       href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+    - label: "Thông báo GPT-6.3 Astra"
+      href: https://openai.com/index/introducing-gpt-6-3-astra/
     - label: "Hướng dẫn tốc độ chính thức"
       href: https://learn.chatgpt.com/docs/agent-configuration/speed
     - label: "Bảng giá API"
@@ -24,32 +26,48 @@ verification:
       href: https://learn.chatgpt.com/docs/pricing
 locale: vi
 source_locale: zh-CN
-translation_status: reviewed
-reviewed_at: 2026-12-01
-translated_at: 2026-12-01
-source_revision: '12ce077'
+translation_status: stale
+reviewed_at: 2026-12-16
+translated_at: 2026-12-16
+source_revision: '747c3ba'
 ---
 
 import ModelRates from '/src/components/ModelRates.astro';
 
-Bắt đầu với Sol cho công việc nhiều bước. Thử Luna cho tác vụ định kỳ có yêu cầu rõ, Terra để đọc hình và thao tác ứng dụng, Astra khi tác vụ khó liên tục không đạt tiêu chí. Bảng áp dụng cho Work, Codex và API; với chat thông thường, xem [hướng dẫn chọn mô hình](/vi/guide/reference/model-selection/#chat).
+Bắt đầu với GPT-6.2 Sol cho công việc nhiều bước. Thử Luna cho tác vụ định kỳ có yêu cầu rõ, Terra để đọc hình và thao tác ứng dụng, GPT-6.3 Astra khi tác vụ khó liên tục không đạt tiêu chí. Bảng áp dụng cho Work, Codex và API; với chat thông thường, xem [hướng dẫn chọn mô hình](/vi/guide/reference/model-selection/#chat).
 
-**Đối chiếu nguồn: 2026-12-01.** Số liệu tốc độ và kết quả đánh giá lấy từ nguồn công bố, không phải do trang này đo.
+**Đối chiếu nguồn: 2026-12-16.** Số liệu tốc độ và kết quả đánh giá lấy từ nguồn công bố, không phải do trang này đo.
 
-## Tổng quan bốn mô hình
+## Tổng quan tám mô hình
 
 | Mô hình | Suy luận và tác vụ phù hợp | Chế độ tốc độ Work / Codex | Kiểm soát chi phí |
 | --- | --- | --- | --- |
-| **GPT-6.2 Astra** | Suy luận phức tạp: truy tìm lỗi qua nhiều mô-đun, đối chiếu nguồn và đáp ứng yêu cầu nghiêm ngặt. | Standard / Fast / Ultrafast | Đơn giá cao nhất; kiểm tra xem có giảm số lần thử lại và sửa lại hay không. |
 | **GPT-6.2 Sol** | Công việc nhiều bước thường ngày: sửa mã, xử lý lỗi phổ biến, tổng hợp nguồn. | Standard / Fast / Ultrafast | Mốc cho đa số tác vụ; bắt đầu ở Standard. |
-| **GPT-6.1 Terra** | Suy luận hình ảnh: đọc ảnh chụp và biểu đồ, dùng ứng dụng, sửa lỗi nhỏ. | Standard / Fast | Thử trước cho tác vụ thị giác. Đơn giá đầu vào và đầu ra API bằng một nửa Sol. |
+| **GPT-6.3 Astra** | Việc khó nhất: truy lỗi qua nhiều dịch vụ, dựng giao diện từ bản thiết kế và kiểm chứng giả thuyết nghiên cứu bằng mã. | Standard / Fast | Đơn giá Standard bằng GPT-6.2 Astra; Fast tính gấp 2, chưa có Ultrafast. |
+| **GPT-6.2 Astra** | Suy luận phức tạp: truy tìm lỗi qua nhiều mô-đun, đối chiếu nguồn và đáp ứng yêu cầu nghiêm ngặt. | Standard / Fast / Ultrafast | Đơn giá bằng GPT-6.3 Astra; giữ lại khi cần Ultrafast hoặc đã có quy trình được kiểm chứng. |
+| **GPT-6.1 Terra** | Suy luận hình ảnh: đọc ảnh chụp và biểu đồ, dùng ứng dụng, sửa lỗi nhỏ. | Standard / Fast | Thử trước cho tác vụ thị giác. Đơn giá đầu vào và đầu ra API bằng một nửa GPT-6.2 Sol. |
+| **GPT-6.1 Sol** | Sửa mã trên nhiều tệp và xử lý tài liệu dài hơi. | Standard / Fast / Ultrafast | Đơn giá Standard bằng GPT-6.2 Sol; so chi phí cho mỗi kết quả đạt yêu cầu. |
+| **GPT-6 Astra** | Nghiên cứu phức tạp, tìm lỗi giữa nhiều dịch vụ và triển khai nhiều bước. | Standard / Fast / Ultrafast | Đơn giá Standard cao nhất; so sánh với GPT-6.3 Astra. |
+| **GPT-6 Sol** | Lập trình và viết hằng ngày; làm mốc cho quy trình hiện có. | Standard / Fast | Đầu vào không lưu đệm và đầu ra bằng giá GPT-6.2 Sol; đầu vào lưu đệm đắt hơn. |
 | **GPT-6 Luna** | Tác vụ lặp có phạm vi rõ: trích trường dữ liệu, đổi định dạng hoặc chỉnh nhẹ. | Standard / Fast | Đơn giá thấp nhất; kiểm tra đầu ra trước khi chạy hàng loạt. |
 
-[Hướng dẫn mô hình chính thức](https://learn.chatgpt.com/docs/model-selection) · Theo OpenAI, trong FrontierCode 2.0 của Cognition, Sol cách Astra không quá 0,5 điểm với khoảng một phần năm chi phí khi cả hai ở mức max. Kết quả chỉ áp dụng cho phép đánh giá mã đó. [Đánh giá công bố](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+[Hướng dẫn mô hình chính thức](https://learn.chatgpt.com/docs/model-selection) · Theo OpenAI, trong FrontierCode 2.0 của Cognition, GPT-6.2 Sol cách GPT-6.2 Astra không quá 0,5 điểm với khoảng một phần năm chi phí khi cả hai ở mức max. Kết quả chỉ áp dụng cho phép đánh giá mã đó. [Đánh giá công bố](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
+## GPT-6.3 Astra thay đổi những gì
+
+GPT-6.3 Astra là mô hình Astra hiện tại của OpenAI cho những việc khó nhất, nhưng [hướng dẫn chính thức](https://learn.chatgpt.com/docs/model-selection) vẫn khuyên bắt đầu phần lớn tác vụ với GPT-6.2 Sol. Trước khi chuyển, hãy kiểm tra:
+
+- **Giá không đổi:** Đơn giá API Standard bằng GPT-6.2 Astra (8 USD đầu vào, 0,40 USD đầu vào lưu đệm, 40 USD đầu ra cho mỗi triệu token). Khi đầu vào vượt 272.000 token, **toàn bộ yêu cầu** tính theo giá ngữ cảnh dài (16 / 0,80 / 60 USD).
+- **Hạn mức nhiều hơn:** Theo OpenAI, Plus, Pro và Business có hạn mức gấp 3 lần GPT-6.2 Astra. Hạn mức thực tế tùy gói và không gian làm việc.
+- **Chế độ tốc độ khác:** Chỉ có Standard và Fast. Fast tính gấp 2 lần Standard và chưa có Ultrafast. Trong API, Standard và Fast được phục vụ nhanh hơn khoảng 25%.
+- **Suy luận kéo dài:** Suy luận liên tục trong Codex và Responses API có thể xử lý một vấn đề tới 24 giờ. Dùng cho nghiên cứu hoặc tối ưu có tiêu chí nghiệm thu rõ, và đặt ngân sách trước.
+- **Âm thanh và video gốc:** Âm thanh và video tính như token đầu vào; trong Work / Codex, mỗi giây âm thanh tính 20 token đầu vào.
+
+Ví dụ công bố: OpenAI báo cáo 67,3% trên Terminal-Bench 4.1 với khoảng 4,40 USD mỗi tác vụ, và cho biết trên 855 prompt tạo trang web, người đánh giá chọn kết quả của mô hình này hơn GPT-6.2 Astra trong gần bốn trên năm lần so sánh. Đây là số liệu do nhà sản xuất công bố; hãy kiểm tra theo tiêu chí của bạn. [Thông báo GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
 
 ## Tốc độ sinh token và tổng thời gian
 
-Trong Work / Codex, Astra ở Fast sinh token nhanh khoảng 1,5 lần so với Standard. Ultrafast trên Astra và Sol đạt tối đa 4,5 lần tốc độ Standard của từng mô hình. Đây không phải là so sánh tổng thời gian giữa các mô hình. Tính sẵn có tùy gói, ứng dụng và không gian làm việc; tăng tốc dùng nhiều hạn mức hoặc tín dụng hơn. [Hướng dẫn tốc độ chính thức](https://learn.chatgpt.com/docs/agent-configuration/speed)
+Trong Work / Codex, GPT-6.2 Astra ở Fast sinh token nhanh khoảng 1,5 lần so với Standard. Ultrafast trên GPT-6.2 Astra và GPT-6.2 Sol đạt tối đa 4,5 lần tốc độ Standard của từng mô hình. Đây không phải là so sánh tổng thời gian giữa các mô hình. Tính sẵn có tùy gói, ứng dụng và không gian làm việc; tăng tốc dùng nhiều hạn mức hoặc tín dụng hơn. GPT-6.3 Astra chỉ có Standard và Fast. [Hướng dẫn tốc độ chính thức](https://learn.chatgpt.com/docs/agent-configuration/speed)
 
 ## Chi phí: USD của API và tín dụng gói đăng ký
 

@@ -9,7 +9,7 @@ sidebar:
   order: 5
 verification:
   kind: source-checked
-  checkedAt: "2026-10-24"
+  checkedAt: "2026-12-16"
   summary: Offizielle Dokumentation zu Modellen, Chat-Denkstufen und Tarifen geprüft; Aufgabenempfehlungen sind redaktionell, ohne Messungen der Erfolgsquote, Geschwindigkeit oder Kosten der Modelle.
   evidence:
     - label: Modelle in Work und Codex
@@ -18,6 +18,8 @@ verification:
       href: https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt
     - label: Tarife und Nutzung
       href: https://learn.chatgpt.com/docs/pricing
+    - label: Ankündigung von GPT-6.3 Astra
+      href: https://openai.com/index/introducing-gpt-6-3-astra/
 locale: de
 source_locale: zh-CN
 translation_status: stale
@@ -26,11 +28,11 @@ translated_at: 2026-10-25
 source_revision: "20eb508"
 ---
 
-**Probiere GPT‑6.1 Sol für komplexe Aufgaben, Luna für klar umrissene kleine Aufgaben und Astra für besonders anspruchsvolle Probleme. Wähle im normalen Chat Instant, Thinking oder Pro.** Kläre zuerst, welches Produkt du verwendest, und lies dann die passende Tabelle.
+**Probiere GPT‑6.2 Sol für komplexe Aufgaben, Luna für klar umrissene kleine Aufgaben und GPT‑6.3 Astra für besonders anspruchsvolle Probleme. Wähle im normalen Chat Instant, Thinking oder Pro.** Kläre zuerst, welches Produkt du verwendest, und lies dann die passende Tabelle.
 
 [Work / Codex](#work-codex) · [Normaler Chat](#chat) · [Tarife und Preise](/de/chatgpt-pricing/) · [Tatsächliche Nutzung erfassen](/de/guide/quality/usage-time-and-model-choice/) · [GPT-6-Modelle im Vergleich](/de/guide/reference/model-comparison/)
 
-:::note[Geltungsbereich · 2026-10-24]
+:::note[Geltungsbereich · 2026-12-16]
 Modelle, Einstellungen und Kontingente hängen von Konto, Client, Workspace und Einführungsstand ab. Dies ist eine datierte Referenz; Empfehlungen sind Ausgangspunkte und garantieren nicht, dass die empfohlenen Modelle für dein Konto freigeschaltet sind. Prüfe die Menüs und Nutzungsregeln von Chat, Work und Codex jeweils separat.
 :::
 
@@ -43,21 +45,22 @@ Diese Szenarien sind redaktionelle Empfehlungen. Beginne mit der Standardeinstel
 | Aufgabe | Empfohlener Ausgangspunkt | Wann mehr Denkaufwand oder ein anderes Modell sinnvoll ist | Praxis und Prüfung |
 |---|---|---|---|
 | Felder extrahieren, Formate umwandeln, kurze Texte überarbeiten | GPT‑6 Luna | Probiere Sol, wenn trotz klarer Eingaben weiterhin Felder fehlen oder Grenzfälle falsch behandelt werden | [Nutzung und Nacharbeit erfassen](/de/guide/quality/usage-time-and-model-choice/) |
-| Aus mehreren Quellen einen Artikel schreiben | GPT‑6.1 Sol | Erwäge Astra, wenn Quellenwidersprüche ungelöst bleiben oder Anforderungen wiederholt übersehen werden | [Einen Artikel schreiben](/de/cases/write-an-article/) |
-| Verkaufsdaten analysieren und einen Wochenbericht erstellen | GPT‑6.1 Sol | Erhöhe den Denkaufwand, wenn die Verarbeitung von Erstattungen, die Entfernung von Dubletten oder Berechnungen zur Veränderung gegenüber der Vorperiode weiterhin fehlerhaft sind; prüfe die Ergebnisse durch unabhängige Kontrollrechnungen | [Verkaufsbericht](/de/cases/analyze-a-spreadsheet/) |
-| Fehler beheben oder mehrere Dateien ändern | GPT‑6.1 Sol | Erwäge Astra bei schwer auffindbaren Dateiabhängigkeiten oder wiederholt fehlgeschlagenen Korrekturen | [Einen Bug beheben und prüfen](/de/cases/use-cases/software-development/fix-a-bug-with-verification/) |
-| Mit mehreren Quellen und strengen Vorgaben recherchieren | GPT‑6.1 Sol; bei schwierigen Problemen Astra erwägen | Erhöhe den Denkaufwand, wenn widersprüchliche Belege nicht zusammengeführt werden oder Vorgaben wiederholt verloren gehen | [Ergebnis prüfen](/de/guide/quality/) |
+| Aus mehreren Quellen einen Artikel schreiben | GPT‑6.2 Sol | Erwäge GPT‑6.3 Astra, wenn Quellenwidersprüche ungelöst bleiben oder Anforderungen wiederholt übersehen werden | [Einen Artikel schreiben](/de/cases/write-an-article/) |
+| Verkaufsdaten analysieren und einen Wochenbericht erstellen | GPT‑6.2 Sol | Erhöhe den Denkaufwand, wenn die Verarbeitung von Erstattungen, die Entfernung von Dubletten oder Berechnungen zur Veränderung gegenüber der Vorperiode weiterhin fehlerhaft sind; prüfe die Ergebnisse durch unabhängige Kontrollrechnungen | [Verkaufsbericht](/de/cases/analyze-a-spreadsheet/) |
+| Fehler beheben oder mehrere Dateien ändern | GPT‑6.2 Sol | Erwäge GPT‑6.3 Astra bei schwer auffindbaren Dateiabhängigkeiten oder wiederholt fehlgeschlagenen Korrekturen | [Einen Bug beheben und prüfen](/de/cases/use-cases/software-development/fix-a-bug-with-verification/) |
+| Mit mehreren Quellen und strengen Vorgaben recherchieren | GPT‑6.2 Sol; bei schwierigen Problemen GPT‑6.3 Astra erwägen | Erhöhe den Denkaufwand, wenn widersprüchliche Belege nicht zusammengeführt werden oder Vorgaben wiederholt verloren gehen | [Ergebnis prüfen](/de/guide/quality/) |
 
 ## Eigenschaften und Abwägungen der Modelle
 
 | Modell | Hauptzweck | Abwägungen und Grenzen |
 |---|---|---|
 | GPT‑6 Luna | Effizientes Modell für klare, wiederkehrende und häufige Aufgaben | Geeignet für kleine Aufgaben; komplexe Urteile erfordern sorgfältigere Prüfung |
-| GPT‑6.1 Sol | Alltagsmodell für komplexe Arbeit mit ausgewogenem Verhältnis von Leistung und Kosten | Offiziell als nahe an Astra bei geringeren Kosten positioniert, aber nicht bei jeder Aufgabe gleichwertig |
-| GPT‑6 Astra | Leistungsfähigste Option für schwierige Aufgaben mit mehreren Schritten | Sinnvoll bei hohen Ergebnisanforderungen; bei einfachen Aufgaben lohnt sich der zusätzliche Verbrauch möglicherweise nicht |
-| GPT‑6 Sol und GPT‑5.6-Reihe | Frühere Optionen, die im Client weiterhin verfügbar sein können | Bewährte Abläufe können bestehen bleiben; bei neuen Aufgaben zunächst die aktuell empfohlenen Modelle vergleichen |
+| GPT‑6.2 Sol | Aktueller allgemeiner Ausgangspunkt für komplexe Arbeit | Erste Wahl für die meisten mehrstufigen Aufgaben; trotzdem mit den eigenen Abnahmekriterien vergleichen |
+| GPT‑6.3 Astra | Aktuelles Astra-Modell für die schwierigsten Aufgaben: Fehlersuche über mehrere Dienste, Oberflächen nach Designvorlagen, Forschungshypothesen per Code prüfen | Gleicher Preis wie GPT‑6.2 Astra, höhere Kontingente in Plus / Pro / Business; nur Standard und Fast. Bei einfachen Aufgaben lohnt sich der zusätzliche Verbrauch möglicherweise nicht |
+| GPT‑6.2 Astra | Vorherige Astra-Generation für komplexes Programmieren und Recherche | Für bewährte Abläufe oder wenn Ultrafast nötig ist weiter nutzbar; bei neuen schwierigen Problemen zuerst mit GPT‑6.3 Astra vergleichen |
+| GPT‑6.1 Sol, GPT‑6 Astra / Sol und GPT‑5.6-Reihe | Frühere Optionen, die im Client weiterhin verfügbar sein können | Bewährte Abläufe können bestehen bleiben; bei neuen Aufgaben zunächst die aktuell empfohlenen Modelle vergleichen |
 
-Der [offizielle Modellleitfaden](https://learn.chatgpt.com/docs/models) führt 6.1 Sol für Work und Codex auf. Daraus folgt nicht, dass der normale Chat eine gleichnamige Option bietet. Modellbeschreibungen für Work/Codex und die GPT‑6-Anzeige in Chat müssen im jeweiligen Produktkontext gelesen werden.
+Der [offizielle Modellleitfaden](https://learn.chatgpt.com/docs/models) führt die aktuell in Work und Codex verfügbaren Modelle auf. Daraus folgt nicht, dass der normale Chat eine gleichnamige Option bietet. Modellbeschreibungen für Work/Codex und die GPT‑6-Anzeige in Chat müssen im jeweiligen Produktkontext gelesen werden.
 
 <span id="chat"></span>
 
@@ -106,4 +109,6 @@ Prüfe zunächst, ob du Chat, Work oder Codex verwendest, dann Client-Version, T
 
 Produktfakten stammen aus den oben genannten offiziellen Quellen; Aufgabenempfehlungen sind redaktionelle Einschätzungen. Diese Seite enthält keine Leistungsmessungen der Modelle. Preisaufzeichnungen werden separat auf der Preisseite gepflegt; prüfe vor dem Kauf die tatsächlichen Angaben beim Bezahlen.
 
+- 2026-12-16: GPT‑6.3 Astra als Option für schwierige Probleme ergänzt; GPT‑6.2 Astra ist nun die vorherige Astra-Generation.
+- 2026-11-19: GPT‑6.2 Sol / Astra ergänzt; 6.1 und ältere Modelle als Kompatibilitäts- bzw. Altoptionen eingestuft.
 - 2026-10-24: Erste Fassung des Leitfadens mit getrennten Empfehlungen für Chat und Work/Codex sowie Links zu Praxisfällen, Nutzungsprotokollen und Preisquellen.

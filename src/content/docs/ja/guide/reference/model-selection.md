@@ -9,7 +9,7 @@ sidebar:
   order: 5
 verification:
   kind: source-checked
-  checkedAt: "2026-10-24"
+  checkedAt: "2026-12-16"
   summary: 公式のモデル、Chat の推論、プランの文書を確認。タスク別の推奨は編集上の助言であり、性能やコストの実測ではありません。
   evidence:
     - label: Work と Codex のモデル
@@ -18,6 +18,8 @@ verification:
       href: https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt
     - label: プランと使用量
       href: https://learn.chatgpt.com/docs/pricing
+    - label: GPT-6.3 Astra の発表
+      href: https://openai.com/index/introducing-gpt-6-3-astra/
 locale: ja
 source_locale: zh-CN
 translation_status: stale
@@ -26,11 +28,11 @@ translated_at: 2026-10-25
 source_revision: '20eb508'
 ---
 
-**複雑な作業ではまず GPT‑6.1 Sol、明確で小さなタスクでは Luna を試し、厳しい要件の難題では Astra を検討してください。通常の Chat では Instant、Thinking、Pro を選びます。** まず利用している製品を確認し、対応する表を参照してください。
+**複雑な作業ではまず GPT‑6.2 Sol、明確で小さなタスクでは Luna を試し、厳しい要件の難題では GPT‑6.3 Astra を検討してください。通常の Chat では Instant、Thinking、Pro を選びます。** まず利用している製品を確認し、対応する表を参照してください。
 
 [Work / Codex](#work-codex) · [通常の Chat](#chat) · [プランと価格](/ja/chatgpt-pricing/) · [実際の使用量を記録](/ja/guide/quality/usage-time-and-model-choice/) · [GPT-6 シリーズのモデル比較](/ja/guide/reference/model-comparison/)
 
-:::note[適用範囲 · 2026-10-24]
+:::note[適用範囲 · 2026-12-16]
 モデル、設定、上限はアカウント、クライアント、ワークスペース、提供段階によって異なります。本ページは日付付きの参考資料です。推奨は出発点であり、利用権限を保証しません。Chat、Work、Codex のメニューと使用量ルールはそれぞれ確認してください。
 :::
 
@@ -42,22 +44,23 @@ source_revision: '20eb508'
 
 | タスク | 推奨する出発点 | 推論強度を上げる・モデルを変更する目安 | 練習と検証 |
 |---|---|---|---|
-| 項目抽出、形式変換、小さな書き換え | GPT‑6 Luna | 入力が明確でも項目の欠落や境界条件の誤りが残る場合は Sol を試す | [使用量と手直しを記録](/ja/guide/quality/usage-time-and-model-choice/) |
-| 複数の資料から文章を書く | GPT‑6.1 Sol | 資料間の矛盾を処理できない、または要件を繰り返し見落とす場合は Astra を検討 | [記事を書く](/ja/cases/write-an-article/) |
-| 売上データを分析し、週次レポートを作る | GPT‑6.1 Sol | 返金処理、重複排除、前期比の計算に誤りが残る場合は推論強度を上げ、別途計算して結果を検証する | [売上レポート](/ja/cases/analyze-a-spreadsheet/) |
-| バグ修正や複数ファイルの変更 | GPT‑6.1 Sol | ファイル間の依存関係を特定しにくい、または修正が繰り返し失敗する場合は Astra を検討 | [バグを修正して検証する](/ja/cases/use-cases/software-development/fix-a-bug-with-verification/) |
-| 厳密な要件の下で複数資料を調査する | GPT‑6.1 Sol。難題では Astra も検討 | 矛盾する証拠を統合できない、または制約を繰り返し見落とす場合は推論強度を上げる | [結果を確認する](/ja/guide/quality/) |
+| 項目抽出、形式変換、小さな書き換え | GPT‑6 Luna | 入力が明確でも項目の欠落や境界条件の誤りが残る場合は GPT‑6.2 Sol を試す | [使用量と手直しを記録](/ja/guide/quality/usage-time-and-model-choice/) |
+| 複数の資料から文章を書く | GPT‑6.2 Sol | 資料間の矛盾を処理できない、または要件を繰り返し見落とす場合は GPT‑6.3 Astra を検討 | [記事を書く](/ja/cases/write-an-article/) |
+| 売上データを分析し、週次レポートを作る | GPT‑6.2 Sol | 返金処理、重複排除、前期比の計算に誤りが残る場合は推論強度を上げ、別途計算して結果を検証する | [売上レポート](/ja/cases/analyze-a-spreadsheet/) |
+| バグ修正や複数ファイルの変更 | GPT‑6.2 Sol | ファイル間の依存関係を特定しにくい、または修正が繰り返し失敗する場合は GPT‑6.3 Astra を検討 | [バグを修正して検証する](/ja/cases/use-cases/software-development/fix-a-bug-with-verification/) |
+| 厳密な要件の下で複数資料を調査する | GPT‑6.2 Sol。難題では GPT‑6.3 Astra も検討 | 矛盾する証拠を統合できない、または制約を繰り返し見落とす場合は推論強度を上げる | [結果を確認する](/ja/guide/quality/) |
 
 ## モデルの特徴とトレードオフ
 
 | モデル | 主な役割 | トレードオフと制約 |
 |---|---|---|
 | GPT‑6 Luna | 内容が明確で、繰り返し行う頻度の高い作業を効率よく処理 | 小さなタスクに便利。複雑な判断には慎重な確認が必要 |
-| GPT‑6.1 Sol | 複雑な作業で能力とコストのバランスを取る | 公式には Astra に近い性能を低コストで提供する位置づけ。すべてのタスクで同等ではない |
-| GPT‑6 Astra | 複数段階にわたる難しい作業向けの最も強力な選択肢 | 成果の品質を優先する場合に検討。簡単なタスクでは使用量増加の効果が小さい場合もある |
-| GPT‑6 Sol と GPT‑5.6 系列 | クライアントに残っている場合がある旧モデル | 検証済みの手順が機能していれば維持できる。新しいタスクでは現在の推奨と比較する |
+| GPT‑6.2 Sol | 複雑な作業に向けた現在の標準的な出発点 | 多くの複数段階タスクで最初に選ぶモデル。それでも自分の受け入れ基準で比較する |
+| GPT‑6.3 Astra | 最も難しい作業向けの現在の Astra モデル：サービスをまたぐ障害調査、デザインに沿った UI 作成、コードによる研究仮説の検証 | GPT‑6.2 Astra と同価格で、Plus / Pro / Business の利用枠が多い。Standard と Fast のみ。簡単なタスクでは使用量増加の効果が小さい場合もある |
+| GPT‑6.2 Astra | 前世代の Astra。複雑なコーディングと調査向け | 検証済みの手順や Ultrafast が必要な場合は引き続き利用できる。新しい難題ではまず GPT‑6.3 Astra と比較する |
+| GPT‑6.1 Sol、GPT‑6 Astra / Sol、GPT‑5.6 系列 | クライアントに残っている場合がある旧モデル | 検証済みの手順が機能していれば維持できる。新しいタスクでは現在の推奨と比較する |
 
-[公式モデルガイド](https://learn.chatgpt.com/docs/models)では 6.1 Sol は Work と Codex に掲載されています。通常の Chat にも同名の選択肢があるとは限りません。Work/Codex のモデル説明と Chat の GPT‑6 表記は、それぞれの製品内で解釈してください。
+[公式モデルガイド](https://learn.chatgpt.com/docs/models)には Work と Codex で現在選べるモデルが掲載されています。通常の Chat にも同名の選択肢があるとは限りません。Work/Codex のモデル説明と Chat の GPT‑6 表記は、それぞれの製品内で解釈してください。
 
 <span id="chat"></span>
 
@@ -106,4 +109,6 @@ source_revision: '20eb508'
 
 製品に関する事実は上記の公式資料に基づき、タスク別の推奨は編集上の判断です。本ページにはモデルの性能実験は含まれません。価格は価格ページで別途管理しています。実際の決済情報を確認してください。
 
+- 2026-12-16：GPT‑6.3 Astra を難題向けの選択肢として追加し、GPT‑6.2 Astra を前世代の Astra に変更。
+- 2026-11-19：GPT‑6.2 Sol / Astra を追加し、6.1 以前のモデルを互換・旧来の選択肢に変更。
 - 2026-10-24：Chat と Work/Codex を分けた初版を公開。演習、使用量記録、価格の出典へのリンクを追加。

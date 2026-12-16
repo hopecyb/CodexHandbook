@@ -1,6 +1,6 @@
 ---
 title: "GPT-6 시리즈 모델 비교"
-description: "GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna의 추론, 속도, 비용을 비교합니다."
+description: "GPT-6.2 Sol, GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol, GPT-6 Luna의 추론, 속도, 비용을 비교합니다."
 contentType: reference
 audiences: [beginner, creator, developer, team]
 level: beginner
@@ -9,13 +9,15 @@ sidebar:
   order: 6
 verification:
   kind: source-checked
-  checkedAt: "2026-12-01"
+  checkedAt: "2026-12-16"
   summary: "공식 모델 설명, 공개 평가, 속도 모드, 단가를 확인했습니다. 이 사이트는 동일한 조건에서 실측하지 않았습니다."
   evidence:
     - label: "공식 모델 가이드"
       href: https://learn.chatgpt.com/docs/model-selection
     - label: "공개 평가"
       href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+    - label: "GPT-6.3 Astra 발표"
+      href: https://openai.com/index/introducing-gpt-6-3-astra/
     - label: "공식 속도 가이드"
       href: https://learn.chatgpt.com/docs/agent-configuration/speed
     - label: "API 가격"
@@ -24,32 +26,48 @@ verification:
       href: https://learn.chatgpt.com/docs/pricing
 locale: ko
 source_locale: zh-CN
-translation_status: reviewed
-reviewed_at: 2026-12-01
-translated_at: 2026-12-01
-source_revision: '12ce077'
+translation_status: stale
+reviewed_at: 2026-12-16
+translated_at: 2026-12-16
+source_revision: '747c3ba'
 ---
 
 import ModelRates from '/src/components/ModelRates.astro';
 
-여러 단계의 작업은 Sol부터 시작하세요. 반복 업무는 Luna, 차트나 화면을 읽고 앱을 쓰는 일은 Terra, 까다로운 작업이 계속 검증에 실패하면 Astra를 시험하세요. Work, Codex, API의 범용 모델을 비교하며 일반 채팅은 [모델 선택 가이드](/ko/guide/reference/model-selection/#chat)를 참고하세요.
+여러 단계의 작업은 GPT-6.2 Sol부터 시작하세요. 반복 업무는 Luna, 차트나 화면을 읽고 앱을 쓰는 일은 Terra, 까다로운 작업이 계속 검증에 실패하면 GPT-6.3 Astra를 시험하세요. Work, Codex, API의 범용 모델을 비교하며 일반 채팅은 [모델 선택 가이드](/ko/guide/reference/model-selection/#chat)를 참고하세요.
 
-**출처 확인: 2026-12-01.** 속도 수치와 평가는 공개 자료이며 이 사이트에서 실측한 결과가 아닙니다.
+**출처 확인: 2026-12-16.** 속도 수치와 평가는 공개 자료이며 이 사이트에서 실측한 결과가 아닙니다.
 
-## 모델 네 종 한눈에 보기
+## 모델 여덟 종 한눈에 보기
 
 | 모델 | 추론과 적합한 작업 | Work / Codex 속도 모드 | 비용 관리 |
 | --- | --- | --- | --- |
-| **GPT-6.2 Astra** | 복잡한 추론: 모듈 간 문제 추적, 출처 대조, 엄격한 요구사항 충족. | Standard / Fast / Ultrafast | 단가가 가장 높습니다. 재시도와 수정이 줄어드는지 확인하세요. |
 | **GPT-6.2 Sol** | 일상적인 다단계 업무: 코드 변경, 일반적인 버그 수정, 자료 종합. | Standard / Fast / Ultrafast | 대부분 작업의 기준입니다. Standard부터 시작하세요. |
-| **GPT-6.1 Terra** | 시각 추론: 스크린샷과 차트 읽기, 앱 사용, 범위가 작은 수정. | Standard / Fast | 시각 작업에서 먼저 시험하세요. API 입력 및 출력 단가는 Sol의 절반입니다. |
+| **GPT-6.3 Astra** | 가장 어려운 작업: 서비스 간 버그 추적, 시안을 바탕으로 한 화면 구현, 코드로 연구 가설 검증. | Standard / Fast | Standard 단가는 GPT-6.2 Astra와 같습니다. Fast는 2배 요금이며 Ultrafast는 아직 없습니다. |
+| **GPT-6.2 Astra** | 복잡한 추론: 모듈 간 문제 추적, 출처 대조, 엄격한 요구사항 충족. | Standard / Fast / Ultrafast | GPT-6.3 Astra와 같은 단가입니다. Ultrafast가 필요하거나 검증된 흐름이 있으면 유지하세요. |
+| **GPT-6.1 Terra** | 시각 추론: 스크린샷과 차트 읽기, 앱 사용, 범위가 작은 수정. | Standard / Fast | 시각 작업에서 먼저 시험하세요. API 입력 및 출력 단가는 GPT-6.2 Sol의 절반입니다. |
+| **GPT-6.1 Sol** | 여러 파일의 코드 변경과 장시간 문서 작업. | Standard / Fast / Ultrafast | Standard 단가는 GPT-6.2 Sol과 같습니다. 검수 통과 건당 비용을 비교하세요. |
+| **GPT-6 Astra** | 복잡한 조사, 서비스 간 오류 추적, 다단계 프로젝트. | Standard / Fast / Ultrafast | Standard 단가가 가장 높습니다. GPT-6.3 Astra와 비교하세요. |
+| **GPT-6 Sol** | 일상적인 코딩과 글쓰기. 기존 작업 흐름의 비교 기준입니다. | Standard / Fast | 비캐시 입력과 출력 단가는 GPT-6.2 Sol과 같지만 캐시 입력은 더 비쌉니다. |
 | **GPT-6 Luna** | 범위가 명확한 반복 작업: 필드 추출, 형식 변환, 작은 편집. | Standard / Fast | 단가가 가장 낮습니다. 대량 처리 전에 결과를 검증하세요. |
 
-[공식 모델 가이드](https://learn.chatgpt.com/docs/model-selection) · OpenAI가 소개한 Cognition의 FrontierCode 2.0에서 두 모델을 max로 설정했을 때 Sol은 Astra와 0.5점 이내 차이를 보였고 비용은 약 5분의 1이었습니다. 해당 코드 평가에 한정된 결과입니다. [공개 평가](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+[공식 모델 가이드](https://learn.chatgpt.com/docs/model-selection) · OpenAI가 소개한 Cognition의 FrontierCode 2.0에서 두 모델을 max로 설정했을 때 GPT-6.2 Sol은 GPT-6.2 Astra와 0.5점 이내 차이를 보였고 비용은 약 5분의 1이었습니다. 해당 코드 평가에 한정된 결과입니다. [공개 평가](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
+## GPT-6.3 Astra에서 달라진 점
+
+GPT-6.3 Astra는 가장 어려운 작업을 위한 현재 Astra 모델이지만, [공식 가이드](https://learn.chatgpt.com/docs/model-selection)는 여전히 대부분의 작업을 GPT-6.2 Sol로 시작하라고 권합니다. 바꾸기 전에 다음을 확인하세요.
+
+- **가격 동일:** API Standard 단가는 GPT-6.2 Astra와 같습니다(100만 토큰당 입력 $8, 캐시 입력 $0.40, 출력 $40). 입력이 272,000토큰을 넘으면 **요청 전체**에 장문 컨텍스트 단가($16 / $0.80 / $60)가 적용됩니다.
+- **사용량 확대:** OpenAI에 따르면 Plus, Pro, Business의 사용량은 GPT-6.2 Astra의 3배입니다. 실제 한도는 플랜과 워크스페이스에 따라 다릅니다.
+- **속도 모드 차이:** Standard와 Fast만 있습니다. Fast는 Standard의 2배 요금이며 Ultrafast는 아직 없습니다. API에서는 Standard와 Fast 제공 속도가 약 25% 빨라졌습니다.
+- **장시간 추론:** Codex와 Responses API의 지속 추론은 한 문제에 최대 24시간까지 작업할 수 있습니다. 검수 기준이 분명한 연구나 최적화에 쓰고, 먼저 예산 한도를 정하세요.
+- **오디오·비디오 기본 지원:** 오디오와 비디오는 입력 토큰으로 과금되며, Work / Codex에서 오디오 1초는 입력 20토큰입니다.
+
+공개된 예: OpenAI는 Terminal-Bench 4.1에서 67.3%, 작업당 약 $4.40를 기록했다고 밝혔습니다. 웹사이트 생성 프롬프트 855개에서는 평가자가 다섯 번 중 거의 네 번 GPT-6.2 Astra보다 GPT-6.3 Astra 결과를 골랐다고 합니다. 모두 제조사 발표 수치이므로 자신의 검수 기준으로 확인하세요. [GPT-6.3 Astra 발표](https://openai.com/index/introducing-gpt-6-3-astra/)
 
 ## 토큰 생성 속도와 전체 작업 시간
 
-Work / Codex에서 Astra의 Fast는 같은 모델의 Standard보다 토큰을 약 1.5배 빠르게 생성합니다. Astra와 Sol의 Ultrafast는 각 Standard의 최대 4.5배입니다. 모델 간 전체 시간 비교가 아닙니다. 플랜, 클라이언트, 워크스페이스에 따라 제공 여부가 다르며 빠른 모드는 한도나 크레딧을 더 많이 사용합니다. [공식 속도 가이드](https://learn.chatgpt.com/docs/agent-configuration/speed)
+Work / Codex에서 GPT-6.2 Astra의 Fast는 같은 모델의 Standard보다 토큰을 약 1.5배 빠르게 생성합니다. GPT-6.2 Astra와 GPT-6.2 Sol의 Ultrafast는 각 Standard의 최대 4.5배입니다. 모델 간 전체 시간 비교가 아닙니다. 플랜, 클라이언트, 워크스페이스에 따라 제공 여부가 다르며 빠른 모드는 한도나 크레딧을 더 많이 사용합니다. GPT-6.3 Astra는 Standard와 Fast만 제공합니다. [공식 속도 가이드](https://learn.chatgpt.com/docs/agent-configuration/speed)
 
 ## 비용: API 달러와 구독 크레딧 구분
 

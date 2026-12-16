@@ -13,7 +13,7 @@ sidebar:
   order: 5
 verification:
   kind: "source-checked"
-  checkedAt: "2026-10-24"
+  checkedAt: "2026-12-16"
   summary: "Đã kiểm tra tài liệu chính thức về model, suy luận trong Chat và gói. Khuyến nghị tác vụ là hướng dẫn biên tập, không có số đo thực tế về tỷ lệ thắng, tốc độ hay chi phí."
   evidence:
     - label: "Model Work và Codex"
@@ -22,6 +22,8 @@ verification:
       href: "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
     - label: "Gói và mức sử dụng"
       href: "https://learn.chatgpt.com/docs/pricing"
+    - label: "Thông báo GPT-6.3 Astra"
+      href: "https://openai.com/index/introducing-gpt-6-3-astra/"
 locale: "vi"
 source_locale: "zh-CN"
 translation_status: stale
@@ -30,11 +32,11 @@ translated_at: "2026-10-25"
 source_revision: "20eb508"
 ---
 
-**Hãy thử GPT‑6.1 Sol cho công việc phức tạp, Luna cho tác vụ nhỏ và rõ ràng, Astra cho bài toán khó. Trong Chat thông thường, chọn Instant, Thinking hoặc Pro.** Xác định sản phẩm đang dùng trước khi tra bảng tương ứng.
+**Hãy thử GPT‑6.2 Sol cho công việc phức tạp, Luna cho tác vụ nhỏ và rõ ràng, GPT‑6.3 Astra cho bài toán khó. Trong Chat thông thường, chọn Instant, Thinking hoặc Pro.** Xác định sản phẩm đang dùng trước khi tra bảng tương ứng.
 
 [Work / Codex](#work-codex) · [Chat thông thường](#chat) · [Gói và giá](/vi/chatgpt-pricing/) · [Ghi mức sử dụng thực tế](/vi/guide/quality/usage-time-and-model-choice/) · [So sánh các mô hình GPT-6](/vi/guide/reference/model-comparison/)
 
-:::note[Phạm vi · 2026-10-24]
+:::note[Phạm vi · 2026-12-16]
 Model, thiết lập và hạn mức thay đổi theo tài khoản, ứng dụng khách, không gian làm việc và đợt triển khai. Đây là tài liệu tham khảo có ghi ngày; khuyến nghị là điểm bắt đầu, không bảo đảm tài khoản có quyền truy cập. Hãy kiểm tra riêng menu và quy tắc sử dụng của Chat, Work và Codex.
 :::
 
@@ -46,22 +48,23 @@ Các tình huống dưới đây là khuyến nghị biên tập. Bắt đầu b
 
 | Tác vụ | Điểm bắt đầu đề xuất | Khi nào tăng mức suy luận hoặc đổi model | Thực hành và kiểm chứng |
 |---|---|---|---|
-| Trích xuất trường, đổi định dạng, chỉnh sửa nhỏ | GPT‑6 Luna | Thử Sol nếu đầu vào đã rõ mà vẫn thiếu trường hoặc sai ở điều kiện biên | [Ghi mức sử dụng và công sức làm lại](/vi/guide/quality/usage-time-and-model-choice/) |
-| Viết từ nhiều nguồn | GPT‑6.1 Sol | Cân nhắc Astra nếu không xử lý được mâu thuẫn giữa các nguồn hoặc liên tục bỏ sót yêu cầu | [Viết bài](/vi/cases/write-an-article/) |
-| Phân tích dữ liệu bán hàng và lập báo cáo | GPT‑6.1 Sol | Tăng mức suy luận nếu vẫn sai về hoàn tiền, khử trùng lặp hoặc so sánh với kỳ trước; vẫn tính kiểm tra độc lập | [Báo cáo bán hàng](/vi/cases/analyze-a-spreadsheet/) |
-| Sửa lỗi hoặc thay đổi nhiều tệp | GPT‑6.1 Sol | Cân nhắc Astra khi quan hệ phụ thuộc khó hoặc sửa nhiều lần vẫn thất bại | [Sửa lỗi và kiểm chứng](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/) |
-| Nghiên cứu nhiều nguồn với yêu cầu nghiêm ngặt | GPT‑6.1 Sol; cân nhắc Astra cho bài toán khó | Tăng mức suy luận nếu suy luận không tổng hợp được bằng chứng mâu thuẫn hoặc liên tục bỏ sót ràng buộc | [Kiểm tra kết quả](/vi/guide/quality/) |
+| Trích xuất trường, đổi định dạng, chỉnh sửa nhỏ | GPT‑6 Luna | Thử GPT‑6.2 Sol nếu đầu vào đã rõ mà vẫn thiếu trường hoặc sai ở điều kiện biên | [Ghi mức sử dụng và công sức làm lại](/vi/guide/quality/usage-time-and-model-choice/) |
+| Viết từ nhiều nguồn | GPT‑6.2 Sol | Cân nhắc GPT‑6.3 Astra nếu không xử lý được mâu thuẫn giữa các nguồn hoặc liên tục bỏ sót yêu cầu | [Viết bài](/vi/cases/write-an-article/) |
+| Phân tích dữ liệu bán hàng và lập báo cáo | GPT‑6.2 Sol | Tăng mức suy luận nếu vẫn sai về hoàn tiền, khử trùng lặp hoặc so sánh với kỳ trước; vẫn tính kiểm tra độc lập | [Báo cáo bán hàng](/vi/cases/analyze-a-spreadsheet/) |
+| Sửa lỗi hoặc thay đổi nhiều tệp | GPT‑6.2 Sol | Cân nhắc GPT‑6.3 Astra khi quan hệ phụ thuộc khó hoặc sửa nhiều lần vẫn thất bại | [Sửa lỗi và kiểm chứng](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/) |
+| Nghiên cứu nhiều nguồn với yêu cầu nghiêm ngặt | GPT‑6.2 Sol; cân nhắc GPT‑6.3 Astra cho bài toán khó | Tăng mức suy luận nếu suy luận không tổng hợp được bằng chứng mâu thuẫn hoặc liên tục bỏ sót ràng buộc | [Kiểm tra kết quả](/vi/guide/quality/) |
 
 ## Đặc điểm và sự đánh đổi của các model
 
 | Model | Vai trò chính | Sự đánh đổi và giới hạn |
 |---|---|---|
 | GPT‑6 Luna | Xử lý hiệu quả tác vụ rõ ràng, lặp lại được và thường xuyên | Hữu ích cho tác vụ nhỏ; nhận định phức tạp cần kiểm tra kỹ hơn |
-| GPT‑6.1 Sol | Cân bằng năng lực và chi phí cho công việc phức tạp | Được giới thiệu chính thức là gần Astra với chi phí thấp hơn, không có nghĩa tương đương ở mọi tác vụ |
-| GPT‑6 Astra | Lựa chọn mạnh nhất cho công việc khó gồm nhiều bước | Cân nhắc khi chất lượng đầu ra quan trọng nhất; tác vụ đơn giản có thể không hưởng lợi nhiều từ mức sử dụng tăng thêm |
-| GPT‑6 Sol và dòng GPT‑5.6 | Các lựa chọn đời trước có thể vẫn còn trong ứng dụng khách | Giữ quy trình đã kiểm chứng nếu vẫn hiệu quả; so sánh khuyến nghị hiện tại cho tác vụ mới |
+| GPT‑6.2 Sol | Điểm khởi đầu chung hiện tại cho công việc phức tạp | Lựa chọn đầu tiên cho phần lớn tác vụ nhiều bước; vẫn cần so sánh bằng tiêu chí nghiệm thu của bạn |
+| GPT‑6.3 Astra | Model Astra hiện tại cho công việc khó nhất: gỡ lỗi xuyên dịch vụ, dựng giao diện theo bản thiết kế, kiểm chứng giả thuyết nghiên cứu bằng code | Cùng giá với GPT‑6.2 Astra, hạn mức cao hơn trên Plus / Pro / Business; chỉ có Standard và Fast. Tác vụ đơn giản có thể không hưởng lợi nhiều từ mức sử dụng tăng thêm |
+| GPT‑6.2 Astra | Astra thế hệ trước, cho lập trình và nghiên cứu phức tạp | Có thể tiếp tục dùng cho quy trình đã kiểm chứng hoặc khi cần Ultrafast; với bài toán khó mới, hãy so sánh với GPT‑6.3 Astra trước |
+| GPT‑6.1 Sol, GPT‑6 Astra / Sol và dòng GPT‑5.6 | Các lựa chọn đời trước có thể vẫn còn trong ứng dụng khách | Giữ quy trình đã kiểm chứng nếu vẫn hiệu quả; so sánh khuyến nghị hiện tại cho tác vụ mới |
 
-[Hướng dẫn model chính thức](https://learn.chatgpt.com/docs/models) liệt kê 6.1 Sol trong Work và Codex. Không suy ra Chat thông thường cũng có lựa chọn cùng tên. Mô tả model Work/Codex và nhãn GPT‑6 trong Chat cần được hiểu theo từng sản phẩm.
+[Hướng dẫn model chính thức](https://learn.chatgpt.com/docs/models) liệt kê các model hiện có trong Work và Codex. Không suy ra Chat thông thường cũng có lựa chọn cùng tên. Mô tả model Work/Codex và nhãn GPT‑6 trong Chat cần được hiểu theo từng sản phẩm.
 
 <span id="chat"></span>
 
@@ -110,4 +113,6 @@ Kiểm tra bạn đang ở Chat, Work hay Codex, rồi kiểm tra phiên bản �
 
 Thông tin sản phẩm đến từ các nguồn chính thức ở trên; khuyến nghị tác vụ là nhận định biên tập. Trang này không có thí nghiệm hiệu năng model. Bản ghi giá được duy trì riêng trên trang giá; hãy xác nhận thông tin thanh toán thực tế.
 
+- 2026-12-16: Thêm GPT‑6.3 Astra làm lựa chọn nâng cấp cho bài toán khó; GPT‑6.2 Astra trở thành Astra thế hệ trước.
+- 2026-11-19: Thêm GPT‑6.2 Sol / Astra; chuyển 6.1 và các model cũ hơn thành lựa chọn tương thích hoặc lịch sử.
 - 2026-10-24: Hướng dẫn đầu tiên tách Chat khỏi Work/Codex, kèm liên kết bài tập, bản ghi mức sử dụng và nguồn giá.

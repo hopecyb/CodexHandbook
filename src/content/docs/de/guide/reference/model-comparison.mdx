@@ -1,6 +1,6 @@
 ---
 title: "GPT-6-Modelle im Vergleich"
-description: "GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra und GPT-6 Luna nach Schlussfolgern, Tempo und Kosten vergleichen."
+description: "GPT-6.2 Sol, GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol und GPT-6 Luna nach Schlussfolgern, Tempo und Kosten vergleichen."
 contentType: reference
 audiences: [beginner, creator, developer, team]
 level: beginner
@@ -9,13 +9,15 @@ sidebar:
   order: 6
 verification:
   kind: source-checked
-  checkedAt: "2026-12-01"
+  checkedAt: "2026-12-16"
   summary: "Modellbeschreibungen, veröffentlichte Tests, Geschwindigkeitsmodi und Tarife wurden geprüft. Die Website hat keine eigenen Vergleichsmessungen durchgeführt."
   evidence:
     - label: "Offizielle Modellempfehlungen"
       href: https://learn.chatgpt.com/docs/model-selection
     - label: "Veröffentlichter Test"
       href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+    - label: "GPT-6.3-Astra-Ankündigung"
+      href: https://openai.com/index/introducing-gpt-6-3-astra/
     - label: "Offizieller Geschwindigkeitsleitfaden"
       href: https://learn.chatgpt.com/docs/agent-configuration/speed
     - label: "API-Preise"
@@ -24,32 +26,48 @@ verification:
       href: https://learn.chatgpt.com/docs/pricing
 locale: de
 source_locale: zh-CN
-translation_status: reviewed
-reviewed_at: 2026-12-01
-translated_at: 2026-12-01
-source_revision: '12ce077'
+translation_status: stale
+reviewed_at: 2026-12-16
+translated_at: 2026-12-16
+source_revision: '747c3ba'
 ---
 
 import ModelRates from '/src/components/ModelRates.astro';
 
-Beginne bei mehrstufigen Aufgaben mit Sol. Teste Luna für klar umrissene Routinearbeit, Terra für visuelle Aufgaben und App-Bedienung und Astra, wenn schwierige Aufgaben die Prüfung wiederholt nicht bestehen. Der Vergleich gilt für Work, Codex und die API; die Optionen für den normalen Chat stehen im [Auswahlleitfaden](/de/guide/reference/model-selection/#chat).
+Beginne bei mehrstufigen Aufgaben mit GPT-6.2 Sol. Teste Luna für klar umrissene Routinearbeit, Terra für visuelle Aufgaben und App-Bedienung und GPT-6.3 Astra, wenn schwierige Aufgaben die Prüfung wiederholt nicht bestehen. Der Vergleich gilt für Work, Codex und die API; die Optionen für den normalen Chat stehen im [Auswahlleitfaden](/de/guide/reference/model-selection/#chat).
 
-**Quellenstand: 2026-12-01.** Tempozahlen und Tests stammen aus veröffentlichten Quellen; keine eigenen Vergleichsmessungen.
+**Quellenstand: 2026-12-16.** Tempozahlen und Tests stammen aus veröffentlichten Quellen; keine eigenen Vergleichsmessungen.
 
-## Vier Modelle im Überblick
+## Acht Modelle im Überblick
 
 | Modell | Schlussfolgern und Einsatzgebiet | Geschwindigkeitsmodi in Work / Codex | Kostenkontrolle |
 | --- | --- | --- | --- |
-| **GPT-6.2 Astra** | Komplexe Aufgaben: modulübergreifende Fehlersuche, widersprüchliche Quellen und strenge Vorgaben. | Standard / Fast / Ultrafast | Höchste Tarife; prüfe, ob Wiederholungen und Nacharbeit abnehmen. |
 | **GPT-6.2 Sol** | Mehrstufige Alltagsarbeit: Code ändern, Fehler beheben und Quellen zusammenfassen. | Standard / Fast / Ultrafast | Ausgangspunkt für die meisten Aufgaben: Standard. |
-| **GPT-6.1 Terra** | Visuelle Aufgaben: Screenshots und Diagramme auswerten, Apps bedienen und kleine Fehler beheben. | Standard / Fast | Bei visuellen Aufgaben zuerst testen. API-Eingabe und -Ausgabe kosten halb so viel wie bei Sol. |
+| **GPT-6.3 Astra** | Schwierigste Aufgaben: Fehler über Dienste hinweg verfolgen, Oberflächen nach Entwurf bauen und Forschungshypothesen mit Code prüfen. | Standard / Fast | Gleiche Standardtarife wie GPT-6.2 Astra; Fast kostet das 2-Fache, Ultrafast gibt es noch nicht. |
+| **GPT-6.2 Astra** | Komplexe Aufgaben: modulübergreifende Fehlersuche, widersprüchliche Quellen und strenge Vorgaben. | Standard / Fast / Ultrafast | Gleiche Tarife wie GPT-6.3 Astra; behalten, wenn Ultrafast nötig ist oder ein geprüfter Ablauf existiert. |
+| **GPT-6.1 Terra** | Visuelle Aufgaben: Screenshots und Diagramme auswerten, Apps bedienen und kleine Fehler beheben. | Standard / Fast | Bei visuellen Aufgaben zuerst testen. API-Eingabe und -Ausgabe kosten halb so viel wie bei GPT-6.2 Sol. |
+| **GPT-6.1 Sol** | Dateiübergreifende Codearbeit und längere Dokumentenabläufe. | Standard / Fast / Ultrafast | Standardtarife wie bei GPT-6.2 Sol; Kosten pro abgenommenem Ergebnis vergleichen. |
+| **GPT-6 Astra** | Komplexe Recherche, dienstübergreifende Fehlersuche und mehrstufige Projekte. | Standard / Fast / Ultrafast | Höchste Standardtarife; mit GPT-6.3 Astra vergleichen. |
+| **GPT-6 Sol** | Code und Texte im Alltag; Referenz für bestehende Abläufe. | Standard / Fast | Ungecachte Eingabe und Ausgabe kosten so viel wie bei GPT-6.2 Sol, Cache-Eingaben mehr. |
 | **GPT-6 Luna** | Klar umrissene Routine: Felder auslesen, Formate umwandeln und kleine Texte ändern. | Standard / Fast | Niedrigste Tarife; prüfe Ergebnisse vor dem Einsatz in großem Umfang. |
 
-[Offizielle Modellempfehlungen](https://learn.chatgpt.com/docs/model-selection) · Laut OpenAI lag Sol in Cognitions FrontierCode 2.0 höchstens 0,5 Punkte hinter Astra bei etwa einem Fünftel der Kosten; beide nutzten max. Das gilt für diesen Code-Test. [Veröffentlichter Test](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+[Offizielle Modellempfehlungen](https://learn.chatgpt.com/docs/model-selection) · Laut OpenAI lag GPT-6.2 Sol in Cognitions FrontierCode 2.0 höchstens 0,5 Punkte hinter GPT-6.2 Astra bei etwa einem Fünftel der Kosten; beide nutzten max. Das gilt für diesen Code-Test. [Veröffentlichter Test](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
+## Was sich mit GPT-6.3 Astra ändert
+
+GPT-6.3 Astra ist OpenAIs aktuelles Astra-Modell für die schwierigsten Aufgaben. Die [offiziellen Empfehlungen](https://learn.chatgpt.com/docs/model-selection) beginnen die meisten Aufgaben trotzdem mit GPT-6.2 Sol. Vor einem Wechsel prüfen:
+
+- **Gleicher Preis:** Die Standard-API-Tarife entsprechen GPT-6.2 Astra (8 $ Eingabe, 0,40 $ gecachte Eingabe, 40 $ Ausgabe pro Million Tokens). Über 272.000 Eingabe-Tokens wird die **gesamte Anfrage** zum Langkontext-Tarif berechnet (16 $ / 0,80 $ / 60 $).
+- **Mehr Nutzung:** Laut OpenAI erhalten Plus, Pro und Business das 3-Fache der Nutzung von GPT-6.2 Astra. Das tatsächliche Kontingent hängt von Tarif und Workspace ab.
+- **Andere Tempomodi:** Nur Standard und Fast. Fast kostet das 2-Fache von Standard, Ultrafast gibt es noch nicht. In der API werden Standard und Fast etwa 25 % schneller ausgeliefert.
+- **Lang laufendes Schlussfolgern:** Persistentes Schlussfolgern in Codex und der Responses API kann bis zu 24 Stunden an einem Problem arbeiten. Für Recherche oder Optimierung mit klaren Abnahmekriterien nutzen und vorher ein Budget festlegen.
+- **Audio und Video nativ:** Audio und Video werden als Eingabe-Tokens berechnet; in Work / Codex zählt jede Sekunde Audio als 20 Eingabe-Tokens.
+
+Veröffentlichte Beispiele: OpenAI meldet 67,3 % in Terminal-Bench 4.1 bei etwa 4,40 $ pro Aufgabe; bei 855 Website-Prompts zogen Prüfer die Ergebnisse in fast vier von fünf Vergleichen GPT-6.2 Astra vor. Das sind Herstellerangaben; prüfe sie an deinen eigenen Abnahmekriterien. [GPT-6.3-Astra-Ankündigung](https://openai.com/index/introducing-gpt-6-3-astra/)
 
 ## Ausgabetempo und Gesamtdauer
 
-In Work / Codex erzeugt Astra mit Fast etwa 1,5-mal so viele Tokens pro Zeiteinheit wie mit Standard. Ultrafast erreicht bei Astra und Sol bis zum 4,5-Fachen ihres jeweiligen Standards. Das vergleicht Modi desselben Modells, nicht die Gesamtdauer verschiedener Modelle. Verfügbarkeit hängt von Tarif, Client und Workspace ab; schnellere Modi verbrauchen mehr Kontingent oder Credits. [Offizieller Geschwindigkeitsleitfaden](https://learn.chatgpt.com/docs/agent-configuration/speed)
+In Work / Codex erzeugt GPT-6.2 Astra mit Fast etwa 1,5-mal so viele Tokens pro Zeiteinheit wie mit Standard. Ultrafast erreicht bei GPT-6.2 Astra und GPT-6.2 Sol bis zum 4,5-Fachen ihres jeweiligen Standards. Das vergleicht Modi desselben Modells, nicht die Gesamtdauer verschiedener Modelle. Verfügbarkeit hängt von Tarif, Client und Workspace ab; schnellere Modi verbrauchen mehr Kontingent oder Credits. GPT-6.3 Astra bietet nur Standard und Fast. [Offizieller Geschwindigkeitsleitfaden](https://learn.chatgpt.com/docs/agent-configuration/speed)
 
 ## Kosten: API-Dollar und Abo-Credits
 
