@@ -324,6 +324,15 @@ export const footerLinkGroups: FooterLinkGroup[] = [
 				},
 				external: true,
 			},
+			{
+				href: 'https://geminiguidebook.com/',
+				label: {
+					'zh-CN': 'Gemini 指南手册',
+					en: 'Gemini Guidebook',
+					'zh-TW': 'Gemini 指南手冊',
+				},
+				external: true,
+			},
 		],
 	},
 	{
