@@ -18,6 +18,10 @@ verification:
       href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
     - label: "Thông báo GPT-6.3 Astra"
       href: https://openai.com/index/introducing-gpt-6-3-astra/
+    - label: "Thông báo OpenAI Voyager và GPT-Ada"
+      href: https://openai.com/index/voyager/
+    - label: "Thẻ hệ thống GPT-Ada"
+      href: https://deploymentsafety.openai.com/gpt-ada
     - label: "Hướng dẫn tốc độ chính thức"
       href: https://learn.chatgpt.com/docs/agent-configuration/speed
     - label: "Bảng giá API"
@@ -64,6 +68,19 @@ GPT-6.3 Astra là mô hình Astra hiện tại của OpenAI cho những việc k
 - **Âm thanh và video gốc:** Âm thanh và video tính như token đầu vào; trong Work / Codex, mỗi giây âm thanh tính 20 token đầu vào.
 
 Ví dụ công bố: OpenAI báo cáo 67,3% trên Terminal-Bench 4.1 với khoảng 4,40 USD mỗi tác vụ, và cho biết trên 855 prompt tạo trang web, người đánh giá chọn kết quả của mô hình này hơn GPT-6.2 Astra trong gần bốn trên năm lần so sánh. Đây là số liệu do nhà sản xuất công bố; hãy kiểm tra theo tiêu chí của bạn. [Thông báo GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
+
+<span id="gpt-ada"></span>
+
+## GPT-Ada: bản xem trước theo lời mời, chưa phải lựa chọn phổ thông
+
+GPT-Ada được OpenAI công bố ngày 2026-12-21 và là mô hình đầu tiên trong chương trình [OpenAI Voyager](https://openai.com/index/voyager/). Hiện chỉ một nhóm nhỏ doanh nghiệp và tổ chức nghiên cứu được mời mới dùng được, nên mô hình này không có trong bảng tổng quan ở trên và các bảng đơn giá bên dưới. Thông tin đối chiếu ngày 2026-12-22.
+
+- **Cách tiếp cận:** Có thể đăng ký quan tâm qua [biểu mẫu chính thức](https://openai.com/form/voyager/); OpenAI cấp quyền cho từng mục đích sử dụng cụ thể. Doanh nghiệp còn phải qua kiểm tra điều kiện, đáp ứng yêu cầu về khu vực và chấp nhận điều khoản xem trước. OpenAI cho biết khách hàng sẽ dùng được trong Codex, API và nền tảng đối tác, nhưng chưa nêu ngày phát hành rộng rãi.
+- **Chưa công bố:** Các trang chính thức đã kiểm tra không có giá, ID mô hình API, độ dài ngữ cảnh hay chế độ tốc độ. Nếu bên thứ ba đưa ra “giá GPT-Ada”, hãy đối chiếu với trang giá chính thức.
+- **Kết quả công bố:** Theo OpenAI, trong bài kiểm tra thiết kế nhân bộ xử lý RISC-V, các thiết kế đạt yêu cầu của GPT-Ada có thông lượng ước tính trung bình gấp 5,0 lần nhân tham chiếu, còn GPT-6.3 Astra là 2,1 lần. Với câu hỏi khoa học GPQA Diamond, hai mô hình gần như ngang nhau (96,97% và 96,6%). Dẫn trước trong bài kiểm tra chuyên biệt không có nghĩa là công việc hằng ngày cũng chênh lệch như vậy.
+- **Tên gọi:** Đặt theo nhà toán học Ada Lovelace. Đây không phải mô hình embedding `text-embedding-ada-002` và hai mô hình không thay thế được cho nhau.
+
+Nếu chưa được mời thì không cần chờ: bắt đầu phần lớn tác vụ với GPT-6.2 Sol và thử GPT-6.3 Astra cho bài toán khó. [Thông báo OpenAI Voyager và GPT-Ada](https://openai.com/index/voyager/) · [Thẻ hệ thống GPT-Ada](https://deploymentsafety.openai.com/gpt-ada)
 
 ## Tốc độ sinh token và tổng thời gian
 

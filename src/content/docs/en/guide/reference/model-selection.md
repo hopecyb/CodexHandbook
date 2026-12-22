@@ -20,6 +20,8 @@ verification:
       href: https://learn.chatgpt.com/docs/pricing
     - label: GPT-6.3 Astra announcement
       href: https://openai.com/index/introducing-gpt-6-3-astra/
+    - label: "OpenAI Voyager and GPT-Ada announcement"
+      href: https://openai.com/index/voyager/
 locale: en
 source_locale: zh-CN
 translation_status: stale
@@ -61,6 +63,8 @@ These scenarios are editorial recommendations. Begin with the default reasoning 
 | GPT‑6.1 Sol, GPT‑6 Astra / Sol, and GPT‑5.6 models | Earlier options that may remain in your client | Keep a validated workflow if it works; compare current recommendations for new tasks |
 
 The [official model guide](https://learn.chatgpt.com/docs/models) lists the models currently available in Work and Codex. Do not infer an identically named option in ordinary Chat. Work/Codex model descriptions and the GPT‑6 label in Chat must be interpreted in their respective surfaces.
+
+**GPT‑Ada is not a selectable option yet.** Announced on 2026-12-21, it is available only to invited organizations through OpenAI Voyager, with no published price or model ID. Keep trying GPT‑6.3 Astra first for hard problems; see [the GPT‑Ada notes](/en/guide/reference/model-comparison/#gpt-ada).
 
 <span id="chat"></span>
 
@@ -109,6 +113,7 @@ Check whether you are in Chat, Work, or Codex, then check client version, plan, 
 
 Product facts come from the official sources above; task recommendations are editorial judgment. This page contains no model performance experiment. Price records are maintained separately on the pricing page; confirm your actual checkout information.
 
+- 2026-12-22: Added the invitation-only status of GPT‑Ada; recommendations are unchanged.
 - 2026-12-16: Added GPT‑6.3 Astra as the escalation option for hard problems; GPT‑6.2 Astra is now the previous Astra.
 - 2026-11-19: Added GPT‑6.2 Sol / Astra and moved 6.1 and earlier models to compatibility or legacy options.
 - 2026-10-24: Initial guide separating Chat from Work/Codex, with links to exercises, usage records, and price sources.

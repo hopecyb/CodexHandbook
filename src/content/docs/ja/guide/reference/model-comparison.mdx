@@ -18,6 +18,10 @@ verification:
       href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
     - label: "GPT-6.3 Astra 発表"
       href: https://openai.com/index/introducing-gpt-6-3-astra/
+    - label: "OpenAI Voyager と GPT-Ada の発表"
+      href: https://openai.com/index/voyager/
+    - label: "GPT-Ada システムカード"
+      href: https://deploymentsafety.openai.com/gpt-ada
     - label: "公式速度ガイド"
       href: https://learn.chatgpt.com/docs/agent-configuration/speed
     - label: "API 料金"
@@ -64,6 +68,19 @@ GPT-6.3 Astra は最も難しい作業向けの現行 Astra モデルですが�
 - **音声と動画をネイティブに処理：** 音声と動画は入力トークンとして課金され、Work / Codex では音声 1 秒が入力 20 トークンです。
 
 公開された例：OpenAI は Terminal-Bench 4.1 で 67.3%、1 タスクあたり約 $4.40 と発表しています。855 件の Web サイト生成プロンプトでは、評価者が 5 回中約 4 回、GPT-6.2 Astra より GPT-6.3 Astra の結果を選んだとしています。いずれもメーカー公表値なので、自分の受け入れ基準で確かめてください。 [GPT-6.3 Astra 発表](https://openai.com/index/introducing-gpt-6-3-astra/)
+
+<span id="gpt-ada"></span>
+
+## GPT-Ada：招待制プレビューのため、まだ選択対象外
+
+GPT-Ada は OpenAI が 2026-12-21 に発表したモデルで、[OpenAI Voyager](https://openai.com/index/voyager/) プログラムで最初に提供されます。利用できるのは招待された少数の企業と研究機関だけなので、上の早見表と下の料金表には含めていません。確認日：2026-12-22。
+
+- **利用方法：** [公式フォーム](https://openai.com/form/voyager/)から関心を登録でき、OpenAI が具体的な用途ごとにアクセスを認めます。企業は資格審査を通過し、地域要件を満たし、プレビュー規約に同意する必要もあります。Codex、API、パートナーのプラットフォームで利用できるようになるとされていますが、一般提供の日程は示されていません。
+- **未公表の項目：** 確認した公式ページには、価格、API モデル ID、コンテキスト長、速度モードの記載がありません。第三者が「GPT-Ada の価格」を挙げている場合は、公式の料金ページと照合してください。
+- **公開された結果：** OpenAI によると、RISC-V プロセッサコアの設計テストで、合格した設計の平均推定スループットは参照コアに対し GPT-Ada が 5.0 倍、GPT-6.3 Astra が 2.1 倍でした。一方、科学問題の GPQA Diamond ではほぼ同等です（96.97% と 96.6%）。専門的なテストでの差が、日常の作業にもそのまま表れるとは限りません。
+- **名称：** 数学者 Ada Lovelace にちなみます。埋め込みモデル `text-embedding-ada-002` とは別物で、置き換えて使うことはできません。
+
+招待がなくても待つ必要はありません。多くの作業は GPT-6.2 Sol から始め、難しい問題では GPT-6.3 Astra を試してください。 [OpenAI Voyager と GPT-Ada の発表](https://openai.com/index/voyager/) · [GPT-Ada システムカード](https://deploymentsafety.openai.com/gpt-ada)
 
 ## 生成速度と作業全体の時間
 

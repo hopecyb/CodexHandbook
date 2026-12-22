@@ -20,6 +20,8 @@ verification:
       href: https://learn.chatgpt.com/docs/pricing
     - label: Ankündigung von GPT-6.3 Astra
       href: https://openai.com/index/introducing-gpt-6-3-astra/
+    - label: "Ankündigung von OpenAI Voyager und GPT-Ada"
+      href: https://openai.com/index/voyager/
 locale: de
 source_locale: zh-CN
 translation_status: stale
@@ -61,6 +63,8 @@ Diese Szenarien sind redaktionelle Empfehlungen. Beginne mit der Standardeinstel
 | GPT‑6.1 Sol, GPT‑6 Astra / Sol und GPT‑5.6-Reihe | Frühere Optionen, die im Client weiterhin verfügbar sein können | Bewährte Abläufe können bestehen bleiben; bei neuen Aufgaben zunächst die aktuell empfohlenen Modelle vergleichen |
 
 Der [offizielle Modellleitfaden](https://learn.chatgpt.com/docs/models) führt die aktuell in Work und Codex verfügbaren Modelle auf. Daraus folgt nicht, dass der normale Chat eine gleichnamige Option bietet. Modellbeschreibungen für Work/Codex und die GPT‑6-Anzeige in Chat müssen im jeweiligen Produktkontext gelesen werden.
+
+**GPT‑Ada ist noch keine Wahloption.** Das am 2026-12-21 vorgestellte Modell steht nur eingeladenen Organisationen über OpenAI Voyager offen; Preis und Modell-ID sind nicht veröffentlicht. Teste bei schwierigen Problemen weiterhin zuerst GPT‑6.3 Astra. Mehr dazu in den [Hinweisen zu GPT‑Ada](/de/guide/reference/model-comparison/#gpt-ada).
 
 <span id="chat"></span>
 
@@ -109,6 +113,7 @@ Prüfe zunächst, ob du Chat, Work oder Codex verwendest, dann Client-Version, T
 
 Produktfakten stammen aus den oben genannten offiziellen Quellen; Aufgabenempfehlungen sind redaktionelle Einschätzungen. Diese Seite enthält keine Leistungsmessungen der Modelle. Preisaufzeichnungen werden separat auf der Preisseite gepflegt; prüfe vor dem Kauf die tatsächlichen Angaben beim Bezahlen.
 
+- 2026-12-22: Status von GPT‑Ada als Vorschau auf Einladung ergänzt; Empfehlungen unverändert.
 - 2026-12-16: GPT‑6.3 Astra als Option für schwierige Probleme ergänzt; GPT‑6.2 Astra ist nun die vorherige Astra-Generation.
 - 2026-11-19: GPT‑6.2 Sol / Astra ergänzt; 6.1 und ältere Modelle als Kompatibilitäts- bzw. Altoptionen eingestuft.
 - 2026-10-24: Erste Fassung des Leitfadens mit getrennten Empfehlungen für Chat und Work/Codex sowie Links zu Praxisfällen, Nutzungsprotokollen und Preisquellen.

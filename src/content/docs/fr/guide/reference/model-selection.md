@@ -20,6 +20,8 @@ verification:
       href: https://learn.chatgpt.com/docs/pricing
     - label: Annonce de GPT-6.3 Astra
       href: https://openai.com/index/introducing-gpt-6-3-astra/
+    - label: "Annonce d’OpenAI Voyager et de GPT-Ada"
+      href: https://openai.com/index/voyager/
 locale: fr
 source_locale: zh-CN
 translation_status: stale
@@ -61,6 +63,8 @@ Ces scénarios sont des recommandations de la rédaction. Commencez par le nivea
 | GPT‑6.1 Sol, GPT‑6 Astra / Sol et gamme GPT‑5.6 | Modèles antérieurs susceptibles de rester disponibles dans le client | Conservez un processus déjà validé ; comparez les modèles actuellement recommandés pour une nouvelle tâche |
 
 Le [guide officiel des modèles](https://learn.chatgpt.com/docs/models) liste les modèles actuellement disponibles dans Work et Codex. N’en déduisez pas que Chat propose un choix du même nom. Les descriptions des modèles Work/Codex et le libellé GPT‑6 dans Chat doivent être interprétés dans leur produit respectif.
+
+**GPT‑Ada n’est pas encore un choix possible.** Annoncé le 2026-12-21, il est réservé aux organisations invitées via OpenAI Voyager, sans prix ni identifiant de modèle publiés. Pour les problèmes difficiles, essayez toujours GPT‑6.3 Astra en premier ; voir [les notes sur GPT‑Ada](/fr/guide/reference/model-comparison/#gpt-ada).
 
 <span id="chat"></span>
 
@@ -109,6 +113,7 @@ Vérifiez d’abord si vous utilisez Chat, Work ou Codex, puis la version du cli
 
 Les faits concernant les produits proviennent des sources officielles citées en haut de page ; les recommandations par tâche relèvent du jugement de la rédaction. Cette page ne présente aucun test de performance des modèles. Les prix sont tenus à jour séparément sur la page dédiée ; vérifiez les informations de paiement avant tout achat.
 
+- 2026-12-22 : ajout du statut de GPT‑Ada, en aperçu sur invitation ; recommandations inchangées.
 - 2026-12-16 : ajout de GPT‑6.3 Astra comme option pour les problèmes difficiles ; GPT‑6.2 Astra devient la génération Astra précédente.
 - 2026-11-19 : ajout de GPT‑6.2 Sol / Astra ; 6.1 et les modèles antérieurs deviennent des options de compatibilité ou historiques.
 - 2026-10-24 : première version du guide distinguant Chat de Work/Codex, avec des liens vers les cas pratiques, les relevés d’utilisation et les sources des prix.

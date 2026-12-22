@@ -24,6 +24,8 @@ verification:
     href: https://learn.chatgpt.com/docs/pricing
   - label: Anúncio do GPT-6.3 Astra
     href: https://openai.com/index/introducing-gpt-6-3-astra/
+  - label: "Anúncio do OpenAI Voyager e do GPT-Ada"
+    href: https://openai.com/index/voyager/
 locale: pt
 source_locale: zh-CN
 translation_status: stale
@@ -65,6 +67,8 @@ Estes cenários são recomendações editoriais. Comece pelo nível de raciocín
 | GPT‑6.1 Sol, GPT‑6 Astra / Sol e modelos GPT‑5.6 | Opções anteriores que podem continuar no cliente | Mantenha fluxos já validados se funcionarem; compare as recomendações atuais para tarefas novas |
 
 O [guia oficial de modelos](https://learn.chatgpt.com/docs/models) apresenta os modelos disponíveis atualmente no Work e no Codex. Não deduza que existe uma opção com o mesmo nome no Chat. As descrições do Work/Codex e a designação GPT‑6 no Chat devem ser interpretadas nas respectivas interfaces.
+
+**GPT‑Ada ainda não é uma opção selecionável.** Anunciado em 2026-12-21, está disponível apenas para organizações convidadas pelo OpenAI Voyager, sem preço nem ID de modelo publicados. Para problemas difíceis, continue testando primeiro o GPT‑6.3 Astra; veja [as notas sobre o GPT‑Ada](/pt/guide/reference/model-comparison/#gpt-ada).
 
 <span id="chat"></span>
 
@@ -113,6 +117,7 @@ Verifique se está no Chat, Work ou Codex; depois confirme a versão do cliente,
 
 Os fatos sobre o produto provêm das fontes oficiais no início; as recomendações por tarefa são juízo editorial. Esta página não contém testes de desempenho dos modelos. Os preços são mantidos separadamente na página de preços: confirme as informações na página de pagamento antes de comprar.
 
+- 2026-12-22: Incluído o status do GPT‑Ada como prévia por convite; as recomendações não mudam.
 - 2026-12-16: GPT‑6.3 Astra adicionado como opção para problemas difíceis; GPT‑6.2 Astra passa a ser o Astra anterior.
 - 2026-11-19: GPT‑6.2 Sol / Astra adicionados; 6.1 e modelos anteriores passam a opções de compatibilidade ou históricas.
 - 2026-10-24: Primeiro guia que distingue Chat de Work/Codex, com links a exercícios, registros de uso e fontes de preços.

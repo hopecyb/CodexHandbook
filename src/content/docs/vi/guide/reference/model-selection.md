@@ -24,6 +24,8 @@ verification:
       href: "https://learn.chatgpt.com/docs/pricing"
     - label: "Thông báo GPT-6.3 Astra"
       href: "https://openai.com/index/introducing-gpt-6-3-astra/"
+    - label: "Thông báo OpenAI Voyager và GPT-Ada"
+      href: https://openai.com/index/voyager/
 locale: "vi"
 source_locale: "zh-CN"
 translation_status: stale
@@ -65,6 +67,8 @@ Các tình huống dưới đây là khuyến nghị biên tập. Bắt đầu b
 | GPT‑6.1 Sol, GPT‑6 Astra / Sol và dòng GPT‑5.6 | Các lựa chọn đời trước có thể vẫn còn trong ứng dụng khách | Giữ quy trình đã kiểm chứng nếu vẫn hiệu quả; so sánh khuyến nghị hiện tại cho tác vụ mới |
 
 [Hướng dẫn model chính thức](https://learn.chatgpt.com/docs/models) liệt kê các model hiện có trong Work và Codex. Không suy ra Chat thông thường cũng có lựa chọn cùng tên. Mô tả model Work/Codex và nhãn GPT‑6 trong Chat cần được hiểu theo từng sản phẩm.
+
+**GPT‑Ada chưa phải là lựa chọn có sẵn.** Mô hình được công bố ngày 2026-12-21, chỉ dành cho tổ chức được mời qua OpenAI Voyager, chưa công bố giá và ID mô hình. Với bài toán khó, vẫn nên thử GPT‑6.3 Astra trước; xem [ghi chú về GPT‑Ada](/vi/guide/reference/model-comparison/#gpt-ada).
 
 <span id="chat"></span>
 
@@ -113,6 +117,7 @@ Kiểm tra bạn đang ở Chat, Work hay Codex, rồi kiểm tra phiên bản �
 
 Thông tin sản phẩm đến từ các nguồn chính thức ở trên; khuyến nghị tác vụ là nhận định biên tập. Trang này không có thí nghiệm hiệu năng model. Bản ghi giá được duy trì riêng trên trang giá; hãy xác nhận thông tin thanh toán thực tế.
 
+- 2026-12-22: Bổ sung trạng thái xem trước theo lời mời của GPT‑Ada; khuyến nghị không đổi.
 - 2026-12-16: Thêm GPT‑6.3 Astra làm lựa chọn nâng cấp cho bài toán khó; GPT‑6.2 Astra trở thành Astra thế hệ trước.
 - 2026-11-19: Thêm GPT‑6.2 Sol / Astra; chuyển 6.1 và các model cũ hơn thành lựa chọn tương thích hoặc lịch sử.
 - 2026-10-24: Hướng dẫn đầu tiên tách Chat khỏi Work/Codex, kèm liên kết bài tập, bản ghi mức sử dụng và nguồn giá.

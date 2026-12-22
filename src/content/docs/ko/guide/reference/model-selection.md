@@ -20,6 +20,8 @@ verification:
       href: https://learn.chatgpt.com/docs/pricing
     - label: GPT-6.3 Astra 발표
       href: https://openai.com/index/introducing-gpt-6-3-astra/
+    - label: "OpenAI Voyager 및 GPT-Ada 발표"
+      href: https://openai.com/index/voyager/
 locale: ko
 source_locale: zh-CN
 translation_status: stale
@@ -61,6 +63,8 @@ source_revision: '20eb508'
 | GPT‑6.1 Sol, GPT‑6 Astra / Sol 및 GPT‑5.6 계열 | 클라이언트에 남아 있을 수 있는 이전 모델 | 검증된 흐름이 잘 작동하면 유지하고 새 작업에서는 현재 추천과 비교 |
 
 [공식 모델 가이드](https://learn.chatgpt.com/docs/models)는 Work와 Codex에서 현재 선택할 수 있는 모델을 안내합니다. 일반 Chat에도 같은 이름의 선택지가 있다고 추정하지 마세요. Work/Codex 모델 설명과 Chat의 GPT‑6 표시는 각각의 제품에서 해석해야 합니다.
+
+**GPT‑Ada는 아직 선택할 수 없습니다.** 2026-12-21에 발표되었으며 OpenAI Voyager를 통해 초대받은 기관만 쓸 수 있고, 가격과 모델 ID는 공개되지 않았습니다. 어려운 문제에는 계속 GPT‑6.3 Astra를 먼저 시험하세요. 자세한 내용은 [GPT‑Ada 설명](/ko/guide/reference/model-comparison/#gpt-ada)을 참고하세요.
 
 <span id="chat"></span>
 
@@ -109,6 +113,7 @@ Chat, Work, Codex 중 어디에 있는지 먼저 확인한 뒤 클라이언트 �
 
 제품에 관한 사실은 위 공식 자료를 바탕으로 하며 작업별 추천은 편집상의 판단입니다. 이 페이지에는 모델 성능 실험이 없습니다. 가격 기록은 가격 페이지에서 별도로 관리하므로 실제 결제 정보를 확인하세요.
 
+- 2026-12-22: GPT‑Ada의 초대 전용 프리뷰 상태를 추가했습니다. 추천 모델은 그대로입니다.
 - 2026-12-16: 어려운 문제를 위한 선택지로 GPT‑6.3 Astra를 추가하고 GPT‑6.2 Astra를 이전 세대 Astra로 변경했습니다.
 - 2026-11-19: GPT‑6.2 Sol / Astra를 추가하고 6.1 및 이전 모델을 호환·기존 선택지로 낮췄습니다.
 - 2026-10-24: Chat과 Work/Codex를 구분한 첫 가이드. 실습, 사용량 기록, 가격 출처 링크를 추가했습니다.

@@ -20,6 +20,8 @@ verification:
       href: https://learn.chatgpt.com/docs/pricing
     - label: GPT-6.3 Astra 发布说明
       href: https://openai.com/index/introducing-gpt-6-3-astra/
+    - label: "OpenAI Voyager 与 GPT-Ada 发布说明"
+      href: https://openai.com/index/voyager/
 ---
 
 **做复杂任务先试 GPT‑6.2 Sol，明确的小任务可试 Luna，要求严格的难题再考虑 GPT‑6.3 Astra。普通 Chat 按 Instant、Thinking 或 Pro 选择。** 先确认使用入口，再看下面对应的表格。
@@ -55,6 +57,8 @@ verification:
 | GPT‑6.1 Sol、GPT‑6 Astra / Sol、GPT‑5.6 系列 | 仍可能出现在客户端或既有流程的较早选项 | 已验证有效的流程可继续使用；新任务先比较当前推荐模型 |
 
 [官方模型指南](https://learn.chatgpt.com/docs/models)列出 Work 与 Codex 当前可选模型；不要据此推断普通 Chat 有同名选项。Work/Codex 的模型说明与 Chat 的 GPT‑6 显示名称也不应混用。
+
+**GPT‑Ada 暂时不是可选项。** 它在 2026-12-21 公布，只通过 OpenAI Voyager 向受邀机构预览，价格和模型 ID 均未公布。难题仍先试 GPT‑6.3 Astra，详见 [GPT‑Ada 说明](/guide/reference/model-comparison/#gpt-ada)。
 
 <span id="chat"></span>
 
@@ -103,6 +107,7 @@ verification:
 
 产品事实来自页首的官方来源；任务建议为本站编辑判断，本页没有进行模型性能实测。价格记录单独维护在价格页，购买前核对实际结账信息。
 
+- 2026-12-22：补充 GPT‑Ada 的受邀预览状态；选型建议不变。
 - 2026-12-16：加入 GPT‑6.3 Astra，作为难题的升级选项；GPT‑6.2 Astra 改为上一代 Astra。
 - 2026-11-19：加入 GPT‑6.2 Sol / Astra，将 6.1 与更早模型降为兼容/历史选项。
 - 2026-10-24：首次建立 Chat 与 Work/Codex 分开的选型指南，接入本站任务案例、用量记录与价格来源。

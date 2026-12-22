@@ -20,6 +20,8 @@ verification:
       href: https://learn.chatgpt.com/docs/pricing
     - label: Anuncio de GPT-6.3 Astra
       href: https://openai.com/index/introducing-gpt-6-3-astra/
+    - label: "Anuncio de OpenAI Voyager y GPT-Ada"
+      href: https://openai.com/index/voyager/
 locale: es
 source_locale: zh-CN
 translation_status: stale
@@ -61,6 +63,8 @@ Estos escenarios son recomendaciones editoriales. Empieza con el nivel de razona
 | GPT‑6.1 Sol, GPT‑6 Astra / Sol y modelos GPT‑5.6 | Opciones anteriores que pueden seguir en tu cliente | Conserva los flujos ya validados si funcionan; compara las recomendaciones actuales para tareas nuevas |
 
 La [guía oficial de modelos](https://learn.chatgpt.com/docs/models) enumera los modelos disponibles actualmente en Work y Codex. No deduzcas que existe una opción del mismo nombre en Chat. Las descripciones de Work/Codex y la etiqueta GPT‑6 de Chat deben interpretarse en sus respectivas interfaces.
+
+**GPT‑Ada todavía no es una opción seleccionable.** Anunciado el 2026-12-21, solo está disponible para organizaciones invitadas a través de OpenAI Voyager, sin precio ni ID de modelo publicados. Para problemas difíciles, sigue probando primero GPT‑6.3 Astra; consulta [las notas sobre GPT‑Ada](/es/guide/reference/model-comparison/#gpt-ada).
 
 <span id="chat"></span>
 
@@ -109,6 +113,7 @@ Comprueba si estás en Chat, Work o Codex; después revisa la versión del clien
 
 Los datos del producto proceden de las fuentes oficiales citadas al principio; las recomendaciones por tarea son criterio editorial. Esta página no contiene pruebas de rendimiento de modelos. Los precios se mantienen aparte en su página: confirma los datos reales antes de pagar.
 
+- 2026-12-22: Se añade el estado de GPT‑Ada como vista previa por invitación; las recomendaciones no cambian.
 - 2026-12-16: Se añade GPT‑6.3 Astra como opción para problemas difíciles; GPT‑6.2 Astra pasa a ser el Astra anterior.
 - 2026-11-19: Se añaden GPT‑6.2 Sol / Astra; 6.1 y los modelos anteriores pasan a ser opciones de compatibilidad o históricas.
 - 2026-10-24: Primera guía que distingue Chat de Work/Codex, con enlaces a ejercicios, registros de uso y fuentes de precios.
