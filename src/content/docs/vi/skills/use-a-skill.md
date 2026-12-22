@@ -8,10 +8,9 @@ title: Dùng Skill
 description: Kích hoạt Skill tường minh và ngầm, cùng điểm then chốt khi viết description.
 locale: vi
 source_locale: zh-CN
-source_revision: '5fd7e53'
-translation_status: stale
+source_revision: 'a3b6c04'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Khi mới làm quen Skill, hiểu lầm thường gặp là “cài xong là nó tự có hiệu lực”. Dùng Skill nghĩa là để Codex làm việc theo một bộ quy trình đã viết sẵn.

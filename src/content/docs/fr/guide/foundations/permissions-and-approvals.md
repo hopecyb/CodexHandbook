@@ -8,12 +8,11 @@ title: Autorisations et approbations
 description: Comprendre quand Codex doit vous demander d'approuver une action.
 locale: fr
 source_locale: zh-CN
-source_revision: "1beec63"
-translation_status: stale
+source_revision: '251419b'
+translation_status: draft
 translated_at: '2026-09-20'
 sidebar:
   order: 70
-reviewed_at: '2026-10-26'
 ---
 Codex ne devrait pas effectuer d'opérations risquées sans votre accord. **L'approbation** est le point de contrôle de votre collaboration avec Codex.
 

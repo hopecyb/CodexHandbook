@@ -7,10 +7,9 @@ title: ตัวอย่างการตั้งค่า Hook
 description: ใช้ hooks.json จริงและสคริปต์ Python standard library สร้าง guard PreToolUse ที่ทดสอบได้
 locale: th
 source_locale: zh-CN
-source_revision: 'a8abc38'
-translation_status: stale
+source_revision: '95d5398'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 บทนี้นำชื่อ event และฟิลด์ config ตัวอย่างจากเวอร์ชันเก่าออกแล้ว ตัวอย่างเป็นไปตามโครงสร้าง `hooks.json` ทางการปัจจุบันและมีการทดสอบที่รันได้

@@ -8,10 +8,9 @@ title: Prompt cho tác vụ dài
 description: Tách giai đoạn, checkpoint và thông tin bàn giao.
 locale: vi
 source_locale: zh-CN
-source_revision: "450ed9d"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'bfcc6ef'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Tác vụ dài thường thất bại theo các cách này:
@@ -43,7 +42,7 @@ Vì thường chứa cùng lúc nhiều loại việc:
 - Chạy kiểm chứng
 - Viết mô tả bàn giao
 
-Nếu trộn hết vào một lần «làm xong luôn», rủi ro tăng rõ.
+Nếu trộn hết vào một lần “làm xong luôn”, khi có sai lệch sẽ khó phán đoán vấn đề nằm ở khâu hiểu, thiết kế, triển khai hay kiểm chứng. Ở đây nhấn mạnh khả năng định vị, không tuyên bố đã đo được sự thay đổi thống nhất về tỷ lệ thất bại.
 
 ## Hiểu lầm thường gặp
 

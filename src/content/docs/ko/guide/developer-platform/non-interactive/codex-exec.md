@@ -2,18 +2,17 @@
 legacyVerification:
   status: "verified"
   products: "CLI"
-  basis: "당시 공식 Non-interactive mode 및 Developer commands 문서와 대조해 `codex exec`가 Stable인지, `--cd` / `-C` 옵션, 기본 읽기 전용 샌드박스, `workspace-write`, JSONL 및 schema 출력 방식을 확인했습니다."
-  checkedAt: "2026-08-26"
+  basis: "현재 공식 Non-interactive mode 및 Developer commands 문서와 대조해 `codex exec`가 Stable인지, `--cd` / `-C` 옵션, 기본 읽기 전용 샌드박스, `workspace-write`, JSONL 및 schema 출력 방식을 확인했습니다."
+  checkedAt: "2026-11-19"
 title: codex exec
 description: 비대화형 실행 명령으로 스크립트와 CI에서 완전한 작업을 한 번에 전달합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '6d7c481'
-translation_status: stale
-translated_at: "2026-09-20"
+source_revision: '6749824'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
-reviewed_at: '2026-10-26'
 ---
 
 대화형 `codex`가 대화하면서 작업하는 방식이라면, **`codex exec`**는 한 번에 작업을 맡기고 끝난 뒤 결과를 돌려받는 방식에 가깝습니다.
@@ -69,7 +68,7 @@ codex exec --cd . "읽기 전용: 현재 브랜치와 main의 diff를 비교하�
 codex exec --cd . --sandbox workspace-write "실패한 테스트를 수정하되 src/auth와 tests/auth만 변경하세요."
 ```
 
-진행 상황은 `stderr`에, 최종 응답은 `stdout`에 기록됩니다. 기계가 전체 이벤트 스트림을 처리해야 한다면 `--json`을 사용하세요. 최종 메시지만 파일로 필요하다면 `-o` / `--output-last-message`를 사용하고, 안정적인 필드가 필요하면 `--output-schema`를 추가하세요.
+진행 상황은 `stderr`에, 최종 응답은 `stdout`에 기록됩니다. 기계가 전체 이벤트 스트림을 처리해야 한다면 `--json`을 사용하세요(JSONL 이벤트 스트림이며 단일 업무 객체가 아닙니다). 최종 메시지만 파일로 필요하다면 `-o` / `--output-last-message`를 사용하고, 안정적인 필드가 필요하면 `--output-schema`를 추가하세요.
 
 원칙은 다음과 같습니다.
 

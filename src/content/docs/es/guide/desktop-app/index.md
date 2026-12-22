@@ -5,10 +5,9 @@ sidebar:
   order: 10
 locale: es
 source_locale: zh-CN
-source_revision: "d1a9007"
-translation_status: stale
+source_revision: '34b2f8a'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 legacyVerification:
   status: verified
   products: App

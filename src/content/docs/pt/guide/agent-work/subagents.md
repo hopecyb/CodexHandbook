@@ -3,13 +3,12 @@ title: Subagentes
 description: Delegue subtarefas com limites claros a contextos independentes, mantendo no Agent principal a síntese, a resolução de conflitos e a aceitação final.
 locale: pt
 source_locale: zh-CN
-source_revision: 'b1cefc0'
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-09-20
+source_revision: '3e1a772'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
-legacyVerification: {"status": "verified", "products": "App / CLI / IDE", "basis": "Conferido com a documentação oficial atual de subagentes do Codex. Esta página explicita o isolamento de contexto, a herança de permissões, a visualização de atividades, o custo em tokens e os conflitos de escrita paralela, mantendo a responsabilidade pela síntese e verificação finais no Agent principal.", "checkedAt": "2026-08-26"}
+legacyVerification: {"status": "verified", "products": "App / CLI / IDE", "basis": "Conferido com a documentação oficial atual de subagentes do Codex. Esta página explicita o isolamento de contexto, a herança de permissões, a visualização de atividades, o custo em tokens e os conflitos de escrita paralela, mantendo a responsabilidade pela síntese e verificação finais no Agent principal.", "checkedAt": "2026-11-19"}
 ---
 
 Um **subagente (Subagent)** é uma unidade de trabalho independente que o Agent principal inicia para resolver um subproblema definido. Tem o seu próprio contexto e devolve conclusões e evidências ao thread principal. O Agent principal continua responsável pelas decisões globais e pela aceitação final.
@@ -30,7 +29,7 @@ A regra mais importante é: **separar contextos não é separar arquivos.** Ante
 
 As versões atuais do Codex disponibilizam subagentes por predefinição e mostram a respetiva atividade nas interfaces da aplicação de desktop, da CLI e do IDE que a suportam. Os detalhes da interface podem mudar, mas a forma de trabalho é estável: peça explicitamente ao Codex que delegue subtarefas independentes e deixe a síntese a cargo do thread principal.
 
-Na CLI você pode usar `/agent` para ver ou mudar de fio. O IDE mostra Agents em segundo plano nas interfaces compatíveis, e a aplicação de desktop apresenta a atividade das threads da tarefa. A disponibilidade de um controle específico depende do cliente e das funcionalidades da conta.
+Na CLI você pode usar `/agents` para ver ou mudar de thread. O IDE mostra Agents em segundo plano nas interfaces compatíveis, e a aplicação de desktop apresenta a atividade das threads da tarefa. A disponibilidade de um controle específico depende do cliente e das funcionalidades da conta.
 
 ## Quando vale a pena dividir o trabalho
 

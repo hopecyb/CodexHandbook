@@ -2,15 +2,14 @@
 legacyVerification:
   status: "verified"
   products: "IDE, Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Cloud tasks from the IDE
 description: Delegate a long task from the IDE to Codex Cloud and return to reviewable results.
 locale: en
 source_locale: zh-CN
-source_revision: 'd5369b5'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '2f19726'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 ---
@@ -22,11 +21,11 @@ The IDE can keep quick iteration local or connect to Codex web to delegate longe
 | Keep local | Delegate to Cloud |
 |---|---|
 | You need rapid back-and-forth with the current selection | The task has many steps or runs for a long time |
-| It depends on uncommitted local state | Inputs already exist in a remote repository or can be uploaded |
+| You need to verify on your machine right away and do not want to upload current changes | Inputs are already in a remote repository, or you have confirmed they may be uploaded with the IDE handoff |
 | It requires a local-only tool | The cloud environment can recreate dependencies and verification |
 | You need to control a live local process | You want to continue other work locally |
 
-Cloud does not automatically have your uncommitted local files, credentials, or running processes. State explicitly which repository, branch, and commit the task starts from.
+Distinguish the entry points first: a task created directly from the web or a remote repository starts from the selected repository, branch, or commit and does not read files on your machine automatically. When you use Cloud handoff from the IDE, the current conversation context is passed along with the delegation, **and it can include local source changes**. Processes running on your machine do not move with it. Before delegating, check the diff, untracked files, and context to confirm what may be uploaded; do not put any credentials into files, diffs, or prompts.
 
 ## Delegation checklist
 
@@ -34,7 +33,7 @@ Cloud does not automatically have your uncommitted local files, credentials, or 
 - [ ] GitHub is connected, or the currently supported GitLab Beta integration is in use.
 - [ ] The cloud environment can run setup and verification scripts.
 - [ ] Required variables and Secrets are configured in the environment, not pasted into the prompt.
-- [ ] Uncommitted local changes are handled or explicitly excluded.
+- [ ] The local diff, untracked files, and conversation context have been checked, and what may be uploaded with the handoff is confirmed.
 - [ ] Goal, allowed paths, exclusions, and acceptance commands are explicit.
 
 ## End-to-end example
@@ -71,3 +70,4 @@ Next, read [Cloud environments](/en/guide/web-and-cloud/cloud-environments/) and
 
 - [Codex IDE](https://learn.chatgpt.com/docs/codex/ide)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
+- [Prompting: passing context from the IDE to Cloud](https://learn.chatgpt.com/docs/prompting)

@@ -7,10 +7,9 @@ title: Обзор MCP
 description: Разберитесь в клиентах и серверах MCP, инструментах, аутентификации и границах безопасности.
 locale: ru
 source_locale: zh-CN
-source_revision: '98a0626'
-translation_status: stale
+source_revision: 'f5574ab'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 MCP превращает намерение модели использовать внешнюю возможность в структурированный вызов инструмента. Протокол подходит для подключения сторонней документации, браузера, Figma, систем управления задачами и внутренних сервисов.

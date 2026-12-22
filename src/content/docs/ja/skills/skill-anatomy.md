@@ -3,15 +3,14 @@ legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
   basis: 現在の Codex ランタイムはスキルを `SKILL.md` 中心とし、スクリプトと参考資料を任意拡張。本ページはディレクトリ役割の説明で、変わりやすい製品入口に依存しない。
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 title: Skill の構造
-description: SKILL.md、references/、templates/、scripts/ の役割と例。
+description: SKILL.md、references/、assets/、scripts/、agents/openai.yaml の役割と例。
 locale: ja
 source_locale: zh-CN
-source_revision: 'c4b740a'
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
+source_revision: 'ffaf96d'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Skill ディレクトリを初めて見ると、フォルダは見覚えがあっても、なぜこう配置するか分かりにくいことがあります。
@@ -30,18 +29,21 @@ my-skill/
 ├── SKILL.md          # 必須
 ├── scripts/          # 任意：同じ手順で再現できるステップ
 ├── references/       # 任意：長い参考ドキュメント
-└── templates/        # 任意：出力テンプレート
+├── assets/           # 任意：テンプレート、画像、出力用リソース
+└── agents/
+    └── openai.yaml   # 任意：UI metadata、MCP の依存関係、呼び出しポリシー
 ```
 
 ## 各層の役割
 
 - `SKILL.md`：主マニュアル——何か、いつ使うか、どの手順か
 - `references/`：長い参考棚。背景を主ファイルに全部詰めない
-- `templates/`：出力の骨組み。毎回即興しない
+- `assets/`：テンプレート、画像、出力用リソース。タスクで必要なときだけ読み込むかコピーする
 - `scripts/`：同じ手順で再現できるステップはスクリプトに任せ、自然言語だけにしない
+- `agents/openai.yaml`：任意の製品メタデータ。UI の表示、MCP の依存関係、暗黙の呼び出しポリシーを宣言できる
 
 最初は `SKILL.md` だけで十分なことも多いです。  
-複雑になったら `references/`、`templates/`、`scripts/` に分割します。
+複雑になったら `references/`、`assets/`、`scripts/` に分割し、製品メタデータが必要になったら `agents/openai.yaml` を追加します。
 
 ## 一度に全部読まず、必要に応じて読み込む
 
@@ -51,7 +53,7 @@ my-skill/
 |---|---|---|
 | メタ情報 | 名前、説明、起動する場面 | Codex が使うべきか判断するとき |
 | 主な手順 | 必須の手順、禁止事項、完了条件 | Skill が起動した直後に読む |
-| 添付資料 | テンプレート、参考資料、スクリプト、例 | タスクで必要になったときだけ開く・実行する |
+| 添付資料 | assets、参考資料、スクリプト、例 | タスクで必要になったときだけ開く・実行する |
 
 通常は短い起動説明だけを見せ、実行時に詳しい内容を読み込みます。Skill が増えるほど、この分離は重要です。
 
@@ -82,7 +84,7 @@ description: 現在ブランチと main の diff をレビューし、リスク�
 
 ### 3. できれば scripts/ は避ける
 
-安定して同じ手順を繰り返せるなステップは、繰り返しの自然言語よりスクリプトの方が信頼しやすいことが多いです。
+安定して確定的に繰り返せるべきステップは、繰り返しの自然言語よりスクリプトの方が信頼しやすいことが多いです。
 
 ## ディレクトリの役割
 
@@ -90,8 +92,9 @@ description: 現在ブランチと main の diff をレビューし、リスク�
 |---|---|
 | `SKILL.md` | 主フロー、トリガー、禁止事項 |
 | `references/` | 長文、規約、API メモ |
-| `templates/` | 出力形式、レポート骨組み |
+| `assets/` | 出力テンプレート、画像、コピーが必要なリソース |
 | `scripts/` | 確定的なコマンドとチェック |
+| `agents/openai.yaml` | UI metadata、依存関係、呼び出しポリシー。公式の schema を使う |
 
 ## いつディレクトリを分けるか
 
@@ -113,7 +116,7 @@ description: 現在ブランチと main の diff をレビューし、リスク�
 | 一回限りのプロンプト | 現在の会話 | 一度だけ使う |
 | テンプレート | プロンプト集やチーム文書 | 同種タスクは繰り返すが手順はまだ変わる |
 | 単一ファイル Skill | `SKILL.md` 1 つ | 手順が安定し、起動条件が明確 |
-| 完全な Skill ディレクトリ | `SKILL.md` + `templates/` + `references/` + `scripts/` | 出力形式、長い参照、確定的なチェックが安定 |
+| 完全な Skill ディレクトリ | `SKILL.md` + `assets/` + `references/` + `scripts/`。必要に応じて `agents/openai.yaml` を追加 | 出力形式、長い参照、確定的なチェックが安定 |
 
 すべてのテンプレートを Skill にする必要はありません。繰り返し使われ、成功基準が明確で、チームが同じ手順に合意しているものだけで十分です。
 
@@ -131,3 +134,11 @@ description: 現在ブランチと main の diff をレビューし、リスク�
 まず `SKILL.md` で一通り実行できる状態にし、複雑になったら資料、テンプレート、スクリプトを順に分けます。
 
 実習：[最初の Skill を作成する](/ja/skills/create-your-first-skill/)。
+
+:::note[チーム独自のディレクトリ]
+既存のリポジトリで `templates/` を使っている場合は、チームの取り決めとして使い続けてかまいません。ただし、Codex の公式な標準の層であるかのように書かないでください。外部に配布するときは `assets/` にまとめ、`SKILL.md` でパスを説明することを優先してください。
+:::
+
+## 公式ソース
+
+- [OpenAI：Build skills](https://learn.chatgpt.com/docs/build-skills)

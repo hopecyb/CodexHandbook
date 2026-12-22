@@ -3,16 +3,15 @@ title: 委任と follow-up
 description: 独立して実行できる Cloud タスクを開始し、同じチャットで方針を修正し、結果を検証します。
 locale: ja
 source_locale: zh-CN
-source_revision: "38b322f"
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '96a98dd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: verified
   products: Cloud、App、IDE、CLI
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 委任は「問題を投げる」ことではありません。目標、制約、環境、完了基準を独立した Cloud チャットへ渡すことです。タスクはバックグラウンドで実行できます。ログを確認し、コンテキストを追加し、修正を依頼し、最後に diff をレビューできます。
@@ -20,12 +19,12 @@ legacyVerification:
 ## 委任に適した場合
 
 - 長時間のビルドまたはテストが必要
-- 入力がすでにリモートリポジトリにある
+- 入力がすでにリモートリポジトリにある、または IDE handoff でアップロードするローカルのソースコード変更を明示的に選んである
 - スクリプトで環境を再構築できる
 - 現在の作業と独立して進められる
 - 結果を直接 merge せず、完了後にレビューする
 
-ローカルの未コミット状態、ローカルサービス、継続的な人の操作に依存するタスクは、まずローカルに残します。
+ローカルのサービスや継続的な人の操作に依存するタスクは、まずローカルに残します。未コミットの変更が IDE handoff で Cloud に渡る場合は、委任前に diff、未追跡ファイル、secrets を必ず確認してください。Web やリモートリポジトリから直接開始する場合は、必要な変更を先に push します。
 
 ## 完全な委任の例
 
@@ -71,3 +70,4 @@ Cloud タスクは Web、IDE、GitHub、GitLab（Beta）、Linear、Slack から
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [長時間タスク](https://learn.chatgpt.com/docs/long-running-work)
+- [Prompting：IDE handoff](https://learn.chatgpt.com/docs/prompting)

@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "CLI"
   basis: "Сверено с текущей документацией по неинтерактивному режиму и командам для разработчиков: стабильной команде `codex exec`, параметрам `--cd` / `-C`, песочнице только для чтения по умолчанию, режиму `workspace-write`, JSONL и выводу по схеме."
-  checkedAt: "2026-08-26"
-reviewed_at: 2026-11-19
+  checkedAt: "2026-11-19"
 title: codex exec
 description: Точка входа для неинтерактивного выполнения — однократный запуск завершённой задачи в скриптах и CI.
 locale: ru
 source_locale: zh-CN
-source_revision: '6d7c481'
-translation_status: stale
-translated_at: 2026-11-19
+source_revision: '6749824'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 ---
@@ -71,7 +70,7 @@ codex exec --cd . "Только чтение: сравни diff текущей �
 codex exec --cd . --sandbox workspace-write "Исправь падающий тест; изменяй только src/auth и tests/auth"
 ```
 
-Ход выполнения записывается в `stderr`, а итоговый ответ — в `stdout`. Используйте `--json` для полного машиночитаемого потока событий, `-o` / `--output-last-message` — чтобы записать в файл только итоговый ответ, а `--output-schema` — когда последующему коду нужны стабильные поля.
+Ход выполнения записывается в `stderr`, а итоговый ответ — в `stdout`. Используйте `--json` для полного машиночитаемого потока событий (это поток событий JSONL, а не один бизнес-объект), `-o` / `--output-last-message` — чтобы записать в файл только итоговый ответ, а `--output-schema` — когда последующему коду нужны стабильные поля.
 
 Основные принципы:
 

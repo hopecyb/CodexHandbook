@@ -3,15 +3,14 @@ title: Sécurité et versions des Skills
 description: Source d'installation, limites de permission, mise à niveau et rollback pour gouverner les Skills d'équipe.
 locale: fr
 source_locale: zh-CN
-source_revision: 'f61cb1f'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: 'c41bfa7'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: 'OpenAI Help « Skills in ChatGPT » : instructions, fichiers, code — l''utilisateur doit revoir source et risque ; gouvernance de cette page alignée.'
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 ---
 
 Un Skill n'est pas qu'un modèle de Prompt de plus.
@@ -103,7 +102,15 @@ Skill partagé long terme :
 
 ## Appel `$skill`
 
-`$name` explicite = intention claire ; **choix automatique** → limiter liste et scénarios dans `AGENTS.md`.
+Un appel explicite par `$name` exprime clairement l'intention ; le modèle peut aussi choisir implicitement un Skill d'après sa description. `AGENTS.md` peut donner des consignes de comportement, mais ce n'est pas un interrupteur de désactivation. Pour désactiver un Skill local, utilisez `[[skills.config]]` dans la configuration actuelle :
+
+```toml
+[[skills.config]]
+path = "/absolute/path/to/skill/SKILL.md"
+enabled = false
+```
+
+On peut aussi employer le sélecteur `name` selon les règles officielles ; chaque entrée n'indique qu'un seul type de sélecteur. Une désactivation ou un regroupement imposé à toute l'équipe doit passer par la configuration gérée ou les réglages de l'organisation, pas seulement par une contrainte rédigée en langage naturel.
 
 ## Checklist gouvernance
 
@@ -120,4 +127,4 @@ Skill partagé long terme :
 - confiance sans lire `SKILL.md`
 
 ## Sources
-- OpenAI Codex Skills — sécurité
+- [OpenAI : Build skills (activer ou désactiver des Skills locaux)](https://learn.chatgpt.com/docs/build-skills#enable-or-disable-local-codex-skills)

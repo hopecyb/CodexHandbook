@@ -7,10 +7,9 @@ title: Conectar un servidor MCP
 description: Configura, autentica y verifica el primer servidor MCP mediante la CLI o config.toml.
 locale: es
 source_locale: zh-CN
-source_revision: '67b417d'
-translation_status: stale
+source_revision: '0f57973'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 ---
 
 Este capítulo completa el ciclo oficial actual: **añadir el servidor -> inspeccionar la configuración -> confirmar las herramientas en una sesión -> realizar una llamada de solo lectura**.

@@ -1,16 +1,15 @@
 ---
 legacyVerification:
   status: "verified"
-  products: "Cloud / GitHub"
-  checkedAt: "2026-08-26"
+  products: "Cloud、GitHub"
+  checkedAt: "2026-11-19"
 title: เชื่อมต่อ GitHub
 description: กำหนดการเข้าถึง GitHub ให้ Codex Cloud เฉพาะ repository ที่จำเป็น
 locale: th
 source_locale: zh-CN
-source_revision: "b126a7e"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '2655bfd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 ---
@@ -32,7 +31,7 @@ Codex Cloud ต้องเชื่อมต่อ GitHub หรือ GitLab (
 
 - [ ] repository เป้าหมายไม่ใช่ fork ชื่อเดียวกันที่เลือกผิด
 - [ ] ยืนยัน branch เริ่มต้นและจุดเริ่มงานแล้ว
-- [ ] push การเปลี่ยนแปลงในเครื่องที่จำเป็นแล้ว หรือระบุชัดว่าไม่รวมในงาน
+- [ ] หากเริ่มจาก Web/remote repository โดยตรง ได้ push การเปลี่ยนแปลงในเครื่องที่จำเป็นแล้ว หากเป็น IDE handoff ได้ตรวจการแก้ไขซอร์สโค้ดในเครื่องที่ยอมให้อัปโหลดแล้ว
 - [ ] ห้ามเขียนตรงไปยัง branch หลักโดยไม่ผ่านการ Review
 - [ ] สภาพแวดล้อมไม่มีข้อมูลประจำตัวสิทธิ์เต็มระดับ production
 - [ ] งานแรกแก้เฉพาะไฟล์ความเสี่ยงต่ำ
@@ -58,7 +57,7 @@ Codex จะเผยแพร่ GitHub review มาตรฐาน การ 
 - repository ไม่อยู่ในรายการ: ตรวจขอบเขต repository ที่อนุญาตใน GitHub
 - repository ขององค์กรตอบ 403: ตรวจนโยบายองค์กร, SSO และสิทธิ์ติดตั้ง
 - เปิด automatic review ไม่ได้: ตรวจว่ามีสิทธิ์ GitHub push หรือ admin ที่จำเป็น
-- Cloud มองไม่เห็น commit ในเครื่อง: Cloud checkout จาก remote repository เท่านั้น ให้ push ไปยัง branch ที่ระบุชัดก่อน
+- งานจาก Web/remote repository มองไม่เห็น commit ที่มีเฉพาะในเครื่อง: push ไปยัง branch ที่ระบุชัดก่อน ส่วน IDE handoff เป็นอีกเส้นทางหนึ่ง ซึ่งนำการแก้ไขซอร์สโค้ดในเครื่องจากบริบทปัจจุบันไปด้วยได้
 
 อย่าอนุญาต repository ส่วนตัวทั้งหมดเพียงเพื่อแก้ 403 หนึ่งครั้ง ให้ยืนยัน repository เป้าหมายและสิทธิ์ที่ขาดโดยเฉพาะก่อน
 
@@ -66,3 +65,4 @@ Codex จะเผยแพร่ GitHub review มาตรฐาน การ 
 
 - [เริ่มต้นใช้งาน Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [GitHub Pull Request review](https://learn.chatgpt.com/docs/third-party/github)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

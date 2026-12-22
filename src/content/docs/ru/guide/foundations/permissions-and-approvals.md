@@ -10,10 +10,9 @@ sidebar:
   order: 70
 locale: ru
 source_locale: zh-CN
-source_revision: '1beec63'
-translation_status: stale
+source_revision: '251419b'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Codex не должен выполнять действия с высоким риском без вашего согласия. **Согласование** служит контрольной точкой во взаимодействии человека и AI.

@@ -3,10 +3,9 @@ title: AGENTS.md とは
 description: プロジェクトレベル永続指示ファイル——Codex への「協業契約」。アーキテクチャ百科ではない。
 locale: ja
 source_locale: zh-CN
-source_revision: "47c5866"
-translation_status: stale
+source_revision: 'c35b67e'
+translation_status: draft
 translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
 sidebar:
   order: 10
 legacyVerification:

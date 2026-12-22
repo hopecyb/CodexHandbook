@@ -7,10 +7,9 @@ title: Parallel chats and Agents
 description: Use independent chats and worktrees to advance tasks that can be accepted separately.
 locale: en
 source_locale: zh-CN
-source_revision: 'a028309'
-translation_status: stale
+source_revision: '2955707'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 sidebar:
   order: 30
 ---

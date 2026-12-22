@@ -3,10 +3,9 @@ title: 불확실성 다루기
 description: 정보가 부족할 때는 지어내지 말고 질문을 요구합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '839ce22'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: 'c5f1a4e'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 50
 legacyVerification:
@@ -65,7 +64,7 @@ Codex를 쓸 때 가장 골치 아픈 경우 중 하나는, 빠진 정보를 그
 
 ### 3. 질문이 효율을 반드시 떨어뜨리지는 않음
 
-겉으로는 한 단계가 늘지만, 보통 재작업을 줄입니다.
+겉으로는 한 단계가 늘지만, 빠진 전제를 먼저 드러내어 확인되지 않은 가정 위에서 변경을 계속 키우는 일을 피할 수 있습니다. 이 사이트는 이 방법이 재작업량에 미치는 영향을 측정하지 않았습니다.
 
 많은 문제는 “일단 추측해서 진행”에서 커집니다.
 

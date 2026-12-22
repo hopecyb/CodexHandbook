@@ -1,17 +1,16 @@
 ---
-title: 비대화형 모드
+title: "비대화형 모드 개요"
 description: 배치, 스크립트, 파이프라인용 설명 페이지입니다. 어떤 작업에 맞는지 먼저 이해한 뒤, 구체 명령과 출력 설계를 보세요.
 locale: ko
 source_locale: zh-CN
-source_revision: '2d542c9'
-translation_status: stale
+source_revision: 'e4b53c7'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: CLI / API / Cloud
   basis: 본 저장소의 현재 non-interactive 하위 장 구조와 입구 링크를 교차 확인했습니다. 이 페이지는 “비대화형 모드가 스크립트·배치·파이프라인에 적합하다”는 그룹 설명만 담당하며, 구체 명령 파라미터를 단독으로 약속하지 않습니다.
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 ---
 
 많은 사람이 “비대화형 모드”를 처음 보면 “채팅 UI가 없는 일반판 Codex”로 이해합니다.

@@ -10,10 +10,9 @@ sidebar:
   order: 30
 locale: de
 source_locale: zh-CN
-source_revision: "543d14e"
-translation_status: stale
+source_revision: 'cd07b0c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Die Kernausgabe von Codex sind oft **Dateiänderungen im Repo** oder **neu erzeugte Artefakte** (Dokumente, Bilder, Config). Dieses Thema beschreibt Best Practices je Dateityp — gegen „generiert, aber unbrauchbar“.

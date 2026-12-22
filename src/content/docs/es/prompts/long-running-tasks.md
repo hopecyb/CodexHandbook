@@ -8,10 +8,9 @@ title: Prompts para tareas largas
 description: Dividir en fases, puntos de control e información de traspaso.
 locale: es
 source_locale: zh-CN
-source_revision: '450ed9d'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-25
+source_revision: 'bfcc6ef'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Las formas habituales de fallar en tareas largas:
@@ -43,7 +42,7 @@ Suelen mezclar varios tipos de trabajo:
 - ejecutar verificación
 - escribir el traspaso
 
-Si todo va en un solo «hazlo de una vez», el riesgo sube con claridad.
+Si todo se mezcla en un solo «hazlo de una vez», cuando algo se desvía es más difícil saber si el problema estuvo en la comprensión, el diseño, la implementación o la verificación. Aquí se subraya la posibilidad de localizar el fallo; no afirmamos haber medido un cambio uniforme en la tasa de fallos.
 
 ## Malentendidos habituales
 

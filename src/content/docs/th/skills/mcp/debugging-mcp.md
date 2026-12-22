@@ -7,10 +7,9 @@ title: แก้ปัญหาการเชื่อมต่อ MCP
 description: หาความผิดปกติของ MCP ตามสี่ชั้น ได้แก่ config, transport, การยืนยันตัวตน และเครื่องมือ
 locale: th
 source_locale: zh-CN
-source_revision: 'de0bea5'
-translation_status: stale
+source_revision: 'fa1e1e7'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 ปัญหา MCP มักถูกรวมเป็นคำว่า “เครื่องมือใช้ไม่ได้” วิธีที่เร็วกว่าคือหาก่อนว่าล้มเหลวในชั้นใด แล้วเปลี่ยนทีละตัวแปร

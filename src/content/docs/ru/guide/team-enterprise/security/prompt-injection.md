@@ -8,10 +8,9 @@ title: Инъекции промптов
 description: Недоверенный текст в контексте — основы распознавания, снижения риска и командной политики.
 locale: ru
 source_locale: zh-CN
-source_revision: '3e44fdf'
-translation_status: stale
+source_revision: 'd7a42e6'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 30
 ---

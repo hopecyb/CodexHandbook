@@ -8,10 +8,9 @@ title: Skill 사용하기
 description: Skill의 명시적·암시적 트리거와 좋은 description 작성 요점.
 locale: ko
 source_locale: zh-CN
-source_revision: '5fd7e53'
-translation_status: stale
+source_revision: 'a3b6c04'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 ---
 
 Skill을 처음 접할 때 흔한 오해는 「설치하면 알아서 동작한다」는 것입니다. Skill을 쓴다는 것은 Codex가 미리 적어 둔 작업 루틴대로 일하게 하는 것입니다.

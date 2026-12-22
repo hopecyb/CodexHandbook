@@ -1,17 +1,12 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "App / CLI / IDE"
-  basis: "As regras atuais de carregamento de Skill no runtime do Codex (`SKILL.md`, leitura sob demanda do arquivo completo) alinham-se à definição de Skill como workflow reutilizável no OpenAI Help *Skills in ChatGPT*; esta página foca em conceitos e organização de diretórios, sem depender de UI volátil."
-  checkedAt: "2026-07-26"
+legacyVerification: {"status": "verified", "products": "App / CLI / IDE", "basis": "As regras atuais de carregamento de Skill no runtime do Codex (`SKILL.md`, leitura sob demanda do arquivo completo) alinham-se à definição de Skill como workflow reutilizável no OpenAI Help *Skills in ChatGPT*; esta página foca em conceitos e organização de diretórios, sem depender de UI volátil.", "checkedAt": "2026-11-19"}
 title: Visão geral de Skills
 description: Ensine workflows reutilizáveis ao Codex com SKILL.md — escreva uma vez, chame sob demanda.
 locale: pt
 source_locale: zh-CN
-source_revision: "3147d2c"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: '725522c'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 **Skill** é um diretório que contém `SKILL.md` (opcionalmente scripts e material de referência). Empacota um fluxo fixo em uma capacidade que o Codex pode **chamar automaticamente ou de forma explícita**.
@@ -42,8 +37,13 @@ Atenção: a lista de Skills tem um **orçamento inicial de caracteres** (uma fr
 my-skill/
 ├── SKILL.md          # obrigatório
 ├── scripts/          # opcional: passos determinísticos
-└── references/       # opcional: documentação longa de referência
+├── references/       # opcional: documentação longa de referência
+├── assets/           # opcional: modelos, imagens e recursos de saída
+└── agents/
+    └── openai.yaml   # opcional: UI metadata, dependências e política de chamada
 ```
+
+`templates/` não é uma camada padrão oficialmente convencionada; se a equipe mantiver esse diretório, deve registrá-lo como convenção do projeto ou colocar os modelos em `assets/`. `agents/openai.yaml` pode descrever os metadados de interface, as dependências MCP e se a chamada implícita é permitida; os campos seguem o schema oficial atual.
 
 Exemplo mínimo de `SKILL.md`:
 
@@ -68,7 +68,7 @@ description: Revisa o diff do branch atual em relação a main, marca riscos e l
 | Skill de usuário | Diretório de skills do usuário (ver docs oficiais) | Pessoal, entre projetos |
 | Seleção oficial | Instalado pelo instalador | Caminho gerido pelo instalador; não misture com diretórios manuais |
 
-**Não** copie caminhos errados de tutoriais antigos nem campos inventados como `trigger:`; siga a [documentação oficial de Skills](https://developers.openai.com/codex/skills).
+**Não** copie caminhos errados de tutoriais antigos nem campos inventados como `trigger:`; siga a [documentação oficial de Skills](https://learn.chatgpt.com/docs/build-skills).
 
 ## Formas de disparo
 
@@ -121,4 +121,4 @@ Skill não é obrigatório no começo; serve melhor para organizar fluxos que j�
 - Usar scripts no lugar de passos que poderiam ser descritos com clareza — difícil de manter
 
 ## Fontes
-- Documentação OpenAI Codex Skills
+- [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills)

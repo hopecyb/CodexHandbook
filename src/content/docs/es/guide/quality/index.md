@@ -10,10 +10,9 @@ sidebar:
   order: 21
 locale: es
 source_locale: zh-CN
-source_revision: "90d62fb"
-translation_status: stale
+source_revision: '00f9efd'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-25
 ---
 
 El error más frecuente de muchos principiantes la primera vez con Codex es **tratar «dijo que está hecho» como si realmente lo estuviera**.

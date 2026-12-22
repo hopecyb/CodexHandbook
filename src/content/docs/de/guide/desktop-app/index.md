@@ -3,10 +3,9 @@ title: Desktop-App
 description: Installation, Oberfläche und tägliche Workflows der Desktop-App.
 locale: de
 source_locale: zh-CN
-source_revision: "d1a9007"
-translation_status: stale
+source_revision: '34b2f8a'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 10
 legacyVerification:

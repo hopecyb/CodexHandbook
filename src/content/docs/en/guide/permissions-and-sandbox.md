@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE / Cloud"
   basis: "Compared with current Codex sandbox, approval, and security guidance. This page separates operating-system boundaries, approval policy, task constraints, and human review, and explains the different local and Cloud network models."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Permissions and sandboxing
 description: Use one decision chain to understand sandboxing, approvals, network access, and local versus cloud execution.
 locale: en
 source_locale: zh-CN
-source_revision: '8fa3f8c'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '493ddd4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 14
 ---
@@ -50,7 +49,14 @@ The sandbox also constrains child processes and commands started by Codex. An ac
 | Local App / CLI / IDE task | Operating-system sandbox and current approval policy | Local tasks should not assume internet access; approve or configure it explicitly | Workspace scope, command, outside path, network purpose |
 | Cloud task | OpenAI-managed isolated container | Setup can use configured internet; Agent access is off by default unless enabled | Repository, environment, allowed domains, returned diff, verification evidence |
 
-Cloud Secrets are for setup and are removed before the Agent phase. Keep least privilege and do not add unrelated production credentials to a task environment.
+Sensitive values in a Cloud environment do not share a single lifecycle:
+
+| Type | What the Agent/program sees | Available phases | Main boundary |
+|---|---|---|---|
+| Environment variable | Programs in the environment can read the original value | Setup and task phases, depending on environment configuration | Include only values the task really needs; code, logs, and child processes may all touch them |
+| Network secret | The Agent sees a placeholder; a proxy substitutes the real value only in matching requests | Usable in both setup and task phases | Substitution happens only for HTTPS requests to allowed domains; handing the original value directly to a program is not supported, and this is not zero leak risk |
+
+Do not assume any longer that secrets are always removed before the Agent starts. Choose the type by purpose, narrow allowed domains and ports, keep unrelated production credentials out of task environments, and check logs, build output, and network destinations.
 
 ## Four checks for an approval request
 
@@ -109,3 +115,8 @@ This makes intent explicit, but the actual execution boundary still comes from t
 - **Hooks replace the sandbox:** Hooks add guardrails and auditing; they do not replace operating-system enforcement.
 
 See [CLI approvals and sandboxing](/en/guide/cli/approvals-and-sandbox/) and [Desktop App settings](/en/guide/desktop-app/settings/) for product settings, and [Constraints and boundaries](/en/prompts/constraints-and-boundaries/) for task wording.
+
+## Official sources
+
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

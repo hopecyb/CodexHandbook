@@ -7,10 +7,9 @@ title: Диагностика подключения MCP
 description: Локализуйте сбой MCP по четырём уровням — конфигурации, транспорту, аутентификации и инструменту.
 locale: ru
 source_locale: zh-CN
-source_revision: 'de0bea5'
-translation_status: stale
+source_revision: 'fa1e1e7'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Сбои MCP часто сводят к фразе «инструмент не работает». Быстрее сначала определить уровень ошибки, а затем менять только одну переменную.

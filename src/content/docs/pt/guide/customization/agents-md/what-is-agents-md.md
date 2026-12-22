@@ -3,10 +3,9 @@ title: O que é AGENTS.md
 description: Arquivo de instruções persistentes a nível de projeto — o «contrato de colaboração» com o Codex, não uma enciclopédia de arquitetura.
 locale: pt
 source_locale: zh-CN
-source_revision: "47c5866"
-translation_status: stale
+source_revision: 'c35b67e'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 10
 legacyVerification: {"status": "verified", "products": "App / CLI / IDE / Cloud", "basis": "Cruzada com a documentação pública atual da OpenAI Developers sobre contexto de projeto, limites de tarefa e restrições de aprovação/Sandbox; o conteúdo limita-se a usos, limites e padrões comuns de `AGENTS.md`, sem detalhes de prioridade forçada não confirmados.", "checkedAt": "2026-07-26"}

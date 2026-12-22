@@ -5,15 +5,14 @@ legacyVerification:
   status: "verified"
   products: "CLI"
   basis: "현재 공식 Non-interactive mode 문서와 대조하여 `codex exec`, `--cd`, 기본 읽기 전용 샌드박스, 진행 상황은 `stderr`로, 최종 응답은 `stdout`으로 보내는 파이프 동작을 확인했습니다."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 locale: ko
 source_locale: zh-CN
-source_revision: '1f37961'
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '748356a'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
-reviewed_at: '2026-10-26'
 ---
 
 비대화형 모드에서는 Codex가 **TTY 대화 없이** 작업을 완료할 수 있습니다. 개발자가 Agent를 스크립트와 CI에 연결할 때 사용하는 진입점입니다.
@@ -54,11 +53,26 @@ reviewed_at: '2026-10-26'
 codex exec --cd . "main 대비 diff의 보안 위험을 나열하세요. 파일은 수정하지 마세요."
 ```
 
-`codex exec`는 기본적으로 읽기 전용 샌드박스를 사용합니다. 실행 중 진행 상황은 `stderr`에, Agent의 최종 응답은 `stdout`에 기록되므로 최종 결과를 후속 단계로 리디렉션할 수 있습니다.
+`codex exec`는 기본적으로 읽기 전용 샌드박스를 사용합니다. 실행 중 진행 상황은 `stderr`에, Agent의 최종 응답은 `stdout`에 기록됩니다. 다만 셸은 Codex가 시작하기 전에 `>`의 대상 파일을 만들거나 비워 버립니다. 실패해도 빈 파일이나 미완성 파일이 남을 수 있으므로 직접 덮어쓰는 방식을 “안전하다”고 말해서는 안 됩니다. `-o`로 임시 새 파일에 먼저 쓰고, 종료 코드와 내용을 확인한 뒤 정식 파일을 교체하는 방식을 우선하세요.
 
 ```bash
-codex exec --cd . "최근 커밋 10개의 릴리스 노트를 작성하세요." > release-notes.md
+tmp=$(mktemp ./release-notes.XXXXXX)
+if codex exec --cd . \
+  --output-last-message "$tmp" \
+  "최근 커밋 10개의 릴리스 노트를 작성하세요." && test -s "$tmp"; then
+  mv "$tmp" release-notes.md || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+임시 파일을 대상 디렉터리에 두어야 `mv`가 같은 파일 시스템 안에서 원자적 교체를 할 수 있습니다. 교체 자체가 실패해도 정리하고 0이 아닌 상태를 반환해야 합니다.
 
 실무 권고:
 

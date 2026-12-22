@@ -2,18 +2,17 @@
 legacyVerification:
   status: "verified"
   products: "CLI / API"
-  basis: "In der aktuellen Modell- und Vergleichsdokumentation der OpenAI API ist die Funktion `Structured outputs` weiterhin aufgeführt. Diese Seite beschränkt sich auf die allgemeine Praxis, eine stabile Ausgabeschnittstelle für nicht interaktive Aufgaben zu gestalten. JSON-Schema, Validierung und Fallback-Strategie der Beispiele sind Engineering-Muster."
-  checkedAt: "2026-07-26"
+  basis: "Mit dem aktuellen Non-interactive mode und der CLI reference abgeglichen; verifiziert wurden `--output-schema`, `-o/--output-last-message` und der Zweck des JSONL-Ereignisstroms von `--json`."
+  checkedAt: "2026-11-19"
 title: Strukturierte Ausgabe
 description: Lass exec maschinenlesbare Ergebnisse für nachgelagerte Schritte, Dashboards und Gates erzeugen.
 sidebar:
   order: 30
 locale: de
 source_locale: zh-CN
-source_revision: "e80b5d7"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '68a69d7'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Bei einer ersten Automatisierung lassen viele Personen Codex einen plausibel klingenden Text ausgeben. Menschen können ihn lesen, Skripte jedoch nur schwer zuverlässig verarbeiten.
@@ -25,7 +24,7 @@ Wenn eine nicht interaktive Aufgabe nur Freitext ausgibt, kann ein nachgelagerte
 ## Inhalt dieser Seite
 
 - Wann JSON, Markdown-Tabelle oder feste Felder erforderlich sind
-- Wie ein Schema im Prompt definiert wird
+- Wie du mit `--output-schema` ein JSON Schema bindest
 - Welche Fallback-Strategie bei einem Parsingfehler greift
 
 ## Häufige Missverständnisse
@@ -51,29 +50,70 @@ Wenn das Ergebnis als Nächstes von `jq`, einem Skript, Dashboard, Gate oder Kom
 
 ## Kleinste brauchbare Vorgehensweise
 
-Lege am Ende des Prompts ein festes Ausgabeformat fest:
+Speichere zuerst die Ausgabeschnittstelle als versioniertes JSON Schema, zum Beispiel `schemas/review-output.json`:
 
-```text
-… [Aufgabenbeschreibung] …
-
-Ausgabeanforderungen:
-- Gib ausschließlich ein JSON-Objekt ohne Markdown-Code-Fence aus
-- Felder: {"pass": boolean, "findings": [{"severity":"P0|P1|P2", "file":"", "message":""}]}
-- Wenn keine Probleme gefunden wurden, ist findings ein leeres Array
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pass", "findings"],
+  "properties": {
+    "pass": { "type": "boolean" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "message"],
+        "properties": {
+          "severity": { "enum": ["P0", "P1", "P2"] },
+          "file": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}
 ```
 
-Parsing in der Shell:
+Lass die CLI die letzte Nachricht prüfen und in eine Datei schreiben; nachgelagert werden dann die fachlichen Bedingungen verifiziert:
 
 ```bash
-result=$(codex exec --cd . "$(cat prompts/structured-review.md)")
-echo "$result" | jq -e '.pass == true'
+mkdir -p artifacts
+tmp=$(mktemp artifacts/.review.XXXXXX)
+if codex exec --cd . \
+    --output-schema schemas/review-output.json \
+    --output-last-message "$tmp" \
+    "$(cat prompts/structured-review.md)" \
+  && jq -e '.pass == true' "$tmp" >/dev/null; then
+  mv "$tmp" artifacts/review.json || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+Die temporäre Datei liegt im selben Verzeichnis wie das endgültige Artefakt; atomar ersetzt wird nur, wenn Befehl, Schema und fachliche Bedingung alle bestehen. Bei einem Fehlschlag bleibt der Exitcode ungleich null erhalten, und ein altes Artefakt wird nicht als Ergebnis dieses Laufs behandelt. Der Prompt sollte die Bedeutung der Felder weiterhin beschreiben, für die Formatvorgabe ist aber das Schema maßgeblich.
+
+## Drei Arten der Ausgabe unterscheiden
+
+| Einstieg | Was du bekommst | Geeignet für |
+|---|---|---|
+| Standard-stdout | Die abschließende, für Menschen lesbare Nachricht | Ansicht im Terminal, einfache Pipes |
+| `-o` / `--output-last-message` | Nur die letzte Nachricht wird in die angegebene Datei geschrieben | Artefakte, Kombination mit `--output-schema` |
+| `--json` | JSONL-Ereignisstrom des Ausführungsverlaufs | Verarbeitung von Fortschritt, Werkzeugaufrufen und Telemetrie; kein einzelnes fachliches JSON-Objekt |
 
 ## Häufige Fallstricke
 
-### 1. Nur „JSON ausgeben“ statt „ausschließlich JSON ausgeben“
+### 1. Nur im Prompt „JSON ausgeben“ verlangen
 
-Wenn das Modell zuerst eine Erklärung und danach JSON ausgibt, schlägt das Parsing fehl.
+Das Ergebnis kann Erklärungen enthalten oder bei den Feldern abweichen. Mit der aktuellen CLI solltest du vorrangig `--output-schema` nutzen; eine reine Prompt-Vorgabe ist nur eine Kompatibilitätslösung für alte Versionen.
 
 ### 2. Feldnamen unkontrolliert ändern
 
@@ -104,7 +144,7 @@ Sobald das Ergebnis an ein weiteres Programm übergeben wird, sollte Codex stabi
 
 ## Vergleich mit dem SDK
 
-| | CLI + JSON-Prompt | SDK |
+| | CLI + output schema | SDK |
 |---|---|---|
 | Integrationsaufwand | Niedrig | Mittel |
 | Typsicherheit | Konvention und Validierung | SDK-Typen verfügbar |
@@ -114,7 +154,7 @@ Siehe [SDK-Überblick](/de/guide/developer-platform/sdk-overview/).
 
 ## Häufige Fehler
 
-- JSON-Parsing schlägt wegen zusätzlicher Erklärungstexte fehl; im Prompt „ausschließlich JSON“ verlangen
+- JSON nur per Prompt vorgeben; das Modell mischt Erklärungen ein und das Parsing schlägt fehl
 - Schemaversion bei einer Änderung nicht erhöhen und dadurch eine Fehlinterpretation in alter CI verursachen
 - Zugangsdaten als JSON-Felder in Protokolle zurückgeben
 - Kein eindeutiges Exitverhalten für Parsingfehler festlegen
@@ -127,4 +167,5 @@ Siehe [SDK-Überblick](/de/guide/developer-platform/sdk-overview/).
 - [ ] Die Strategie entspricht den [Exitcodes](/de/guide/developer-platform/non-interactive/exit-codes-and-retries/)
 
 ## Quellen
-- Allgemeine Praxis für OpenAI Structured Outputs
+- [OpenAI: Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)
+- [OpenAI: CLI reference](https://learn.chatgpt.com/docs/cli/reference)

@@ -2,20 +2,19 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: ภาพรวม Web และ Cloud
 description: เวิร์กโฟลว์งานระยะไกลตั้งแต่การเชื่อม repository และสภาพแวดล้อมที่ทำซ้ำได้ ไปจนถึงการ Review และ Pull Request
 locale: th
 source_locale: zh-CN
-source_revision: "86fa0ac"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '7bba6c1'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 13
 ---
 
-Codex Cloud ทำงานเขียนโค้ดในสภาพแวดล้อม Cloud ที่แยกออกมา เหมาะกับงานเบื้องหลังระยะยาว การทดลองแบบคู่ขนาน และงานที่เริ่มจาก GitHub, GitLab (Beta), Linear หรือ Slack ไม่ใช่ “การควบคุมคอมพิวเตอร์ของคุณจากระยะไกล” และไม่เห็นไฟล์ในเครื่องที่ยังไม่ได้ push โดยอัตโนมัติ
+Codex Cloud ทำงานเขียนโค้ดในสภาพแวดล้อม Cloud ที่แยกออกมา เหมาะกับงานเบื้องหลังระยะยาว การทดลองแบบคู่ขนาน และงานที่เริ่มจาก GitHub, GitLab (Beta), Linear หรือ Slack ไม่ใช่ “การควบคุมคอมพิวเตอร์ของคุณจากระยะไกล” เมื่อสร้างงานจาก Web โดยเลือก remote repository ระบบจะไม่อ่านไฟล์ในเครื่องที่ยังไม่ได้ push โดยอัตโนมัติ ส่วนเมื่อมอบหมายจาก IDE ไป Cloud การ handoff อาจนำการแก้ไขซอร์สโค้ดในเครื่องจากการสนทนาปัจจุบันไปด้วย จึงควรตรวจ diff ไฟล์ที่ยังไม่ติดตาม และ secrets ก่อนส่ง
 
 ![ภาพประกอบ: repository ในเบราว์เซอร์เชื่อมกับ container แยกบน Cloud เพื่อทำงาน แล้วส่งผลกลับเป็นการ์ด Pull Request พร้อมเครื่องหมายถูกสีเขียว](/illustrations/th/web-and-cloud.webp)
 
@@ -65,4 +64,5 @@ Codex Cloud ทำงานเขียนโค้ดในสภาพแว�
 ## แหล่งข้อมูลทางการ
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
-- [สภาพแวดล้อม Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [สภาพแวดล้อม Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

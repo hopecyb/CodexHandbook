@@ -2,20 +2,19 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: "Web y Cloud: resumen"
 description: Del repositorio y el entorno reproducible a la revisión y el Pull Request en tareas remotas.
 locale: es
 source_locale: zh-CN
-source_revision: '86fa0ac'
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '7bba6c1'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 13
-reviewed_at: 2026-10-25
 ---
 
-Codex Cloud ejecuta tareas de programación en un entorno aislado en la nube. Sirve para trabajos largos en segundo plano, intentos paralelos y tareas iniciadas desde GitHub, GitLab (Beta), Linear o Slack. No controla tu ordenador a distancia ni puede ver automáticamente archivos locales que todavía no hayas enviado al repositorio.
+Codex Cloud ejecuta tareas de programación en un entorno aislado en la nube. Sirve para trabajos largos en segundo plano, intentos paralelos y tareas iniciadas desde GitHub, GitLab (Beta), Linear o Slack. No es «controlar tu ordenador a distancia». Al crear desde la web una tarea eligiendo un repositorio remoto, no se leen automáticamente los archivos locales sin push; al delegar a Cloud desde el IDE, el handoff puede llevar los cambios locales de código fuente de la conversación actual, así que antes de enviar revisa el diff, los archivos sin seguimiento y los secrets.
 
 ![Ilustración: un repositorio en el navegador se conecta a contenedores aislados en la nube; el resultado vuelve como una tarjeta de pull request con marca verde](/illustrations/es/web-and-cloud.webp)
 
@@ -65,4 +64,5 @@ Elige un repositorio de prueba sin credenciales de producción. Pide a Codex que
 ## Fuentes oficiales
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
-- [Entornos Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Entornos Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Prompting: handoff desde el IDE](https://learn.chatgpt.com/docs/prompting)

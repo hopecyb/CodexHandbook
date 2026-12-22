@@ -1,16 +1,15 @@
 ---
 legacyVerification:
   status: "verified"
-  products: "ChatGPT Web / Desktop-App; CLI und IDE für Vorbereitung und Tests"
-  checkedAt: "2026-08-26"
+  products: "ChatGPT Web / mobile App / Desktop-App; CLI und IDE für Vorbereitung und Tests"
+  checkedAt: "2026-11-19"
 title: Vollständige Anleitung zu Scheduled tasks
 description: Wähle eigenständige oder chatgebundene Aufgaben und konfiguriere lokales Projekt, Worktree, Berechtigungen, Prompt und Review-Zyklus.
 locale: de
 source_locale: zh-CN
-source_revision: '532489c'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '859af51'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Die eigentliche Schwierigkeit einer Scheduled task liegt nicht in der Uhrzeit. Jeder unbeaufsichtigte Lauf braucht stabile Eingaben, enge Berechtigungen, prüfbare Ausgaben und Abbruchbedingungen.
@@ -28,6 +27,7 @@ Die eigentliche Schwierigkeit einer Scheduled task liegt nicht in der Uhrzeit. J
 | Oberfläche | Funktionen | Wichtige Einschränkung |
 |---|---|---|
 | ChatGPT Web | Läufe erstellen, verwalten und anzeigen; hochgeladene Dateien, verbundene Werkzeuge, Skills und Plugins verwenden | Kein direkter Zugriff auf lokale Ordner |
+| Mobile ChatGPT-App | Zeit- oder App-Ereignis-Aufgaben erstellen, verwalten und anzeigen, soweit für das Konto freigeschaltet | Kein Zugriff auf lokale Projektverzeichnisse; Ereignistypen hängen von verbundenen Apps und Kontoberechtigung ab |
 | ChatGPT-Desktop-App | Aufgaben erstellen und verwalten; lokales Projekt oder Git-Worktree auswählbar | Für lokale Dateien müssen Rechner und App laufen und das Projekt vorhanden sein |
 | Codex CLI | Prompt, Skill und Skript vorbereiten und manuell testen | Keine Scheduled-Verwaltungsoberfläche |
 | IDE-Erweiterung | Befehle und Änderungen im Workspace verifizieren | Keine Scheduled-Verwaltungsoberfläche |
@@ -122,9 +122,11 @@ Eine beständige Aufgabe braucht drei Pfade:
 
 Eine chatgebundene Abfrage braucht zusätzlich eine Abbruchbedingung, etwa „anhalten, wenn der PR zusammengeführt oder geschlossen wurde, dreimal derselbe Fehler auftrat oder menschliche Genehmigung nötig ist“.
 
-## Scheduled tasks sind keine ereignisgesteuerte CI
+## Zeitaufgaben, App-Ereignisse und CI trennen
 
-Wenn eine Aufgabe sofort nach einem `push`, einer PR-Erstellung oder Veröffentlichung laufen muss, verwende GitHub Actions, CI, Webhook oder Codex SDK als Ereigniseinstieg. Minütliche Abfragen sind kein genauer Ereignisauslöser.
+Die aktuellen Automations können in berechtigten Konten bereits auf eine Reihe unterstützter App-Ereignisse reagieren, darunter PR review, comment, commit update und merge in GitHub sowie Konnektorereignisse aus Gmail, Slack und anderen. Maßgeblich für die verfügbaren Ereignisse ist das Konnektormenü beim Erstellen der Aufgabe.
+
+Sie sind weiterhin kein beliebiger Webhook: Muss eine Aufgabe auf ein nicht aufgeführtes `push`, ein eigenes Systemereignis oder eine Release-Pipeline reagieren, verwende GitHub Actions, CI, Webhooks oder das Codex SDK. Behandle „minütlich abfragen“ nicht als exakten Ereignisauslöser.
 
 ## Abnahmecheckliste
 
@@ -140,4 +142,5 @@ Wenn eine Aufgabe sofort nach einem `push`, einer PR-Erstellung oder Veröffentl
 ## Offizielle Quellen
 
 - [OpenAI: Scheduled tasks](https://learn.chatgpt.com/docs/automations)
-- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/permissions/sandboxing)
+- [OpenAI: What’s new](https://learn.chatgpt.com/docs/whats-new)
+- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/sandboxing)

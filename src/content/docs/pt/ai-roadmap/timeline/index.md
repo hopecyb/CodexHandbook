@@ -3,15 +3,23 @@ title: Índice de eventos e temas
 description: Explore temas de engenharia de aplicações de IA por eventos datados sem tratar a publicação como origem dos conceitos.
 locale: pt
 source_locale: zh-CN
-source_revision: "847b43b"
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-09-20
+source_revision: 'b930f0c'
+translation_status: draft
+translated_at: '2026-12-22'
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: Esta página mantém apenas o índice de eventos dos temas; as mudanças atuais de produto passam a ficar na entrada própria da página inicial do roteiro e no Changelog oficial.
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
 ---
 
 Este mapa separa eventos públicos verificáveis de recomendações de aprendizagem. **Cada data refere-se apenas ao artigo, anúncio ou trabalho acadêmico da sua linha; não assinala automaticamente o nascimento de um conceito, a sua adoção no setor ou a maturidade de uma capacidade.** É possível usar várias técnicas em conjunto, e a ordem cronológica não é uma sequência obrigatória de estudo ou evolução.
 
 Cada página temática apresenta fontes primárias, limites de aplicação e um exercício neste site. Conferir fontes não equivale a executar software. Os URL existentes são mantidos; o ano e mês neles incluídos podem diferir da data corrigida do evento. Consulte o texto da página.
+
+As mudanças de produto, como modelos atuais, Hooks, Automations, Record & Replay e Appshots, não entram nesta cronologia de temas; veja [onde acompanhar as mudanças atuais de produto na página inicial do roteiro](/pt/ai-roadmap/#onde-acompanhar-as-mudanças-atuais-de-produto) e o [Changelog oficial](https://learn.chatgpt.com/docs/changelog).
 
 | Data | Tipo | Tema e evento concreto |
 |---|---|---|

@@ -8,10 +8,9 @@ title: scripts/ และการทดสอบ
 description: เพิ่มสคริปต์แบบกำหนดแน่นอนใน Skill และตรวจสอบพฤติกรรม
 locale: th
 source_locale: zh-CN
-source_revision: '05a2f68'
-translation_status: stale
+source_revision: '3dc133c'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 เมื่อเริ่มสร้าง Skill วิธีที่พบบ่อยคือเขียนทุกอย่างลง `SKILL.md` workflow ง่ายสามารถทำเช่นนี้ได้ แต่เมื่อขั้นตอนใดต้องรันอย่าง **เสถียร ทำซ้ำได้ และตรวจสอบได้** สคริปต์จะเชื่อถือได้กว่าคำอธิบายข้อความล้วน

@@ -8,9 +8,8 @@ title: "Context"
 description: "Manage project, file, and conversation context."
 locale: en
 source_locale: zh-CN
-source_revision: 'd2baf42'
-translation_status: stale
-reviewed_at: "2026-10-25"
+source_revision: 'd9cd048'
+translation_status: draft
 translated_at: 2026-09-20
 sidebar:
   order: 16

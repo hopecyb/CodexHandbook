@@ -7,10 +7,9 @@ title: Hook configuration example
 description: Build a testable PreToolUse guard with a real hooks.json file and a Python standard-library script.
 locale: en
 source_locale: zh-CN
-source_revision: 'a8abc38'
-translation_status: stale
+source_revision: '95d5398'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 ---
 
 This chapter removes old illustrative event names and fields. The example follows the current official `hooks.json` structure and includes runnable tests.

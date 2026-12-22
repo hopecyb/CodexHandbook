@@ -1,28 +1,27 @@
 ---
-legacyVerification: {"status": "verified", "products": "CLI / App", "basis": "Tài liệu quyền Codex/plugin hiện tại của OpenAI liên tục nhấn mạnh tư duy phân tầng hành động đọc/ghi, phê duyệt, ranh giới nguồn và kiểm soát truy cập vai trò; trang này không tuyên bố cú pháp tệp quy tắc cụ thể, mà giải thích allow/deny như một mẫu ranh giới thực thi, và phân biệt với Sandbox, phê duyệt và quy trình rà nhóm.", "checkedAt": "2026-07-26"}
+legacyVerification: {"status": "verified", "products": "CLI / App", "basis": "Đã đối chiếu tài liệu Rules đang thử nghiệm hiện tại, xác minh `.rules`, `prefix_rule`, ba loại decision, lớp cấu hình đang hoạt động và `codex execpolicy check`; đường dẫn và mạng không còn bị viết nhầm thành năng lực của Rules.", "checkedAt": "2026-11-19"}
 title: Quy tắc cho phép và từ chối
-description: Dùng quy tắc lệnh và đường dẫn để ràng buộc thao tác Agent thực thi được — thói cá nhân và đường cơ sở nhóm.
+description: Dùng prefix_rule đang thử nghiệm để kiểm soát lệnh nào được chạy ngoài sandbox, lệnh nào cần phê duyệt hoặc bị cấm.
 locale: vi
 source_locale: zh-CN
-source_revision: "521ecc9"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: '4d26d48'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 ---
 
-**Rules (quy tắc)** trong cấu hình hoặc tệp dự án khai báo lệnh shell, đường dẫn, gọi công cụ nào **cho phép hoặc cấm**, giảm mỗi lần bấm phê duyệt thủ công, đồng thời ngăn thao tác nguy hiểm tự động hóa.
+**Rules (quy tắc)** là chính sách đang thử nghiệm cho các lệnh ra khỏi sandbox. Tệp `.rules` dùng `prefix_rule` để quyết định khi một lệnh yêu cầu chạy ngoài sandbox thì nên `allow`, `prompt` hay `forbidden`. Nó không phải hệ thống allow/deny chung cho đường dẫn, mạng hay công cụ bất kỳ.
 
 ## Nội dung
 
-- Quy tắc Allow / Deny hoạt động thế nào
+- `allow` / `prompt` / `forbidden` hoạt động thế nào
 - Quan hệ với Sandbox, hộp thoại phê duyệt, `AGENTS.md`
 - Ví dụ quy tắc nhóm
 
 ## Quy tắc thật sự đang làm gì
 
-Nếu cảm thấy từ “quy tắc” hơi trừu tượng, có thể coi trước là: ước định trước Codex việc nào làm được, việc nào không, đừng mỗi lần dựa phán đoán lâm thời và bấm phê duyệt tay.
+Có thể hiểu quy tắc là: khi Codex muốn cho một lệnh vượt khỏi sandbox hiện tại, quyết định trước là cho phép ngay, hỏi mỗi lần hay chặn.
 
 Giá trị chính có hai loại:
 
@@ -31,25 +30,24 @@ Giá trị chính có hai loại:
 
 ## Loại quy tắc (khái niệm)
 
-| Loại | Ví dụ |
+| decision | Hành vi |
 |---|---|
-| Allowlist lệnh | Cho phép `npm test`, `git status` |
-| Denylist lệnh | Cấm `rm -rf`, `curl \| bash` |
-| Đường dẫn | Cấm ghi `../`, cấm đọc `~/.ssh` |
-| Mạng | Cấm ra mạng hoặc chỉ cho phép tên miền registry |
+| `allow` | Lệnh khớp được chạy ngoài sandbox, không hỏi nữa |
+| `prompt` | Mỗi lần khớp đều yêu cầu phê duyệt |
+| `forbidden` | Chặn luôn, không bật phê duyệt |
 
-Đối chiếu [Ma trận quyền](/vi/guide/reference/permission-matrix/): quy tắc là enforcement **cấu hình được**, ma trận mô tả **mặc định điển hình**.
+Quy tắc chỉ khớp tiền tố tham số của lệnh. Phạm vi đọc ghi đường dẫn do sandbox kiểm soát; mạng do sandbox, phê duyệt hoặc chính sách tổ chức kiểm soát; MCP và công cụ khác cũng có quyền riêng. Khi đối chiếu với [Ma trận quyền](/vi/guide/reference/permission-matrix/), đừng gộp các lớp này thành một cơ chế.
 
 ## Phân tầng khuyến nghị
 
 ```text
-Chiến lược quản trị tổ chức (không phủ được)
+Chính sách do tổ chức quản lý (không ghi đè được)
     ↓
-Rules dự án + AGENTS.md (rà Git)
+rules của lớp cấu hình đang hoạt động + AGENTS.md (trách nhiệm khác nhau)
     ↓
-Bổ sung allowlist cá nhân (chỉ máy cục bộ)
+rules cấp người dùng (ví dụ ~/.codex/rules/default.rules)
     ↓
-Ràng buộc Prompt tác vụ một lần
+Ràng buộc trong prompt của từng tác vụ
 ```
 
 ## Hiểu lầm thường gặp
@@ -62,15 +60,15 @@ Nhiều người lần đầu nghe allowlist, bản năng nghĩ mục tiêu là 
 
 ### Quy tắc không bằng Sandbox
 
-Sandbox hạn chế “tối đa chạm được đâu”; quy tắc ước định “hành động nào về nguyên tắc không nên làm”.
+Sandbox giới hạn “tối đa chạm được tới đâu”; Rules chỉ quyết định lệnh khớp có được ra khỏi sandbox hay không. Ranh giới đường dẫn và mạng vẫn phải đặt trong sandbox, permissions và managed config.
 
-Hai thứ tốt nhất dùng cùng, chứ không chọn một thay cái kia.
+Hai thứ tốt nhất dùng cùng nhau, chứ không chọn một thay cái kia.
 
-### Đường cơ sở nhóm không nên chỉ đặt trên máy một người
+### Giới hạn tối thiểu của nhóm không được chỉ nằm trên máy một người
 
-Nếu chỉ quy tắc máy bạn biết “cấm push”, “cấm đụng `.env`”, người khác vẫn có thể dẫm vào.
+Nếu chỉ quy tắc trên máy bạn biết “cấm push”, “cấm đụng `.env`”, người khác vẫn có thể dẫm vào.
 
-Đường cơ sở nhóm nên cố đặt ở chỗ rà được.
+Giới hạn tối thiểu của nhóm nên được đặt trong cấu hình có quản lý hoặc cấu hình dự án đáng tin cậy, và qua review. `<repo>/.codex/rules/` trong dự án chỉ được nạp khi lớp cấu hình dự án đó được tin cậy.
 
 ## Ví dụ nhóm (minh họa, không copy dùng ngay)
 
@@ -85,13 +83,14 @@ Nếu chỉ quy tắc máy bạn biết “cấm push”, “cấm đụng `.env
 - Đọc/ghi `.env*` (trừ tác vụ tường minh)
 - POST công cộng chứa nội dung kho
 
-Quy tắc nên viết trong tệp nhóm review được, không chỉ ước định miệng.
+Quy tắc nên viết trong tệp nhóm review được, không chỉ ước định miệng; xem cú pháp thật tại [Quy tắc lệnh](/vi/guide/customization/rules/command-rules/).
 
 ## Lỗi thường gặp
 
-- Allowlist quá rộng (cho phép `bash` tương đương cho phép hết)
+- Allowlist quá rộng (khớp thẳng shell wrapper có thể khuếch đại rủi ro)
 - Chỉ deny không allow, phê duyệt vẫn quá nhiều
 - Quy tắc mâu thuẫn `AGENTS.md`
+- Dùng Rules thay cho cấu hình quyền về đường dẫn, mạng hoặc MCP
 
 ## Gợi ý khởi đầu
 
@@ -105,7 +104,12 @@ Chạy thông ranh giới tối thiểu trước, rồi dần tinh chỉnh.
 ## Ranh giới an toàn
 
 - Quy tắc **không** thay code review và bảo vệ nhánh
+- Rules vẫn là tính năng thử nghiệm, sau khi nâng cấp phải chạy lại kiểm thử quy tắc
 - Prompt độc hại có thể dụ Agent thử vòng quy tắc — giữ Sandbox mặc định nghiêm
 - Thay đổi quy tắc đi PR, đối xử như sửa CI
 
 Quy tắc allow/deny tốt là nói rõ trước hành động nào hợp lý, hành động nào không nên xảy ra.
+
+## Nguồn chính thức
+
+- [OpenAI: Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)

@@ -7,10 +7,9 @@ title: Обзор Plugins
 description: Разберитесь в составе Plugin, поддерживаемых средах, проверке установки и границах доверия.
 locale: ru
 source_locale: zh-CN
-source_revision: '4efe5a8'
-translation_status: stale
+source_revision: 'bdec3c7'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 ChatGPT и Codex используют общий публичный каталог Plugin. Plugin объединяет связанные возможности в доступный для обнаружения и установки рабочий процесс, а не вводит новый протокол вызова инструментов.

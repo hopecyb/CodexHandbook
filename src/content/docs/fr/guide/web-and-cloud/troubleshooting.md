@@ -3,16 +3,15 @@ title: Dépannage de Cloud
 description: Diagnostiquez les échecs Cloud dans les couches dépôt, setup, réseau, Agent et livraison.
 locale: fr
 source_locale: zh-CN
-source_revision: "019fac1"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '3d184ce'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 80
 legacyVerification:
   status: verified
   products: Cloud
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Relancer une tâche Cloud prend plus de temps, mais n'ajoute ni autorisation, ni dépendance, ni configuration réseau manquantes. Commencez par identifier l'étape qui échoue.
@@ -44,9 +43,9 @@ Ce relevé indique une piste de correction au lieu de forcer l'exécution suivan
 
 ## Échecs fréquents
 
-### Le setup voit un Secret, mais pas l'Agent
+### Le programme lit un placeholder et la requête d'authentification échoue encore
 
-C'est intentionnel : les Secrets sont retirés avant la phase Agent. Placez l'installation qui dépend d'identifiants dans le setup. Ne convertissez pas la valeur en variable d'environnement ordinaire pour contourner cette protection.
+Vérifiez d'abord qu'il s'agit bien d'un network secret, puis que la requête est en HTTPS, que le domaine et le port sont autorisés et que l'outil place réellement le placeholder à l'emplacement d'authentification attendu. La valeur d'origine d'un network secret est substituée par le proxy dans les requêtes correspondantes et n'est pas remise directement au programme. Si le programme doit lire la valeur d'origine, réexaminez l'usage d'une direct environment variable à portée très réduite, au lieu de traiter le placeholder comme un identifiant invalide.
 
 ### Le setup accède à Internet, mais pas l'Agent
 
@@ -77,6 +76,6 @@ Si le problème dépend d'un service local, ou si deux exécutions consécutives
 
 ## Sources officielles
 
-- [Environnements Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Environnements Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Accès Internet de l'Agent](https://learn.chatgpt.com/docs/cloud/internet-access)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)

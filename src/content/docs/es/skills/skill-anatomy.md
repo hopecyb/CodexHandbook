@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE / Cloud"
   basis: "El runtime actual de Codex sigue centrando las instrucciones del Skill en `SKILL.md` y permite ampliar con scripts y material de referencia bajo demanda; esta página se centra en la división de responsabilidades de directorios, sin atarse a entradas de producto volátiles."
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: Anatomía de un Skill
-description: Roles de SKILL.md, references/, templates/ y scripts/, con ejemplos.
+description: Funciones de SKILL.md, references/, assets/, scripts/ y agents/openai.yaml, con ejemplos.
 locale: es
 source_locale: zh-CN
-source_revision: 'c4b740a'
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: 2026-10-25
+source_revision: 'ffaf96d'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 La primera vez que abres un directorio de Skill, lo habitual es reconocer las carpetas… pero no entender por qué están organizadas así.
@@ -30,18 +29,21 @@ my-skill/
 ├── SKILL.md          # Obligatorio
 ├── scripts/          # Opcional: pasos deterministas
 ├── references/       # Opcional: documentación de referencia larga
-└── templates/        # Opcional: plantillas de salida
+├── assets/           # Opcional: plantillas, imágenes y recursos de salida
+└── agents/
+    └── openai.yaml   # Opcional: UI metadata, dependencias MCP y política de invocación
 ```
 
 ## Qué hace cada capa
 
 - `SKILL.md`: manual principal; primero dice a Codex «qué es, cuándo usarlo y en qué pasos»
 - `references/`: armario de material largo; no mete todo el contexto de fondo en el archivo principal
-- `templates/`: esqueleto de salida listo; evita improvisar cada vez
+- `assets/`: plantillas, imágenes y recursos de salida; solo se leen o copian cuando la tarea los necesita
 - `scripts/`: los pasos que pueden ejecutarse de forma determinista van al script, no solo a prosa
+- `agents/openai.yaml`: metadatos de producto opcionales; puede declarar la presentación en la interfaz, las dependencias MCP y la política de invocación implícita
 
 Al principio incluso basta con un `SKILL.md`.  
-Cuando de verdad se complique, entonces separas `references/`, `templates/` y `scripts/`.
+Cuando de verdad se complique, entonces separas `references/`, `assets/` y `scripts/`; si necesitas metadatos de producto, añades `agents/openai.yaml`.
 
 ## Cargar según haga falta, no todo a la vez
 
@@ -51,7 +53,7 @@ Un Skill fácil de mantener suele tener tres capas:
 |---|---|---|
 | Metadatos | Nombre, descripción y situaciones de activación | Ayudan a Codex a decidir si usarlo |
 | Instrucciones principales | Pasos obligatorios, prohibiciones y definición de terminado | Se leen primero al activar el Skill |
-| Archivos auxiliares | Plantillas, referencias, scripts y ejemplos | Solo se abren o ejecutan cuando la tarea los necesita |
+| Archivos auxiliares | assets, referencias, scripts y ejemplos | Solo se abren o ejecutan cuando la tarea los necesita |
 
 Así, la descripción de activación sigue siendo breve durante el trabajo normal y los detalles se cargan al ejecutar. La separación importa más a medida que crece el número de Skills.
 
@@ -90,8 +92,9 @@ Si un paso debe ser estable, determinista y repetible, un script suele ser más 
 |---|---|
 | `SKILL.md` | Flujo principal, condiciones de activación, prohibiciones |
 | `references/` | Documentos largos, normas y documentación de API |
-| `templates/` | Formato de salida, esqueleto de informes |
+| `assets/` | Plantillas de salida, imágenes y recursos que hay que copiar |
 | `scripts/` | Comandos y comprobaciones deterministas |
+| `agents/openai.yaml` | UI metadata, dependencias y política de invocación; usa el schema oficial |
 
 ## Cuándo separar directorios
 
@@ -113,7 +116,7 @@ Muchos equipos no empiezan diseñando un Skill, sino copiando una y otra vez un 
 | prompt único | Conversación actual | Solo se usa una vez |
 | Plantilla | Biblioteca de prompts o docs de equipo | La tarea se repite, pero los pasos aún cambian |
 | Skill de un archivo | Un `SKILL.md` | El proceso es estable y el disparador claro |
-| Directorio Skill completo | `SKILL.md` + `templates/` + `references/` + `scripts/` | Formato de salida, referencias largas y checks deterministas ya son estables |
+| Directorio Skill completo | `SKILL.md` + `assets/` + `references/` + `scripts/`, y `agents/openai.yaml` si hace falta | Formato de salida, referencias largas y checks deterministas ya son estables |
 
 No conviertas cada plantilla en Skill. Vale la pena cuando hay repetición, criterios de éxito claros y acuerdo del equipo.
 
@@ -131,3 +134,11 @@ Un buen Skill no es un prompt más largo: separa trabajo reutilizable en partes 
 Primero haz funcionar el Skill con `SKILL.md`; cuando se complique de verdad, saca poco a poco material, plantillas y scripts.
 
 Práctica completa: [Crear tu primer Skill](/es/skills/create-your-first-skill/).
+
+:::note[Directorios propios del equipo]
+Si el repositorio ya usa `templates/`, puede seguir como convención del equipo, pero no lo describas como una capa estándar oficial de Codex; al distribuirlo fuera, da preferencia a `assets/` y explica la ruta en `SKILL.md`.
+:::
+
+## Fuentes oficiales
+
+- [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills)

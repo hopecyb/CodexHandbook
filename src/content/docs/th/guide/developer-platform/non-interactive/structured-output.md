@@ -2,16 +2,15 @@
 legacyVerification:
   status: "verified"
   products: "CLI / API"
-  basis: "เอกสารโมเดลและการเปรียบเทียบของ OpenAI API ปัจจุบันยังระบุความสามารถ `Structured outputs` เนื้อหาหน้านี้จำกัดอยู่ที่แนวปฏิบัติทั่วไปในการ “ออกแบบ output interface ที่เสถียรสำหรับงานแบบไม่โต้ตอบ” ส่วน JSON schema การตรวจสอบ และกลยุทธ์ fallback ในตัวอย่างเป็นคำอธิบายรูปแบบทางวิศวกรรม"
-  checkedAt: "2026-07-26"
+  basis: "ตรวจเทียบกับเอกสาร Non-interactive mode และ CLI reference ปัจจุบันแล้ว ยืนยันหน้าที่ของ `--output-schema`, `-o/--output-last-message` และ event stream แบบ JSONL จาก `--json`"
+  checkedAt: "2026-11-19"
 title: "Structured output"
 description: "ให้ exec สร้างผลลัพธ์ที่เครื่อง parse ได้ สำหรับขั้นตอน downstream, dashboard และ gate"
 locale: th
 source_locale: zh-CN
-source_revision: "e80b5d7"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '68a69d7'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 ---
@@ -25,7 +24,7 @@ Structured output แก้ปัญหาโดยตรง: ให้ Codex �
 ## เนื้อหาในหน้านี้
 
 - เมื่อใดควรกำหนด JSON / ตาราง Markdown / field คงที่
-- กำหนด schema ใน Prompt อย่างไร
+- ผูก JSON Schema ด้วย `--output-schema` อย่างไร
 - กลยุทธ์ fallback เมื่อ parse ไม่สำเร็จ
 
 ## ความเข้าใจผิดที่พบบ่อย
@@ -51,29 +50,70 @@ Structured output รับประกันได้เพียงว่า �
 
 ## วิธีขั้นต่ำที่ใช้ได้
 
-กำหนดรูปแบบไว้ท้าย prompt:
+เริ่มจากบันทึก output interface เป็น JSON Schema ที่มี version control เช่น `schemas/review-output.json`:
 
-```text
-…(เนื้อหางาน)…
-
-ข้อกำหนด output:
-- ส่งออกเฉพาะ JSON object เดียว ห้ามใช้ markdown code fence
-- Field: {"pass": boolean, "findings": [{"severity":"P0|P1|P2", "file":"", "message":""}]}
-- หากไม่พบปัญหา ให้ findings เป็น array ว่าง
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pass", "findings"],
+  "properties": {
+    "pass": { "type": "boolean" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "message"],
+        "properties": {
+          "severity": { "enum": ["P0", "P1", "P2"] },
+          "file": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}
 ```
 
-การ parse ด้วย Shell เป็นเพียงตัวอย่าง:
+ให้ CLI ตรวจข้อความสุดท้ายและเขียนลงไฟล์ แล้วให้ขั้นตอน downstream ตรวจเงื่อนไขทางธุรกิจ:
 
 ```bash
-result=$(codex exec --cd . "$(cat prompts/structured-review.md)")
-echo "$result" | jq -e '.pass == true'
+mkdir -p artifacts
+tmp=$(mktemp artifacts/.review.XXXXXX)
+if codex exec --cd . \
+    --output-schema schemas/review-output.json \
+    --output-last-message "$tmp" \
+    "$(cat prompts/structured-review.md)" \
+  && jq -e '.pass == true' "$tmp" >/dev/null; then
+  mv "$tmp" artifacts/review.json || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+ไฟล์ชั่วคราวอยู่ในไดเรกทอรีเดียวกับ artifact จริง จะแทนที่แบบ atomic ก็ต่อเมื่อคำสั่ง schema และเงื่อนไขทางธุรกิจผ่านทั้งหมด เมื่อล้มเหลวจะคง exit code ที่ไม่ใช่ศูนย์ไว้ และจะไม่เอา artifact เก่ามาเป็นผลของรอบนี้ prompt ยังควรอธิบายความหมายของ field แต่ข้อจำกัดด้านรูปแบบให้ยึด schema เป็นหลัก
+
+## แยกเอาต์พุตสามแบบ
+
+| จุดเข้า | สิ่งที่ได้ | เหมาะกับ |
+|---|---|---|
+| stdout ค่าเริ่มต้น | ข้อความสุดท้ายที่คนอ่านได้ | ดูในเทอร์มินัล, pipeline อย่างง่าย |
+| `-o` / `--output-last-message` | เขียนเฉพาะข้อความสุดท้ายลงไฟล์ที่ระบุ | artifact และใช้ร่วมกับ `--output-schema` |
+| `--json` | event stream แบบ JSONL ของกระบวนการทำงาน | ใช้ติดตามความคืบหน้า การเรียกเครื่องมือ และ telemetry ไม่ใช่ JSON object ทางธุรกิจเดี่ยว |
 
 ## จุดที่พลาดบ่อย
 
-### 1. บอกเพียง “ส่งออก JSON” แต่ไม่ได้บอกว่า “ส่งออกได้เฉพาะ JSON”
+### 1. พึ่งแค่ prompt ว่า “ให้ส่งออก JSON”
 
-โมเดลอาจอธิบายก่อนแล้วค่อยให้ JSON ทำให้ parse ล้มเหลว
+ผลลัพธ์อาจมีคำอธิบายปนมาหรือ field เพี้ยนไป CLI ปัจจุบันควรใช้ `--output-schema` ก่อน ส่วนแบบใช้ prompt อย่างเดียวเป็นเพียงทางเลือกเพื่อรองรับเวอร์ชันเก่า
 
 ### 2. วันนี้ใช้ชื่อ field หนึ่ง พรุ่งนี้ใช้อีกชื่อ
 
@@ -104,7 +144,7 @@ echo "$result" | jq -e '.pass == true'
 
 ## เปรียบเทียบกับ SDK
 
-| | CLI + JSON prompt | SDK |
+| | CLI + output schema | SDK |
 |---|---|---|
 | ต้นทุน integration | ต่ำ | ปานกลาง |
 | Type safety | อาศัยข้อตกลง + validation | ใช้ type ของ SDK ได้ |
@@ -114,7 +154,7 @@ echo "$result" | jq -e '.pass == true'
 
 ## ข้อผิดพลาดที่พบบ่อย
 
-- output ของโมเดลมีคำอธิบายปะปนจน parse JSON ไม่ได้ ให้เน้น “เฉพาะ JSON” ใน prompt
+- ใช้แค่ prompt จำกัดให้เป็น JSON โมเดลแทรกคำอธิบายจน parse ล้มเหลว
 - เปลี่ยน Schema โดยไม่เพิ่มเวอร์ชัน ทำให้ CI เก่า parse ผิด
 - ส่ง secret กลับมาใน field JSON และบันทึกลง log
 - ไม่กำหนดพฤติกรรม exit ที่ชัดเจนเมื่อ parse ล้มเหลว
@@ -127,4 +167,5 @@ echo "$result" | jq -e '.pass == true'
 - [ ] สอดคล้องกับกลยุทธ์ [exit code](/th/guide/developer-platform/non-interactive/exit-codes-and-retries/)
 
 ## แหล่งอ้างอิง
-- แนวปฏิบัติทั่วไปของ OpenAI structured outputs ในระดับแนวคิด
+- [OpenAI: Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)
+- [OpenAI: CLI reference](https://learn.chatgpt.com/docs/cli/reference)

@@ -10,10 +10,9 @@ sidebar:
   order: 12
 locale: ru
 source_locale: zh-CN
-source_revision: 'c2fa50b'
-translation_status: stale
+source_revision: 'fe83f93'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Расширение IDE подходит для работы, где нужно **одновременно писать код и просматривать diff**: откройте файл, выделите код и опишите задачу на боковой панели. Эта глава охватывает весь процесс — от выбора редактора до Review.

@@ -26,10 +26,9 @@ next:
   label: "검증을 포함한 버그 수정 시작"
 locale: ko
 source_locale: zh-CN
-source_revision: "6740f00"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: "2026-11-30"
+source_revision: '3de655f'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 작은 장바구니 실습 하나로 코드 설명, 오류 수정, 차이 검토, 증거 인계라는 네 가지 작업을 합니다. 모든 클라이언트, 설정, 다중 에이전트 기능을 먼저 익힐 필요는 없습니다.
 
@@ -41,10 +40,28 @@ reviewed_at: "2026-11-30"
 
 실습 디렉터리에서 실행합니다.
 
-```sh
-# 사례 페이지에서 만든 work/가 있으면 그대로 사용하세요. 처음부터 다시 하려면 새 실습 디렉터리를 준비하세요.
-test ! -e work && cp -R starter work
-mkdir -p evidence
+다음 중 하나를 선택하세요. 사례 페이지대로 두 디렉터리와 시작 지문을 이미 준비했다면 건너뛰고, 다시 연습할 때는 깨끗한 디렉터리를 새로 사용하세요.
+
+**Bash(macOS / Linux):**
+
+```bash
+# 첫 실습입니다. 디렉터리가 이미 있으면 중단하고 이전 기록을 확인하세요.
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell(같은 터미널에서 완료):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 수정은 `work/`에서 하고, `starter/`는 실패하는 원래 상태로, `solution/`은 참고 답안으로 보관하세요. 아래 템플릿을 `evidence/`에 따로 저장합니다. 다운로드한 템플릿에는 전체 코드가 없으므로 위 저장소 실습과 함께 사용해야 합니다.
@@ -66,13 +83,25 @@ mkdir -p evidence
 
 ## 2. 빨간 결과를 저장한 뒤 최소한으로 수정하기
 
-아래 명령은 모두 `verified-bug-fix/`에서 실행합니다.
+아래 명령은 모두 `verified-bug-fix/` 디렉터리에서 실행합니다.
 
-```sh
+**Bash:**
+
+```bash
 node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
 ```
 
-예상 종료 코드는 1이고 테스트 세 개 중 하나가 실패합니다. `evidence/red.txt`를 열어 할인 테스트의 실제값이 -360, 기대값이 36인지 확인하세요. 모두 통과하면 참고 답안을 사용했거나 파일을 미리 수정했는지 확인하고, 빨간 결과를 재현했다고 가정하지 마세요.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
+```
+
+이 명령의 예상 종료 코드는 1이고 테스트 세 개 중 하나가 실패합니다. `evidence/red.txt`를 열어 할인 테스트가 실제로 실제값 -360, 기대값 36을 보여 주는지 확인하세요. 모두 통과하면 참고 답안을 잘못 사용했거나 파일을 미리 수정하지 않았는지 먼저 확인하고, 빨간 결과가 재현되었다고 계속 가정하지 마세요.
 
 실행 범위는 다음과 같이 직접 제한할 수 있습니다.
 
@@ -90,14 +119,46 @@ brief.md와 evidence/code-map.md를 근거로 work/cart.js의 퍼센트 변환�
 
 [검토 템플릿을 다운로드](/downloads/developer-path/review-template.md)하고 실제 비교 범위를 적으세요. 이 실습은 보관한 `starter/`와 자신의 `work/`를 비교하며 기본적으로 `main`과 비교하지 않습니다. 저장소에 미커밋 변경이 있는지도 관계없습니다.
 
-```sh
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-첫 명령은 퍼센트 변환 차이를 보여야 합니다. 종료 코드 1은 차이가 있다는 뜻이지 명령 오류가 아닙니다. 둘째 명령은 출력 없이 코드 0으로 끝나야 합니다. Codex에게 실제 diff와 빨강/초록 로그를 읽기 전용으로 검토하게 하고 발견, 증거, 미검증 항목, 결정을 `evidence/review.md`에 적으세요. `node --test starter/cart.test.js`도 실행하세요. 원본에서는 여전히 1개가 실패해야 합니다. 모두 통과하면 기준으로 남겨 둔 원본을 잘못 수정했는지 확인하세요.
+**Windows PowerShell:**
 
-테스트가 완화되지 않았고 API가 그대로이며 추가 의존성이나 무관한 변경이 없는지 확인하세요. 화폐 정밀도, 세금, 잘못된 입력은 이 실습 범위 밖입니다. 테스트 세 개의 통과를 운영 환경의 안전성으로 쓰지 마세요. [작성자의 검토 참고 자료](/downloads/developer-path/review-reference.md)와 대조할 수 있습니다.
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+두 경로는 같은 코드를 읽습니다. 초록 결과는 **3개 통과, 종료 코드 0**이어야 합니다. 구현 diff는 퍼센트 변환만 바뀌어야 하고(종료 코드 1은 차이가 있다는 뜻), 테스트 diff는 출력 없이 종료 코드 0이어야 합니다. `evidence/original.txt`를 여세요. 원본을 다시 실행하면 여전히 **2개 통과 1개 실패, 종료 코드 1**이어야 하며, 원본 두 파일의 지문도 시작할 때와 같아야 합니다. 파일이 있는지나 종료 코드만 보고 단언과 차이를 읽지 않았다면 통과로 볼 수 없습니다.
+
+Codex에게 실제 diff와 빨강/초록 로그를 바탕으로 읽기 전용 검토를 시키고, 발견, 증거, 미검증 항목, 결정을 `evidence/review.md`에 적으세요.
+
+검증 범위: 위의 Bash 경로는 macOS에서 실제로 실행했습니다. Windows 경로는 Windows에서의 실행을 기다리는 상태입니다. 실습 루트에서 `.\verify-windows.ps1`을 실행하면 임시 디렉터리에서 참고 흐름을 대조할 수 있습니다. 여러분의 인계에는 여전히 자기 복사본의 로그를 제공해야 합니다.
+
+완료 조건: 테스트가 완화되지 않았고, API가 바뀌지 않았으며, 추가 의존성이나 무관한 수정이 없어야 합니다. 이 실습이 다루지 않는 화폐 정밀도, 세금, 잘못된 입력을 명확히 적으세요. 테스트 세 개 통과를 운영 환경이 안전하다는 뜻으로 쓰지 마세요. [작성자의 검토 참고 자료](/downloads/developer-path/review-reference.md)와 대조할 수 있습니다.
 
 ## 4. 인계 문서를 쓰고 파일에서 재개하기
 

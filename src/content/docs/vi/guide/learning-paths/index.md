@@ -9,15 +9,14 @@ sidebar:
   order: 5
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "2f7ff71"
-translation_status: stale
+source_revision: '661d1cd'
+translation_status: draft
 translated_at: "2026-09-20"
 legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "Đã đối chiếu cấu trúc thư mục learning paths, các trang theo vai trò và từng bước của lộ trình người mới trong kho hiện tại. Trang này chỉ hướng dẫn thứ tự đọc theo vai trò, không chứa chi tiết hành vi sản phẩm dễ thay đổi."
   checkedAt: "2026-07-26"
-reviewed_at: "2026-10-26"
 ---
 
 Lộ trình học **chỉ sắp xếp thứ tự đọc**, không sao chép các bài dài của sổ tay sản phẩm hay hướng dẫn tính năng.

@@ -8,10 +8,9 @@ title: Использование Skill
 description: Явный и неявный запуск Skill, а также принципы хорошего description.
 locale: ru
 source_locale: zh-CN
-source_revision: '5fd7e53'
-translation_status: stale
+source_revision: 'a3b6c04'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 При первом знакомстве со Skill часто думают: «После установки он начнёт действовать сам». Использовать Skill — значит поручить Codex выполнить задачу по заранее описанному рабочему процессу.

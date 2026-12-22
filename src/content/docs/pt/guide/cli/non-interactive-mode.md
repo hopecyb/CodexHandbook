@@ -3,13 +3,12 @@ title: Modo não interativo
 description: Integra o Codex com scripts e pipelines através de codex exec, para CI, tarefas agendadas e automação.
 locale: pt
 source_locale: zh-CN
-source_revision: "1f37961"
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-09-20
+source_revision: '748356a'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
-legacyVerification: {"status": "verified", "products": "CLI", "basis": "Conferido com a página oficial atual Non-interactive mode: codex exec, --cd, sandbox somente de leitura por padrão e fluxo de saída com progresso em stderr e resposta final em stdout.", "checkedAt": "2026-08-26"}
+legacyVerification: {"status": "verified", "products": "CLI", "basis": "Conferido com a página oficial atual Non-interactive mode: codex exec, --cd, sandbox somente de leitura por padrão e fluxo de saída com progresso em stderr e resposta final em stdout.", "checkedAt": "2026-11-19"}
 ---
 
 O modo não interativo permite que o Codex conclua uma tarefa **sem uma conversa num TTY**. É a entrada para quem quer usar um Agent em scripts e CI.
@@ -48,11 +47,26 @@ A entrada não interativa atual é `codex exec`. Depois de atualizar a CLI, exec
 codex exec --cd . "Liste os riscos de segurança no diff em relação a main; não altere arquivos"
 ```
 
-Por predefinição, `codex exec` usa uma sandbox só de leitura. Durante a execução, o progresso vai para `stderr` e a resposta final do Agent vai para `stdout`. Por isso, você pode redirecionar o resultado final para uma etapa seguinte:
+Por padrão, `codex exec` usa um sandbox só de leitura. Durante a execução, o progresso vai para `stderr` e a resposta final do Agent vai para `stdout`. Mas o shell cria ou trunca o arquivo de destino de `>` antes de o Codex iniciar; em caso de falha, pode ficar um arquivo vazio ou pela metade, por isso não chame a sobrescrita direta de «segura». Prefira usar `-o` para gravar num arquivo temporário novo, confira o código de saída e o conteúdo e só então substitua o arquivo definitivo:
 
 ```bash
-codex exec --cd . "Crie notas de lançamento para os últimos 10 commits" > release-notes.md
+tmp=$(mktemp ./release-notes.XXXXXX)
+if codex exec --cd . \
+  --output-last-message "$tmp" \
+  "Gere as notas de lançamento dos últimos 10 commits" && test -s "$tmp"; then
+  mv "$tmp" release-notes.md || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+O arquivo temporário fica no diretório de destino para que o `mv` faça a substituição atômica no mesmo sistema de arquivos; se a própria substituição falhar, também é preciso limpar e devolver um status diferente de zero.
 
 Sugestões práticas:
 

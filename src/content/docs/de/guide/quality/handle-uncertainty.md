@@ -8,10 +8,9 @@ title: Unsicherheit handhaben
 description: Bei fehlenden Informationen nachfragen statt erfinden.
 locale: de
 source_locale: zh-CN
-source_revision: "839ce22"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'c5f1a4e'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 50
 ---
@@ -65,7 +64,7 @@ Wichtiger:
 
 ### 3. Nachfragen verlangsamt nicht unbedingt
 
-Ein Schritt mehr reduziert oft Nacharbeit.
+Es ist ein Schritt mehr, aber er kann fehlende Voraussetzungen früh offenlegen und verhindert, dass Änderungen auf unbestätigten Annahmen weiter ausgeweitet werden. Diese Website hat nicht gemessen, wie sich das auf den Umfang der Nacharbeit auswirkt.
 
 Viele Probleme wachsen aus „erst mal raten und machen“.
 

@@ -8,10 +8,9 @@ title: Wann Skills einsetzen
 description: Entscheiden, ob sich eine Aufgabe als Skill lohnt und wie sich die Zuständigkeiten von Skills, Slash-Befehlen und MCP unterscheiden.
 locale: de
 source_locale: zh-CN
-source_revision: '7b72e00'
-translation_status: stale
+source_revision: '48390fa'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Beim Einstieg in Skills lautet die typische Frage: Lohnt es sich, genau das als eigenen Skill zu bauen?

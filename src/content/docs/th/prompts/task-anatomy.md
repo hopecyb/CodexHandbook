@@ -8,10 +8,9 @@ title: โครงสร้างของงานที่ดี
 description: เป้าหมาย บริบท อินพุต ข้อจำกัด เกณฑ์การยอมรับ และขอบเขตสิทธิ์
 locale: th
 source_locale: zh-CN
-source_revision: 'b933eca'
-translation_status: stale
+source_revision: '6cbd785'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 เมื่อข้อกำหนดมีข้อมูลมาก มักเขียนออกมากระจัดกระจาย แม้มีข้อมูลจำนวนมาก แต่ผลลัพธ์ ขอบเขต และเกณฑ์การยอมรับกลับปะปนกัน ทำให้ Codex ต้องเติมช่องว่างเอง

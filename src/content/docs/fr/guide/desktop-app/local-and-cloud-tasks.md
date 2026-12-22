@@ -3,17 +3,16 @@ legacyVerification:
   status: verified
   products: App
   basis: 'Les articles actuels du centre d''aide OpenAI sur ChatGPT Work et Codex et sur l''utilisation de Codex avec un forfait ChatGPT distinguent les flux locaux des tâches cloud. Cette page résume seulement le choix dans l''application de bureau : le local convient aux itérations rapides, le cloud aux dépôts distants et aux tâches longues.'
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 title: Tâches locales et cloud
 description: Choisir entre exécution locale et cloud dans l'application.
 locale: fr
 source_locale: zh-CN
-source_revision: "741f686"
-translation_status: stale
-translated_at: '2026-09-20'
+source_revision: '084aaf2'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
-reviewed_at: '2026-10-26'
 ---
 Ce choix détermine si une tâche lancée dans l'application de bureau s'exécute sur votre ordinateur ou dans un environnement distant.
 
@@ -25,6 +24,8 @@ Choisissez le lieu d'exécution :
 Pour les notions, voir [Local et cloud](/fr/guide/foundations/local-vs-cloud/). Pour une vue d'ensemble, voir [Web et cloud](/fr/guide/web-and-cloud/).
 
 Avant de changer de mode, vérifiez si des secrets doivent se trouver dans l'environnement choisi et si les règles réseau autorisent cet accès.
+
+Si vous transférez (handoff) une tâche de l'IDE vers Cloud, le contexte de la conversation en cours peut contenir des modifications locales du code source. Avant de déléguer, examinez le diff, les fichiers non suivis et les secrets : « pas encore commité » ne veut pas dire « ne sera pas envoyé ». Une tâche lancée directement depuis le web en choisissant un dépôt distant part, elle, toujours de la branche ou du commit distants.
 
 ## Idées reçues
 

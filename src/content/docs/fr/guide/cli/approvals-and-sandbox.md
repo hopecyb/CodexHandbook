@@ -3,15 +3,14 @@ title: Approbations et bac à sable
 description: Politique d'approbation CLI pour shell, disque et réseau — et comment le bac à sable limite le comportement de l'Agent.
 locale: fr
 source_locale: zh-CN
-source_revision: '35afd39'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: 'c5fe36a'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: CLI
   basis: Le matériel de démarrage CLI du centre d'aide OpenAI distingue encore les modes d'approbation pour lecture/écriture, exécution de commandes et limites bac à sable/réseau ; cette page reste conceptuelle sur le risque interactif vs sans surveillance sans figer les libellés de boutons ou noms de mode comme faits.
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 sidebar:
   order: 60
 ---
@@ -35,27 +34,26 @@ Ensemble, ils déterminent si la CLI fonctionne de manière prudente ou trop per
 
 Bases conceptuelles : [permissions et approbations](/fr/guide/foundations/permissions-and-approvals/) · [bac à sable et réseau](/fr/guide/foundations/sandbox-and-network/)
 
-## Quand les approbations se déclenchent
+## Comprendre la combinaison par défaut actuelle
 
-Déclencheurs typiques (selon produit) :
+La combinaison Auto courante est `workspace-write + on-request` : les lectures, les écritures ordinaires et les commandes locales à l'intérieur du workspace peuvent s'exécuter automatiquement ; l'approbation n'est demandée, selon la politique, que pour sortir du workspace, accéder au réseau ou déclencher une autre capacité restreinte. La politique gérée par l'organisation, un projet non approuvé et le mode que vous choisissez explicitement peuvent être plus stricts.
 
-| Opération | Risque | Tendance par défaut |
+| preset / combinaison | Lectures, écritures et commandes courantes dans le workspace | Actions restreintes : hors du workspace, réseau, etc. |
 |---|---|---|
-| Écriture dans le projet | Moyen | Souvent besoin de confirmation |
-| Écriture hors projet | Élevé | Rejet ou confirmation stricte |
-| Exécuter shell | Élevé | Confirmer le contenu des commandes |
-| Réseau / curl | Élevé | Confirmer cible et données |
-| Appel outil MCP | Dépend du serveur | Granularité par outil |
+| Auto (souvent `workspace-write + on-request`) | Généralement exécutées automatiquement | Demande d'approbation ou refus selon la politique |
+| Read-only | Les actions en lecture seule s'exécutent ; l'écriture est bloquée | Demande de droits plus larges ou refus |
+| Full access | Les limites sur les fichiers, les commandes et le réseau sont fortement élargies | On ne s'appuie en général plus sur une approbation étape par étape ; à réserver aux environnements de confiance |
+| Configuration gérée par l'organisation | Les réglages de l'administrateur font foi et peuvent être plus stricts que ci-dessus | L'utilisateur ne peut pas contourner le socle imposé par l'organisation |
 
-En mode interactif vous pouvez avoir **une fois / session / refuser** (noms variables selon version). **Ne choisissez pas « toujours autoriser » pour des commandes que vous ne comprenez pas.**
+Les options proposées dans la demande d'approbation et leur durée de validité changent avec la version, les règles et la politique de l'organisation. **N'accordez pas d'autorisation durable à une commande que vous ne comprenez pas ni à un préfixe trop large.** Une action déjà permise dans le bac à sable actuel ne déclenche généralement aucune demande supplémentaire : « aucune fenêtre » ne veut donc pas dire « aucun effet de bord ».
 
 ## Niveaux de bac à sable (conceptuels)
 
-| Intention | Bon pour |
+| Intention du niveau | Adapté à |
 |---|---|
-| Strict / lecture seule | Revue de code non fiable, CI lecture seule |
-| Standard | Dépôts de dev quotidien |
-| Assoupli | Environnements personnels de confiance selon politique d'entreprise |
+| `read-only` | Examiner du code non fiable, contrôler en lecture seule |
+| `workspace-write` | Dépôts de développement quotidien ; écriture limitée au workspace |
+| Full access / danger-full-access | Uniquement dans un environnement de confiance, pour une tâche qui l'exige clairement, et conformément à la politique de l'entreprise |
 
 Le bac à sable peut limiter :
 
@@ -82,7 +80,7 @@ Principes CI recommandés :
 
 ## Règles allow/deny
 
-Les projets peuvent déclarer les commandes attendues dans [motifs allow et deny](/fr/guide/customization/rules/allow-and-deny-patterns/). **Les règles doivent correspondre au comportement produit réel** sinon les Agents restent bloqués — ou deviennent trop ouverts.
+Les Rules, expérimentales, permettent dans les [règles d'autorisation et de refus](/fr/guide/customization/rules/allow-and-deny-patterns/) de décider si une commande sortant du bac à sable relève de allow, prompt ou forbidden. Elles ne gèrent pas l'ensemble des droits sur les chemins, le réseau ou MCP, et ne remplacent pas le bac à sable.
 
 ## Erreurs courantes
 
@@ -114,4 +112,5 @@ Les limites de sécurité doivent suivre le risque de la tâche — pas la commo
 Commencer conservateur sur les approbations et le bac à sable CLI est généralement plus stable. Élargissez seulement quand vous savez ce que vous ouvrez.
 
 ## Références
-- Docs sécurité et bac à sable CLI OpenAI Codex
+- [OpenAI : Sandboxing](https://learn.chatgpt.com/docs/sandboxing)
+- [OpenAI : Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

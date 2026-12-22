@@ -3,16 +3,15 @@ title: GitHub 연결
 description: Codex Cloud에 필요한 최소 저장소 범위로 GitHub 접근 권한을 설정합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: "b126a7e"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '2655bfd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 legacyVerification:
   status: verified
   products: Cloud / GitHub
-  checkedAt: '2026-08-26'
-reviewed_at: "2026-10-26"
+  checkedAt: '2026-11-19'
 ---
 
 Codex Cloud에서 저장소용 환경을 만들려면 먼저 GitHub 또는 GitLab(Beta)을 연결해야 합니다. GitHub 연결 권한의 범위에 따라 Codex가 볼 수 있는 저장소가 결정됩니다. 내 컴퓨터의 clone과 아직 push하지 않은 변경 사항은 그 범위에 포함되지 않습니다.
@@ -32,7 +31,7 @@ Codex Cloud에서 저장소용 환경을 만들려면 먼저 GitHub 또는 GitLa
 
 - [ ] 대상 저장소가 이름이 같은 다른 fork로 잘못 선택되지 않았습니다.
 - [ ] 기본 브랜치와 작업 시작점을 확인했습니다.
-- [ ] 필요한 로컬 변경 사항을 push했거나, 이번 작업에 포함하지 않는다고 명시했습니다.
+- [ ] Web/원격 저장소에서 직접 시작한다면 필요한 로컬 변경 사항을 이미 push했습니다. IDE handoff라면 업로드해도 되는 로컬 소스 변경 사항을 검토했습니다.
 - [ ] 검토 없이 기본 브랜치에 직접 쓰는 것을 금지했습니다.
 - [ ] 환경에 프로덕션 수준의 모든 권한을 가진 자격 증명이 없습니다.
 - [ ] 첫 작업은 위험이 낮은 파일만 변경합니다.
@@ -58,7 +57,7 @@ Codex가 표준 GitHub review를 게시합니다. 자동 검토는 Codex Setting
 - **저장소가 목록에 없음**: GitHub에서 허용한 저장소 범위를 확인합니다.
 - **조직 저장소에서 403 발생**: 조직 정책, SSO, 통합 설치 허용 여부를 확인합니다.
 - **자동 review를 켤 수 없음**: 설정에 필요한 GitHub push 또는 admin 권한이 있는지 확인합니다.
-- **Cloud가 로컬 commit을 볼 수 없음**: Cloud는 원격 저장소에서만 checkout합니다. 명확한 브랜치에 먼저 push하세요.
+- **Web/원격 저장소 작업이 내 컴퓨터에만 있는 commit을 볼 수 없음**: 명확한 브랜치에 먼저 push하세요. IDE handoff는 다른 경로이며 현재 컨텍스트의 로컬 소스 변경 사항을 함께 가져갈 수 있습니다.
 
 403 오류 하나를 해결하려고 모든 비공개 저장소에 곧바로 권한을 부여하지 마세요. 대상 저장소와 실제로 부족한 권한부터 확인하세요.
 
@@ -66,3 +65,4 @@ Codex가 표준 GitHub review를 게시합니다. 자동 검토는 Codex Setting
 
 - [Codex Cloud 빠른 시작](https://learn.chatgpt.com/docs/cloud)
 - [GitHub Pull Request review](https://learn.chatgpt.com/docs/third-party/github)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

@@ -12,9 +12,15 @@ verification:
   checkedAt: "2026-12-16"
   summary: "공식 모델 설명, 공개 평가, 속도 모드, 단가를 확인했습니다. 이 사이트는 동일한 조건에서 실측하지 않았습니다."
   evidence:
-    - label: "공식 모델 가이드"
-      href: https://learn.chatgpt.com/docs/model-selection
-    - label: "공개 평가"
+    - label: "Work와 Codex 모델"
+      href: https://learn.chatgpt.com/docs/models
+    - label: "Fast와 Ultrafast"
+      href: https://learn.chatgpt.com/docs/agent-configuration/speed
+    - label: "Work와 Codex 크레딧 단가"
+      href: https://learn.chatgpt.com/docs/pricing
+    - label: "API 가격"
+      href: https://developers.openai.com/api/docs/pricing
+    - label: "GPT-6.2 발표 평가"
       href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
     - label: "GPT-6.3 Astra 발표"
       href: https://openai.com/index/introducing-gpt-6-3-astra/
@@ -22,18 +28,11 @@ verification:
       href: https://openai.com/index/voyager/
     - label: "GPT-Ada 시스템 카드"
       href: https://deploymentsafety.openai.com/gpt-ada
-    - label: "공식 속도 가이드"
-      href: https://learn.chatgpt.com/docs/agent-configuration/speed
-    - label: "API 가격"
-      href: https://developers.openai.com/api/docs/pricing
-    - label: "크레딧 단가"
-      href: https://learn.chatgpt.com/docs/pricing
 locale: ko
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: 2026-12-16
-translated_at: 2026-12-16
-source_revision: '747c3ba'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '8d9a2a3'
 ---
 
 import ModelRates from '/src/components/ModelRates.astro';
@@ -55,7 +54,7 @@ import ModelRates from '/src/components/ModelRates.astro';
 | **GPT-6 Sol** | 일상적인 코딩과 글쓰기. 기존 작업 흐름의 비교 기준입니다. | Standard / Fast | 비캐시 입력과 출력 단가는 GPT-6.2 Sol과 같지만 캐시 입력은 더 비쌉니다. |
 | **GPT-6 Luna** | 범위가 명확한 반복 작업: 필드 추출, 형식 변환, 작은 편집. | Standard / Fast | 단가가 가장 낮습니다. 대량 처리 전에 결과를 검증하세요. |
 
-[공식 모델 가이드](https://learn.chatgpt.com/docs/model-selection) · OpenAI가 소개한 Cognition의 FrontierCode 2.0에서 두 모델을 max로 설정했을 때 GPT-6.2 Sol은 GPT-6.2 Astra와 0.5점 이내 차이를 보였고 비용은 약 5분의 1이었습니다. 해당 코드 평가에 한정된 결과입니다. [공개 평가](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+작업 추천은 [공식 모델 가이드](https://learn.chatgpt.com/docs/model-selection)를 바탕으로 합니다. 공개 평가 예: OpenAI가 소개한 Cognition의 FrontierCode 2.0에서 두 모델을 max로 설정했을 때 GPT-6.2 Sol은 GPT-6.2 Astra와 0.5점 이내 차이를 보였고 비용은 약 5분의 1이었습니다. 해당 코드 평가에 한정된 결과입니다. [공개 평가](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
 
 ## GPT-6.3 Astra에서 달라진 점
 

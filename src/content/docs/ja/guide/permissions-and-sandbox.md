@@ -5,15 +5,14 @@ sidebar:
   order: 14
 locale: ja
 source_locale: zh-CN
-source_revision: '8fa3f8c'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: "2026-10-26"
+source_revision: '493ddd4'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
   basis: Codex の現在のサンドボックス、承認、セキュリティに関する公式説明と照合済みです。OS レベルの実行境界、承認ポリシー、タスク制約、人によるレビューを区別し、ローカルと Cloud のネットワークモデルを個別に説明しています。
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Codex を安全に使うには、2 つの制御を同時に確認します。**サンドボックスは技術的に到達できる範囲を決め、承認ポリシーは現在の境界を越える前にユーザーへ確認するかを決めます。**
@@ -50,7 +49,14 @@ Codex がコマンド実行やツール呼び出しを準備するときは、�
 | App / CLI / IDE のローカルタスク | OS レベルのサンドボックスと現在の承認ポリシー | 通常、外部ネットワークへの依存を前提にしない。必要なら明示的に承認または設定 | ワークスペース範囲、コマンド、外部パス、接続目的 |
 | Cloud タスク | OpenAI が管理する隔離コンテナ | セットアップ段階は環境設定に従って接続可能。Agent 段階は明示的に有効化しない限り既定で無効 | リポジトリ、環境設定、許可ドメイン、返された diff と検証証拠 |
 
-Cloud 環境の Secrets はセットアップ段階だけで使用され、Agent 段階が始まる前に削除されます。最小権限を維持し、無関係な本番認証情報をタスク環境へ入れないでください。
+Cloud 環境の機密値は、すべてが同じライフサイクルをたどるわけではありません。
+
+| 種類 | Agent／プログラムに見えるもの | 利用できる段階 | 主な境界 |
+|---|---|---|---|
+| Environment variable | 環境内のプログラムは元の値を読める | 環境設定に応じて setup とタスクの段階 | タスクに本当に必要な値だけを入れる。コード、ログ、子プロセスが触れる可能性がある |
+| Network secret | Agent には placeholder が見え、proxy が一致するリクエストでだけ実際の値に置き換える | setup とタスクの両段階で利用可能 | 許可ドメインへの HTTPS リクエストでのみ置換する。元の値をプログラムに直接渡すことはできず、漏洩リスクがゼロになるわけでもない |
+
+secret は Agent の開始前に一律で削除される、とはもう考えないでください。用途に応じて種類を選び、許可するドメインとポートを絞り、無関係な本番認証情報をタスク環境に入れず、ログ、ビルド出力、ネットワークの宛先を確認してください。
 
 ## 承認要求を 4 段階で判断する
 
@@ -110,3 +116,8 @@ src/auth と tests/auth だけを変更してください。
 - **Hooks はサンドボックスの代わりになる**：Hook は追加のガードと監査レイヤーであり、OS による強制隔離の代替ではありません。
 
 製品設定は [CLI の承認とサンドボックス](/ja/guide/cli/approvals-and-sandbox/) と [デスクトップ App の設定](/ja/guide/desktop-app/settings/) を、タスクの書き方は [制約と境界](/ja/prompts/constraints-and-boundaries/) を参照してください。
+
+## 公式情報
+
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

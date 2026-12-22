@@ -3,16 +3,15 @@ title: IDE の Cloud タスク
 description: IDE から長時間タスクを Codex Cloud へ委任し、レビュー可能な結果へ戻ります。
 locale: ja
 source_locale: zh-CN
-source_revision: "d5369b5"
-translation_status: stale
-translated_at: "2026-08-26"
+source_revision: '2f19726'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: verified
   products: IDE、Cloud
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 ---
 
 IDE では短い反復作業をローカルに残す一方、Codex web に接続して時間のかかるタスクを Cloud へ委任できます。入口はエディタ内にありますが、実行環境、リポジトリ状態、ネットワーク境界は Cloud のものに変わります。
@@ -22,11 +21,11 @@ IDE では短い反復作業をローカルに残す一方、Codex web に接続
 | ローカルに残す | Cloud へ委任する |
 |---|---|
 | 現在の選択範囲を素早く繰り返し変更する | 手順が多く、実行時間が長い |
-| まだ commit していないローカル状態に依存する | 入力がリモートリポジトリにある、またはアップロード可能 |
+| すぐにローカルで検証する必要があり、現在の変更をアップロードしたくない | 入力がすでにリモートリポジトリにある、または IDE handoff でのアップロードを確認済み |
 | ローカル専用ツールへのアクセスが必須 | Cloud 環境で依存関係と検証を再構築できる |
 | プロセスをリアルタイムに操作する必要がある | ローカルで別の作業を続けたい |
 
-Cloud は、まだ commit していないローカルファイル、認証情報、実行中のプロセスを自動的には持ちません。委任前に、どのリポジトリ、ブランチ、commit からタスクを開始するかを明示してください。
+まず入口を区別してください。Web やリモートリポジトリから直接作成したタスクは、選択したリポジトリ、ブランチ、commit が起点で、ローカルのファイルを自動で読むことはありません。IDE から Cloud handoff を使う場合は、現在の会話のコンテキストが委任と一緒に渡され、**そこにはローカルのソースコードの変更が含まれることがあります**。実行中のローカルプロセスは移行されません。委任前に diff、未追跡ファイル、コンテキストを確認し、何をアップロードしてよいかを確かめてください。認証情報は、ファイル、diff、プロンプトのいずれにも入れないでください。
 
 ## 委任前のチェックリスト
 
@@ -34,7 +33,7 @@ Cloud は、まだ commit していないローカルファイル、認証情報
 - [ ] GitHub を接続済み、または現在サポートされる GitLab Beta 統合を使用
 - [ ] Cloud 環境でインストールと検証スクリプトを実行できる
 - [ ] 必要な変数と Secrets を環境に設定し、プロンプトには書いていない
-- [ ] ローカルの未コミット変更を処理済み、またはタスクに含めないことを明示済み
+- [ ] ローカルの diff、未追跡ファイル、会話のコンテキストを確認し、handoff でアップロードされる内容を許可できることを確認済み
 - [ ] 目標、許可するパス、禁止範囲、検収コマンドを明記済み
 
 ## エンドツーエンドの例
@@ -71,3 +70,4 @@ Cloud の「完了」はリモート実行の終了を示すだけで、コー�
 
 - [Codex IDE](https://learn.chatgpt.com/docs/codex/ide)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
+- [Prompting：IDE から Cloud へのコンテキストの受け渡し](https://learn.chatgpt.com/docs/prompting)

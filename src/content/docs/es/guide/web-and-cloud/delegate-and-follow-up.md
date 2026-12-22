@@ -4,15 +4,14 @@ description: Inicia una tarea Cloud independiente y usa la misma conversación p
 legacyVerification:
   status: "verified"
   products: "Cloud / App / IDE / CLI"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 locale: es
 source_locale: zh-CN
-source_revision: '38b322f'
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '96a98dd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
-reviewed_at: 2026-10-25
 ---
 
 Delegar no es «desentenderse del problema». Significa entregar el objetivo, las restricciones, el entorno y los criterios de finalización a una conversación Cloud independiente. La tarea puede ejecutarse en segundo plano mientras examinas los registros, añades contexto, pides modificaciones y, al final, revisas el diff.
@@ -20,12 +19,12 @@ Delegar no es «desentenderse del problema». Significa entregar el objetivo, la
 ## Cuándo conviene delegar
 
 - La compilación o las pruebas tardan bastante.
-- Las entradas ya están en un repositorio remoto.
+- Las entradas ya están en el repositorio remoto, o has elegido expresamente con el handoff del IDE los cambios locales de código fuente que pueden subirse.
 - El entorno puede reconstruirse mediante scripts.
 - La tarea puede avanzar de forma independiente del trabajo actual.
 - Estás dispuesto a revisar el resultado en vez de fusionarlo directamente.
 
-Mantén en local las tareas que dependen de cambios locales aún sin commit, de un servicio en tu equipo o de intervención humana continua.
+Deja primero en local las tareas que dependen de servicios de tu equipo o de intervención humana continua. Si los cambios sin commit pasan a Cloud mediante el handoff del IDE, antes de delegar tienes que revisar el diff, los archivos sin seguimiento y los secrets; si inicias directamente desde la web o un repositorio remoto, haz antes push de los cambios necesarios.
 
 ## Un encargo completo
 
@@ -74,3 +73,4 @@ pruebas de auth. Si no, conserva el fallo y déjalo registrado claramente.
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [Tareas de larga duración](https://learn.chatgpt.com/docs/long-running-work)
+- [Prompting: handoff desde el IDE](https://learn.chatgpt.com/docs/prompting)

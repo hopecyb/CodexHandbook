@@ -1,17 +1,16 @@
 ---
-title: "Chế độ không tương tác"
+title: "Tổng quan chế độ không tương tác"
 description: "Trang giải thích cho batch, script và pipeline: hiểu nó phù hợp Tác vụ nào trước, rồi mới xem lệnh và thiết kế đầu ra."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "2d542c9"
-translation_status: stale
+source_revision: 'e4b53c7'
+translation_status: draft
 translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: "verified"
   products: "CLI / API / Cloud"
   basis: "Đã đối chiếu chéo với cấu trúc tiểu chương non-interactive và liên kết lối vào hiện tại trong kho này; trang chỉ đóng vai trò giải thích nhóm rằng chế độ không tương tác phù hợp script, batch và pipeline, không cam kết riêng tham số lệnh cụ thể."
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 ---
 
 Nhiều người lần đầu thấy «chế độ không tương tác» hiểu thành «bản Codex thường không có giao diện chat».

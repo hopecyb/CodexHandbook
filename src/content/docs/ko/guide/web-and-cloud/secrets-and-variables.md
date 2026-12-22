@@ -1,70 +1,62 @@
 ---
 title: Secrets와 환경 변수
-description: Cloud setup용 Secret과 채팅 전반에 적용되는 일반 환경 변수를 올바르게 구분합니다.
+description: Cloud의 direct environment variable과 network secret을 구분하고, 원래 값의 가시성, 프록시 치환, 네트워크 경계를 이해합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: "78937be"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: 'dbcba7c'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 legacyVerification:
   status: verified
   products: Cloud
-  checkedAt: '2026-08-26'
-reviewed_at: "2026-10-26"
+  checkedAt: '2026-11-19'
 ---
 
-Cloud 환경 변수와 Secrets는 사용 가능한 시점이 다릅니다. 이 차이가 각각 안전하게 지원할 수 있는 일을 결정합니다. 단순히 “화면에서 값이 가려지는가”만의 문제가 아닙니다.
+Cloud는 현재 direct environment variable과 network secret을 구분합니다. 핵심은 더 이상 “setup 뒤에 일괄 삭제”가 아니라, 작업 안의 프로그램이 원래 값을 읽을 수 있는지, 프록시가 언제 치환하는지, 요청을 어디로 보낼 수 있는지입니다.
 
-| 종류 | 사용 가능한 단계 | 적합한 내용 |
-|---|---|---|
-| 환경 변수 | setup과 Agent 단계 전체 | 실행 모드, 공개 API 기본 주소처럼 민감하지 않은 설정 |
-| Secret | setup script에서만 | 비공개 패키지 token, 의존성 설치에 필요한 자격 증명 |
+| 유형 | Agent/프로그램이 보는 것 | 단계 | 적합한 내용 |
+|---|---|---|---|
+| Environment variable | 환경 안의 프로그램이 원래 값을 읽을 수 있음 | 환경 설정에 따라 setup 단계와 작업 단계 | 민감하지 않은 설정. 또는 원래 값을 꼭 읽어야 하면서 권한이 아주 작은 임시 자격 증명 |
+| Network secret | Agent는 placeholder를 보며, 네트워크 프록시가 일치하는 요청에서 실제 값으로 바꿈 | setup 단계와 작업 단계 모두 사용 가능 | 명확히 허용한 도메인으로 보내는 HTTPS 인증 요청 |
 
-Secret은 추가로 암호화해 저장하고 작업 실행 중에만 복호화하며, Agent 단계가 시작되기 전에 제거됩니다. Agent가 실행 중 프로덕션 API를 호출할 때 쓰는 범용 자격 증명 통로가 아닙니다.
+Network secret은 “작업 단계에는 존재하지 않는 것”도 아니고, 임의의 프로그램이 원래 값을 직접 읽게 하는 변수도 아닙니다. 프록시는 허용된 대상으로의 HTTPS 요청에서만 placeholder를 치환합니다. 그래도 도메인, 포트, 메서드, 자격 증명 권한은 최소로 좁혀야 합니다.
 
-## 올바른 예: 비공개 패키지 설치
+## 예시: 비공개 패키지 저장소 접근
 
-환경 설정에서 `NPM_TOKEN` Secret을 만듭니다. setup script가 이를 이용해 임시 인증 설정을 만든 다음 의존성을 설치합니다.
+network secret을 먼저 검토하세요. 비공개 registry 도메인만 허용하고, 패키지 매니저가 그 HTTPS 대상으로 요청을 보낼 때 프록시가 placeholder를 치환하게 합니다. 로그에 변수를 출력하지 말고, 무관한 도메인도 열지 마세요.
 
-```bash
-set -euo pipefail
-printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > ~/.npmrc
-pnpm install --frozen-lockfile
-rm -f ~/.npmrc
-```
-
-Agent 단계에는 token이 더 이상 필요하지 않으며 이미 설치된 의존성만 사용합니다. setup 로그에 Secret을 `echo`해서는 안 됩니다.
+도구가 프로세스 안에서 token 원래 값을 반드시 읽어야 해서 네트워크 프록시로는 해결할 수 없는 경우에만 direct environment variable을 고려하고, 읽기 전용이며 수명이 짧고 범위가 가장 좁은 자격 증명을 사용하세요. 이때는 작업 안의 프로그램과 하위 프로세스가 원래 값에 접근할 수 있다는 점을 분명히 해야 하며, Agent 전에 자동으로 사라진다고 설명해서는 안 됩니다.
 
 ## 잘못된 예
 
 ```text
 프로덕션 API_KEY를 일반 환경 변수로 설정한 뒤,
-Agent에게 외부 API를 curl로 호출해 실제 주문을 검증하라고 한다.
+Agent에게 외부 API를 curl로 호출해 실제 주문을 검증하게 한다.
 ```
 
-이렇게 하면 민감한 값이 Agent 단계 내내 유지되고, 네트워크가 열려 있을 때 외부 유출이나 잘못된 작업의 위험이 생깁니다. 테스트 fixture, mock, 권한을 최소화한 임시 테스트 자격 증명을 사용하거나, 인증이 꼭 필요한 준비 작업을 setup 단계로 제한하세요.
+이렇게 하면 작업 프로그램이 민감한 값을 읽게 되고, 네트워크를 열었을 때 외부 유출이나 오작동 위험이 생깁니다. 테스트 fixture, mock, 권한이 아주 작은 임시 자격 증명으로 바꾸세요. 고정된 HTTPS 서비스에 인증만 하면 된다면 도메인 제한이 있는 network secret을 우선 사용하세요.
 
 ## 설정 점검
 
-1. setup과 Agent 단계에 각각 실제로 필요한 값을 나열합니다.
-2. 민감하고 설치에만 쓰이는 값은 Secret을 사용합니다.
-3. Agent에 필요한 민감하지 않은 설정은 환경 변수로 지정합니다.
-4. 값 자체를 prompt, issue, PR, 저장소 또는 `AGENTS.md`에 적지 않습니다.
+1. setup 단계와 작업 단계에 각각 정말 필요한 값을 나열합니다.
+2. 고정된 HTTPS 대상에 인증만 하면 된다면 network secret을 우선합니다.
+3. 프로그램이 원래 값을 반드시 읽어야 할 때만 direct environment variable을 쓰고, 자격 증명 권한을 줄입니다.
+4. 값을 prompt, issue, PR, 저장소, `AGENTS.md`에 적지 않습니다.
 5. secret scanner를 실행하고 setup 로그를 확인합니다.
-6. 사용하지 않는 자격 증명은 삭제하고, 사용 중인 자격 증명은 주기적으로 교체합니다.
+6. 자격 증명을 정기적으로 교체하고 더 이상 쓰지 않는 것은 삭제합니다.
 
-setup은 별도의 Bash 세션에서 실행됩니다. 일반적인 `export` 값은 Agent 단계로 자동 전달되지 않습니다. 채팅 전반에 필요한 민감하지 않은 값은 임시 shell 상태에 의존하지 말고 환경 변수로 직접 설정하세요.
+setup은 별도의 Bash 세션에서 실행되므로, 스크립트의 임시 `export`가 자동으로 환경 설정이 되지는 않습니다. 이후 작업에서 쓸 값은 환경 설정에 선언하고, 특정 setup shell의 임시 상태에 의존하지 마세요.
 
 ## CI와의 관계
 
-GitHub Actions Secrets와 Codex Cloud Secrets는 서로 다른 저장소에 보관되며 자동으로 동기화되지 않습니다. 문서화를 위해 변수 **이름**은 통일할 수 있지만, 작업에 필요한 범위를 넘는 권한이 있는 동일한 프로덕션 token을 복사해서는 안 됩니다.
+GitHub Actions Secrets와 Codex Cloud Secrets는 서로 다른 저장 시스템이며 자동으로 동기화되지 않습니다. 문서화를 위해 변수 **이름**은 통일할 수 있지만, 작업에 필요한 범위를 넘는 권한이 있는 같은 프로덕션 token을 복사하지 마세요.
 
 ## 유출 후 조치
 
-자격 증명을 즉시 폐기하거나 교체한 뒤 로그, 채팅, issue, Git 기록에 노출된 내용을 정리하세요. 현재 파일에서만 지우는 것으로는 이미 퍼진 Secret을 회수할 수 없습니다.
+즉시 자격 증명을 폐기하거나 교체한 다음 로그, 채팅, issue, Git 기록에 노출된 내용을 정리하세요. 현재 파일에서만 지워서는 이미 퍼진 Secret을 되돌릴 수 없습니다.
 
 ## 공식 근거
 
-- [Cloud environments: variables and secrets](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments: variables and secrets](https://learn.chatgpt.com/docs/environments/cloud-environments)

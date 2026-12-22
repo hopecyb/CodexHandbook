@@ -8,10 +8,9 @@ title: "พื้นฐาน Agent"
 description: "อธิบายว่า Agent เรียกเครื่องมือและทำงานวนซ้ำตามเป้าหมายอย่างไร"
 locale: th
 source_locale: zh-CN
-source_revision: "14ab120"
-translation_status: stale
+source_revision: '6bffbed'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 20
 ---

@@ -10,9 +10,8 @@ sidebar:
   order: 40
 locale: en
 source_locale: zh-CN
-source_revision: '1ee17e9'
-translation_status: stale
-reviewed_at: 2026-10-25
+source_revision: '5e75df3'
+translation_status: draft
 translated_at: 2026-09-20
 ---
 This page addresses a common question:

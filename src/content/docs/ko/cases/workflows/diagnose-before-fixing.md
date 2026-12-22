@@ -3,10 +3,9 @@ title: 먼저 진단한 뒤 수정
 description: 프로덕션 문제와 고질적인 bug—먼저 증거 사슬을 만든 뒤 손댑니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '18193b0'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: '884f0ca'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
@@ -14,7 +13,7 @@ legacyVerification:
   checkedAt: '2026-07-26'
 ---
 
-Codex에게 바로 bug를 고치라고 하면 재작업률이 보통 높습니다. 진단 워크플로는 다음 흐름을 강조합니다: **증상 → 가설 → 증거 → 최소 수정**.
+근본 원인이 확인되지 않았는데 바로 bug를 수정하면 관계없는 변경이 섞이기 쉽고, 이후 판단에 쓸 비교 기준도 없어집니다. 여기서는 편집자의 권장 사항 하나를 따릅니다: **증상 → 가설 → 증거 → 최소 수정**. 이 사이트에는 “재작업률” 통계가 없으며, 이 순서는 검토하기 쉽게 만들기 위한 것이지 효과를 보장하지는 않습니다.
 
 ## 언제 쓰는가
 

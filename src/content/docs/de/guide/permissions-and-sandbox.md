@@ -3,17 +3,16 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE / Cloud"
   basis: "Mit den aktuellen Codex-Informationen zu Sandbox, Genehmigungen und Sicherheit abgeglichen. Die Seite unterscheidet Ausführungsgrenzen des Betriebssystems, Genehmigungsrichtlinie, Aufgabeneinschränkungen und menschliches Review und beschreibt die unterschiedlichen Netzwerkmodelle für lokale Ausführung und Cloud."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Berechtigungen und Sandbox
 description: Verstehe Sandbox, Genehmigungen, Netzwerkzugriff sowie lokale und Cloud-Ausführungsgrenzen anhand einer Entscheidungskette.
 sidebar:
   order: 14
 locale: de
 source_locale: zh-CN
-source_revision: '8fa3f8c'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '493ddd4'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Für eine sichere Nutzung von Codex musst du zwei Kontrollebenen gemeinsam betrachten: **Die Sandbox legt fest, welche Bereiche technisch erreichbar sind. Die Genehmigungsrichtlinie legt fest, ob Codex vor dem Überschreiten der aktuellen Grenze fragen muss.**
@@ -50,7 +49,14 @@ Die Sandbox gilt ebenso für Unterprozesse und Befehle, die Codex startet. Eine 
 | Lokale Aufgaben in App / CLI / IDE | Sandbox des Betriebssystems und aktuelle Genehmigungsrichtlinie | Lokale Aufgaben sollten sich normalerweise nicht standardmäßig auf externes Netzwerk verlassen; Zugriff ausdrücklich genehmigen oder konfigurieren | Arbeitsbereich, Befehl, externe Pfade und Zweck des Netzwerkzugriffs |
 | Cloud-Aufgabe | Von OpenAI verwalteter isolierter Container | Netzwerk kann für die Setup-Phase konfiguriert werden; in der Agent-Phase ist es standardmäßig deaktiviert, sofern es nicht ausdrücklich aktiviert wird | Repository, Umgebungskonfiguration, erlaubte Domains, zurückgegebener Diff und Verifikationsnachweise |
 
-Secrets einer Cloud-Umgebung werden in der Setup-Phase verwendet und vor Beginn der Agent-Phase entfernt. Verwende weiterhin minimale Berechtigungen und lege keine sachfremden Produktionszugangsdaten in der Aufgabenumgebung ab.
+Vertrauliche Werte in einer Cloud-Umgebung haben keinen einheitlichen Lebenszyklus:
+
+| Typ | Was Agent/Programm sieht | Verfügbare Phase | Wichtigste Grenze |
+|---|---|---|---|
+| Environment variable | Programme in der Umgebung können den echten Wert lesen | Setup- und Aufgabenphase, je nach Umgebungskonfiguration | Nur Werte hineinlegen, die die Aufgabe wirklich braucht; Code, Protokolle und Unterprozesse können mit ihnen in Berührung kommen |
+| Network secret | Der Agent sieht einen Platzhalter; der Proxy setzt den echten Wert nur in passenden Anfragen ein | Setup- und Aufgabenphase | Ersetzt wird nur bei HTTPS-Anfragen an erlaubte Domains; der echte Wert lässt sich nicht direkt an ein Programm übergeben, und das Leckrisiko ist nicht null |
+
+Gehe nicht mehr davon aus, dass ein Secret vor Beginn der Agent-Phase grundsätzlich entfernt wird. Wähle den Typ nach Verwendungszweck, begrenze erlaubte Domains und Ports, lege keine sachfremden Produktionszugangsdaten in die Aufgabenumgebung und prüfe Protokolle, Build-Ausgaben und Netzwerkziele.
 
 ## Genehmigungsanfragen in vier Schritten beurteilen
 
@@ -110,3 +116,8 @@ Damit ist die Absicht eindeutiger. Die tatsächlichen Ausführungsgrenzen werden
 - **Hooks ersetzen die Sandbox:** Hooks sind eine zusätzliche Schutz- und Auditebene, kein Ersatz für erzwungene Isolierung durch das Betriebssystem.
 
 Produktspezifische Einstellungen findest du unter [CLI-Genehmigungen und Sandbox](/de/guide/cli/approvals-and-sandbox/) und [Desktop-App-Einstellungen](/de/guide/desktop-app/settings/). Die Aufgabenformulierung behandelt [Einschränkungen und Grenzen](/de/prompts/constraints-and-boundaries/).
+
+## Offizielle Grundlage
+
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

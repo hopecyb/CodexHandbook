@@ -7,10 +7,9 @@ title: Ví dụ cấu hình Hook
 description: Dùng hooks.json thực tế và script Python chỉ dùng thư viện chuẩn để tạo rào chắn PreToolUse có thể kiểm thử.
 locale: vi
 source_locale: zh-CN
-source_revision: 'a8abc38'
-translation_status: stale
+source_revision: '95d5398'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 Chương này đã loại bỏ tên sự kiện và trường cấu hình minh họa của phiên bản cũ. Các ví dụ tuân theo cấu trúc `hooks.json` chính thức hiện tại và có bài kiểm thử chạy được.

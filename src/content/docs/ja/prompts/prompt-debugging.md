@@ -3,10 +3,9 @@ title: プロンプトのトラブルシューティング
 description: 結果がずれたとき、プロンプトのどこに問題があるかを特定する。
 locale: ja
 source_locale: zh-CN
-source_revision: "efc3015"
-translation_status: stale
+source_revision: 'fa3399c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: "2026-10-26"
 legacyVerification:
   basis: "本ページはプロンプトのトラブルシューティングの考え方のみを説明。サイト内リンクと是正順序を再確認済みで、本文は製品バージョン・価格・UI などの変わりやすい事実に依存しない。"
   status: verified

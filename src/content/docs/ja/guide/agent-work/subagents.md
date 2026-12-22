@@ -3,17 +3,16 @@ title: 子 Agent
 description: 境界が明確なサブタスクを独立したコンテキストに委任し、主 Agent が証拠の集約、競合の解決、検収を行います。
 locale: ja
 source_locale: zh-CN
-source_revision: 'b1cefc0'
-translation_status: stale
-translated_at: "2026-08-26"
+source_revision: '3e1a772'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: Codex の現在の子 Agent に関する公式説明と照合済みです。本ページでは、子 Agent のコンテキスト分離、権限の継承、活動を確認する場所、token コスト、並行書き込みの競合を明確にし、最終的な集約と検証の責任を主 Agent に残しています。
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 ---
 
 **子 Agent（Subagent）** は、主 Agent が明確なサブ問題のために起動する独立した作業単位です。子 Agent はそれぞれ独自のコンテキストを持ち、完了すると結論と証拠をメインスレッドへ返します。全体に関わる判断と最終検収は、引き続き主 Agent が担います。
@@ -34,7 +33,7 @@ legacyVerification:
 
 現在の Codex では子 Agent 機能が標準で提供され、デスクトップ App、CLI、IDE の対応する画面で活動を確認できます。画面の細部は変わる可能性がありますが、安定した使い方は、独立したサブタスクを委任するよう Codex に明示し、メインスレッドに集約を担当させることです。
 
-CLI では `/agent` を使ってスレッドの確認や切り替えができます。IDE では対応する画面にバックグラウンド Agent が表示され、デスクトップ App ではタスク内のスレッド活動を確認できます。特定のコントロールが表示されるかどうかは、現在のクライアントとアカウントの機能に依存します。
+CLI では `/agents` を使ってスレッドの確認や切り替えができます。IDE では対応する画面にバックグラウンド Agent が表示され、デスクトップ App ではタスク内のスレッド活動を確認できます。特定のコントロールが表示されるかどうかは、現在のクライアントとアカウントの機能に依存します。
 
 ## 分割する価値があるとき
 

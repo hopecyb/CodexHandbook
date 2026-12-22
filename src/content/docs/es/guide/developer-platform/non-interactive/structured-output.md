@@ -2,16 +2,15 @@
 legacyVerification:
   status: verified
   products: CLI / API
-  basis: La documentación actual de modelos/comparación de la API de OpenAI sigue listando la capacidad `Structured outputs`; el contenido se limita a la práctica general de «diseñar una interfaz de salida estable para tareas no interactivas»; el schema JSON, la validación y la degradación del ejemplo son patrones de ingeniería.
-  checkedAt: '2026-07-26'
+  basis: Contrastado con la documentación actual de Non-interactive mode y CLI reference para el uso de `--output-schema`, `-o/--output-last-message` y el flujo de eventos JSONL de `--json`.
+  checkedAt: '2026-11-19'
 title: Salida estructurada
 description: Hacer que exec produzca resultados parseables por máquina — para pasos posteriores, paneles y controles de calidad.
 locale: es
 source_locale: zh-CN
-source_revision: "e80b5d7"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '68a69d7'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 ---
@@ -25,7 +24,7 @@ Si una tarea no interactiva solo produce texto libre, al siguiente paso le cuest
 ## Contenido de esta página
 
 - Cuándo pedir JSON / tabla Markdown / campos fijos
-- Cómo definir el schema en el prompt
+- Cómo vincular un JSON Schema con `--output-schema`
 - Estrategia de degradación si falla el parseo
 
 ## Malentendidos frecuentes
@@ -36,7 +35,7 @@ Mucha gente oye JSON y schema y lo toma por manía de ingeniería.
 
 La razón práctica: si el siguiente paso es un script que juzga éxito/fallo, un bot que comenta o un panel que muestra resultados, necesitas un formato estable, no que el programa adivine cada vez qué estás diciendo.
 
-### Formato estable ≠ conclusión fiable
+### Formato estable no significa conclusión fiable
 
 La salida estructurada solo garantiza que «se parece a lo que pediste»; no garantiza que la tarea se entendiera bien.
 
@@ -51,29 +50,70 @@ Si el siguiente paso es `jq`, un script, un panel, un control de calidad o un bo
 
 ## Práctica mínima usable
 
-Al final del prompt, fija el formato:
+Primero guarda la interfaz de salida como un JSON Schema versionado, por ejemplo `schemas/review-output.json`:
 
-```text
-…(cuerpo de la tarea)…
-
-Requisitos de salida:
-- Solo un objeto JSON, sin cercas de código markdown
-- Campos: {"pass": boolean, "findings": [{"severity":"P0|P1|P2", "file":"", "message":""}]}
-- Si no hay problemas, findings es un array vacío
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pass", "findings"],
+  "properties": {
+    "pass": { "type": "boolean" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "message"],
+        "properties": {
+          "severity": { "enum": ["P0", "P1", "P2"] },
+          "file": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}
 ```
 
-Parseo en Shell (esquema):
+Haz que la CLI valide el mensaje final y lo escriba en un archivo, y que luego el paso siguiente compruebe la condición de negocio:
 
 ```bash
-result=$(codex exec --cd . "$(cat prompts/structured-review.md)")
-echo "$result" | jq -e '.pass == true'
+mkdir -p artifacts
+tmp=$(mktemp artifacts/.review.XXXXXX)
+if codex exec --cd . \
+    --output-schema schemas/review-output.json \
+    --output-last-message "$tmp" \
+    "$(cat prompts/structured-review.md)" \
+  && jq -e '.pass == true' "$tmp" >/dev/null; then
+  mv "$tmp" artifacts/review.json || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+El archivo temporal está en el mismo directorio que el artifact definitivo, y la sustitución atómica solo ocurre si pasan el comando, el schema y la condición de negocio. Si falla, se conserva el código de salida distinto de cero y no se toma el artifact antiguo por el resultado de esta ejecución. El prompt debe seguir describiendo el significado de los campos, pero la restricción de formato la fija el schema.
+
+## Distingue tres tipos de salida
+
+| Entrada | Qué obtienes | Adecuado para |
+|---|---|---|
+| stdout predeterminado | El mensaje final legible por personas | Verlo en la terminal, pipelines sencillos |
+| `-o` / `--output-last-message` | Escribe solo el mensaje final en el archivo indicado | Artifacts, combinado con `--output-schema` |
+| `--json` | Flujo de eventos JSONL del proceso de ejecución | Consumir progreso, llamadas a herramientas y telemetría; no es un único objeto JSON de negocio |
 
 ## Trampas frecuentes
 
-### 1. Decir «salida JSON» sin decir «solo JSON»
+### 1. Limitarse a decir «salida JSON» en el prompt
 
-El modelo explica primero y luego da el JSON: el parseo falla.
+El resultado puede traer explicaciones mezcladas o campos que varían. Con la CLI actual, da preferencia a `--output-schema`; el enfoque solo de prompt queda como solución de compatibilidad para versiones antiguas.
 
 ### 2. Un nombre de campo hoy, otro mañana
 
@@ -104,20 +144,20 @@ Mientras el resultado deba seguir procesándolo un programa, haz que Codex lo de
 
 ## Comparación con el SDK
 
-| | CLI + prompt JSON | SDK |
+| | CLI + output schema | SDK |
 |---|---|---|
 | Coste de integración | Bajo | Medio |
-| Seguridad de tipos | Por convención + validación | Tipos del SDK |
+| Seguridad de tipos | Por convención + validación | Tipos del SDK disponibles |
 | Adecuado | Scripts de CI | Servicios multi-tenant |
 
 Véase [Resumen del SDK](/es/guide/developer-platform/sdk-overview/).
 
 ## Errores frecuentes
 
-- El modelo mezcla texto explicativo y el JSON falla — enfatiza «solo JSON» en el prompt
+- Restringir el JSON solo con el prompt: el modelo mezcla explicaciones y el parseo falla
 - Cambio de schema sin subir versión; CI antigua parsea mal
 - Meter secretos en campos JSON que vuelven a los logs
-- Sin comportamiento de salida claro ante fallo de parseo
+- No diseñar un comportamiento de salida claro para el fallo de parseo
 
 ## Lista de aceptación
 
@@ -127,4 +167,5 @@ Véase [Resumen del SDK](/es/guide/developer-platform/sdk-overview/).
 - [ ] Alineado con la estrategia de [códigos de salida](/es/guide/developer-platform/non-interactive/exit-codes-and-retries/)
 
 ## Fuentes de referencia
-- Prácticas generales de structured outputs de OpenAI (alineación conceptual)
+- [OpenAI: Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)
+- [OpenAI: CLI reference](https://learn.chatgpt.com/docs/cli/reference)

@@ -7,10 +7,9 @@ title: Introducción a MCP
 description: Comprende clientes, servidores, herramientas, autenticación y límites de seguridad de MCP.
 locale: es
 source_locale: zh-CN
-source_revision: "98a0626"
-translation_status: stale
+source_revision: 'f5574ab'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 ---
 
 MCP convierte «el modelo quiere usar una capacidad externa» en una llamada estructurada a una herramienta. Sirve para conectar documentación de terceros, navegadores, Figma, gestores de incidencias y servicios internos.

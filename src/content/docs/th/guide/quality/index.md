@@ -8,10 +8,9 @@ title: คุณภาพและการตรวจสอบ
 description: ตรวจ diff เรียกการทดสอบ ตรวจแหล่งข้อมูล และกำหนดเกณฑ์ว่าเสร็จ
 locale: th
 source_locale: zh-CN
-source_revision: "90d62fb"
-translation_status: stale
+source_revision: '00f9efd'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 21
 ---

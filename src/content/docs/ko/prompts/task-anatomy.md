@@ -8,10 +8,9 @@ title: 좋은 작업 요청의 구조
 description: 목표, 배경, 입력, 제약, 완료 기준, 권한 범위를 명확히 정하는 방법.
 locale: ko
 source_locale: zh-CN
-source_revision: 'b933eca'
-translation_status: stale
+source_revision: '6cbd785'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: "2026-10-26"
 ---
 
 요구사항이 많아지면 작업 요청도 쉽게 흩어집니다. 자료는 충분해도 원하는 결과, 작업 범위, 완료 기준이 뒤섞이면 Codex가 빈칸을 스스로 채워야 합니다.

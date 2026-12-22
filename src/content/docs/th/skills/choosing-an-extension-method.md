@@ -8,10 +8,9 @@ title: วิธีเลือกส่วนขยาย
 description: เลือกพรอมป์, AGENTS.md, Skill, MCP, Hook, Plugin หรือ Scheduled task ตามสิ่งที่ต้องการคงไว้
 locale: th
 source_locale: zh-CN
-source_revision: 'ef86d5a'
-translation_status: stale
+source_revision: '07c52ee'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 เมื่อมีกลไกส่วนขยายมากขึ้น ข้อผิดพลาดที่พบบ่อยที่สุดคือเลือกศัพท์เทคนิคก่อน แล้วค่อยหาปัญหามาใส่ วิธีที่มั่นคงกว่าคือเริ่มจากถามว่า: **ฉันต้องการเก็บอะไรไว้ หรือทำให้อะไรเกิดขึ้นโดยอัตโนมัติ**

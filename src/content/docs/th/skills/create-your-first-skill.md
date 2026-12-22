@@ -8,10 +8,9 @@ title: สร้าง Skill แรก
 description: สร้าง Skill pr-review ที่ commit ได้จากศูนย์ พร้อมขั้นตอนทดสอบและแชร์กับทีม
 locale: th
 source_locale: zh-CN
-source_revision: 'aa4baf7'
-translation_status: stale
+source_revision: 'dd4569d'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 หากคุณมอบหมายงานได้แล้วแต่ยังไม่เคยสร้าง Skill จริง หน้านี้อธิบายวิธีพื้นฐานในการทำ Skill แรก

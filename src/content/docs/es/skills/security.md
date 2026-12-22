@@ -3,15 +3,14 @@ legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: OpenAI Help «Skills in ChatGPT» confirma que los Skills pueden incluir instructions, supporting files y code, y que el usuario debe revisar origen y riesgo antes y después de subirlos; las recomendaciones de gobernanza de esta página se alinean con ese principio.
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 title: Seguridad y versiones de Skills
 description: Origen de instalación, límites de permisos, actualización y rollback — gobernar Skills de equipo.
 locale: es
 source_locale: zh-CN
-source_revision: 'f61cb1f'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-25
+source_revision: 'c41bfa7'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Un Skill no es solo una plantilla de prompt más.
@@ -106,7 +105,15 @@ Es mejor:
 
 ## Con la llamada `$skill`
 
-Cuando el usuario llama con `$name` de forma explícita, la intención es clara; cuando el **modelo elige el Skill solo**, limita en `AGENTS.md` la lista disponible y los escenarios.
+Cuando el usuario llama con `$name` de forma explícita, la intención es clara; el modelo también puede elegir un Skill de forma implícita según la descripción. `AGENTS.md` puede orientar el comportamiento, pero no es un interruptor para desactivar. Para desactivar un Skill local, usa `[[skills.config]]` en la configuración actual:
+
+```toml
+[[skills.config]]
+path = "/absolute/path/to/skill/SKILL.md"
+enabled = false
+```
+
+Según las reglas oficiales, también puedes usar el selector `name`; cada entrada indica un solo tipo de selector. La política de equipo de desactivación o agrupación unificada debe aplicarse mediante configuración gestionada o ajustes de la organización, y no solo con una restricción escrita en lenguaje natural.
 
 ## Lista de gobernanza de equipo
 
@@ -123,4 +130,4 @@ Cuando el usuario llama con `$name` de forma explícita, la intención es clara;
 - Confiar en el comportamiento sin haber leído `SKILL.md`
 
 ## Fuentes de referencia
-- Guías de seguridad de OpenAI Codex Skills
+- [OpenAI: Build skills (activar o desactivar Skills locales)](https://learn.chatgpt.com/docs/build-skills#enable-or-disable-local-codex-skills)

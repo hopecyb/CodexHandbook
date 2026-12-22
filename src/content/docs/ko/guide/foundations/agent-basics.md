@@ -3,10 +3,9 @@ title: Agent 기초
 description: Agent가 목표를 중심으로 도구를 호출하며 반복해서 작업을 진행하는 방식을 설명합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '14ab120'
-translation_status: stale
+source_revision: '6bffbed'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 sidebar:
   order: 20
 legacyVerification:

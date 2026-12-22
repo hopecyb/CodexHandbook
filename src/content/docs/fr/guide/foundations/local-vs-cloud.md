@@ -3,10 +3,9 @@ title: Local vs cloud
 description: Comparer les tâches locales et cloud et savoir quand choisir chaque mode.
 locale: fr
 source_locale: zh-CN
-source_revision: "9569b3c"
-translation_status: stale
+source_revision: 'd894e19'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 sidebar:
   order: 50
 legacyVerification:

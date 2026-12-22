@@ -12,12 +12,11 @@ title: Learning Paths
 description: Reading order organized by role, with links to authoritative content.
 locale: en
 source_locale: zh-CN
-translation_status: stale
+translation_status: draft
 translated_at: 2026-09-20
 sidebar:
   order: 5
-source_revision: '2f7ff71'
-reviewed_at: 2026-10-25
+source_revision: '661d1cd'
 ---
 
 Learning paths **organize reading order only**; they do not duplicate long articles from the product handbook or capability guides.

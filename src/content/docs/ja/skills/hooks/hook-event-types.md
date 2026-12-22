@@ -7,10 +7,9 @@ title: Hook のイベント種類
 description: セッション、ターン、ツール呼び出し、コンテキスト圧縮、サブエージェントのライフサイクルに応じてイベントを選ぶ。
 locale: ja
 source_locale: zh-CN
-source_revision: '68a5b0e'
-translation_status: stale
+source_revision: 'b2c56f9'
+translation_status: draft
 translated_at: "2026-09-20"
-reviewed_at: "2026-10-26"
 ---
 
 Hook を選ぶときの最初の問いは「スクリプトをどう書くか」ではなく、「副作用が起きる前と後のどちらで処理するか」です。イベントを選び間違えると、どれだけ優れたスクリプトでも事後報告しかできません。

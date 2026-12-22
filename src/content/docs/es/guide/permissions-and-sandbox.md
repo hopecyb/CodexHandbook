@@ -3,17 +3,16 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE / Cloud"
   basis: "Se contrastó con la documentación actual de Codex sobre el sandbox, las aprobaciones y la seguridad; esta página distingue los límites de ejecución del sistema operativo, la política de aprobación, las restricciones de la tarea y la revisión humana, y explica por separado los modelos de red local y Cloud."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Permisos y sandbox
 description: Entiende el sandbox, las aprobaciones, el acceso a la red y los límites de ejecución local y en Cloud mediante una secuencia de decisiones.
 locale: es
 source_locale: zh-CN
-source_revision: '8fa3f8c'
-translation_status: stale
-translated_at: "2026-09-20"
+source_revision: '493ddd4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 14
-reviewed_at: 2026-10-25
 ---
 
 Para usar Codex con seguridad, hay que tener en cuenta dos controles: **el sandbox determina hasta dónde puede llegar técnicamente; la política de aprobación determina si debe preguntarte antes de cruzar el límite actual.**
@@ -50,7 +49,14 @@ El sandbox también limita los subprocesos y comandos que inicia Codex. No supon
 | Tareas locales en App / CLI / IDE | Sandbox del sistema operativo y política de aprobación vigente | Por lo general, una tarea local no debería depender de Internet de forma predeterminada; aprueba o configura el acceso cuando haga falta | Alcance del espacio de trabajo, comandos, rutas externas y motivo del acceso a la red |
 | Tareas en Cloud | Contenedor aislado gestionado por OpenAI | La fase de configuración puede acceder a la red según el entorno; la fase del Agent tiene la red desactivada de forma predeterminada, salvo que se habilite expresamente | Repositorio, configuración del entorno, dominios permitidos, diff devuelto y pruebas de verificación |
 
-Los secretos del entorno Cloud se usan en la fase de configuración y se eliminan antes de que comience la fase del Agent. Aun así, aplica el principio de mínimo privilegio y no incluyas credenciales de producción ajenas a la tarea.
+Los valores sensibles de un entorno Cloud no tienen un único ciclo de vida:
+
+| Tipo | Qué ve el Agent o el programa | Fases disponibles | Límite principal |
+|---|---|---|---|
+| Environment variable | Los programas del entorno pueden leer el valor original | setup y fase de la tarea, según la configuración del entorno | Pon solo los valores que la tarea necesite de verdad; el código, los registros y los subprocesos pueden tocarlos |
+| Network secret | El Agent ve un placeholder; el proxy sustituye el valor real solo en las solicitudes que coinciden | Se puede usar tanto en setup como en la fase de la tarea | Solo se sustituye en solicitudes HTTPS a los dominios permitidos; no permite entregar el valor original directamente a un programa, ni equivale a riesgo cero de filtración |
+
+No des por hecho que los secrets siempre se eliminan antes de que empiece el Agent. Elige el tipo según el uso, acota los dominios y puertos permitidos, evita poner en el entorno de la tarea credenciales de producción que no vengan al caso y revisa los registros, la salida del build y los destinos de red.
 
 ## Cómo evaluar una solicitud de aprobación en cuatro pasos
 
@@ -110,3 +116,8 @@ Esto aclara la intención, pero las limitaciones efectivas de ejecución siguen 
 - **Los Hooks sustituyen al sandbox:** un Hook añade protección y auditoría, pero no sustituye al aislamiento impuesto por el sistema operativo.
 
 Para los ajustes del producto, consulta [Aprobaciones y sandbox de CLI](/es/guide/cli/approvals-and-sandbox/) y [Configuración de la aplicación de escritorio](/es/guide/desktop-app/settings/). Para redactar tareas, consulta [Restricciones y límites](/es/prompts/constraints-and-boundaries/).
+
+## Fuentes oficiales
+
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

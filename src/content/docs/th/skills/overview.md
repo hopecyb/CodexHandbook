@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "กฎการโหลด Skill ของ Codex runtime ปัจจุบัน (`SKILL.md` และการอ่านไฟล์ Skill ฉบับเต็มเมื่อจำเป็น) สอดคล้องกับนิยาม Skill ว่าเป็น workflow ที่นำกลับมาใช้ได้ในบทความ OpenAI Help เรื่อง Skills in ChatGPT หน้านี้เน้นแนวคิดและการจัดไดเรกทอรี จึงไม่ขึ้นกับ UI ที่เปลี่ยนแปลงง่าย"
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: ภาพรวม Skills
 description: ใช้ SKILL.md สอน workflow ที่นำกลับมาใช้ได้ให้ Codex เขียนครั้งเดียว เรียกใช้เมื่อต้องการ
 locale: th
 source_locale: zh-CN
-source_revision: '3147d2c'
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '725522c'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 **Skill** คือไดเรกทอรีที่มี `SKILL.md` (และอาจมีสคริปต์กับเอกสารอ้างอิง) ใช้บรรจุขั้นตอนตายตัวเป็นความสามารถที่ Codex **เรียกใช้อัตโนมัติหรืออย่างชัดเจน** ได้
@@ -42,8 +41,13 @@ Skill เหมาะกับวิธีทำงานที่เกิด�
 my-skill/
 ├── SKILL.md          # จำเป็น
 ├── scripts/          # ไม่บังคับ: ขั้นตอนแบบกำหนดแน่นอน
-└── references/       # ไม่บังคับ: เอกสารอ้างอิงยาว
+├── references/       # ไม่บังคับ: เอกสารอ้างอิงยาว
+├── assets/           # ไม่บังคับ: เทมเพลต รูปภาพ และทรัพยากรผลลัพธ์
+└── agents/
+    └── openai.yaml   # ไม่บังคับ: UI metadata, dependency และนโยบายการเรียกใช้
 ```
+
+`templates/` ไม่ใช่ชั้นมาตรฐานที่กำหนดอย่างเป็นทางการ หากทีมเก็บไดเรกทอรีนี้ไว้ ควรระบุว่าเป็นข้อตกลงของโปรเจกต์ หรือย้ายเทมเพลตไปไว้ใน `assets/` ส่วน `agents/openai.yaml` อธิบาย metadata ของอินเทอร์เฟซ dependency ของ MCP และอนุญาตให้เรียกใช้โดยนัยหรือไม่ โดยฟิลด์ให้ยึด schema ทางการปัจจุบัน
 
 ตัวอย่าง `SKILL.md` ขั้นต่ำ:
 
@@ -68,7 +72,7 @@ description: ตรวจ diff ของ branch ปัจจุบันเท�
 | Skill ของผู้ใช้ | ไดเรกทอรี skills ของผู้ใช้ (ดูเอกสารทางการ) | ใช้ส่วนตัวข้ามโปรเจกต์ |
 | ชุดคัดสรรทางการ | ติดตั้งผ่านตัวติดตั้ง | path จัดการโดยตัวติดตั้ง อย่าสับสนกับไดเรกทอรีที่เขียนเอง |
 
-**อย่า** คัดลอก path ผิดจากบทช่วยสอนที่ล้าสมัยหรือสร้างฟิลด์ `trigger:` ที่ไม่มีจริง ให้ยึด [เอกสาร Skills ทางการ](https://developers.openai.com/codex/skills) เป็นหลัก
+**อย่า** คัดลอก path ผิดจากบทช่วยสอนที่ล้าสมัยหรือสร้างฟิลด์ `trigger:` ที่ไม่มีจริง ให้ยึด [เอกสาร Skills ทางการ](https://learn.chatgpt.com/docs/build-skills) เป็นหลัก
 
 ## วิธีทริกเกอร์
 
@@ -121,4 +125,4 @@ Skill ไม่จำเป็นสำหรับการเริ่มต�
 - ใช้สคริปต์แทนขั้นตอนที่อธิบายเป็นข้อความได้ชัดเจน ทำให้ดูแลยาก
 
 ## แหล่งอ้างอิง
-- เอกสาร OpenAI Codex Skills
+- [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills)

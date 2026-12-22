@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud, App, IDE, CLI"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Delegieren und nachfassen
 description: Starte eine unabhängig ausführbare Cloud-Aufgabe und korrigiere im selben Chat Richtung und Ergebnisabnahme.
 sidebar:
   order: 60
 locale: de
 source_locale: zh-CN
-source_revision: "38b322f"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '96a98dd'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Delegieren bedeutet nicht, „ein Problem wegzuwerfen“, sondern einem unabhängigen Cloud-Chat Ziel, Einschränkungen, Umgebung und Fertigstellungskriterien zu übergeben. Die Aufgabe kann im Hintergrund laufen. Du kannst Protokolle lesen, Kontext ergänzen, Änderungen verlangen und abschließend den Diff prüfen.
@@ -20,12 +19,12 @@ Delegieren bedeutet nicht, „ein Problem wegzuwerfen“, sondern einem unabhän
 ## Wann Delegation geeignet ist
 
 - Die Aufgabe erfordert einen längeren Build oder Testlauf.
-- Die Eingaben befinden sich bereits im Remote-Repository.
+- Die Eingaben befinden sich bereits im Remote-Repository, oder die hochladbaren lokalen Quellcodeänderungen wurden ausdrücklich über den IDE-Handoff ausgewählt.
 - Die Umgebung lässt sich per Skript reproduzieren.
 - Die Aufgabe kann unabhängig von deiner aktuellen Arbeit fortgesetzt werden.
 - Du bist bereit, das Ergebnis nach Abschluss zu prüfen, statt es direkt zusammenzuführen.
 
-Aufgaben, die von lokalem nicht committetem Zustand, lokalen Diensten oder fortlaufender menschlicher Bedienung abhängen, sollten zunächst lokal bleiben.
+Aufgaben, die von lokalen Diensten oder fortlaufender menschlicher Bedienung abhängen, bleiben zunächst lokal. Gelangen nicht committete Änderungen über den IDE-Handoff in die Cloud, musst du vor der Delegation Diff, nicht versionierte Dateien und Secrets prüfen; beim direkten Start aus Web bzw. Remote-Repository pushst du nötige Änderungen zuerst.
 
 ## Vollständiger Delegationsauftrag
 
@@ -71,3 +70,4 @@ Falls ja, behebe nur diese Regression und führe die auth-Tests erneut aus. Fall
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [Long-running work](https://learn.chatgpt.com/docs/long-running-work)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

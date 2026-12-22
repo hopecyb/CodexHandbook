@@ -2,21 +2,20 @@
 legacyVerification:
   status: "verified"
   products: "CLI / App"
-  basis: "В актуальной документации OpenAI Codex CLI выполнение команд, режим подтверждений и изоляция песочницы по-прежнему рассматриваются как основные границы безопасности; страница описывает правила команд как инженерную модель раздельного управления командами высокого и низкого риска, а фрагмент JSON явно обозначен как иллюстрация и не представляется официальным синтаксисом."
-  checkedAt: "2026-07-26"
+  basis: "Страница сверена с текущей документацией по экспериментальным Rules: примеры используют настоящий синтаксис Starlark `prefix_rule` и приводят команду проверки `codex execpolicy check`."
+  checkedAt: "2026-11-19"
 title: Правила команд
 description: Ограничивайте shell и вызовы инструментов через allow/deny на уровне команд — это практичнее устной договорённости.
 sidebar:
   order: 20
 locale: ru
 source_locale: zh-CN
-source_revision: 'fdb8651'
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '3430414'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
-**Правила команд** определяют, какие команды Agent может выполнять и с какими параметрами. Это наиболее распространённая форма [разрешающих и запрещающих правил](/ru/guide/customization/rules/allow-and-deny-patterns/), которую обычно хранят в доступной команде для Review конфигурации или файле правил.
+**Правила команд** отвечают на вопрос, какие команды можно запускать вне песочницы, о каких нужно спрашивать, а какие запрещены сразу. Сейчас `.rules` используют Starlark `prefix_rule` и являются экспериментальной функцией; они не решают, соответствует ли команда внутри песочницы бизнес-замыслу.
 
 ## О чём эта страница
 
@@ -64,30 +63,37 @@ reviewed_at: 2026-11-19
 
 ## Минимально полезный подход
 
-1. **По умолчанию отклоняйте опасные команды, не относящиеся к обычной записи**: `rm -rf`, `curl | bash`, `git push --force`
-2. **Разрешите распространённые команды чтения и сборки внутри проекта**: `git status`, `npm test`, `pnpm lint`
-3. **Храните правила в Git** и согласуйте их с разделом тестовых команд в `AGENTS.md`
-4. **Проводите Review изменений правил в PR**, как для Dockerfile
+1. Сначала напишите префиксы для узких команд, которым действительно нужно выходить из песочницы; не разрешайте все команды внутри проекта.
+2. Используйте `match` / `not_match` как встроенные модульные тесты.
+3. Правила проекта размещайте в `.codex/rules/` доверенного слоя конфигурации проекта, а обязательные требования организации — в управляемой конфигурации.
+4. Проверьте правила через `codex execpolicy check`, затем проведите Review в PR.
 
-Иллюстрация — точный формат сверяйте с официальной конфигурацией:
+Например, `~/.codex/rules/default.rules`:
 
-```json
-{
-  "rules": {
-    "allow": [
-      "npm run test",
-      "npm run lint",
-      "git diff",
-      "git status"
+```python
+prefix_rule(
+    pattern = ["gh", "pr", "view"],
+    decision = "prompt",
+    justification = "Перед просмотром PR проверить репозиторий и параметры",
+    match = [
+        "gh pr view 7888",
+        "gh pr view --repo openai/codex",
     ],
-    "deny": [
-      "git push",
-      "git reset --hard",
-      "rm -rf"
-    ]
-  }
-}
+    not_match = [
+        "gh pr --repo openai/codex view 7888",
+    ],
+)
 ```
+
+Сохраните файл, перезапустите Codex и проверьте одну команду:
+
+```bash
+codex execpolicy check --pretty \
+  --rules ~/.codex/rules/default.rules \
+  -- gh pr view 7888 --json title,body,comments
+```
+
+Если одновременно подходят несколько правил, применяется самое строгое решение: `forbidden` выше `prompt`, а `prompt` выше `allow`.
 
 ## Рекомендуемый процесс
 
@@ -125,3 +131,7 @@ reviewed_at: 2026-11-19
 - [Политика правил команды](/ru/guide/customization/rules/team-rules/)
 - [Подтверждения и песочница CLI](/ru/guide/cli/approvals-and-sandbox/)
 - [Матрица разрешений](/ru/guide/reference/permission-matrix/)
+
+## Официальные источники
+
+- [OpenAI: Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)

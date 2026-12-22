@@ -7,10 +7,9 @@ title: เชื่อมต่อเซิร์ฟเวอร์ MCP
 description: ใช้ CLI หรือ config.toml ตั้งค่า ยืนยันตัวตน และตรวจเซิร์ฟเวอร์ MCP แรก
 locale: th
 source_locale: zh-CN
-source_revision: '67b417d'
-translation_status: stale
+source_revision: '0f57973'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 บทนี้ใช้ interface ทางการปัจจุบันทำวงจรขั้นต่ำให้ครบ: **เพิ่มเซิร์ฟเวอร์ -> ดู config -> ยืนยันเครื่องมือใน session -> เรียกแบบ read-only หนึ่งครั้ง**

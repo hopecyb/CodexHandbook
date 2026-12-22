@@ -10,10 +10,9 @@ sidebar:
   order: 100
 locale: ru
 source_locale: zh-CN
-source_revision: '8aa3171'
-translation_status: stale
+source_revision: '4d736a5'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 При первом использовании Codex многих больше всего беспокоит вопрос: можно ли вернуться назад, если он изменит что-то неправильно?

@@ -12,9 +12,15 @@ verification:
   checkedAt: "2026-12-16"
   summary: "Official model guidance, published evaluations, speed modes, and unit rates were checked. This site did not benchmark the models under matched conditions."
   evidence:
-    - label: "Official model guidance"
-      href: https://learn.chatgpt.com/docs/model-selection
-    - label: "Published evaluation"
+    - label: "Work and Codex models"
+      href: https://learn.chatgpt.com/docs/models
+    - label: "Fast and Ultrafast"
+      href: https://learn.chatgpt.com/docs/agent-configuration/speed
+    - label: "Work and Codex credit rates"
+      href: https://learn.chatgpt.com/docs/pricing
+    - label: "API pricing"
+      href: https://developers.openai.com/api/docs/pricing
+    - label: "GPT-6.2 published evaluation"
       href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
     - label: "GPT-6.3 Astra announcement"
       href: https://openai.com/index/introducing-gpt-6-3-astra/
@@ -22,18 +28,11 @@ verification:
       href: https://openai.com/index/voyager/
     - label: "GPT-Ada system card"
       href: https://deploymentsafety.openai.com/gpt-ada
-    - label: "Official speed guide"
-      href: https://learn.chatgpt.com/docs/agent-configuration/speed
-    - label: "API pricing"
-      href: https://developers.openai.com/api/docs/pricing
-    - label: "Credit rates"
-      href: https://learn.chatgpt.com/docs/pricing
 locale: en
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: 2026-12-16
-translated_at: 2026-12-16
-source_revision: '747c3ba'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '8d9a2a3'
 ---
 
 import ModelRates from '/src/components/ModelRates.astro';
@@ -50,12 +49,12 @@ Start with GPT-6.2 Sol for most multistep work. Try Luna for routine tasks with 
 | **GPT-6.3 Astra** | Hardest work: trace bugs across services, build interfaces from mockups, and test research hypotheses with code. | Standard / Fast | Same Standard rates as GPT-6.2 Astra; Fast bills at 2×, and there is no Ultrafast yet. |
 | **GPT-6.2 Astra** | Hard reasoning: trace issues across modules, reconcile sources, and meet strict requirements. | Standard / Fast / Ultrafast | Same rates as GPT-6.3 Astra; keep it when you need Ultrafast or already have a validated workflow. |
 | **GPT-6.1 Terra** | Visual reasoning: interpret screenshots or charts, use apps, and make focused fixes. | Standard / Fast | Try it first for visual tasks. API input and output rates are half of GPT-6.2 Sol's. |
-| **GPT-6.1 Sol** | Cross-file coding and long-running document workflows. | Standard / Fast / Ultrafast | Same Standard rates as GPT-6.2 Sol; compare cost per accepted result. |
-| **GPT-6 Astra** | Complex research, cross-service debugging, and multistep delivery. | Standard / Fast / Ultrafast | Highest Standard rates here; benchmark against GPT-6.3 Astra. |
+| **GPT-6.1 Sol** | Cross-file coding and long-running document workflows; useful as a comparison against validated 6.1 workflows. | Standard / Fast / Ultrafast | Same Standard rates as GPT-6.2 Sol; compare cost per accepted result. |
+| **GPT-6 Astra** | Complex research, cross-service debugging, and multistep delivery. | Standard / Fast / Ultrafast | Highest Standard rates of the eight; compare with GPT-6.3 Astra on the same task first. |
 | **GPT-6 Sol** | Everyday coding and writing; a baseline for existing workflows. | Standard / Fast | Uncached input and output match GPT-6.2 Sol; cached input costs more. |
 | **GPT-6 Luna** | Clear, repeatable work: extract fields, convert formats, or make small edits. | Standard / Fast | Lowest rates here; validate the output before running at scale. |
 
-[Official model guidance](https://learn.chatgpt.com/docs/model-selection) · In Cognition’s FrontierCode 2.0, as reported by OpenAI, GPT-6.2 Sol scored within 0.5 points of GPT-6.2 Astra at about one-fifth the cost, with both set to max. This result is specific to that coding evaluation. [Published evaluation](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+Task suggestions are based on the [official model guidance](https://learn.chatgpt.com/docs/model-selection). A published evaluation example: in Cognition’s FrontierCode 2.0, as reported by OpenAI, GPT-6.2 Sol scored within 0.5 points of GPT-6.2 Astra at about one-fifth the cost, with both set to max. This is the result of one code evaluation and does not mean everyday tasks will show the same gap. [Published evaluation](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
 
 ## What changes with GPT-6.3 Astra
 

@@ -3,12 +3,11 @@ title: 権限マトリクス
 description: ローカルの Permission Profile、従来のサンドボックス、Cloud のネットワークポリシーを区別します。
 locale: ja
 source_locale: zh-CN
-source_revision: 'c38e374'
-translation_status: stale
+source_revision: 'c999528'
+translation_status: draft
 translated_at: 2026-08-26
 sidebar:
   order: 70
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: App, CLI, IDE, Cloud

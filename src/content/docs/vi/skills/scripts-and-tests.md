@@ -8,10 +8,9 @@ title: scripts/ và kiểm thử
 description: Thêm script xác định vào Skill và Kiểm chứng hành vi của chúng.
 locale: vi
 source_locale: zh-CN
-source_revision: '05a2f68'
-translation_status: stale
+source_revision: '3dc133c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Khi mới làm Skill, cách thường gặp là nhét hết vào `SKILL.md`. Quy trình đơn giản thì được, nhưng hễ một bước cần chạy **ổn định, lặp lại, kiểm chứng được**, script đáng tin hơn mô tả thuần chữ.

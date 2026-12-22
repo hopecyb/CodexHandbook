@@ -3,15 +3,14 @@ title: Skills 概要
 description: SKILL.md で再利用可能なワークフローを Codex に教え、一度書けば必要に応じて呼び出せるようにする。
 locale: ja
 source_locale: zh-CN
-source_revision: "3147d2c"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: '725522c'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: 現在の Codex ランタイムの Skill 読み込みルール（`SKILL.md`、必要時に完全なスキルファイルを読む）と OpenAI Help《Skills in ChatGPT》の Skill を再利用可能な workflow としての定義と一致。本ページは概念とディレクトリ構成が中心で、変わりやすい UI に依存しない。
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 ---
 
 **Skill** は `SKILL.md` を含むディレクトリ（スクリプトや参考資料を追加可能）で、一連の固定フローを Codex が**自動または明示的に呼び出せる**能力としてパッケージ化したものです。
@@ -42,8 +41,13 @@ Codex 起動時には各 Skill の **name、description、パス** だけが見�
 my-skill/
 ├── SKILL.md          # 必須
 ├── scripts/          # 任意：決定論的ステップ
-└── references/       # 任意：長い参考ドキュメント
+├── references/       # 任意：長い参考ドキュメント
+├── assets/           # 任意：テンプレート、画像、出力用リソース
+└── agents/
+    └── openai.yaml   # 任意：UI metadata、依存関係、呼び出しポリシー
 ```
+
+`templates/` は公式に定められた標準の層ではありません。チームでこのディレクトリを残す場合は、プロジェクトの取り決めとして記述するか、テンプレートを `assets/` に置いてください。`agents/openai.yaml` には、UI のメタデータ、MCP の依存関係、暗黙の呼び出しを許可するかを記述できます。フィールドは現在の公式 schema を基準にしてください。
 
 `SKILL.md` の最小例：
 
@@ -68,7 +72,7 @@ description: 現在のブランチと main の diff をレビューし、リス�
 | ユーザー Skill | ユーザー skills ディレクトリ（公式ドキュメント参照） | 個人でプロジェクト横断 |
 | 公式厳選 | インストーラー経由でインストール | パスはインストーラーが管理、手書きディレクトリと混同しない |
 
-**しないこと**：古いチュートリアルの誤ったパスや架空の `trigger:` フィールドをそのまま使うこと。 [公式 Skills ドキュメント](https://developers.openai.com/codex/skills) を正とする。
+**しないこと**：古いチュートリアルの誤ったパスや架空の `trigger:` フィールドをそのまま使うこと。 [公式 Skills ドキュメント](https://learn.chatgpt.com/docs/build-skills) を正とする。
 
 ## トリガー方式
 
@@ -121,4 +125,4 @@ Skill は入門の必需品ではなく、すでに繰り返し現れるフロ�
 - 明確に説明できるステップをスクリプトで置き換え、保守が難しくなる
 
 ## 参考ソース
-- OpenAI Codex Skills ドキュメント
+- [OpenAI：Build skills](https://learn.chatgpt.com/docs/build-skills)

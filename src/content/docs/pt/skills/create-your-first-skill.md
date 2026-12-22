@@ -8,10 +8,9 @@ title: Criar seu primeiro Skill
 description: Crie do zero um Skill pr-review pronto para versionar no Git, com testes e compartilhamento em equipe.
 locale: pt
 source_locale: zh-CN
-source_revision: 'aa4baf7'
-translation_status: stale
+source_revision: 'dd4569d'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Se você já sabe atribuir tarefas, mas ainda não fez um Skill de verdade, esta página cobre o básico do primeiro Skill.

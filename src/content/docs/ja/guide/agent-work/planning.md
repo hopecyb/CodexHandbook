@@ -11,10 +11,9 @@ sidebar:
   order: 10
 locale: ja
 source_locale: zh-CN
-source_revision: "a129229"
-translation_status: stale
+source_revision: 'eb9edc2'
+translation_status: draft
 translated_at: "2026-09-20"
-reviewed_at: "2026-10-26"
 ---
 計画とは、確認して調整できる実行経路です。範囲、依存関係、受け入れ条件の不足を早期に見つけられますが、タスクが大きいからといって確認待ちを繰り返す必要はありません。
 

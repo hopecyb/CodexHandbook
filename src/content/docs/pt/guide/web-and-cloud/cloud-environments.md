@@ -1,16 +1,12 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "Cloud"
-  checkedAt: "2026-08-26"
+legacyVerification: {"status": "verified", "products": "Cloud", "checkedAt": "2026-11-19"}
 title: Ambientes Cloud
 description: Configura o runtime, as dependências, o setup, a cache e o ponto de partida do repositório no Codex Cloud.
 locale: pt
 source_locale: zh-CN
-source_revision: "1745f70"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+source_revision: '80b437f'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
 ---
@@ -54,12 +50,12 @@ O Cloud pode guardar o estado do contêiner em cache por até 12 horas para acel
 
 Alterações ao setup, maintenance, variáveis de ambiente ou secrets invalidam automaticamente a cache. Se uma alteração no repositório a tornar incompatível, usa **Reset cache** manualmente. Nos planos Business e Enterprise, a cache de um ambiente pode ser partilhada por usuários com acesso a esse ambiente; repô-la pode afetar outras pessoas do espaço de trabalho.
 
-## Variáveis de ambiente e Secret
+## Variáveis de ambiente e Network secret
 
-- As variáveis de ambiente estão disponíveis tanto no setup como na fase do Agent.
-- Um Secret só é desencriptado durante o setup e é removido antes de o Agent começar.
-- O setup tem acesso à Internet.
-- O Agent começa sem acesso à Internet, que pode ser ativado separadamente em cada ambiente.
+- O valor original de uma direct environment variable pode ser lido pelos programas no ambiente e pode ser usado no setup e na fase da tarefa.
+- Um network secret expõe ao Agent um placeholder; o proxy só substitui pelo valor real nos pedidos HTTPS que correspondam a um destino permitido; também pode ser usado no setup e na fase da tarefa.
+- A fase de setup tem acesso à Internet.
+- A fase do Agent começa sem rede, que pode ser aberta separadamente em cada ambiente.
 
 Estes limites confundem-se facilmente. O capítulo seguinte explica-os em [Secrets e variáveis de ambiente](/pt/guide/web-and-cloud/secrets-and-variables/).
 
@@ -76,5 +72,5 @@ Estes limites confundem-se facilmente. O capítulo seguinte explica-os em [Secre
 
 ## Fontes oficiais
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Imagem codex-universal](https://github.com/openai/codex-universal)

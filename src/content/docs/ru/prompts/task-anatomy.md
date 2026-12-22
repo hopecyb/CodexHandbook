@@ -8,10 +8,9 @@ title: Структура хорошей задачи
 description: Цель, контекст, входные данные, ограничения, приёмка и границы полномочий.
 locale: ru
 source_locale: zh-CN
-source_revision: 'b933eca'
-translation_status: stale
+source_revision: '6cbd785'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Когда требований много, их легко изложить бессистемно: материалов достаточно, но результат, границы и критерии приёмки перемешаны, поэтому Codex приходится самостоятельно заполнять пробелы.

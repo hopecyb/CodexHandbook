@@ -1,17 +1,16 @@
 ---
-title: 非対話モード
+title: "非対話モードの概要"
 description: バッチ、スクリプト、パイプラインの説明ページ——向くタスクを先に理解し、具体コマンドと出力設計を見る。
 locale: ja
 source_locale: zh-CN
-source_revision: "2d542c9"
-translation_status: stale
+source_revision: 'e4b53c7'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: CLI / API / Cloud
   basis: 本リポジトリ現行 non-interactive サブ章の構造と入口リンクを相互確認。「非対話モードはスクリプト、バッチ、パイプライン向き」という分類の説明のみ。具体コマンドパラメータは単独では約束しない。
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 ---
 
 初めて「非対話モード」を見ると、「チャット UI がない普通の Codex」と理解しがちです。

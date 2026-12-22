@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Диагностика Cloud
 description: Ищите причину сбоя Cloud на одном из пяти уровней — репозиторий, setup, сеть, Agent или доставка результата.
 sidebar:
   order: 80
 locale: ru
 source_locale: zh-CN
-source_revision: '019fac1'
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '3d184ce'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Повторный запуск в Cloud снова расходует время, но не добавляет автоматически недостающие разрешения, зависимости или сетевую конфигурацию. Сначала определите этап сбоя.
@@ -44,13 +43,13 @@ reviewed_at: 2026-11-19
 
 ## Частые проблемы
 
-### Secret доступен в setup, но пуст в Agent
+### Программа получает placeholder, а аутентифицированный запрос всё равно не проходит
 
-Это предусмотренное поведение: Secret удаляется до этапа Agent. Перенесите использующую учётные данные установку в setup; не превращайте Secret в обычную переменную среды ради обхода защиты.
+Сначала убедитесь, что настроен именно network secret, и проверьте, что запрос идёт по HTTPS, домен и порт входят в разрешённые, а инструмент действительно помещает placeholder в нужное место аутентификации. Исходное значение network secret подставляет прокси в подходящих запросах и напрямую программе не отдаёт. Если программе необходимо читать исходное значение, заново оцените, стоит ли использовать direct environment variable с очень узкими правами, а не считайте placeholder недействительными учётными данными.
 
 ### Setup имеет доступ к сети, а Agent — нет
 
-Это также поведение по умолчанию. Если сети требует сама задача Agent, включите её в среде, ограничьте домены и методы HTTP, а затем проверьте журнал.
+Это тоже поведение по умолчанию. Если задаче действительно нужна сеть на этапе Agent, включите её в среде, ограничьте домены и методы HTTP, а затем проверьте журнал.
 
 ### Из-за кеша используются старые зависимости
 
@@ -77,6 +76,6 @@ reviewed_at: 2026-11-19
 
 ## Официальные источники
 
-- [Среды Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Среды Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Доступ Agent к интернету](https://learn.chatgpt.com/docs/cloud/internet-access)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)

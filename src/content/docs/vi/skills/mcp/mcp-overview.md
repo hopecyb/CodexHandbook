@@ -7,10 +7,9 @@ title: Tổng quan MCP
 description: Tìm hiểu MCP client, máy chủ, công cụ, xác thực và ranh giới an toàn.
 locale: vi
 source_locale: zh-CN
-source_revision: "98a0626"
-translation_status: stale
+source_revision: 'f5574ab'
+translation_status: draft
 translated_at: "2026-09-20"
-reviewed_at: 2026-10-26
 ---
 
 MCP biến mong muốn “mô hình cần dùng một khả năng bên ngoài” thành một lệnh gọi công cụ có cấu trúc. Nó phù hợp để kết nối tài liệu bên thứ ba, trình duyệt, Figma, hệ thống quản lý phiếu công việc hoặc dịch vụ nội bộ.

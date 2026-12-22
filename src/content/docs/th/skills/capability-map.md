@@ -8,10 +8,9 @@ title: แผนที่ความสามารถส่วนขยาย
 description: ทำความเข้าใจระบบส่วนขยายของ Codex ผ่านหน้าที่แปดด้าน ได้แก่ งาน กฎ workflow เครื่องมือ การเฝ้าระวัง การแจกจ่าย การทริกเกอร์ และการทำงานขนาน
 locale: th
 source_locale: zh-CN
-source_revision: '32771c6'
-translation_status: stale
+source_revision: '9cd3aac'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 กลไกส่วนขยายสับสนได้ง่าย เพราะมักปรากฏใน workflow เดียวกัน แต่ไม่ได้แก้ปัญหาประเภทเดียวกัน

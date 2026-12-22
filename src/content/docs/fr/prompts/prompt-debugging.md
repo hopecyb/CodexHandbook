@@ -3,10 +3,9 @@ title: Dépannage des prompts
 description: Quand le résultat dévie, comment localiser le problème dans le prompt.
 locale: fr
 source_locale: zh-CN
-source_revision: "efc3015"
-translation_status: stale
+source_revision: 'fa3399c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud

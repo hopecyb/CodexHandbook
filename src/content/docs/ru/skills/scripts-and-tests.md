@@ -8,10 +8,9 @@ title: scripts/ и тесты
 description: Добавляйте в Skill детерминированные скрипты и проверяйте их поведение.
 locale: ru
 source_locale: zh-CN
-source_revision: '05a2f68'
-translation_status: stale
+source_revision: '3dc133c'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 При создании первого Skill всё часто записывают в `SKILL.md`. Для простого процесса этого достаточно, но шаг, который должен выполняться **стабильно, многократно и с проверяемым результатом**, надёжнее поручить скрипту, чем описывать только текстом.

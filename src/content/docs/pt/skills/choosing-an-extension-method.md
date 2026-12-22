@@ -8,10 +8,9 @@ title: "Como escolher um método de extensão"
 description: "Escolha entre prompt, AGENTS.md, Skill, MCP, Hook, Plugin e Scheduled task de acordo com o que precisa permanecer ou acontecer automaticamente."
 locale: pt
 source_locale: zh-CN
-source_revision: 'ef86d5a'
-translation_status: stale
+source_revision: '07c52ee'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 Quando há muitos mecanismos de extensão, o erro mais comum é escolher primeiro o nome de uma tecnologia e depois procurar um problema que caiba nela. Uma ordem mais segura começa com a pergunta: **o que exatamente quero preservar, ou o que quero que aconteça automaticamente?**

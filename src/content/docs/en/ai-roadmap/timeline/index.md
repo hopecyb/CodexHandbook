@@ -1,17 +1,25 @@
 ---
 title: Events and topics index
 description: Explore applied AI engineering topics through dated source events without treating publication dates as conceptual origins.
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: This page maintains only the index of topic events; current product changes are handled by the separate entry point on the roadmap home page and by the official Changelog.
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
 locale: en
 source_locale: zh-CN
-source_revision: '847b43b'
-translation_status: stale
-reviewed_at: "2026-10-25"
-translated_at: 2026-09-20
+source_revision: 'b930f0c'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 This map separates verifiable public events from learning advice. **A date refers only to the paper, announcement, or article named in its row; it does not automatically mark the birth of a concept, industry adoption, or a mature capability.** Different techniques can be used together, and chronological order is not a required sequence of upgrades or study.
 
 Each topic page provides primary sources, applicability limits, and an exercise on this site. Checking sources is not the same as running software. Existing URLs are retained, so the year and month in a URL may differ from the corrected event date; use the date in the article text.
+
+Product changes such as current models, Hooks, Automations, Record & Replay, and Appshots are not merged into this topic timeline; see [Current product changes on the roadmap home page](/en/ai-roadmap/#current-product-changes) and the [official Changelog](https://learn.chatgpt.com/docs/changelog).
 
 | Date | Type | Topic and specific event |
 |---|---|---|

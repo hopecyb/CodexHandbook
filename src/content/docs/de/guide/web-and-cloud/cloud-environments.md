@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Cloud-Umgebungen
 description: Konfiguriere Laufzeit, Abhängigkeiten, Setup, Cache und Repository-Ausgangspunkt von Codex Cloud.
 sidebar:
   order: 20
 locale: de
 source_locale: zh-CN
-source_revision: "1745f70"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '80b437f'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Eine Cloud-Umgebung legt fest, was Codex für ein Repository installiert und ausführt. Sie übernimmt die Konfiguration deines Laptops nicht. Wenn die Ausführung lokal gelingt, in Cloud aber fehlschlägt, vergleiche zuerst Laufzeit, Abhängigkeiten, Variablen und Netzwerk.
@@ -54,12 +53,12 @@ Cloud kann einen Containerzustand bis zu 12 Stunden zwischenspeichern, um neue C
 
 Änderungen an Setup, Maintenance, Umgebungsvariablen oder Secrets machen den Cache automatisch ungültig. Falls Änderungen im Repository den Cache inkompatibel machen, verwende manuell **Reset cache**. Umgebungscaches in Business und Enterprise können von Benutzern mit Zugriff auf dieselbe Umgebung gemeinsam verwendet werden; ein Reset wirkt sich dann auch auf andere Workspace-Benutzer aus.
 
-## Umgebungsvariablen und Secrets
+## Umgebungsvariablen und Network secret
 
-- Umgebungsvariablen stehen in der Setup- und in der Agent-Phase zur Verfügung.
-- Secrets werden ausschließlich in der Setup-Phase entschlüsselt und vor Beginn der Agent-Phase entfernt.
+- Den echten Wert einer direct environment variable können Programme in der Umgebung lesen; sie steht für Setup- und Aufgabenphase zur Verfügung.
+- Ein network secret zeigt dem Agent nur einen Platzhalter; der Proxy setzt den echten Wert nur bei HTTPS-Anfragen an erlaubte Ziele ein. Auch es ist in Setup- und Aufgabenphase nutzbar.
 - In der Setup-Phase besteht Internetzugriff.
-- Die Agent-Phase hat standardmäßig keinen Netzwerkzugriff; er kann pro Umgebung ausdrücklich freigeschaltet werden.
+- Die Agent-Phase hat standardmäßig keinen Netzwerkzugriff; er kann pro Umgebung einzeln freigeschaltet werden.
 
 Diese Grenzen werden häufig verwechselt. Das nächste Kapitel behandelt sie ausführlich: [Secrets und Umgebungsvariablen](/de/guide/web-and-cloud/secrets-and-variables/).
 
@@ -76,5 +75,5 @@ Diese Grenzen werden häufig verwechselt. Das nächste Kapitel behandelt sie aus
 
 ## Offizielle Grundlage
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Image codex-universal](https://github.com/openai/codex-universal)

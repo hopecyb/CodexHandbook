@@ -5,15 +5,14 @@ sidebar:
   order: 14
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: '8fa3f8c'
-translation_status: stale
-translated_at: "2026-08-26"
-reviewed_at: "2026-10-26"
+source_revision: '493ddd4'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: "verified"
   products: "App / CLI / IDE / Cloud"
   basis: "Đã đối chiếu với tài liệu hiện hành về sandbox, phê duyệt và an toàn của Codex. Trang này phân biệt ranh giới thực thi cấp hệ điều hành, chính sách phê duyệt, ràng buộc tác vụ và bước con người rà soát, đồng thời giải thích riêng mô hình mạng cục bộ và Cloud."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 ---
 
 Để dùng Codex an toàn, cần xem đồng thời hai lớp kiểm soát: **sandbox quyết định về mặt kỹ thuật có thể chạm tới đâu, còn chính sách phê duyệt quyết định có phải hỏi bạn trước khi vượt ranh giới hiện tại hay không.**
@@ -50,7 +49,14 @@ Sandbox cũng giới hạn tiến trình con và lệnh do Codex khởi động.
 | Tác vụ cục bộ trong App / CLI / IDE | Sandbox cấp hệ điều hành và chính sách phê duyệt hiện tại | Tác vụ cục bộ thường không nên mặc định phụ thuộc mạng ngoài; khi cần phải phê duyệt hoặc cấu hình rõ | Phạm vi workspace, lệnh, đường dẫn ngoài dự án, mục đích kết nối |
 | Tác vụ Cloud | Container cô lập do OpenAI quản lý | Giai đoạn thiết lập có thể dùng mạng theo cấu hình môi trường; giai đoạn Agent mặc định tắt mạng trừ khi bật rõ ràng | Kho mã, cấu hình môi trường, tên miền cho phép, diff và bằng chứng xác minh trả về |
 
-Secrets trong môi trường Cloud chỉ dùng ở giai đoạn thiết lập và bị loại bỏ trước khi giai đoạn Agent bắt đầu. Vẫn phải áp dụng quyền tối thiểu và không đưa thông tin xác thực production không liên quan vào môi trường tác vụ.
+Các giá trị nhạy cảm trong môi trường Cloud không có chung một vòng đời:
+
+| Loại | Agent/chương trình thấy gì | Giai đoạn dùng được | Ranh giới chính |
+|---|---|---|---|
+| Environment variable | Chương trình trong môi trường đọc được giá trị gốc | setup và giai đoạn tác vụ, tùy cấu hình môi trường | Chỉ đặt những giá trị tác vụ thật sự cần; mã, nhật ký và tiến trình con đều có thể chạm tới |
+| Network secret | Agent thấy placeholder; proxy chỉ thay giá trị thật trong yêu cầu khớp | Dùng được ở cả giai đoạn setup và tác vụ | Chỉ thay cho yêu cầu HTTPS tới tên miền được phép; không hỗ trợ giao giá trị gốc trực tiếp cho chương trình, cũng không đồng nghĩa không có rủi ro rò rỉ |
+
+Đừng còn giả định rằng secret luôn bị xóa trước khi Agent bắt đầu. Hãy chọn loại theo mục đích, thu hẹp tên miền và cổng được phép, tránh đưa thông tin xác thực production không liên quan vào môi trường tác vụ, đồng thời kiểm tra nhật ký, đầu ra build và đích mạng.
 
 ## Đánh giá yêu cầu phê duyệt theo bốn bước
 
@@ -110,3 +116,8 @@ Khi hoàn tất, chạy pnpm test --filter auth và báo cáo đầu ra cùng r�
 - **Hooks có thể thay sandbox**: Hook là lớp bảo vệ và kiểm toán bổ sung, không thay thế cô lập cưỡng chế của hệ điều hành.
 
 Xem thiết lập sản phẩm tại [phê duyệt và sandbox CLI](/vi/guide/cli/approvals-and-sandbox/) và [cài đặt App máy tính](/vi/guide/desktop-app/settings/); xem cách viết tác vụ tại [ràng buộc và biên](/vi/prompts/constraints-and-boundaries/).
+
+## Căn cứ chính thức
+
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

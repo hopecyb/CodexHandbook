@@ -21,10 +21,9 @@ title: Hooks im Überblick
 description: Verstehe Konfigurationserkennung, Vertrauensprüfung, Handler und Sicherheitsgrenzen von Hooks.
 locale: de
 source_locale: zh-CN
-source_revision: '595bd2a'
-translation_status: stale
+source_revision: '1d2eb43'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-11-19
 ---
 
 Mit Hooks kannst du Befehlsskripte oder Werkzeuge verbundener MCP-Server innerhalb der Agent-Schleife von Codex ausführen. Typische Zwecke sind die Erkennung von Zugangsdaten im Prompt, Richtlinien für Werkzeugaufrufe, Auditprotokolle, Sitzungszusammenfassungen und Verifikation vor dem Ende.

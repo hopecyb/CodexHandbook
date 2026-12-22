@@ -7,10 +7,9 @@ legacyVerification:
   checkedAt: "2026-08-26"
 locale: fr
 source_locale: zh-CN
-source_revision: '4efe5a8'
-translation_status: stale
+source_revision: 'bdec3c7'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
 ---
 
 ChatGPT et Codex utilisent le même catalogue public de Plugins. Un Plugin regroupe des capacités liées dans un flux de travail repérable et installable ; il n’invente pas un nouveau protocole d’appel d’outils.

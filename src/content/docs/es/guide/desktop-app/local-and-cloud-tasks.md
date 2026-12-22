@@ -3,17 +3,16 @@ title: Tareas locales y Cloud
 description: Cambiar entre ejecución local y Cloud en la App.
 locale: es
 source_locale: zh-CN
-source_revision: "741f686"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-25
+source_revision: '084aaf2'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
 legacyVerification:
   status: verified
   products: App
   basis: La documentación actual de OpenAI Help Center (*ChatGPT Work and Codex* y *Using Codex with your ChatGPT plan*) distingue claramente local workflows y cloud tasks; esta página solo resume, en el contexto de la App de escritorio, el criterio de que lo local encaja mejor con iteración rápida y Cloud con repositorios remotos y tareas largas.
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 ---
 Aquí se trata de si, en la App de escritorio, la tarea se ejecuta en tu máquina o en un entorno remoto.
 
@@ -25,6 +24,8 @@ En la App eliges dónde corre la tarea:
 Conceptos: [Local frente a Cloud](/es/guide/foundations/local-vs-cloud/) · Resumen: [Web y Cloud](/es/guide/web-and-cloud/)
 
 Antes de cambiar, confirma: si las claves deben aparecer en ese entorno y si la política de red lo permite.
+
+Si haces un handoff de una tarea desde el IDE a Cloud, el contexto del chat actual puede incluir cambios locales del código fuente. Antes de delegar, revisa el diff, los archivos sin seguimiento y los secrets; no equipares «aún sin commit» con «no se subirá». Si la inicias directamente desde la web eligiendo un repositorio remoto, el punto de partida sigue siendo la rama o el commit remoto.
 
 ## Malentendidos frecuentes
 

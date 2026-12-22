@@ -8,10 +8,9 @@ title: Quando usar Skills
 description: Decidir se uma tarefa deve virar Skill e como dividir o trabalho com comandos de barra e MCP.
 locale: pt
 source_locale: zh-CN
-source_revision: '7b72e00'
-translation_status: stale
+source_revision: '48390fa'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Quem começa com Skill costuma perguntar: isso realmente vale a pena virar um Skill dedicado?

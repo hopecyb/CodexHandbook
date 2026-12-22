@@ -8,12 +8,11 @@ title: Qualité et vérification
 description: Revoir les diffs, lancer les tests, valider les sources et définir les critères de fin.
 locale: fr
 source_locale: zh-CN
-source_revision: "90d62fb"
-translation_status: stale
+source_revision: '00f9efd'
+translation_status: draft
 translated_at: 2026-09-20
 sidebar:
   order: 21
-reviewed_at: '2026-10-26'
 ---
 Erreur courante des débutants : **traiter « Codex a dit que c'est fait » comme réellement fait.**
 

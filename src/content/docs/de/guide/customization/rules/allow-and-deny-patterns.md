@@ -1,116 +1,119 @@
 ---
 title: Erlauben und Ablehnen
-description: "Mit Befehls- und Pfadregeln Agent-Operationen einschränken — persönliche Gewohnheiten und verbindliche Teamgrenzen."
+description: "Mit dem experimentellen prefix_rule steuern, welche Befehle außerhalb der Sandbox laufen dürfen, eine Freigabe brauchen oder verboten sind."
 locale: de
 source_locale: zh-CN
-source_revision: "521ecc9"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: '4d26d48'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 legacyVerification:
   status: verified
   products: "CLI / App"
-  basis: Aktuelle OpenAI-Codex-/Plugin-Berechtigungsdokumentation betont weiterhin Schichtung von Lese-/Schreibaktionen, Freigabe, Quellengrenzen und rollenbasiertem Zugriff; diese Seite behauptet keine
-    konkrete Regelsyntax, sondern erklärt Allow/Deny als Enforcement-Grenzmuster und trennt sie von Sandbox, Freigabe und Team-Review.
-  checkedAt: '2026-07-26'
+  basis: Mit der aktuellen Dokumentation zu den experimentellen Rules abgeglichen; verifiziert wurden `.rules`, `prefix_rule`, die drei Entscheidungen, aktive Konfigurationsebenen und `codex execpolicy check`; Pfade und Netzwerk werden nicht mehr fälschlich als Rules-Fähigkeiten beschrieben.
+  checkedAt: '2026-11-19'
 ---
 
-**Rules (Regeln)** deklarieren in Config oder Projektdateien, welche Shell-Befehle, Pfade und Werkzeugaufrufe **erlaubt oder verboten** sind — weniger manuelle Freigabe-Klicks, zugleich weniger automatisierte Gefahr.
+**Rules (Regeln)** sind die derzeit experimentelle Richtlinie dafür, wie Befehle die Sandbox verlassen. In `.rules`-Dateien legt `prefix_rule` fest, ob ein Befehl bei der Ausführung außerhalb der Sandbox auf `allow`, `prompt` oder `forbidden` fällt. Es ist kein allgemeines Allow/Deny-System für Pfade, Netzwerk oder beliebige Werkzeuge.
 
 ## Inhalt
 
-- Wie Allow-/Deny-Regeln funktionieren
-- Verhältnis zu Sandbox, Freigabe-Dialogen und `AGENTS.md`
-- Teamregel-Beispiele
+- Wie `allow` / `prompt` / `forbidden` funktionieren
+- Verhältnis zu Sandbox, Freigabedialogen und `AGENTS.md`
+- Beispiel für Teamregeln
 
-## Was Regeln tun
+## Was Regeln eigentlich tun
 
-Klingt „Regel“ abstrakt, denken Sie zuerst: Vorab vereinbaren, was Codex tun darf und was nicht — statt jedes Mal ad hoc zu urteilen und freizugeben.
+Regeln kann man so verstehen: Wenn Codex einen Befehl aus der aktuellen Sandbox hinaus ausführen will, wird vorab entschieden, ob er direkt erlaubt, jedes Mal erfragt oder blockiert wird.
 
-Zwei Hauptnutzen:
+Ihr Nutzen liegt vor allem in zwei Dingen:
 
-- Weniger wiederkehrende, aber immer wieder bestätigte Niedrigrisiko-Aktionen
-- Hochrisiko-Aktionen vorab abfangen, die nicht automatisch laufen sollen
+- weniger Rückfragen bei Niedrigrisiko-Aktionen, die ohnehin jeden Tag vorkommen
+- Hochrisiko-Aktionen, die nicht automatisch passieren sollen, vorab aufhalten
 
-## Regeltypen (konzeptuell)
+## Regeltypen (Konzept)
 
-| Typ | Beispiel |
+| decision | Verhalten |
 |---|---|
-| Befehls-Allowlist | `npm test`, `git status` erlauben |
-| Befehls-Denylist | `rm -rf`, `curl \| bash` verbieten |
-| Pfad | Kein Schreiben nach `../`, kein Lesen von `~/.ssh` |
-| Netzwerk | Kein Outbound oder nur Registry-Domains |
+| `allow` | Passende Befehle dürfen ohne Nachfrage außerhalb der Sandbox laufen |
+| `prompt` | Bei jedem Treffer wird eine Freigabe angefragt |
+| `forbidden` | Wird direkt blockiert, ohne Freigabedialog |
 
-Abgleich mit der [Berechtigungsmatrix](/de/guide/reference/permission-matrix/): Regeln sind **konfigurierbares** Enforcement; die Matrix beschreibt **übliche Defaults**.
+Regeln prüfen nur das Präfix der Befehlsargumente. Lese- und Schreibbereiche von Pfaden steuert die Sandbox, das Netzwerk steuern Sandbox, Freigaben oder Organisationsrichtlinien, und MCP sowie andere Werkzeuge haben eigene Berechtigungen. Vermische diese Ebenen beim Abgleich mit der [Berechtigungsmatrix](/de/guide/reference/permission-matrix/) nicht zu einem einzigen Mechanismus.
 
 ## Empfohlene Schichtung
 
 ```text
-Organisations-Managed-Policy (nicht überschreibbar)
+Von der Organisation verwaltete Richtlinie (nicht überschreibbar)
     ↓
-Projekt-Rules + AGENTS.md (Git-Review)
+rules der aktiven Konfigurationsebene + AGENTS.md (unterschiedliche Aufgaben)
     ↓
-Persönliche Allowlist-Ergänzung (nur lokal)
+rules auf Benutzerebene (z. B. ~/.codex/rules/default.rules)
     ↓
-Constraints im Einmal-Aufgaben-Prompt
+Vorgaben im Prompt der einzelnen Aufgabe
 ```
 
 ## Häufige Missverständnisse
 
-### Regeln sind nicht nur „weniger Dialoge“
+### Regeln sind nicht nur dafür da, Dialoge zu sparen
 
-Viele hören Allowlist und denken zuerst: weniger Popups, weniger Unterbrechung.
+Wer zum ersten Mal von einer Allowlist hört, denkt oft, sie solle vor allem Dialoge und Unterbrechungen verringern.
 
-Weniger Dialoge sind nur ein Teil — wichtiger: Niedrigrisiko durchlassen, Hochrisiko stoppen.
+Weniger Dialoge sind nur ein Teil. Wichtiger ist, Niedrigrisiko-Aktionen durchzulassen und Hochrisiko-Aktionen aufzuhalten.
 
 ### Regeln sind keine Sandbox
 
-Sandbox begrenzt „wie weit man höchstens greifen darf“; Regeln vereinbaren „welche Aktionen grundsätzlich nicht laufen sollen“.
+Die Sandbox begrenzt, wie weit etwas höchstens reichen darf; Rules entscheiden nur, ob ein passender Befehl die Sandbox verlassen darf. Pfad- und Netzwerkgrenzen gehören weiterhin in Sandbox, permissions und managed config.
 
-Beides zusammen nutzen — nicht eines als Ersatz für das andere.
+Am besten nutzt du beides zusammen, statt eines durch das andere zu ersetzen.
 
-### verbindliche Teamgrenzen dürfen nicht nur lokal leben
+### Die Untergrenze des Teams darf nicht nur auf einem Rechner liegen
 
-Kennt nur Ihre lokale Regel „kein Push“, „kein `.env`“, können andere trotzdem reintreten.
+Wissen nur deine lokalen Regeln, dass „push verboten“ und „`.env` tabu“ ist, können andere trotzdem hineintreten.
 
-verbindliche Teamgrenzen gehören möglichst dorthin, wo Review möglich ist.
+Die Untergrenze des Teams gehört in verwaltete Konfiguration oder in die Konfiguration eines vertrauenswürdigen Projekts und wird dort reviewt. `<repo>/.codex/rules/` im Projekt wird nur geladen, wenn die Konfigurationsebene dieses Projekts als vertrauenswürdig gilt.
 
-## Teambeispiel (schematisch, nicht Copy-Paste)
+## Teambeispiel (schematisch, nicht zum direkten Kopieren)
 
 **Erlauben:**
 
-- Paketmanager installiert Abhängigkeiten **im Projekt**
+- Paketmanager installiert Abhängigkeiten **innerhalb des Projekts**
 - Dokumentierte Testskripte ausführen
 
 **Ablehnen:**
 
 - `git push`, `git reset --hard`
-- Lesen/Schreiben von `.env*` (außer explizite Aufgabe)
-- Öffentliche POST-Requests mit Repo-Inhalt
+- Lesen/Schreiben von `.env*` (außer bei ausdrücklicher Aufgabe)
+- POST-Anfragen ins öffentliche Netz, die Repository-Inhalte enthalten
 
-Regeln gehören in team-reviewbare Dateien — nicht nur mündliche Absprachen.
+Regeln sollten in Dateien stehen, die das Team reviewen kann, nicht nur mündlich vereinbart sein; die echte Syntax findest du unter [Befehlsregeln](/de/guide/customization/rules/command-rules/).
 
 ## Häufige Fehler
 
-- Allowlist zu weit (`bash` erlauben ≈ alles erlauben)
-- Nur Deny, kein Allow — weiterhin zu viele Freigaben
-- Widerspruch zu `AGENTS.md`
+- Zu weite Allowlist (ein Shell-Wrapper direkt als Treffer kann das Risiko vergrößern)
+- Nur Deny, kein Allow: weiterhin zu viele Freigaben
+- Regeln widersprechen `AGENTS.md`
+- Rules als Ersatz für Berechtigungen zu Pfaden, Netzwerk oder MCP verwenden
 
 ## Einstiegsempfehlung
 
-Keine komplette Policy auf einmal. Zwei Schritte reichen zum Start:
+Wenn du Regeln erstmals ordnest, brauchst du nicht sofort eine vollständige Richtlinie. Diese zwei Schritte reichen:
 
-1. 3–5 täglich laufende, risikoarme Befehle klar listen
-2. Einige absolut unerwünschte Hochrisiko-Aktionen klar listen
+1. 3 bis 5 täglich laufende Befehle mit geringem Risiko klar auflisten
+2. Einige Hochrisiko-Aktionen klar auflisten, die auf keinen Fall automatisch ausgeführt werden sollen
 
-Minimale Grenze zuerst glattziehen, dann verfeinern.
+Erst die kleinste Grenze zum Laufen bringen, dann nach und nach verfeinern.
 
 ## Sicherheitsgrenzen
 
 - Regeln **ersetzen** Code-Review und Branch-Schutz **nicht**
-- Bösartige Prompts können den Agent zu Umgehungsversuchen verleiten — Sandbox-Default streng halten
-- Regeländerungen per PR, wie CI-Änderungen behandeln
+- Rules sind weiterhin eine experimentelle Funktion; führe die Regeltests nach Upgrades erneut aus
+- Ein bösartiger Prompt kann den Agent zum Versuch verleiten, Regeln zu umgehen: Halte die Sandbox standardmäßig streng
+- Regeländerungen per PR, behandelt wie Änderungen an der CI
 
-Gute Allow-/Deny-Regeln machen vorab klar, welche Aktionen vernünftig sind und welche nicht vorkommen sollten.
+Gute Allow-/Deny-Regeln legen vorab fest, welche Aktionen angemessen sind und welche nicht passieren sollten.
+
+## Offizielle Quelle
+
+- [OpenAI: Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)

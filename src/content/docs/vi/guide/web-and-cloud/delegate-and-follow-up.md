@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud / App / IDE / CLI"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Giao việc và theo dõi
 description: Khởi chạy một tác vụ Cloud độc lập, rồi điều chỉnh hướng thực hiện và nghiệm thu trong cùng cuộc trò chuyện.
 locale: vi
 source_locale: zh-CN
-source_revision: "38b322f"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '96a98dd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
-reviewed_at: 2026-10-26
 ---
 
 Giao việc không có nghĩa là bỏ mặc vấn đề. Bạn cần đưa mục tiêu, ràng buộc, môi trường và tiêu chí hoàn thành vào một cuộc trò chuyện Cloud độc lập. Tác vụ có thể chạy ở chế độ nền; bạn có thể xem nhật ký, bổ sung bối cảnh, yêu cầu chỉnh sửa và cuối cùng đánh giá diff.
@@ -20,12 +19,12 @@ Giao việc không có nghĩa là bỏ mặc vấn đề. Bạn cần đưa mụ
 ## Khi nào nên giao việc
 
 - Tác vụ cần thời gian xây dựng hoặc kiểm thử khá lâu;
-- Đầu vào đã nằm trong kho mã từ xa;
+- Đầu vào đã có trong kho mã từ xa, hoặc bạn đã chọn rõ qua IDE handoff những thay đổi mã nguồn cục bộ được phép tải lên;
 - Có thể dựng lại môi trường bằng tập lệnh;
 - Tác vụ có thể tiến hành độc lập với công việc hiện tại;
 - Bạn sẵn sàng đánh giá kết quả trước khi hợp nhất.
 
-Nếu tác vụ phụ thuộc vào thay đổi cục bộ chưa commit, dịch vụ chạy trên máy của bạn hoặc thao tác liên tục của con người, hãy giữ tác vụ ở môi trường cục bộ trước.
+Các tác vụ phụ thuộc vào dịch vụ trên máy bạn hoặc thao tác liên tục của con người thì hãy giữ ở môi trường cục bộ trước. Nếu thay đổi chưa commit đi lên Cloud qua IDE handoff, bắt buộc phải kiểm tra diff, tệp chưa được theo dõi và secrets trước khi giao; còn khi khởi chạy trực tiếp từ Web/kho từ xa thì nên push các thay đổi cần thiết trước.
 
 ## Một lời nhắc giao việc đầy đủ
 
@@ -73,3 +72,4 @@ các bài kiểm thử auth. Nếu không, giữ nguyên lỗi và ghi nhận r�
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [Công việc kéo dài](https://learn.chatgpt.com/docs/long-running-work)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

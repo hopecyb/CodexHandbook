@@ -10,10 +10,9 @@ sidebar:
   order: 30
 locale: ru
 source_locale: zh-CN
-source_revision: '543d14e'
-translation_status: stale
+source_revision: 'cd07b0c'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Основным результатом работы Codex часто становятся **изменения файлов в репозитории** или **новые артефакты** — документы, изображения и конфигурация. В этом разделе приведены рекомендации для разных типов файлов, чтобы избежать ситуации «файл создан, но использовать его нельзя».

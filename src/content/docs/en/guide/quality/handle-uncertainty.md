@@ -8,10 +8,9 @@ title: Handle uncertainty
 description: Ask questions instead of making things up when information is missing.
 locale: en
 source_locale: zh-CN
-source_revision: '839ce22'
-translation_status: stale
-reviewed_at: 2026-10-25
-translated_at: '2026-09-20'
+source_revision: 'c5f1a4e'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 50
 ---
@@ -64,7 +63,7 @@ Two things matter more:
 
 ### 3. Questions do not necessarily slow the work down
 
-An extra step up front often prevents rework.
+It looks like an extra step, but it surfaces missing premises first and avoids widening changes on top of unconfirmed assumptions. This site has not measured how this practice affects the amount of rework.
 
 Many problems grow out of “just guess and get started.”
 

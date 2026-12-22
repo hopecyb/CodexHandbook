@@ -9,15 +9,14 @@ sidebar:
   order: 5
 locale: pt
 source_locale: zh-CN
-source_revision: "2f7ff71"
-translation_status: stale
+source_revision: '661d1cd'
+translation_status: draft
 translated_at: 2026-09-20
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: Conferido com a estrutura atual dos percursos de aprendizagem, as entradas por perfil e o percurso passo a passo de principiantes. A página apenas organiza a leitura por perfil e não contém detalhes voláteis do comportamento do produto.
   checkedAt: '2026-07-26'
-reviewed_at: '2026-10-26'
 ---
 
 Os percursos de aprendizagem **só organizam a ordem de leitura**; não repetem os artigos longos do manual do produto nem dos guias de capacidades.

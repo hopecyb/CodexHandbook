@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Internetzugriff
 description: Unterscheide Netzwerkzugriff während der Installation von Agent-Netzwerkzugriff und begrenze Risiken nach Domain und HTTP-Methode.
 sidebar:
   order: 70
 locale: de
 source_locale: zh-CN
-source_revision: "5bbb905"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '9a009e4'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Cloud besitzt zwei unterschiedliche Phasen mit Netzwerkzugriff:
@@ -54,7 +53,7 @@ Die Aufgabe muss die Dokumentation einer öffentlichen API abfragen:
 
 ## Entscheidende Beziehung zu Secrets
 
-Cloud-Secrets werden vor der Agent-Phase entfernt. Das reduziert das Risiko, dass Agent ein Setup-Secret direkt nach außen überträgt. Normale Umgebungsvariablen, Repository-Inhalte und während der Aufgabe erzeugte Daten können aber weiterhin gesendet werden. Tarne vertrauliche Werte nicht als normale Variablen, um den Secret-Lebenszyklus zu umgehen.
+Den echten Wert einer direct environment variable können Programme in der Umgebung lesen; ein network secret wird dagegen als Platzhalter sichtbar und nur bei HTTPS-Anfragen an erlaubte Domains vom Proxy ersetzt. Beide können in der Aufgabenphase wirken; nimm nicht an, dass ein Secret vor Beginn des Agents grundsätzlich verschwindet. Begrenze Domains, Ports und Methoden, nutze Zugangsdaten mit minimalen Berechtigungen und prüfe Protokolle und ausgehende Ziele.
 
 ## Abnahmecheckliste
 
@@ -68,4 +67,4 @@ Cloud-Secrets werden vor der Agent-Phase entfernt. Das reduziert das Risiko, das
 ## Offizielle Grundlage
 
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)

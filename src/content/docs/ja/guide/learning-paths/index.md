@@ -7,8 +7,8 @@ title: 学習パス
 description: 役割ごとに読む順序を整理し、正本の本文へリンクします。
 locale: ja
 source_locale: zh-CN
-source_revision: "2f7ff71"
-translation_status: stale
+source_revision: '661d1cd'
+translation_status: draft
 translated_at: 2026-09-20
 sidebar:
   order: 5
@@ -17,7 +17,6 @@ legacyVerification:
   products: App / CLI / IDE
   basis: 現在のリポジトリの learning paths の構成、役割別の入口ページ、初心者向けの段階別パスを相互に照合済みです。このページは役割に応じた読書順を案内するためのもので、変化しやすい製品動作の詳細は扱いません。
   checkedAt: '2026-07-26'
-reviewed_at: "2026-10-26"
 ---
 
 学習パスは **読む順序だけを整理** し、製品マニュアルや機能別ガイドの長い記事を複製しません。

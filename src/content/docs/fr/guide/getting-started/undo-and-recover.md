@@ -8,12 +8,11 @@ title: Annuler et revenir à un état sûr
 description: Revenir en arrière prudemment quand le résultat ne convient pas.
 locale: fr
 source_locale: zh-CN
-source_revision: '8aa3171'
-translation_status: stale
+source_revision: '4d736a5'
+translation_status: draft
 translated_at: '2026-09-20'
 sidebar:
   order: 100
-reviewed_at: '2026-10-26'
 ---
 
 Une inquiétude fréquente lors de la première utilisation de Codex est : s'il se trompe, pourrai-je revenir en arrière ?

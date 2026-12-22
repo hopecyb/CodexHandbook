@@ -3,10 +3,9 @@ title: 프롬프트 디버깅
 description: 결과가 어긋날 때 프롬프트 문제를 어떻게 찾는지입니다.
 locale: ko
 source_locale: zh-CN
-source_revision: "efc3015"
-translation_status: stale
+source_revision: 'fa3399c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud

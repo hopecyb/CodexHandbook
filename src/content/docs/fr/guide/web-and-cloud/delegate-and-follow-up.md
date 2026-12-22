@@ -3,16 +3,15 @@ title: Déléguer et poursuivre
 description: Lancez une tâche Cloud exécutable de manière autonome, puis utilisez la même conversation pour corriger sa direction et accepter le résultat.
 locale: fr
 source_locale: zh-CN
-source_revision: "38b322f"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '96a98dd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 legacyVerification:
   status: verified
   products: Cloud, App, IDE, CLI
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Déléguer ne consiste pas à se débarrasser d'un problème. Il s'agit de donner à une conversation Cloud indépendante l'objectif, les contraintes, l'environnement et les critères de fin. La tâche peut s'exécuter en arrière-plan pendant que vous consultez les journaux, ajoutez du contexte, demandez des corrections et révisez finalement le diff.
@@ -20,12 +19,12 @@ Déléguer ne consiste pas à se débarrasser d'un problème. Il s'agit de donne
 ## Quand déléguer
 
 - Les builds ou les tests sont longs.
-- Les entrées se trouvent déjà dans un dépôt distant.
+- Les entrées se trouvent déjà dans un dépôt distant, ou vous avez explicitement choisi, via le handoff de l'IDE, les modifications locales du code source qui peuvent être envoyées.
 - Des scripts permettent de recréer l'environnement.
 - Le travail peut progresser indépendamment de votre tâche actuelle.
 - Vous prévoyez de réviser le résultat plutôt que de le fusionner directement.
 
-Conservez la tâche en local si elle dépend d'un état local non commité, d'un service local ou d'une interaction humaine continue.
+Laissez en local les tâches qui dépendent de services sur votre machine ou d'une intervention humaine continue. Si des modifications non commitées passent dans Cloud par le handoff de l'IDE, examinez avant de déléguer le diff, les fichiers non suivis et les secrets ; pour un lancement direct depuis le web ou un dépôt distant, poussez d'abord les modifications nécessaires.
 
 ## Prompt de délégation complet
 
@@ -76,3 +75,4 @@ conserve l'échec et consigne-le explicitement.
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [Travaux de longue durée](https://learn.chatgpt.com/docs/long-running-work)
+- [Prompting : handoff depuis l'IDE](https://learn.chatgpt.com/docs/prompting)

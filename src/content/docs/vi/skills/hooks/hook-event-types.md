@@ -7,10 +7,9 @@ title: Các loại sự kiện Hook
 description: Chọn sự kiện theo vòng đời phiên, lượt tác vụ, gọi công cụ, nén ngữ cảnh và Agent con.
 locale: vi
 source_locale: zh-CN
-source_revision: '68a5b0e'
-translation_status: stale
+source_revision: 'b2c56f9'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 Khi chọn Hook, câu hỏi đầu tiên không phải “viết script thế nào” mà là “xử lý trước hay sau khi tác dụng phụ xảy ra”. Đặt sai điểm sự kiện thì dù script hoàn thiện đến đâu, nó cũng có thể chỉ báo cáo được sau sự việc.

@@ -3,10 +3,9 @@ title: 拡張機能マップ
 description: タスク、ルール、手順、ツール、ガード、配布、起動、並行処理という八つの責務から Codex の拡張システムを理解します。
 locale: ja
 source_locale: zh-CN
-source_revision: '32771c6'
-translation_status: stale
+source_revision: '9cd3aac'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: ChatGPT Web / デスクトップ App / Codex CLI / IDE（各仕組みの対応範囲は本文を参照）

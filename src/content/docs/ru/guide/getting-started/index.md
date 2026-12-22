@@ -10,10 +10,9 @@ sidebar:
   order: 4
 locale: ru
 source_locale: zh-CN
-source_revision: '62fb65d'
-translation_status: stale
+source_revision: '04a4189'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Цель этого раздела — выполнить первую задачу в **безопасном учебном проекте** и научиться проверять, принимать, исправлять или отменять результат.

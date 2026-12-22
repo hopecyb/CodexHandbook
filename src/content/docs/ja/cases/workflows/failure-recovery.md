@@ -3,10 +3,9 @@ title: 失敗からの回復
 description: タスクが逸脱、テストが赤、コンテキスト枯渇——安全にロールバックして続ける方法。
 locale: ja
 source_locale: zh-CN
-source_revision: "847e22a"
-translation_status: stale
+source_revision: '73eafcb'
+translation_status: draft
 translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud

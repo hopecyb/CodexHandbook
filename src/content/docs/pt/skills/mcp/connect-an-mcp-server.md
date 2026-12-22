@@ -7,10 +7,9 @@ title: Ligar um servidor MCP
 description: Configura, autentica e verifica o primeiro servidor MCP com a CLI ou o config.toml.
 locale: pt
 source_locale: zh-CN
-source_revision: '67b417d'
-translation_status: stale
+source_revision: '0f57973'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 Este capítulo usa as interfaces oficiais atuais para completar o ciclo mínimo: **adicionar o servidor → consultar a configuração → confirmar as ferramentas numa sessão → fazer uma chamada só de leitura**.

@@ -8,12 +8,11 @@ title: Les bases des agents
 description: Comment un agent utilise des outils et progresse vers un objectif.
 locale: fr
 source_locale: zh-CN
-source_revision: "14ab120"
-translation_status: stale
+source_revision: '6bffbed'
+translation_status: draft
 translated_at: 2026-09-20
 sidebar:
   order: 20
-reviewed_at: '2026-10-26'
 ---
 Un **agent** continue d'agir pour atteindre un objectif : comprendre l'objectif → choisir un outil → observer le résultat → ajuster l'étape suivante, jusqu'à ce que le travail soit terminé ou qu'il ait besoin de vous.
 

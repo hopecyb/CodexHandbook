@@ -4,13 +4,12 @@ title: Chẩn đoán trước khi sửa
 description: Sự cố production và bug cứng đầu — dựng chuỗi bằng chứng trước, rồi mới động dao.
 locale: vi
 source_locale: zh-CN
-source_revision: "18193b0"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: '884f0ca'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
-Để Codex sửa bug ngay từ đầu, tỷ lệ làm lại thường cao. Quy trình chẩn đoán nhấn mạnh hơn: **triệu chứng → giả thuyết → bằng chứng → sửa tối thiểu**.
+Sửa bug ngay khi chưa xác nhận nguyên nhân gốc dễ kéo theo các thay đổi không liên quan, và khiến các nhận định về sau thiếu đối chứng. Ở đây chúng tôi đưa ra một gợi ý biên tập: **triệu chứng → giả thuyết → bằng chứng → sửa tối thiểu**. Trang này không có số liệu về “tỷ lệ làm lại”; trình tự này nhằm giúp dễ rà soát hơn, không phải cam kết về hiệu quả.
 
 ## Khi nào dùng
 

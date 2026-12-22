@@ -7,10 +7,9 @@ title: Plugins overview
 description: Understand Plugin components, supported surfaces, installation verification, and trust boundaries.
 locale: en
 source_locale: zh-CN
-source_revision: '4efe5a8'
-translation_status: stale
+source_revision: 'bdec3c7'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: "2026-10-25"
 ---
 
 ChatGPT and Codex use one public Plugin directory. A Plugin composes related capabilities into a discoverable, installable workflow; it is not a new tool-call protocol.

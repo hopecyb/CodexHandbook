@@ -3,10 +3,9 @@ title: Injection de prompt
 description: Quand du texte non fiable entre dans le contexte — reconnaissance, mitigation et essentiels de politique d'équipe.
 locale: fr
 source_locale: zh-CN
-source_revision: "3e44fdf"
-translation_status: stale
+source_revision: 'd7a42e6'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 sidebar:
   order: 30
 legacyVerification:

@@ -3,16 +3,15 @@ title: Cloud 環境
 description: Codex Cloud の ランタイム、依存関係、setup、cache、リポジトリの開始点を設定します。
 locale: ja
 source_locale: zh-CN
-source_revision: "1745f70"
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '80b437f'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: verified
   products: Cloud
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Cloud 環境は、Codex が特定のリポジトリで何をインストールし、どう実行するかを定義します。環境はノート PC の設定を継承しません。ローカルでは動くのに Cloud で失敗する場合は、まず ランタイム、依存関係、変数、ネットワークを比較してください。
@@ -54,12 +53,12 @@ Cloud は新しいチャットと follow-up を高速化するため、コンテ
 
 setup、maintenance、環境変数、Secrets を変更すると cache は自動的に無効になります。リポジトリの変更で cache に互換性がなくなった場合は、手動で **Reset cache** を実行してください。Business と Enterprise の環境 cache は、その環境へアクセスできるユーザー間で共有される場合があり、reset は同じワークスペースのほかのユーザーにも影響します。
 
-## 環境変数と Secret
+## 環境変数と Network secret
 
-- 環境変数は setup と Agent の両フェーズで利用できる
-- Secret は setup フェーズだけで復号され、Agent の開始前に削除される
-- setup フェーズはインターネットへアクセスできる
-- Agent フェーズはデフォルトでオフライン。環境ごとにアクセスを許可できる
+- direct environment variable の元の値は環境内のプログラムが読み取れ、setup とタスクの両段階で利用できる
+- network secret は Agent に placeholder を見せ、proxy が許可された宛先に一致する HTTPS リクエストでだけ実際の値に置き換える。こちらも setup とタスクの段階で利用できる
+- setup 段階はインターネットへアクセスできる
+- Agent 段階はデフォルトでオフライン。環境ごとにアクセスを開放できる
 
 これらの境界は混同されやすいため、次の章で詳しく説明します：[Secrets と環境変数](/ja/guide/web-and-cloud/secrets-and-variables/)。
 
@@ -76,5 +75,5 @@ setup、maintenance、環境変数、Secrets を変更すると cache は自動�
 
 ## 公式情報
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [codex-universal イメージ](https://github.com/openai/codex-universal)

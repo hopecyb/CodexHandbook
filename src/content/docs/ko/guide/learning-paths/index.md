@@ -9,15 +9,14 @@ sidebar:
   order: 5
 locale: ko
 source_locale: zh-CN
-source_revision: "2f7ff71"
-translation_status: stale
+source_revision: '661d1cd'
+translation_status: draft
 translated_at: 2026-09-20
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: 현재 저장소의 learning paths 디렉터리 구조, 역할별 시작 페이지, 초보자 단계별 경로를 교차 검토했습니다. 이 페이지는 역할에 따라 읽기 순서를 안내하며, 자주 바뀌는 제품 동작의 세부 사항은 다루지 않습니다.
   checkedAt: '2026-07-26'
-reviewed_at: "2026-10-26"
 ---
 
 학습 경로는 **읽는 순서만 정리**하며 제품 매뉴얼이나 기능 가이드의 긴 글을 복제하지 않습니다.

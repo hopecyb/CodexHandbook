@@ -8,10 +8,9 @@ title: scripts/ und Tests
 description: Deterministische Skripte im Skill ergänzen und ihr Verhalten prüfen.
 locale: de
 source_locale: zh-CN
-source_revision: '05a2f68'
-translation_status: stale
+source_revision: '3dc133c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Am Anfang landet oft alles in `SKILL.md`. Bei einfachen Abläufen okay — sobald ein Schritt **stabil, wiederholt und prüfbar** laufen muss, sind Skripte zuverlässiger als reine Prosa.

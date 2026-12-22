@@ -7,10 +7,9 @@ title: Пример конфигурации Hook
 description: Реализуйте тестируемый защитный PreToolUse с настоящим hooks.json и скриптом Python только на стандартной библиотеке.
 locale: ru
 source_locale: zh-CN
-source_revision: 'a8abc38'
-translation_status: stale
+source_revision: '95d5398'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Из этой главы удалены условные имена событий и поля конфигурации устаревшей версии. Пример соответствует текущей официальной структуре `hooks.json` и сопровождается исполняемыми тестами.

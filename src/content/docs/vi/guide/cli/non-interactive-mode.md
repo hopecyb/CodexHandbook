@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "CLI"
   basis: "Đã đối chiếu tài liệu Non-interactive mode chính thức hiện tại để xác minh `codex exec`, `--cd`, sandbox chỉ đọc mặc định, tiến độ qua `stderr` và phản hồi cuối qua `stdout`."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Chế độ không tương tác
 description: Tích hợp codex exec vào script và pipeline, phù hợp với CI, tác vụ định kỳ và quy trình tự động.
 locale: vi
 source_locale: zh-CN
-source_revision: "1f37961"
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-09-20
+source_revision: '748356a'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 ---
@@ -54,11 +53,26 @@ Lối vào không tương tác hiện tại là `codex exec`. Sau khi nâng cấ
 codex exec --cd . "Liệt kê rủi ro bảo mật trong diff so với main; không sửa tệp"
 ```
 
-`codex exec` mặc định dùng sandbox chỉ đọc. Trong lúc chạy, tiến độ được ghi vào `stderr`, còn phản hồi cuối cùng của Agent được ghi vào `stdout`; vì vậy bạn có thể chuyển hướng riêng kết quả cuối cho bước tiếp theo:
+`codex exec` mặc định dùng sandbox chỉ đọc. Trong lúc chạy, tiến độ được ghi vào `stderr`, còn phản hồi cuối cùng của Agent được ghi vào `stdout`. Nhưng shell sẽ tạo mới hoặc cắt trắng tệp đích của `>` trước khi Codex khởi động; khi thất bại cũng có thể để lại tệp rỗng hoặc dở dang, nên đừng gọi việc ghi đè trực tiếp là “an toàn”. Ưu tiên dùng `-o` để ghi vào tệp tạm mới, kiểm tra mã thoát và nội dung rồi mới thay tệp chính thức:
 
 ```bash
-codex exec --cd . "Tạo ghi chú phát hành từ 10 commit gần nhất" > release-notes.md
+tmp=$(mktemp ./release-notes.XXXXXX)
+if codex exec --cd . \
+  --output-last-message "$tmp" \
+  "Tạo ghi chú phát hành từ 10 commit gần nhất" && test -s "$tmp"; then
+  mv "$tmp" release-notes.md || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+Tệp tạm đặt trong thư mục đích thì `mv` mới thay thế nguyên tử được trong cùng một hệ thống tệp; nếu chính bước thay thế thất bại, cũng phải dọn dẹp và trả về trạng thái khác 0.
 
 Gợi ý thực hành:
 

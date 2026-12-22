@@ -3,17 +3,16 @@ title: codex exec
 description: 非対話実行入口——スクリプトと CI で単発タスクを一括投入。
 locale: ja
 source_locale: zh-CN
-source_revision: "6d7c481"
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '6749824'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: CLI
   basis: 現在の公式 Non-interactive mode と Developer commands を照合し、`codex exec` が Stable であること、`--cd` / `-C`、デフォルトの読み取り専用サンドボックス、`workspace-write`、JSONL と schema の出力方法を確認済みです。
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 対話型 `codex` が話しながら作業するなら、**`codex exec`** はタスクを一度渡して走らせ、終了時に結果または失敗状態を返す使い方に近いです。

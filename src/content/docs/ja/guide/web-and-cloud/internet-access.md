@@ -3,16 +3,15 @@ title: インターネットアクセス
 description: インストール時と Agent 実行時のネットワークを区別し、ドメインと HTTP メソッド でリスクを制限します。
 locale: ja
 source_locale: zh-CN
-source_revision: "5bbb905"
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '9a009e4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: verified
   products: Cloud
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Cloud には異なる二つのネットワークフェーズがあります。
@@ -54,7 +53,7 @@ Agent のインターネットアクセスは環境ごとに設定します。
 
 ## Secret との重要な関係
 
-Cloud Secret は Agent フェーズの前に削除されるため、Agent が setup Secret を直接外部送信するリスクは低下します。しかし、通常の環境変数、リポジトリ内容、タスクが生成したデータは送信される可能性があります。Secret のライフサイクルを回避するため、機密値を通常の変数に偽装しないでください。
+direct environment variable の元の値は環境内のプログラムが読み取れます。network secret は placeholder として見え、許可ドメインに一致する HTTPS リクエストのときだけ proxy が置き換えます。どちらもタスク段階で作用しうるため、secret は Agent の開始前にすべて消えると想定してはいけません。ドメイン、ポート、メソッドを絞り、最小権限の認証情報を使い、ログと外向きの宛先を確認してください。
 
 ## 検収チェックリスト
 
@@ -68,4 +67,4 @@ Cloud Secret は Agent フェーズの前に削除されるため、Agent が se
 ## 公式情報
 
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)

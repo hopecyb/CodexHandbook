@@ -3,17 +3,16 @@ title: Diagnostiquer avant de corriger
 description: Problèmes de production et bugs tenaces — établir une chaîne de preuves avant de toucher au code.
 locale: fr
 source_locale: zh-CN
-source_revision: "18193b0"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: '884f0ca'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
   basis: Recoupement avec les chapitres vérifiés sur la planification, la qualité et la reprise après échec ; cette page confirme uniquement la méthode stable « chaîne de preuves d'abord, puis correction minimale », sans dépendre de l'implémentation côté produit.
   checkedAt: '2026-07-26'
 ---
-Demander à Codex de corriger un bug immédiatement entraîne souvent beaucoup de retours en arrière. Le flux de diagnostic met l'accent sur : **symptômes → hypothèses → preuves → correction minimale**.
+Corriger un bug alors que sa cause première n'est pas confirmée expose à introduire au passage des changements sans rapport, et prive la suite de l'analyse d'un point de comparaison. Voici un conseil de méthode : **symptômes → hypothèses → preuves → correction minimale**. Ce site ne dispose d'aucune statistique sur le « taux de retouches » ; cet ordre vise à faciliter la relecture, il ne garantit aucun résultat.
 
 ## Quand l'utiliser
 

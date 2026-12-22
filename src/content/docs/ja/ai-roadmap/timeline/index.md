@@ -3,15 +3,23 @@ title: 出来事とテーマの索引
 description: 公開された出来事を根拠に AI アプリケーション工学のテーマを読み、公開日を概念の起源と混同しない。
 locale: ja
 source_locale: zh-CN
-source_revision: "847b43b"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
+source_revision: 'b930f0c'
+translation_status: draft
+translated_at: '2026-12-22'
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: このページはテーマの出来事の索引だけを管理します。現在の製品変更は、ロードマップのトップページにある独立した入口と公式 Changelog が担います。
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
 ---
 
 このマップは確認可能な公開の出来事と学習上の提案を分けます。**日付が指すのは各行に記載した論文・発表・記事だけです。概念の誕生、業界での普及、能力の成熟を自動的に意味するものではありません。** 複数の技術は併用できます。時系列は、必ずその順に学習または移行すべき順番でもありません。
 
 各テーマのページには一次資料、適用範囲の限界、サイト内の演習を示します。出典の確認はソフトウェアの実行検証とは異なります。既存の URL は維持しているため、URL 内の年月と修正後の出来事の日付が異なる場合があります。本文の日付を参照してください。
+
+現在のモデル、Hooks、Automations、Record & Replay、Appshots などの製品変更は、このテーマ年表には取り込みません。[ロードマップのトップページにある現在の製品変更への入口](/ja/ai-roadmap/#現在の製品変更への入口)と[公式 Changelog](https://learn.chatgpt.com/docs/changelog) を参照してください。
 
 | 日付 | 種類 | テーマと具体的な出来事 |
 |---|---|---|

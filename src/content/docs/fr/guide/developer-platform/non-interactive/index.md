@@ -1,17 +1,16 @@
 ---
-title: "Mode non interactif"
+title: "Vue d’ensemble du mode non interactif"
 description: Jobs par lot, scripts et pipelines — comprendre quelles tâches conviennent d'abord, puis les commandes et le design de sortie.
 locale: fr
 source_locale: zh-CN
-source_revision: '2d542c9'
-translation_status: stale
+source_revision: 'e4b53c7'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: CLI / API / Cloud
   basis: Recoupement avec la structure actuelle de la sous-section non interactif et les liens d'entrée dans ce dépôt ; cette page ne regroupe que « le mode non interactif convient aux scripts, batch et pipelines » sans promettre des flags de commande spécifiques.
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 ---
 
 Beaucoup entendent d'abord « mode non interactif » et pensent « Codex sans chat ».

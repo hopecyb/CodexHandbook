@@ -8,10 +8,9 @@ title: Создание первого Skill
 description: Создайте с нуля готовый к коммиту Skill pr-review, протестируйте его и поделитесь им с командой.
 locale: ru
 source_locale: zh-CN
-source_revision: 'aa4baf7'
-translation_status: stale
+source_revision: 'dd4569d'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Если вы уже умеете ставить задачи, но ещё не создавали Skill, на этой странице описан базовый процесс разработки первого из них.

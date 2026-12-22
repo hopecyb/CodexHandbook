@@ -14,10 +14,9 @@ sidebar:
   order: 5
 locale: de
 source_locale: zh-CN
-source_revision: "2f7ff71"
-translation_status: stale
+source_revision: '661d1cd'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 Lernpfade **ordnen nur die Reihenfolge** — sie kopieren keine Langtexte aus Produkthandbuch oder Fachkapiteln.

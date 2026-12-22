@@ -21,10 +21,9 @@ title: Tổng quan về Hooks
 description: Tìm hiểu cách phát hiện cấu hình, rà soát tin cậy, bộ xử lý và ranh giới bảo mật của Hook.
 locale: vi
 source_locale: zh-CN
-source_revision: '595bd2a'
-translation_status: stale
+source_revision: '1d2eb43'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-11-19
 ---
 
 Hooks cho phép chạy script lệnh hoặc công cụ của máy chủ MCP đã kết nối tại các điểm trong vòng lặp Agent của Codex. Các ứng dụng thường gặp gồm quét khóa trong prompt, áp dụng chính sách gọi công cụ, ghi nhật ký kiểm toán, tóm tắt phiên và kiểm tra trước khi dừng.

@@ -7,10 +7,9 @@ title: Tipos de eventos Hook
 description: Escolher eventos ao longo do ciclo de vida da sessão, do turno, das chamadas de ferramentas, da compactação e dos subagentes.
 locale: pt
 source_locale: zh-CN
-source_revision: '68a5b0e'
-translation_status: stale
+source_revision: 'b2c56f9'
+translation_status: draft
 translated_at: "2026-09-20"
-reviewed_at: 2026-10-26
 ---
 
 Ao escolher um Hook, a primeira pergunta não é «como escrever o script?», mas sim «deve atuar antes ou depois do efeito secundário?». Um script ligado ao evento errado pode limitar-se a comunicar o problema depois de ele acontecer.

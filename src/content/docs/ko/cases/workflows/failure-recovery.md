@@ -3,10 +3,9 @@ title: 실패 복구
 description: 작업이 빗나가거나, 테스트가 빨간색이 되거나, 컨텍스트가 소진될 때—안전하게 되돌리고 이어 가는 방법입니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '847e22a'
-translation_status: stale
+source_revision: '73eafcb'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud

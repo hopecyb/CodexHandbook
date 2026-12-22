@@ -3,10 +3,9 @@ title: 장시간 작업 프롬프트
 description: 단계 분할, 체크포인트, 인수인계 정보입니다.
 locale: ko
 source_locale: zh-CN
-source_revision: "450ed9d"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: "2026-10-26"
+source_revision: 'bfcc6ef'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
@@ -43,7 +42,7 @@ legacyVerification:
 - 검증 실행
 - 인수인계 작성
 
-이 모두를 “한 번에 끝내기”로 섞으면 위험이 크게 올라갑니다.
+이 모두를 “한 번에 끝내기”로 섞으면, 문제가 생겼을 때 이해, 설계, 구현, 검증 중 어디가 잘못됐는지 판단하기가 더 어렵습니다. 여기서 강조하는 것은 문제 위치를 찾기 쉽다는 점이며, 일률적인 실패율 변화를 측정했다고 주장하는 것은 아닙니다.
 
 ## 흔한 오해
 

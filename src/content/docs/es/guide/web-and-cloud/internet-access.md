@@ -4,15 +4,14 @@ description: Distingue el acceso durante la instalación del acceso del Agent y 
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 locale: es
 source_locale: zh-CN
-source_revision: '5bbb905'
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '9a009e4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
-reviewed_at: 2026-10-25
 ---
 
 Cloud tiene dos fases distintas de acceso a la red:
@@ -54,7 +53,7 @@ Una tarea necesita consultar la documentación de una API pública:
 
 ## Relación esencial con los Secrets
 
-Los Secrets de Cloud se eliminan antes de la fase Agent, lo que reduce el riesgo de que este envíe directamente un Secret usado durante setup. Sin embargo, aún podría enviar variables de entorno ordinarias, contenido del repositorio y datos generados por la tarea. No disfraces valores sensibles como variables normales para eludir el ciclo de vida de los Secrets.
+El valor original de una direct environment variable pueden leerlo los programas del entorno; un network secret se expone como placeholder y el proxy lo sustituye solo en solicitudes HTTPS que coinciden con los dominios permitidos. Ambos pueden tener efecto durante la fase de la tarea, así que no des por hecho que los secrets desaparecen siempre antes de que empiece el Agent. Acota dominios, puertos y métodos, usa credenciales de mínimo privilegio y revisa los registros y los destinos salientes.
 
 ## Lista de aceptación
 
@@ -68,4 +67,4 @@ Los Secrets de Cloud se eliminan antes de la fase Agent, lo que reduce el riesgo
 ## Fuentes oficiales
 
 - [Acceso del Agent a Internet](https://learn.chatgpt.com/docs/cloud/internet-access)
-- [Entornos Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Entornos Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)

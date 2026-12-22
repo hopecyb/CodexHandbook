@@ -8,12 +8,11 @@ title: Premiers pas
 description: Du compte et de l'installation à une première tâche vérifiable.
 locale: fr
 source_locale: zh-CN
-source_revision: "62fb65d"
-translation_status: stale
+source_revision: '04a4189'
+translation_status: draft
 translated_at: '2026-09-20'
 sidebar:
   order: 4
-reviewed_at: '2026-10-26'
 ---
 L'objectif est d'accomplir une première tâche dans un **projet d'entraînement sûr**, puis d'apprendre à examiner, accepter, corriger ou annuler le résultat.
 

@@ -5,15 +5,14 @@ sidebar:
   order: 14
 locale: ko
 source_locale: zh-CN
-source_revision: '8fa3f8c'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: "2026-10-26"
+source_revision: '493ddd4'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
   basis: 현재 Codex의 샌드박스, 승인, 보안 공식 설명과 대조했습니다. 운영 체제 수준 실행 경계, 승인 정책, 작업 제약, 사람의 검토를 구분하고 로컬과 Cloud의 네트워크 모델을 별도로 설명합니다.
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Codex를 안전하게 사용하려면 두 제어 계층을 함께 봐야 합니다. **샌드박스는 기술적으로 접근할 수 있는 범위를 정하고, 승인 정책은 현재 경계를 넘기 전에 사용자에게 질문할지를 정합니다.**
@@ -29,7 +28,7 @@ Codex를 안전하게 사용하려면 두 제어 계층을 함께 봐야 합니�
 | 작업 제약 | 이번 작업에서 무엇을 하고 하지 말아야 하는가? | 수정 허용 디렉터리, 금지 동작, 검증 명령 |
 | 사람의 검토 | 실행된 결과를 받아들일 수 있는가? | diff, 로그, 테스트, 외부 부작용 |
 
-작업 제약은 샌드박스를 대신할 수 없고, 샌드박스도 최종 검토를 대신할 수 없습니다. 각각 의도, 실행 경계, 결과의 완료 기준 확인를 담당합니다.
+작업 제약은 샌드박스를 대신할 수 없고, 샌드박스도 최종 검토를 대신할 수 없습니다. 각각 의도, 실행 경계, 결과의 완료 기준 확인을 담당합니다.
 
 ## 하나의 동작이 안전 경계를 통과하는 과정
 
@@ -50,7 +49,14 @@ Codex가 명령 실행이나 도구 호출을 준비할 때 다음 순서로 이
 | App / CLI / IDE의 로컬 작업 | 운영 체제 수준 샌드박스와 현재 승인 정책 | 로컬 작업은 보통 외부망 의존을 기본 전제로 하지 않음. 필요하면 명시적으로 승인하거나 설정 | 작업 공간 범위, 명령, 프로젝트 밖 경로, 네트워크 목적 |
 | Cloud 작업 | OpenAI 관리 격리 컨테이너 | 설정 단계는 환경 설정에 따라 네트워크 사용 가능. Agent 단계는 명시적으로 켜지 않으면 기본 차단 | 저장소, 환경 설정, 허용 도메인, 반환된 diff와 검증 증거 |
 
-Cloud 환경의 Secrets는 설정 단계에서만 사용하며 Agent 단계가 시작되기 전에 제거됩니다. 최소 권한을 지키고 무관한 프로덕션 자격 증명을 작업 환경에 넣지 마세요.
+Cloud 환경의 민감한 값은 수명 주기가 하나로 통일되어 있지 않습니다.
+
+| 유형 | Agent/프로그램이 보는 것 | 사용 가능한 단계 | 주요 경계 |
+|---|---|---|---|
+| Environment variable | 환경 안의 프로그램이 원래 값을 읽을 수 있음 | 환경 설정에 따라 setup 단계와 작업 단계 | 작업에 꼭 필요한 값만 넣기. 코드, 로그, 하위 프로세스가 모두 접근할 수 있음 |
+| Network secret | Agent는 placeholder를 보며, 프록시가 일치하는 요청에서만 실제 값으로 바꿈 | setup 단계와 작업 단계 모두 사용 가능 | 허용 도메인에 대한 HTTPS 요청에서만 치환. 원래 값을 프로그램에 직접 넘기는 방식은 지원하지 않으며, 유출 위험이 0이라는 뜻도 아님 |
+
+secret이 Agent 시작 전에 일괄 제거된다고 더는 가정하지 마세요. 용도에 맞게 유형을 고르고, 허용 도메인과 포트를 좁히고, 무관한 프로덕션 자격 증명을 작업 환경에 넣지 말고, 로그, 빌드 출력, 네트워크 목적지를 점검하세요.
 
 ## 승인 요청을 볼 때 네 단계로 판단하기
 
@@ -110,3 +116,8 @@ src/auth와 tests/auth만 수정하세요.
 - **Hooks가 샌드박스를 대체한다**: Hook은 추가 보호 및 감사 계층이지 운영 체제의 강제 격리를 대신하지 않습니다.
 
 제품 설정은 [CLI 승인과 샌드박스](/ko/guide/cli/approvals-and-sandbox/)와 [데스크톱 App 설정](/ko/guide/desktop-app/settings/), 작업 작성법은 [제약과 경계](/ko/prompts/constraints-and-boundaries/)를 참고하세요.
+
+## 공식 근거
+
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

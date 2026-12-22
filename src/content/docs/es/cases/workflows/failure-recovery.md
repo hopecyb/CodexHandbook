@@ -3,10 +3,9 @@ title: Recuperación ante fallos
 description: Cuando la tarea se desvía, los tests fallan o se agota el contexto — cómo retroceder con seguridad y continuar.
 locale: es
 source_locale: zh-CN
-source_revision: "847e22a"
-translation_status: stale
+source_revision: '73eafcb'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud

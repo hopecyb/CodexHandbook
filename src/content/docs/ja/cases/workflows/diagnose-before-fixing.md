@@ -3,10 +3,9 @@ title: 診断してから修正
 description: 本番問題と根深い bug——証拠チェーンを構築してから手を入れる。
 locale: ja
 source_locale: zh-CN
-source_revision: "18193b0"
-translation_status: stale
-translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
+source_revision: '884f0ca'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
@@ -14,7 +13,7 @@ legacyVerification:
   checkedAt: "2026-07-26"
 ---
 
-Codex にいきなり bug 修正をさせると、手戻り率は通常高くなります。診断ワークフローは **症状 → 仮説 → 証拠 → 最小修正** をより重視します。
+根本原因が確認できないうちに bug を直接修正すると、無関係な変更が混ざりやすく、後で判断するときの比較対象も失われます。ここでは編集上の提案として **症状 → 仮説 → 証拠 → 最小修正** の順を採ります。このサイトに「手戻り率」の統計はありません。この順序はレビューしやすくするためのもので、効果を保証するものではありません。
 
 ## いつ使うか
 

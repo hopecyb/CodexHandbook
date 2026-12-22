@@ -8,10 +8,9 @@ title: Use a Skill
 description: Explicit and implicit Skill triggers, and how to write a good description.
 locale: en
 source_locale: zh-CN
-source_revision: '5fd7e53'
-translation_status: stale
+source_revision: 'a3b6c04'
+translation_status: draft
 translated_at: 2026-07-26
-reviewed_at: "2026-10-25"
 ---
 
 A common early mistake is thinking "once installed, it just works." Using a Skill means having Codex follow a pre-written workflow.

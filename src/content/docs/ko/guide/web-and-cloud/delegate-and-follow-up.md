@@ -3,16 +3,15 @@ title: 위임과 후속 작업
 description: 독립적으로 실행할 Cloud 작업을 시작하고 같은 대화에서 방향과 검수 결과를 조정합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: "38b322f"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '96a98dd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 legacyVerification:
   status: verified
   products: Cloud / App / IDE / CLI
-  checkedAt: '2026-08-26'
-reviewed_at: "2026-10-26"
+  checkedAt: '2026-11-19'
 ---
 
 위임은 문제를 맡겨 두고 잊는 일이 아닙니다. 목표, 제약, 환경, 완료 기준을 독립적인 Cloud 대화에 전달하는 일입니다. 작업은 백그라운드에서 실행될 수 있으며, 로그를 확인하고 맥락을 추가하거나 수정을 요청한 뒤 마지막에 diff를 검토할 수 있습니다.
@@ -20,12 +19,12 @@ reviewed_at: "2026-10-26"
 ## 위임하기 좋은 경우
 
 - 빌드나 테스트에 시간이 오래 걸립니다.
-- 입력이 이미 원격 저장소에 있습니다.
+- 입력이 이미 원격 저장소에 있거나, IDE handoff로 업로드해도 되는 로컬 소스 변경 사항을 명확히 선택했습니다.
 - 스크립트로 환경을 다시 만들 수 있습니다.
 - 현재 작업과 독립적으로 진행할 수 있습니다.
 - 결과를 바로 병합하지 않고 검토할 계획입니다.
 
-로컬의 커밋하지 않은 상태, 로컬 서비스, 지속적인 사람의 조작이 필요한 작업은 우선 로컬에서 진행하세요.
+로컬 서비스나 지속적인 사람의 조작에 의존하는 작업은 우선 로컬에 남겨 두세요. 커밋하지 않은 변경 사항이 IDE handoff를 거쳐 Cloud로 들어간다면 위임 전에 diff, 추적되지 않은 파일, secrets를 반드시 점검하세요. Web/원격 저장소에서 직접 시작한다면 필요한 변경 사항을 먼저 push해야 합니다.
 
 ## 완전한 위임 요청의 예
 
@@ -72,3 +71,4 @@ Cloud 작업은 Web, IDE, GitHub, GitLab(Beta), Linear, Slack에서 시작할 �
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [오래 실행되는 작업](https://learn.chatgpt.com/docs/long-running-work)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

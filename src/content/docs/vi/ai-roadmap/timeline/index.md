@@ -3,15 +3,23 @@ title: Chỉ mục sự kiện và chủ đề
 description: Tìm hiểu các chủ đề kỹ thuật ứng dụng AI theo sự kiện có nguồn rõ ràng, không coi ngày công bố là nguồn gốc khái niệm.
 locale: vi
 source_locale: zh-CN
-source_revision: "847b43b"
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-09-20
+source_revision: 'b930f0c'
+translation_status: draft
+translated_at: '2026-12-22'
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: Trang này chỉ duy trì chỉ mục sự kiện theo chủ đề; thay đổi sản phẩm hiện tại do cổng riêng trên trang đầu lộ trình và Changelog chính thức đảm nhiệm.
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
 ---
 
 Bản đồ này tách các sự kiện công khai có thể kiểm chứng khỏi gợi ý học tập. **Ngày tháng chỉ gắn với bài báo, thông báo hoặc bài viết nêu trong từng dòng; nó không tự động đánh dấu lúc khái niệm ra đời, được cả ngành áp dụng hay năng lực đã trưởng thành.** Các kỹ thuật có thể dùng đồng thời, và thứ tự thời gian không phải lộ trình học hoặc nâng cấp bắt buộc.
 
 Mỗi trang chủ đề cung cấp nguồn sơ cấp, giới hạn áp dụng và bài thực hành trên trang. Đối chiếu nguồn không đồng nghĩa với chạy thử phần mềm. URL cũ được giữ lại, vì thế năm tháng trong URL có thể khác ngày sự kiện đã sửa. Hãy theo ngày trong nội dung.
+
+Các thay đổi sản phẩm hiện tại như mô hình, Hooks, Automations, Record & Replay, Appshots không được gộp vào dòng thời gian chủ đề này; hãy xem [cổng thay đổi sản phẩm hiện tại trên trang đầu lộ trình](/vi/ai-roadmap/#cổng-thay-đổi-sản-phẩm-hiện-tại) và [Changelog chính thức](https://learn.chatgpt.com/docs/changelog).
 
 | Ngày | Loại | Chủ đề và sự kiện cụ thể |
 |---|---|---|

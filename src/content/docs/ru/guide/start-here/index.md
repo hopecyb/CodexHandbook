@@ -10,10 +10,9 @@ sidebar:
   order: 1
 locale: ru
 source_locale: zh-CN
-source_revision: '953fb89'
-translation_status: stale
+source_revision: '23cfb81'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Это руководство написано прежде всего для **начинающих пользователей AI**. Мы не предполагаем, что вы уже знакомы с терминалом, Git или Agent, и постепенно объясняем все возможности, которые встретятся дальше.

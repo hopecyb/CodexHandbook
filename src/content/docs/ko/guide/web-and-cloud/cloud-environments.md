@@ -3,16 +3,15 @@ title: Cloud 환경
 description: Codex Cloud의 런타임, 의존성, setup, 캐시, 저장소 시작점을 설정합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: "1745f70"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '80b437f'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
 legacyVerification:
   status: verified
   products: Cloud
-  checkedAt: '2026-08-26'
-reviewed_at: "2026-10-26"
+  checkedAt: '2026-11-19'
 ---
 
 Cloud 환경은 Codex가 특정 저장소에 무엇을 설치하고 실행할지 정의합니다. 내 노트북 설정을 그대로 물려받지는 않습니다. 로컬에서는 실행되지만 Cloud에서 실패한다면 런타임, 의존성, 변수, 네트워크부터 비교하세요.
@@ -54,10 +53,10 @@ Cloud는 새 채팅과 후속 작업을 빠르게 처리하기 위해 컨테이�
 
 setup, maintenance, 환경 변수 또는 secrets를 바꾸면 캐시가 자동으로 무효화됩니다. 저장소 변경으로 캐시가 호환되지 않을 때는 **Reset cache**를 수동으로 실행하세요. Business와 Enterprise의 환경 캐시는 해당 환경에 접근할 수 있는 사용자가 공유할 수 있으므로, 재설정이 작업 공간의 다른 사용자에게 영향을 줄 수 있습니다.
 
-## 환경 변수와 Secret
+## 환경 변수와 Network secret
 
-- 환경 변수는 setup과 Agent 단계 전체에서 사용할 수 있습니다.
-- Secret은 setup 단계에서만 복호화되고 Agent가 시작하기 전에 제거됩니다.
+- direct environment variable의 원래 값은 환경 안의 프로그램이 읽을 수 있으며, setup과 작업 단계에서 사용할 수 있습니다.
+- network secret은 Agent에게 placeholder를 노출하고, 프록시가 허용된 대상에 일치하는 HTTPS 요청에서만 실제 값으로 바꿉니다. setup과 작업 단계에서도 사용할 수 있습니다.
 - setup 단계에는 인터넷 접근이 허용됩니다.
 - Agent 단계는 기본적으로 인터넷이 차단되며 환경별로 따로 열 수 있습니다.
 
@@ -76,5 +75,5 @@ setup, maintenance, 환경 변수 또는 secrets를 바꾸면 캐시가 자동�
 
 ## 공식 근거
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [codex-universal 이미지](https://github.com/openai/codex-universal)

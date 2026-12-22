@@ -8,10 +8,9 @@ title: Anatomy of a good task
 description: Goal, background, inputs, constraints, acceptance, and permission boundaries.
 locale: en
 source_locale: zh-CN
-source_revision: 'b933eca'
-translation_status: stale
+source_revision: '6cbd785'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 ---
 
 A requirement with too much unstructured information mixes outcomes, boundaries, and acceptance. Codex must then fill the gaps.

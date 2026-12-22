@@ -3,10 +3,9 @@ title: Token·컨텍스트·압축
 description: 컨텍스트 창·점유와 압축을 이해합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: 'cd44efe'
-translation_status: stale
+source_revision: '1a5b40b'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 sidebar:
   order: 100
 legacyVerification:

@@ -3,10 +3,9 @@ title: Zuerst diagnostizieren, dann fixen
 description: "Produktionsprobleme und hartnäckige Bugs — zuerst eine Beweiskette aufbauen, dann eingreifen."
 locale: de
 source_locale: zh-CN
-source_revision: "18193b0"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: '884f0ca'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: "App / CLI / IDE / Cloud"
@@ -15,7 +14,7 @@ legacyVerification:
   checkedAt: '2026-07-26'
 ---
 
-Codex sofort zum Bugfixen zu bringen, führt oft zu hoher Nacharbeit. Der Diagnose-Workflow betont: **Symptom → Hypothese → Evidenz → minimale Korrektur**.
+Wer einen Bug ändert, bevor die Ursache bestätigt ist, bringt leicht zugleich sachfremde Änderungen hinein und nimmt späteren Urteilen den Vergleich. Unser redaktioneller Vorschlag lautet: **Symptom → Hypothese → Evidenz → minimale Korrektur**. Diese Website führt keine Statistik zur „Nacharbeitsquote“; die Reihenfolge soll die Überprüfbarkeit erhöhen und ist keine Wirkungsgarantie.
 
 ## Wann verwenden
 

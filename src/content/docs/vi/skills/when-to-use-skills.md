@@ -8,10 +8,9 @@ title: Khi nào dùng Skills
 description: Quyết định Tác vụ có nên đóng thành Skill, và phân công với lệnh slash, MCP.
 locale: vi
 source_locale: zh-CN
-source_revision: '7b72e00'
-translation_status: stale
+source_revision: '48390fa'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Khi mới làm quen Skill, câu hỏi thường gặp là: việc này có đáng làm thành một Skill riêng không.

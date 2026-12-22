@@ -7,10 +7,9 @@ title: MCP overview
 description: Understand MCP clients, servers, tools, authentication, and security boundaries.
 locale: en
 source_locale: zh-CN
-source_revision: '98a0626'
-translation_status: stale
+source_revision: 'f5574ab'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: "2026-10-25"
 ---
 
 MCP turns “the model wants an external capability” into a structured tool call. It connects third-party documentation, browsers, Figma, issue trackers, and internal services.

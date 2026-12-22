@@ -8,12 +8,11 @@ title: Gérer l'incertitude
 description: Demander des précisions plutôt qu'inventer quand il manque des informations.
 locale: fr
 source_locale: zh-CN
-source_revision: "839ce22"
-translation_status: stale
-translated_at: '2026-09-20'
+source_revision: 'c5f1a4e'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 50
-reviewed_at: '2026-10-26'
 ---
 Quand les informations manquent, clarifiez-les avant de poursuivre.
 
@@ -63,7 +62,7 @@ Deux points comptent davantage :
 
 ### 3. Poser des questions ne ralentit pas forcément le travail
 
-Une étape supplémentaire au début évite souvent des corrections plus tard.
+Cela ajoute en apparence une étape, mais elle peut d'abord révéler une information préalable manquante et éviter d'étendre les modifications sur la base d'une hypothèse non confirmée. Ce site n'a pas mesuré l'effet de cette pratique sur le volume de retouches.
 
 Bien des problèmes prennent de l'ampleur après un « on va commencer en devinant ».
 

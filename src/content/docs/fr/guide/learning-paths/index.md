@@ -7,8 +7,8 @@ title: Parcours d'apprentissage
 description: Ordre de lecture organisé par rôle, avec liens vers le contenu de référence.
 locale: fr
 source_locale: zh-CN
-source_revision: "2f7ff71"
-translation_status: stale
+source_revision: '661d1cd'
+translation_status: draft
 translated_at: 2026-09-20
 sidebar:
   order: 5
@@ -17,7 +17,6 @@ legacyVerification:
   products: App / CLI / IDE
   basis: Les parcours par rôle et les étapes du parcours débutant ont été recoupés avec la structure actuelle du dépôt. Cette page organise uniquement l’ordre de lecture par rôle et ne décrit pas de comportements du produit susceptibles de changer.
   checkedAt: '2026-07-26'
-reviewed_at: 2026-10-26
 ---
 
 Les parcours d'apprentissage **organisent uniquement l'ordre de lecture** ; ils ne reproduisent pas les longs articles du manuel produit ou des dossiers sur les capacités.

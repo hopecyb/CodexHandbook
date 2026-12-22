@@ -7,10 +7,9 @@ title: MCP-Verbindungen debuggen
 description: Grenze MCP-Fehler auf Konfiguration, Transport, Authentifizierung oder Werkzeug ein.
 locale: de
 source_locale: zh-CN
-source_revision: 'de0bea5'
-translation_status: stale
+source_revision: 'fa1e1e7'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
 ---
 
 MCP-Fehler werden häufig nur als „Werkzeug funktioniert nicht“ beschrieben. Schneller ist es, zuerst die fehlerhafte Ebene zu bestimmen und dann genau eine Variable zu ändern.

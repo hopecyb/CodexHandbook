@@ -3,10 +3,9 @@ title: 拡張方式の選び方
 description: 永続化したい対象に応じて、プロンプト、AGENTS.md、Skill、MCP、Hook、Plugin、Scheduled task を選ぶ。
 locale: ja
 source_locale: zh-CN
-source_revision: 'ef86d5a'
-translation_status: stale
+source_revision: '07c52ee'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: ChatGPT Web / デスクトップ App / Codex CLI / IDE（対応範囲は方式によって異なる）

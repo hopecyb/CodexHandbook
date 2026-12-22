@@ -10,10 +10,9 @@ sidebar:
   order: 30
 locale: en
 source_locale: zh-CN
-source_revision: '543d14e'
-translation_status: stale
+source_revision: 'cd07b0c'
+translation_status: draft
 translated_at: 2026-07-26
-reviewed_at: "2026-10-25"
 ---
 
 Codex often produces **file changes in the repo** or **new artifacts** (docs, images, config). This section covers best practices by file type so you do not end up with “generated but unusable.”

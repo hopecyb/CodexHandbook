@@ -21,10 +21,9 @@ title: Vue d’ensemble des Hooks
 description: Comprendre la découverte des configurations Hook, la revue de confiance, les gestionnaires et les limites de sécurité.
 locale: fr
 source_locale: zh-CN
-source_revision: '595bd2a'
-translation_status: stale
+source_revision: '1d2eb43'
+translation_status: draft
 translated_at: "2026-09-20"
-reviewed_at: 2026-11-19
 ---
 Les Hooks permettent d’exécuter des scripts de commande ou des outils de serveurs MCP déjà connectés pendant la boucle de l’Agent Codex. Ils servent notamment à détecter des secrets dans les prompts, appliquer des règles aux appels d’outils, tenir des journaux d’audit, résumer les sessions ou vérifier le travail avant l’arrêt.
 

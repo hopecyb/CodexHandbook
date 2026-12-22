@@ -1,52 +1,53 @@
 ---
 title: Thú cưng Codex
-description: "Tìm hiểu Codex Pets là gì, hoạt động ra sao và cần kiểm tra gì khi cài đặt hoặc tạo một pet."
+description: "Hiểu thú cưng Codex theo góc nhìn phổ cập: nó là gì, hoạt động ra sao, cần chú ý gì khi cài đặt và tạo."
 locale: vi
 source_locale: zh-CN
-translation_status: stale
-translated_at: 2026-09-20
-source_revision: '9f607af'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: 'e4a422c'
 contentType: guide
-editorialStatus: review
+editorialStatus: verified
 verification:
-  kind: editorial
-  checkedAt: "2026-09-18"
-  summary: "Đã bổ sung giới hạn về định dạng và khôi phục, nhưng website chưa có hồ sơ thử nghiệm cài đặt, phát hoạt ảnh hoặc gỡ bỏ với một ứng dụng khách và gói Pet cụ thể. Hãy kiểm tra thư mục và menu theo phiên bản đích."
-reviewed_at: 2026-10-26
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: "Đã đối chiếu tài liệu Pets và Commands chính thức, đổi lộ trình chính sang tạo trên máy tính, tải lên Web và lệnh CLI; không coi định dạng thư mục riêng là hợp đồng công khai."
+  evidence:
+    - label: OpenAI Pets
+      href: https://learn.chatgpt.com/docs/pets
+    - label: OpenAI Commands
+      href: https://learn.chatgpt.com/docs/reference/commands
 ---
 
-Website này chưa hoàn tất thử nghiệm khả năng tương thích của một ứng dụng khách và gói Pet cụ thể. Trước tiên hãy ghi phiên bản và nguồn, rồi dùng [hồ sơ tương thích và khôi phục](/vi/guide/reference/resource-compatibility/) để đối chiếu kết quả thực tế. Hình minh họa chỉ giải thích cấu trúc, không phải hợp đồng định dạng cho mọi phiên bản.
+Thú cưng Codex là yếu tố đồng hành dạng hoạt ảnh trong giao diện ChatGPT/Codex. Nó không phải năng lực của mô hình, cũng không thay đổi quyền, tác vụ hay đầu ra của Agent. Lối vào công khai hiện tại lấy việc tạo, tải lên hoặc chọn ngay trong sản phẩm làm chuẩn, không cần tự dựng thư mục `~/.codex/pets`.
 
+![Minh họa: một thú cưng pixel art nhỏ tựa bên cửa sổ mã Codex, vui vẻ đồng hành](/illustrations/vi/pets-hero.webp)
 
-Codex Pets là các yếu tố đồng hành dạng hoạt ảnh xuất hiện trong client Codex. Chúng không phải năng lực mô hình hay công cụ tự động hóa, mà là tài nguyên hình ảnh cục bộ. Client có thể dùng chúng để biểu đạt các trạng thái như đang làm việc, chờ, hoàn tất, lỗi hoặc đang cần bạn can thiệp.
+Mục này giải thích các lối vào công khai hiện tại, giới hạn tệp và an toàn tài nguyên. Trang này không cung cấp danh sách tài nguyên pet và không xem trang tài nguyên bên ngoài là nguồn chính thức.
 
-![Minh họa: một thú cưng pixel art nhỏ ngồi bên mép cửa sổ mã Codex](/illustrations/vi/pets-hero.webp)
+## Các lối vào công khai hiện tại
 
-Mục này mang tính phổ cập. Nó giải thích khái niệm cơ bản, cấu trúc tệp thường gặp, ranh giới an toàn khi cài đặt và mối quan hệ giữa hình ảnh và metadata khi tạo một Pet. Trang này không cung cấp danh sách tài nguyên pet và không xem bất kỳ thư viện bên ngoài nào là nguồn chính thức.
+![Minh họa: ba thứ bay ra từ một gói tài nguyên đang mở — thẻ siêu dữ liệu, bảng hoạt ảnh nhiều khung và cuộn giấy phép](/illustrations/vi/pets-anatomy.webp)
 
-## Thường gồm những gì
+| Nơi dùng | Lối vào | Ghi chú |
+|---|---|---|
+| App máy tính | Settings → Pets → Create pet | Tạo và quản lý ngay trong sản phẩm, giao diện thay đổi theo phiên bản |
+| ChatGPT Web | Settings → Personalization → Pet → Upload pet | Tải lên một tệp sprite sheet trong suốt đúng đặc tả |
+| CLI | `/pets` hoặc `/pet` | Cần iTerm2 3.6+, Kitty graphics hoặc Sixel; không dùng được trong tmux/Zellij |
 
-![Minh họa: một hộp tài nguyên mở ra với ba thứ bay lên — thẻ siêu dữ liệu, bảng sprite hoạt ảnh và cuộn giấy giấy phép](/illustrations/vi/pets-anatomy.webp)
+Tệp tải lên Web hiện yêu cầu **1536 × 1872 px, nền trong suốt, PNG hoặc WebP, tối đa 20 MiB**. Web Pet chỉ xuất hiện trong các Work chats của ChatGPT được hỗ trợ; Pet tùy chỉnh trên máy tính được lưu ở máy, không tự đồng bộ lên Web. Tiện ích IDE không có Pet picker hay Pet nổi. Đây là thông tin sản phẩm có ghi ngày, trước khi dùng vẫn nên lấy chỉ dẫn trên giao diện làm chuẩn.
 
-Một Pet thường có thể hiểu là một gói cục bộ nhỏ:
+## Vì sao cần hiểu về nó
 
-- `pet.json`: metadata như định danh, tên hiển thị, mô tả và đường dẫn hoạt ảnh.
-- `spritesheet.webp`: bảng ảnh gộp nhiều khung hoạt ảnh, được ứng dụng đọc theo một lưới cố định.
-- Thư mục pet: nơi giữ metadata và asset cùng nhau.
+Hiểu cấu trúc Pets giúp bạn phán đoán ba việc:
 
-Nhìn theo cách này, Codex Pet gần với tài nguyên giao diện hoặc widget hình ảnh nhỏ hơn là một chương trình chạy qua mạng.
-
-## Vì sao cần hiểu cấu trúc
-
-Hiểu cấu trúc Pets giúp bạn trả lời ba câu hỏi thực tế:
-
-- Khi cài đặt: tệp nên đặt ở đâu và script nào cần đọc kỹ.
-- Khi sửa lỗi: vì sao pet không xuất hiện hoặc hoạt ảnh không phát.
-- Khi tạo: frame ảnh, nền trong suốt, metadata và ghi chú giấy phép đảm nhiệm phần nào.
+- Khi bật: chọn đúng lối vào của sản phẩm, không chạy script cài đặt không rõ nguồn gốc.
+- Khi sửa lỗi: kiểm tra việc tài khoản đã được mở tính năng chưa, phiên bản client, khả năng tương thích terminal và giới hạn tệp.
+- Khi tạo: xử lý nền trong suốt, kích thước khung ảnh và giấy phép tài nguyên.
 
 ## Lộ trình đọc
 
-1. [Cài đặt Codex Pet](./install/): hiểu thư mục, kích hoạt và kiểm tra an toàn.
-2. [Tạo Codex Pet](./create/): hiểu cách hình ảnh trở thành tài nguyên có thể tải.
+1. [Bật hoặc tải lên Codex Pet](./install/): thao tác theo ba con đường máy tính, Web và CLI.
+2. [Tạo Codex Pet](./create/): chuẩn bị ảnh đơn mà việc tải lên Web hiện cần, đồng thời giữ lại nguồn và giấy phép.
 
-Quản lý Pets như những gói cục bộ nhỏ và rõ ràng sẽ ổn định hơn việc dán lệnh không rõ nguồn gốc, đồng thời dễ bảo trì lâu dài hơn.
+Định dạng thư mục riêng `pet.json + spritesheet.webp` trong các hướng dẫn cũ không xuất hiện trong hợp đồng công khai hiện tại. Nó có thể thuộc phiên bản trước đây, cách triển khai nội bộ hoặc công cụ cộng đồng; trừ khi phiên bản đích cung cấp giải thích có thể kiểm chứng, đừng coi nó là cách cài đặt chung.

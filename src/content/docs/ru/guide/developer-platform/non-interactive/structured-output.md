@@ -2,16 +2,15 @@
 legacyVerification:
   status: "verified"
   products: "CLI / API"
-  basis: "В документации по моделям и их сравнению в OpenAI API по-прежнему указаны `Structured outputs`. Эта страница ограничена общими практиками создания стабильных интерфейсов вывода для неинтерактивного режима; JSON-схема, валидация и резервные сценарии являются инженерными рекомендациями."
-  checkedAt: "2026-07-26"
-reviewed_at: 2026-11-19
+  basis: "Страница сверена с текущими Non-interactive mode и CLI reference: проверено назначение `--output-schema`, `-o/--output-last-message` и потока событий JSONL `--json`."
+  checkedAt: "2026-11-19"
 title: Структурированный вывод
 description: Настройте машиночитаемые результаты exec для последующих шагов, панелей мониторинга и контрольных этапов.
 locale: ru
 source_locale: zh-CN
-source_revision: 'e80b5d7'
-translation_status: stale
-translated_at: 2026-11-19
+source_revision: '68a69d7'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 ---
@@ -25,7 +24,7 @@ sidebar:
 ## О чём эта страница
 
 - Когда требовать JSON, таблицу Markdown или фиксированные поля
-- Как определять схему в промпте
+- Как привязать JSON Schema через `--output-schema`
 - Что делать при ошибке разбора
 
 ## Распространённые заблуждения
@@ -47,31 +46,72 @@ JSON и схема — не инженерная придирка. Они важ
 
 Если следующий потребитель — `jq`, скрипт, панель, правило контрольного этапа или бот автокомментариев, не полагайтесь только на свободный естественный язык.
 
-## Минимальный вариант
+## Минимальный рабочий вариант
 
-Зафиксируйте требования к формату в конце промпта:
+Сначала сохраните интерфейс вывода как версионируемую JSON Schema, например `schemas/review-output.json`:
 
-```text
-…(текст задачи)…
-
-Требования к выводу:
-- Выведи только один объект JSON без ограждения кода Markdown
-- Поля: {"pass": boolean, "findings": [{"severity":"P0|P1|P2", "file":"", "message":""}]}
-- Если проблем нет, findings должен быть пустым массивом
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pass", "findings"],
+  "properties": {
+    "pass": { "type": "boolean" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "message"],
+        "properties": {
+          "severity": { "enum": ["P0", "P1", "P2"] },
+          "file": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}
 ```
 
-Разбор в оболочке (эскиз):
+Пусть CLI проверит итоговое сообщение и запишет его в файл, а следующий этап проверит бизнес-условия:
 
 ```bash
-result=$(codex exec --cd . "$(cat prompts/structured-review.md)")
-echo "$result" | jq -e '.pass == true'
+mkdir -p artifacts
+tmp=$(mktemp artifacts/.review.XXXXXX)
+if codex exec --cd . \
+    --output-schema schemas/review-output.json \
+    --output-last-message "$tmp" \
+    "$(cat prompts/structured-review.md)" \
+  && jq -e '.pass == true' "$tmp" >/dev/null; then
+  mv "$tmp" artifacts/review.json || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+Временный файл и окончательный artifact находятся в одном каталоге, и атомарная замена происходит, только если успешны команда, проверка по схеме и бизнес-условие. При сбое сохраняется ненулевой код завершения, а старый artifact не выдаётся за результат этого запуска. Промпт по-прежнему должен объяснять смысл полей, но формат определяется схемой.
+
+## Три вида вывода
+
+| Способ | Что получается | Когда подходит |
+|---|---|---|
+| stdout по умолчанию | Итоговое сообщение для человека | Просмотр в терминале, простые конвейеры |
+| `-o` / `--output-last-message` | В указанный файл записывается только итоговое сообщение | artifact, работа вместе с `--output-schema` |
+| `--json` | Поток событий JSONL о ходе выполнения | Отслеживание прогресса, вызовов инструментов и телеметрии; это не один бизнес-объект JSON |
 
 ## Типичные проблемы
 
-### 1. Указано «вывести JSON», но не «только JSON»
+### 1. Только просьба «выведи JSON» в промпте
 
-Вводная фраза перед JSON ломает парсер.
+В результат могут попасть пояснения, а поля — «уплыть». В текущем CLI предпочитайте `--output-schema`; вариант только с промптом годится лишь как обходной путь для старых версий.
 
 ### 2. Имена полей меняются каждый день
 
@@ -102,7 +142,7 @@ echo "$result" | jq -e '.pass == true'
 
 ## Сравнение с SDK
 
-| | CLI + промпт JSON | SDK |
+| | CLI + output schema | SDK |
 |---|---|---|
 | Стоимость интеграции | Низкая | Средняя |
 | Безопасность типов | Соглашения + валидация | Типы SDK |
@@ -112,7 +152,7 @@ echo "$result" | jq -e '.pass == true'
 
 ## Распространённые ошибки
 
-- Модель добавляет пояснение, и разбор JSON завершается сбоем — подчеркните в промпте требование «только JSON».
+- JSON ограничивается только промптом, модель добавляет пояснения, и разбор завершается сбоем
 - Схема меняется без повышения версии, и старый CI неверно разбирает результат.
 - В журнал попадают секреты из полей JSON.
 - При ошибке разбора не определено явное поведение завершения.
@@ -126,4 +166,5 @@ echo "$result" | jq -e '.pass == true'
 
 ## Источники
 
-- Общие практики OpenAI Structured Outputs (концептуальное соответствие)
+- [OpenAI: Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)
+- [OpenAI: CLI reference](https://learn.chatgpt.com/docs/cli/reference)

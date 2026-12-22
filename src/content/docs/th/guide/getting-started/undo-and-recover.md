@@ -8,10 +8,9 @@ title: เลิกทำและกู้คืน
 description: ย้อนกลับอย่างปลอดภัยเมื่อไม่พอใจกับผลลัพธ์
 locale: th
 source_locale: zh-CN
-source_revision: "8aa3171"
-translation_status: stale
+source_revision: '4d736a5'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 100
 ---

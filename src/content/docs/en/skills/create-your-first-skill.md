@@ -8,10 +8,9 @@ title: Create your first Skill
 description: Build a committable pr-review Skill from scratch, with testing and team sharing.
 locale: en
 source_locale: zh-CN
-source_revision: 'aa4baf7'
-translation_status: stale
+source_revision: 'dd4569d'
+translation_status: draft
 translated_at: 2026-07-26
-reviewed_at: "2026-10-25"
 ---
 
 If you can assign tasks but have not built a Skill yet, this page covers the basics of your first one.

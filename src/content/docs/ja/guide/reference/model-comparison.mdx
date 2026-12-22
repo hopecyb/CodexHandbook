@@ -10,30 +10,29 @@ sidebar:
 verification:
   kind: source-checked
   checkedAt: "2026-12-16"
-  summary: "公式のモデル説明、公開評価、速度モード、単価を確認しました。当サイトでは同一条件での実測は行っていません。"
+  summary: "公式のモデルの位置づけ、公開評価、速度モード、単価を確認しました。当サイトでは同一条件でのモデル性能の実測は行っていません。"
   evidence:
-    - label: "公式モデル選択"
-      href: https://learn.chatgpt.com/docs/model-selection
-    - label: "公開評価"
+    - label: "Work と Codex のモデル"
+      href: https://learn.chatgpt.com/docs/models
+    - label: "Fast と Ultrafast"
+      href: https://learn.chatgpt.com/docs/agent-configuration/speed
+    - label: "Work と Codex のクレジット単価"
+      href: https://learn.chatgpt.com/docs/pricing
+    - label: "API 料金"
+      href: https://developers.openai.com/api/docs/pricing
+    - label: "GPT-6.2 の公開評価"
       href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
-    - label: "GPT-6.3 Astra 発表"
+    - label: "GPT-6.3 Astra の発表"
       href: https://openai.com/index/introducing-gpt-6-3-astra/
     - label: "OpenAI Voyager と GPT-Ada の発表"
       href: https://openai.com/index/voyager/
     - label: "GPT-Ada システムカード"
       href: https://deploymentsafety.openai.com/gpt-ada
-    - label: "公式速度ガイド"
-      href: https://learn.chatgpt.com/docs/agent-configuration/speed
-    - label: "API 料金"
-      href: https://developers.openai.com/api/docs/pricing
-    - label: "クレジット単価"
-      href: https://learn.chatgpt.com/docs/pricing
 locale: ja
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: 2026-12-16
-translated_at: 2026-12-16
-source_revision: '747c3ba'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '8d9a2a3'
 ---
 
 import ModelRates from '/src/components/ModelRates.astro';
@@ -49,10 +48,10 @@ import ModelRates from '/src/components/ModelRates.astro';
 | **GPT-6.2 Sol** | 日常の複数ステップ作業：コード変更、一般的なバグ修正、情報の整理。 | Standard / Fast / Ultrafast | 多くの作業の基準。まず Standard で試します。 |
 | **GPT-6.3 Astra** | 最も難しい作業：サービスをまたぐ不具合の追跡、デザイン案からの画面作成、コードによる研究仮説の検証。 | Standard / Fast | Standard 単価は GPT-6.2 Astra と同じ。Fast は 2 倍の料金で、Ultrafast はまだありません。 |
 | **GPT-6.2 Astra** | 高度な推論：モジュールをまたぐ問題の調査、複数の資料の突き合わせ、厳しい要件への対応。 | Standard / Fast / Ultrafast | GPT-6.3 Astra と同じ単価。Ultrafast が必要な場合や検証済みの手順がある場合に残します。 |
-| **GPT-6.1 Terra** | 視覚的な推論：画面や図表の読み取り、アプリ操作、小規模な修正。 | Standard / Fast | 視覚タスクで先に試す候補。API の入力・出力単価は GPT-6.2 Sol の半分です。 |
-| **GPT-6.1 Sol** | 複数ファイルのコード変更や長時間の文書作業。 | Standard / Fast / Ultrafast | Standard 単価は GPT-6.2 Sol と同じ。合格した成果物あたりの費用で比較します。 |
+| **GPT-6.1 Terra** | 視覚的な推論：スクリーンショットや図表の読み取り、画面操作、検証できる小規模な修正。 | Standard / Fast | 視覚タスクで先に試す候補。API の入力・出力単価は GPT-6.2 Sol の半分です。 |
+| **GPT-6.1 Sol** | 複数ファイルのコード変更や長い工程の文書整理。検証済みの 6.1 の手順との比較対照に向きます。 | Standard / Fast / Ultrafast | Standard 単価は GPT-6.2 Sol と同じ。合格した成果物あたりの費用で比較します。 |
 | **GPT-6 Astra** | 複雑な調査、サービス間の不具合解析、多段階の作業。 | Standard / Fast / Ultrafast | この表で Standard 単価が最も高いモデル。GPT-6.3 Astra と比較します。 |
-| **GPT-6 Sol** | 日常的なコード変更や執筆。既存の作業手順の比較基準に。 | Standard / Fast | 非キャッシュ入力と出力は GPT-6.2 Sol と同額ですが、キャッシュ入力は割高です。 |
+| **GPT-6 Sol** | 日常的なコード変更、執筆、資料整理。既存の作業手順の比較基準にできます。 | Standard / Fast | 非キャッシュ入力と出力は GPT-6.2 Sol と同額ですが、キャッシュ入力は割高です。 |
 | **GPT-6 Luna** | 手順が明確な定型作業：項目の抽出、形式の変換、小規模な編集。 | Standard / Fast | 単価は最低。大量処理の前に出力を検証します。 |
 
 [公式モデル選択](https://learn.chatgpt.com/docs/model-selection) · OpenAI が紹介した Cognition の FrontierCode 2.0 では、両方を max にしたとき、GPT-6.2 Sol と GPT-6.2 Astra の点差は 0.5 ポイント以内で、GPT-6.2 Sol の費用は約 5 分の 1 でした。この結果は同評価に限られます。 [公開評価](https://openai.com/index/introducing-gpt-6-2-astra-sol/)

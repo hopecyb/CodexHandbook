@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: 인터넷 접근
 description: 설치 단계와 Agent 단계의 인터넷 접근을 구분하고 도메인과 HTTP 메서드로 위험을 제한합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: "5bbb905"
-translation_status: stale
-translated_at: "2026-09-20"
+source_revision: '9a009e4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
-reviewed_at: "2026-10-26"
 ---
 
 Cloud에는 인터넷을 사용하는 서로 다른 두 단계가 있습니다.
@@ -54,7 +53,7 @@ Agent 인터넷 접근은 환경별로 설정합니다.
 
 ## Secret과의 중요한 관계
 
-Cloud Secret은 Agent 단계가 시작되기 전에 제거됩니다. 따라서 Agent가 setup Secret을 직접 외부로 보낼 위험은 줄어듭니다. 하지만 일반 환경 변수, 저장소 내용, 작업 중 생성된 데이터는 여전히 외부로 보낼 수 있습니다. Secret의 수명 주기를 우회하려고 민감한 값을 일반 환경 변수인 것처럼 설정하지 마세요.
+Direct environment variable의 원래 값은 환경 안의 프로그램이 읽을 수 있습니다. network secret은 placeholder로 노출되며, 허용 도메인에 일치하는 HTTPS 요청에서만 프록시가 실제 값으로 바꿉니다. 둘 다 작업 단계에서 작동할 수 있으므로, secret이 Agent 시작 전에 일괄 사라진다고 가정해서는 안 됩니다. 도메인, 포트, 메서드를 좁히고, 최소 권한 자격 증명을 사용하며, 로그와 외부 전송 대상을 점검하세요.
 
 ## 완료 확인 체크리스트
 
@@ -68,4 +67,4 @@ Cloud Secret은 Agent 단계가 시작되기 전에 제거됩니다. 따라서 A
 ## 공식 근거
 
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)

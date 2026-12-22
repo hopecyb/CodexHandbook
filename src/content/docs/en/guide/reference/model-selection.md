@@ -24,10 +24,9 @@ verification:
       href: https://openai.com/index/voyager/
 locale: en
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: 2026-10-25
-translated_at: 2026-10-24
-source_revision: '20eb508'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '9fea111'
 ---
 
 **Try GPT‑6.2 Sol for complex work, Luna for clear small tasks, and GPT‑6.3 Astra for demanding problems. In ordinary Chat, choose Instant, Thinking, or Pro.** Identify your product surface before using the relevant table.
@@ -46,7 +45,7 @@ These scenarios are editorial recommendations. Begin with the default reasoning 
 
 | Task | Suggested starting point | When to increase effort or change models | Practice and verification |
 |---|---|---|---|
-| Extract fields, convert formats, make small rewrites | GPT‑6 Luna | Try Sol if clear inputs still produce missing fields or boundary errors | [Track usage and rework](/en/guide/quality/usage-time-and-model-choice/) |
+| Extract fields, convert formats, make small rewrites | GPT‑6 Luna | Try GPT‑6.2 Sol if clear inputs still produce missing fields or boundary errors | [Track usage and rework](/en/guide/quality/usage-time-and-model-choice/) |
 | Write from several sources | GPT‑6.2 Sol | Consider GPT‑6.3 Astra if source conflicts cannot be resolved or requirements are repeatedly missed | [Write an article](/en/cases/write-an-article/) |
 | Analyze sales data and prepare a weekly report | GPT‑6.2 Sol | Increase effort if refund handling, deduplication, or period-over-period calculations remain wrong; verify results with independent calculations | [Sales report](/en/cases/analyze-a-spreadsheet/) |
 | Fix a bug or make changes across files | GPT‑6.2 Sol | Consider GPT‑6.3 Astra if dependencies across files are hard to locate or fixes repeatedly fail | [Fix and verify a bug](/en/cases/use-cases/software-development/fix-a-bug-with-verification/) |

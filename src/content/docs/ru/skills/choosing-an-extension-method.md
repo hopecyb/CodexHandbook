@@ -8,10 +8,9 @@ title: Как выбрать способ расширения
 description: Выберите промпт, AGENTS.md, Skill, MCP, Hook, Plugin или Scheduled task в зависимости от того, что требуется сохранить.
 locale: ru
 source_locale: zh-CN
-source_revision: 'ef86d5a'
-translation_status: stale
+source_revision: '07c52ee'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Чем больше механизмов расширения, тем чаще сначала выбирают модный технический термин, а уже затем пытаются подогнать под него проблему. Надёжнее начать с вопроса: **что именно я хочу сохранить или запускать автоматически?**

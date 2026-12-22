@@ -3,17 +3,16 @@ legacyVerification:
   status: "verified"
   products: "App"
   basis: "Актуальные страницы OpenAI Help Center «ChatGPT Work and Codex» и «Using Codex with your ChatGPT plan» явно разделяют local workflows и cloud tasks. Эта страница лишь кратко формулирует выбор в контексте Desktop App: локальная среда удобнее для быстрой итерации, а Cloud — для удалённых репозиториев и длительных задач."
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: Локальные и облачные задачи
 description: Переключение между локальным выполнением и Cloud в App.
 sidebar:
   order: 70
 locale: ru
 source_locale: zh-CN
-source_revision: '741f686'
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '084aaf2'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Здесь рассматривается, где выполняется задача из Desktop App: на вашем компьютере или в удалённой среде.
@@ -26,6 +25,8 @@ reviewed_at: 2026-11-19
 Основные понятия: [Локальная среда и Cloud](/ru/guide/foundations/local-vs-cloud/) · Обзор: [Web и Cloud](/ru/guide/web-and-cloud/)
 
 Перед переключением проверьте, должны ли секреты присутствовать в выбранной среде и допускает ли это сетевая политика.
+
+Если вы передаёте задачу из IDE в Cloud через handoff, контекст текущего чата может включать локальные изменения исходного кода. Перед делегированием проверьте diff, неотслеживаемые файлы и secrets: «ещё не закоммичено» не означает «не будет загружено». Запуск напрямую из Web с выбором удалённого репозитория по-прежнему начинается с удалённой ветки или коммита.
 
 ## Распространённые заблуждения
 

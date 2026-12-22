@@ -2,20 +2,19 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Web and Cloud overview
 description: The remote-task path from repository connection and reproducible environments to review and pull requests.
 locale: en
 source_locale: zh-CN
-source_revision: '86fa0ac'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '7bba6c1'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 13
 ---
 
-Codex Cloud runs coding tasks in isolated cloud environments. It is useful for long background tasks, parallel attempts, and work started from GitHub, GitLab (Beta), Linear, or Slack. It does not remotely control your computer or automatically see local unpushed files.
+Codex Cloud runs coding tasks in isolated cloud environments. It is useful for long background tasks, parallel attempts, and work started from GitHub, GitLab (Beta), Linear, or Slack. It does not “remotely control your computer”. When you create a task from the web by selecting a remote repository, it does not automatically read unpushed files on your machine; when you delegate from the IDE to Cloud, the handoff can carry local source changes from the current conversation, so check the diff, untracked files, and secrets before submitting.
 
 ![Illustration: a repository in the browser links to isolated cloud containers that run the task, and the result returns as a pull request card with a green check](/illustrations/en/web-and-cloud.webp)
 
@@ -65,4 +64,5 @@ Use a test repository with no production credentials. Ask Codex only to fix docu
 ## Official sources
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

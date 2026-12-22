@@ -12,9 +12,15 @@ verification:
   checkedAt: "2026-12-16"
   summary: "Les descriptions officielles, les évaluations publiées, les modes de vitesse et les tarifs ont été vérifiés. Ce site n’a pas mesuré les modèles dans des conditions identiques."
   evidence:
-    - label: "Guide officiel des modèles"
-      href: https://learn.chatgpt.com/docs/model-selection
-    - label: "Évaluation publiée"
+    - label: "Modèles de Work et Codex"
+      href: https://learn.chatgpt.com/docs/models
+    - label: "Fast et Ultrafast"
+      href: https://learn.chatgpt.com/docs/agent-configuration/speed
+    - label: "Tarifs en crédits Work et Codex"
+      href: https://learn.chatgpt.com/docs/pricing
+    - label: "Tarifs API"
+      href: https://developers.openai.com/api/docs/pricing
+    - label: "Évaluation de lancement de GPT-6.2"
       href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
     - label: "Annonce de GPT-6.3 Astra"
       href: https://openai.com/index/introducing-gpt-6-3-astra/
@@ -22,18 +28,11 @@ verification:
       href: https://openai.com/index/voyager/
     - label: "Fiche système de GPT-Ada"
       href: https://deploymentsafety.openai.com/gpt-ada
-    - label: "Guide officiel des vitesses"
-      href: https://learn.chatgpt.com/docs/agent-configuration/speed
-    - label: "Tarifs API"
-      href: https://developers.openai.com/api/docs/pricing
-    - label: "Tarifs en crédits"
-      href: https://learn.chatgpt.com/docs/pricing
 locale: fr
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: 2026-12-16
-translated_at: 2026-12-16
-source_revision: '747c3ba'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '8d9a2a3'
 ---
 
 import ModelRates from '/src/components/ModelRates.astro';
@@ -50,12 +49,12 @@ Commencez par GPT-6.2 Sol pour les tâches en plusieurs étapes. Essayez Luna po
 | **GPT-6.3 Astra** | Les tâches les plus difficiles : suivre un bug entre services, créer une interface à partir d’une maquette, tester une hypothèse de recherche avec du code. | Standard / Fast | Mêmes tarifs Standard que GPT-6.2 Astra ; Fast est facturé 2×, pas encore d’Ultrafast. |
 | **GPT-6.2 Astra** | Raisonnement complexe : suivre un problème entre modules, rapprocher des sources et respecter des contraintes strictes. | Standard / Fast / Ultrafast | Mêmes tarifs que GPT-6.3 Astra ; à garder si vous avez besoin d’Ultrafast ou d’un flux déjà validé. |
 | **GPT-6.1 Terra** | Raisonnement visuel : lire des captures ou des graphiques, utiliser des applications et effectuer des corrections ciblées. | Standard / Fast | À essayer d’abord pour ces tâches. L’entrée et la sortie API coûtent deux fois moins que chez GPT-6.2 Sol. |
-| **GPT-6.1 Sol** | Code sur plusieurs fichiers et travaux documentaires de longue durée. | Standard / Fast / Ultrafast | Mêmes tarifs Standard que GPT-6.2 Sol ; comparez le coût par résultat validé. |
+| **GPT-6.1 Sol** | Code sur plusieurs fichiers et mise en forme de documents au long cours ; convient comme point de comparaison avec un flux 6.1 déjà validé. | Standard / Fast / Ultrafast | Mêmes tarifs Standard que GPT-6.2 Sol ; comparez le coût par résultat validé. |
 | **GPT-6 Astra** | Recherche complexe, diagnostic entre services et projets en plusieurs étapes. | Standard / Fast / Ultrafast | Tarifs Standard les plus élevés ; comparez avec GPT-6.3 Astra. |
 | **GPT-6 Sol** | Code et rédaction courants ; référence pour les processus existants. | Standard / Fast | Entrée non mise en cache et sortie au prix de GPT-6.2 Sol ; entrée en cache plus chère. |
 | **GPT-6 Luna** | Tâches répétitives bien délimitées : extraire des champs, convertir des formats ou retoucher un texte. | Standard / Fast | Tarifs les plus bas ; validez la sortie avant un traitement en volume. |
 
-[Guide officiel des modèles](https://learn.chatgpt.com/docs/model-selection) · D’après OpenAI, dans FrontierCode 2.0 de Cognition, GPT-6.2 Sol est à 0,5 point ou moins d’GPT-6.2 Astra, pour environ un cinquième du coût, avec les deux modèles en mode max. Ce résultat est propre à ce test de code. [Évaluation publiée](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+[Guide officiel des modèles](https://learn.chatgpt.com/docs/model-selection) · D’après OpenAI, dans FrontierCode 2.0 de Cognition, GPT-6.2 Sol est à 0,5 point ou moins de GPT-6.2 Astra, pour environ un cinquième du coût, avec les deux modèles en mode max. Ce résultat est propre à ce test de code. [Évaluation publiée](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
 
 ## Ce qui change avec GPT-6.3 Astra
 

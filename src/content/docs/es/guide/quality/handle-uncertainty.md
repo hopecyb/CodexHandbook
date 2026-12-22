@@ -3,10 +3,9 @@ title: Gestionar la incertidumbre
 description: Cuando falta información, exige preguntas en lugar de inventar.
 locale: es
 source_locale: zh-CN
-source_revision: "839ce22"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-25
+source_revision: 'c5f1a4e'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 50
 legacyVerification:
@@ -64,7 +63,7 @@ Lo más importante son dos cosas:
 
 ### 3. Que haga preguntas no tiene por qué ralentizar
 
-En apariencia hay un paso más; en la práctica suele reducir el retrabajo.
+En apariencia hay un paso más, pero puede sacar a la luz antes las premisas que faltan y evitar que los cambios sigan creciendo sobre supuestos sin confirmar. Este sitio no ha medido el efecto de esta práctica en el volumen de retrabajo.
 
 Muchos problemas empiezan a crecer desde «primero adivina y haz».
 

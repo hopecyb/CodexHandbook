@@ -3,10 +3,9 @@ title: Übergabe und Fortsetzen
 description: Unvollendete Arbeit über mehrere Sitzungen hinweg fortsetzen.
 locale: de
 source_locale: zh-CN
-source_revision: "1ee17e9"
-translation_status: stale
+source_revision: '5e75df3'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 40
 legacyVerification:

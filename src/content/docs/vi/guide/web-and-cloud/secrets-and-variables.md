@@ -2,60 +2,52 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Secrets và biến môi trường
-description: Chọn đúng Secret chỉ dùng trong Cloud setup và biến môi trường thông thường tồn tại suốt cuộc trò chuyện.
+description: Phân biệt biến môi trường trực tiếp và network secret trong Cloud, hiểu khả năng thấy giá trị gốc, cơ chế thay thế qua proxy và ranh giới mạng.
 locale: vi
 source_locale: zh-CN
-source_revision: "78937be"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: 'dbcba7c'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
-reviewed_at: 2026-10-26
 ---
 
-Biến môi trường và Secret trong Cloud có vòng đời khác nhau. Sự khác biệt đó quyết định chúng có thể hỗ trợ điều gì một cách an toàn, chứ không chỉ là giao diện có che giá trị hay không.
+Cloud hiện phân biệt direct environment variable và network secret. Điểm mấu chốt không còn là “sau setup thì xóa hết”, mà là chương trình trong tác vụ có đọc được giá trị gốc không, proxy thay thế khi nào và yêu cầu được phép gửi tới đâu.
 
-| Loại | Giai đoạn thấy được | Nội dung phù hợp |
-|---|---|---|
-| Biến môi trường | Suốt setup và Agent | Cấu hình không nhạy cảm, như chế độ chạy hoặc địa chỉ gốc API công khai |
-| Secret | Chỉ trong setup script | Token gói riêng tư, thông tin xác thực cần để cài phần phụ thuộc |
+| Loại | Agent/chương trình thấy gì | Giai đoạn | Nội dung phù hợp |
+|---|---|---|---|
+| Environment variable | Chương trình trong môi trường đọc được giá trị gốc | setup và giai đoạn tác vụ, tùy cấu hình môi trường | Cấu hình không nhạy cảm; hoặc thông tin xác thực tạm thời quyền rất nhỏ khi thật sự buộc phải đọc giá trị gốc |
+| Network secret | Agent thấy placeholder; proxy mạng thay giá trị thật trong yêu cầu khớp | Dùng được ở cả giai đoạn setup và tác vụ | Yêu cầu xác thực HTTPS gửi tới tên miền được phép rõ ràng |
 
-Secret được lưu với lớp mã hóa bổ sung, chỉ được giải mã khi tác vụ chạy và bị loại bỏ trước khi giai đoạn Agent bắt đầu. Nó không phải kênh thông tin xác thực chung để Agent gọi API sản xuất trong lúc chạy.
+Network secret không phải là “không tồn tại ở giai đoạn tác vụ”, cũng không phải biến để chương trình bất kỳ đọc trực tiếp giá trị gốc. Proxy chỉ thay placeholder trong yêu cầu HTTPS tới đích được phép; vẫn nên thu nhỏ tối đa tên miền, cổng, phương thức và quyền của thông tin xác thực.
 
-## Ví dụ đúng: cài gói riêng tư
+## Ví dụ: truy cập registry gói riêng tư
 
-Tạo Secret `NPM_TOKEN` trong cài đặt môi trường. Setup script dùng nó để tạo cấu hình xác thực tạm thời và cài phần phụ thuộc:
+Ưu tiên đánh giá network secret: chỉ cho phép tên miền của registry riêng, để proxy thay placeholder khi trình quản lý gói gửi yêu cầu tới đích HTTPS đó. Đừng in biến ra log, cũng đừng mở tên miền không liên quan.
 
-```bash
-set -euo pipefail
-printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > ~/.npmrc
-pnpm install --frozen-lockfile
-rm -f ~/.npmrc
-```
-
-Agent không cần token ở giai đoạn tiếp theo; nó chỉ dùng phần phụ thuộc đã cài. Không được `echo` Secret vào nhật ký setup.
+Chỉ khi công cụ bắt buộc đọc giá trị gốc của token ngay trong tiến trình và không thể hoàn tất qua proxy mạng, mới cân nhắc direct environment variable, đồng thời dùng thông tin xác thực chỉ đọc, ngắn hạn, phạm vi nhỏ nhất. Lúc này phải nói rõ: chương trình và tiến trình con trong tác vụ có thể chạm tới giá trị gốc, không được mô tả là sẽ tự biến mất trước khi Agent chạy.
 
 ## Ví dụ sai
 
 ```text
 Đặt API_KEY sản xuất thành biến môi trường thông thường,
-rồi để Agent dùng curl gọi giao diện ngoài để kiểm tra đơn hàng thật.
+rồi để Agent dùng curl gọi giao diện bên ngoài để kiểm tra đơn hàng thật.
 ```
 
-Cách này khiến giá trị nhạy cảm tồn tại suốt giai đoạn Agent; nếu mở mạng, nó có thể bị gửi ra ngoài hoặc gây thao tác nhầm. Hãy dùng dữ liệu thử, mock, thông tin xác thực thử nghiệm tạm thời với quyền rất hẹp hoặc giới hạn phần chuẩn bị cần xác thực trong setup.
+Cách này khiến giá trị nhạy cảm bị chương trình của tác vụ đọc được, và khi mở mạng sẽ tạo rủi ro gửi ra ngoài hoặc thao tác nhầm. Thay vào đó hãy dùng test fixture, mock, thông tin xác thực tạm thời quyền cực nhỏ; nếu chỉ cần xác thực với một dịch vụ HTTPS cố định, ưu tiên network secret có giới hạn tên miền.
 
 ## Kiểm tra cấu hình
 
-1. Liệt kê giá trị setup và Agent thật sự cần.
-2. Giá trị nhạy cảm chỉ dùng để cài đặt phải là Secret.
-3. Thiết lập không nhạy cảm mà Agent cần dùng phải là biến môi trường.
-4. Không ghi giá trị vào prompt, issue, PR, kho mã hoặc `AGENTS.md`.
-5. Chạy công cụ quét Secret và kiểm tra nhật ký setup.
+1. Liệt kê những giá trị mà giai đoạn setup và tác vụ thật sự cần;
+2. Khi chỉ cần xác thực tới đích HTTPS cố định, ưu tiên network secret;
+3. Chỉ dùng direct environment variable khi chương trình bắt buộc đọc giá trị gốc, và thu hẹp quyền của thông tin xác thực;
+4. Không ghi giá trị vào prompt, issue, PR, kho mã hoặc `AGENTS.md`;
+5. Chạy secret scanner và kiểm tra nhật ký setup;
 6. Định kỳ xoay vòng và xóa thông tin xác thực không còn dùng.
 
-Setup chạy trong phiên Bash riêng; lệnh `export` thông thường không tự kéo dài sang giai đoạn Agent. Giá trị không nhạy cảm cần có suốt cuộc trò chuyện phải được cấu hình trực tiếp thành biến môi trường, thay vì dựa vào trạng thái shell tạm thời.
+setup chạy trong phiên Bash riêng, `export` tạm thời trong script không tự trở thành cấu hình môi trường. Giá trị cần dùng ở tác vụ sau phải được khai báo qua cấu hình môi trường, đừng phụ thuộc vào trạng thái tạm thời của shell setup nào đó.
 
 ## Quan hệ với CI
 
@@ -67,4 +59,4 @@ Lập tức thu hồi hoặc xoay vòng thông tin xác thực, rồi xử lý n
 
 ## Nguồn chính thức
 
-- [Cloud environments: variables and secrets](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments: variables and secrets](https://learn.chatgpt.com/docs/environments/cloud-environments)

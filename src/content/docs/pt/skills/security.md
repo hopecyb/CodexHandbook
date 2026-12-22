@@ -1,17 +1,12 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "App / CLI / IDE"
-  basis: "O OpenAI Help *Skills in ChatGPT* confirma que Skills podem incluir instructions, supporting files e code, e que o usuário ainda precisa revisar origem e risco antes/depois do upload; as recomendações de governança desta página alinham-se a esse princípio."
-  checkedAt: "2026-07-26"
+legacyVerification: {"status": "verified", "products": "App / CLI / IDE", "basis": "O OpenAI Help *Skills in ChatGPT* confirma que Skills podem incluir instructions, supporting files e code, e que o usuário ainda precisa revisar origem e risco antes/depois do upload; as recomendações de governança desta página alinham-se a esse princípio.", "checkedAt": "2026-11-19"}
 title: Segurança e versões de Skills
 description: Origem da instalação, limites de permissão, upgrade e rollback — Skills de equipe governáveis.
 locale: pt
 source_locale: zh-CN
-source_revision: 'f61cb1f'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'c41bfa7'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Skill não é só mais um template de Prompt.
@@ -106,7 +101,15 @@ Melhor:
 
 ## Em relação a chamadas `$skill`
 
-Quando o usuário chama `$name` de forma explícita, a intenção é clara; quando o **modelo escolhe Skill automaticamente**, restrinja a lista disponível e os cenários em `AGENTS.md`.
+Quando o usuário chama `$name` de forma explícita, a intenção é clara; o modelo também pode escolher um Skill implicitamente a partir da descrição. O `AGENTS.md` pode dar orientação de comportamento, mas não é um interruptor de desativação. Para desativar um Skill local, use `[[skills.config]]` na configuração atual:
+
+```toml
+[[skills.config]]
+path = "/absolute/path/to/skill/SKILL.md"
+enabled = false
+```
+
+Também é possível usar o seletor `name`, conforme as regras oficiais; cada entrada especifica apenas um tipo de seletor. A desativação ou o empacotamento padronizado para a equipe devem ser aplicados por configuração gerenciada/definições da organização, e não apenas por uma restrição escrita em linguagem natural.
 
 ## Checklist de governança da equipe
 
@@ -123,4 +126,4 @@ Quando o usuário chama `$name` de forma explícita, a intenção é clara; quan
 - Confiar no comportamento sem ler `SKILL.md`
 
 ## Fontes
-- Orientações de segurança OpenAI Codex Skills
+- [OpenAI: Build skills (ativar ou desativar Skills locais)](https://learn.chatgpt.com/docs/build-skills#enable-or-disable-local-codex-skills)

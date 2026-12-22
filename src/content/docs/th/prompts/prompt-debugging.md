@@ -8,10 +8,9 @@ title: การแก้ปัญหาพรอมป์
 description: วิธีหาปัญหาในพรอมป์เมื่อผลลัพธ์เบี่ยงเบน
 locale: th
 source_locale: zh-CN
-source_revision: 'efc3015'
-translation_status: stale
+source_revision: 'fa3399c'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 เมื่อผลลัพธ์ไม่ถูกต้อง สาเหตุที่พบบ่อยคือ:

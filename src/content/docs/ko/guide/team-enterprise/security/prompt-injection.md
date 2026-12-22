@@ -3,10 +3,9 @@ title: 프롬프트 주입
 description: 신뢰할 수 없는 텍스트가 컨텍스트에 들어올 때——식별, 완화, 팀 정책 요점입니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '3e44fdf'
-translation_status: stale
+source_revision: 'd7a42e6'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 sidebar:
   order: 30
 legacyVerification:

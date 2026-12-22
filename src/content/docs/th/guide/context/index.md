@@ -8,10 +8,9 @@ title: บริบท
 description: จัดการบริบทของโปรเจกต์ ไฟล์ และการสนทนา
 locale: th
 source_locale: zh-CN
-source_revision: "d2baf42"
-translation_status: stale
+source_revision: 'd9cd048'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 16
 ---

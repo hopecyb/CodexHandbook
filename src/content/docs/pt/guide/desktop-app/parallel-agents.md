@@ -3,8 +3,8 @@ title: Conversas e Agents em paralelo
 description: Use conversas e worktrees separados para avançar tarefas independentes que podem ser avaliadas individualmente.
 locale: pt
 source_locale: zh-CN
-source_revision: 'a028309'
-translation_status: stale
+source_revision: '2955707'
+translation_status: draft
 translated_at: 2026-09-20
 sidebar:
   order: 30
@@ -12,7 +12,6 @@ legacyVerification:
   status: verified
   products: App, CLI, IDE
   checkedAt: '2026-08-26'
-reviewed_at: '2026-10-26'
 ---
 
 A unidade básica do trabalho em paralelo é uma conversa com contexto, mensagens, resultados e objetivo próprios. Uma tarefa não é adequada ao paralelismo apenas por ter muitas etapas. As tarefas precisam ser **independentes entre si, ter limites claros de arquivos e poder ser avaliadas separadamente**.

@@ -7,10 +7,9 @@ title: MCP im Überblick
 description: Verstehe MCP-Client, Server, Werkzeuge, Authentifizierung und Sicherheitsgrenzen.
 locale: de
 source_locale: zh-CN
-source_revision: "98a0626"
-translation_status: stale
+source_revision: 'f5574ab'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
 ---
 
 MCP wandelt den Wunsch eines Modells nach einer externen Funktion in einen strukturierten Werkzeugaufruf um. Es eignet sich zur Einbindung von Drittanbieterdokumentation, Browsern, Figma, Ticketsystemen und internen Diensten.

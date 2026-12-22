@@ -7,10 +7,9 @@ title: Connect an MCP server
 description: Configure, authenticate, and verify the first MCP server through the CLI or config.toml.
 locale: en
 source_locale: zh-CN
-source_revision: '67b417d'
-translation_status: stale
+source_revision: '0f57973'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: "2026-10-25"
 ---
 
 This chapter completes the current official loop: **add server -> inspect configuration -> confirm tools in a session -> make one read-only call**.

@@ -3,10 +3,9 @@ title: "Bắt đầu nhanh"
 description: "Từ tài khoản và cài đặt đến tác vụ đầu tiên có thể kiểm tra."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "62fb65d"
-translation_status: stale
+source_revision: '04a4189'
+translation_status: draft
 translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
 sidebar:
   order: 4
 legacyVerification:

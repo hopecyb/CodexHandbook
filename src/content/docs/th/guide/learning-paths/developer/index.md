@@ -8,10 +8,9 @@ outputs: [javascript, markdown, test-log]
 editorialStatus: review
 locale: th
 source_locale: zh-CN
-source_revision: "6740f00"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: "2026-11-30"
+source_revision: '3de655f'
+translation_status: draft
+translated_at: '2026-12-22'
 verification:
   kind: run-tested
   checkedAt: "2026-09-18"
@@ -42,10 +41,28 @@ next:
 
 ทำงานในไดเรกทอรีแบบฝึกนั้น:
 
-```sh
-# หากสร้าง work/ ไว้จากหน้ากรณีศึกษาแล้ว ให้ใช้ต่อ หากอยากเริ่มใหม่ ให้ใช้ไดเรกทอรีแบบฝึกหัดชุดใหม่
-test ! -e work && cp -R starter work
-mkdir -p evidence
+เลือกอย่างใดอย่างหนึ่งจากสองแบบต่อไปนี้ หากเตรียมสองไดเรกทอรีและ fingerprint จุดเริ่มต้นตามหน้ากรณีศึกษาแล้วให้ข้ามไป ส่วนการฝึกใหม่ให้ใช้ไดเรกทอรีที่สะอาด
+
+**Bash (macOS / Linux):**
+
+```bash
+# การฝึกครั้งแรก หากมีไดเรกทอรีอยู่แล้ว ให้หยุดและตรวจบันทึกครั้งก่อน
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (ทำให้เสร็จในเทอร์มินัลเดียวกัน):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 แก้ใน `work/` และเก็บ `starter/` ซึ่งเป็นสถานะล้มเหลวต้นฉบับ กับ `solution/` ซึ่งเป็นคำตอบอ้างอิง บันทึกเทมเพลตด้านล่างแยกไว้ใน `evidence/` เทมเพลตคู่มือที่ดาวน์โหลดไม่มีโค้ดฉบับเต็ม จึงต้องใช้ร่วมกับแบบฝึกจากรีโพซิทอรีข้างต้น
@@ -69,11 +86,23 @@ mkdir -p evidence
 
 เรียกคำสั่งทั้งหมดต่อไปนี้ในไดเรกทอรี `verified-bug-fix/`:
 
-```sh
+**Bash:**
+
+```bash
 node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
 ```
 
-คำสั่งนี้ควรคืน exit code 1 และมีหนึ่งรายการล้มเหลวจากสามรายการ เปิด `evidence/red.txt` แล้วยืนยันว่าการทดสอบส่วนลดแสดงค่าจริง -360 และค่าที่คาดหวัง 36 หากผ่านทั้งหมด ให้ตรวจว่าเผลอใช้คำตอบอ้างอิงหรือแก้ไฟล์ล่วงหน้าหรือไม่ อย่าทำต่อโดยสมมติว่าทำผลแดงซ้ำแล้ว
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
+```
+
+คำสั่งนี้ควรคืน exit code 1 และมีหนึ่งรายการล้มเหลวจากสามรายการ เปิด `evidence/red.txt` แล้วยืนยันว่าการทดสอบส่วนลดแสดงค่าจริง -360 และค่าที่คาดหวัง 36 หากผ่านทั้งหมด ให้ตรวจก่อนว่าเผลอใช้คำตอบอ้างอิงหรือแก้ไฟล์ล่วงหน้าหรือไม่ อย่าทำต่อโดยสมมติว่าทำผลแดงซ้ำแล้ว
 
 คำอธิบายงานกำหนดขอบเขตการทำงานทั้งหมดได้โดยตรง:
 
@@ -91,12 +120,44 @@ node --test work/cart.test.js > evidence/red.txt 2>&1
 
 [ดาวน์โหลดเทมเพลตตรวจทาน](/downloads/developer-path/review-template.md) แล้วกรอกขอบเขตเปรียบเทียบจริง สำหรับแบบฝึกนี้คือ `starter/` ที่เก็บไว้เทียบกับ `work/` ของคุณ ไม่ใช่เปรียบเทียบกับ main โดยอัตโนมัติ และไม่ขึ้นอยู่กับว่ารีโพซิทอรีมีการเปลี่ยนแปลงที่ยังไม่ได้ commit หรือไม่
 
-```sh
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-คำสั่งแรกควรแสดง diff การแปลงเปอร์เซ็นต์ โดย exit code 1 หมายถึงมีความต่าง ไม่ใช่คำสั่งเสีย คำสั่งที่สองควรไม่มีเอาต์พุตและ exit code เป็น 0 ให้ Codex ตรวจแบบอ่านอย่างเดียวจาก diff จริงกับ log แดง-เขียว แล้วเขียนข้อค้นพบ หลักฐาน สิ่งที่ยังไม่ครอบคลุม และการตัดสินใจลง `evidence/review.md` รัน `node --test starter/cart.test.js` ด้วย ต้นฉบับควรยังมีเทสต์ที่ล้มเหลว 1 รายการตามที่คาด ถ้าผ่านหมดให้ตรวจว่าเผลอแก้ต้นฉบับหรือไม่
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+ทั้งสองแบบอ่านโค้ดชุดเดียวกัน ผลเขียวควรเป็น **ผ่าน 3 รายการ exit 0** diff ของ implementation ควรแก้เฉพาะการแปลงเปอร์เซ็นต์ (exit 1 หมายถึงมีความต่าง) diff ของการทดสอบควรไม่มีเอาต์พุตและ exit 0 เปิด `evidence/original.txt`: การรันต้นฉบับซ้ำควรยังได้ **ผ่าน 2 ล้มเหลว 1 exit 1** และ fingerprint ของต้นฉบับทั้งสองไฟล์ควรเหมือนตอนเริ่ม การดูเพียงว่ามีไฟล์หรือ exit code โดยไม่อ่าน assertion และ diff ไม่นับว่าผ่าน
+
+ให้ Codex ตรวจแบบอ่านอย่างเดียวจาก diff จริงกับ log แดง-เขียว แล้วเขียนข้อค้นพบ หลักฐาน สิ่งที่ยังไม่ครอบคลุม และการตัดสินใจลง `evidence/review.md`
+
+ขอบเขตการตรวจสอบ: เส้นทาง Bash ข้างต้นเรียกจริงบน macOS แล้ว ส่วนเส้นทาง Windows รอการรันบน Windows การเรียก `.\verify-windows.ps1` ที่รากแบบฝึกจะตรวจกระบวนการอ้างอิงในไดเรกทอรีชั่วคราวได้ แต่การส่งต่อของคุณยังต้องแนบ log จากสำเนาของคุณเอง
 
 เงื่อนไขว่าเสร็จ: ไม่ผ่อนการทดสอบ API ไม่เปลี่ยน และไม่มี dependency เพิ่มหรือการแก้ที่ไม่เกี่ยวข้อง ระบุให้ชัดว่าแบบฝึกยังไม่ครอบคลุมความแม่นยำของสกุลเงิน ภาษี และอินพุตผิดกฎหมาย อย่าเขียนว่าปลอดภัยในโปรดักชันเพียงเพราะการทดสอบสามรายการผ่าน เทียบกับ [เอกสารอ้างอิงการตรวจของผู้เขียน](/downloads/developer-path/review-reference.md) ได้
 

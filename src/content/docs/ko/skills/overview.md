@@ -3,15 +3,14 @@ title: Skills 개요
 description: SKILL.md로 재사용 가능한 워크플로를 Codex에 가르칩니다. 한 번 쓰고, 필요할 때 호출합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '3147d2c'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: '725522c'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: 현재 Codex 런타임의 Skill 로드 규칙(`SKILL.md`, 필요 시 전체 스킬 파일 읽기)과 OpenAI Help 《Skills in ChatGPT》의 Skill을 재사용 가능한 workflow로 정의한 내용이 일치합니다. 이 페이지는 개념과 디렉터리 구성 중심이며, 자주 바뀌는 UI에 의존하지 않습니다.
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 ---
 
 **Skill**은 `SKILL.md`를 담은 디렉터리(스크립트와 참고 자료를 추가할 수 있음)로, 고정된 절차를 Codex가 **자동 또는 명시적으로 호출**할 수 있는 능력으로 패키징한 것입니다.
@@ -42,8 +41,13 @@ Codex는 시작 시 각 Skill의 **name, description, 경로**만 봅니다. 사
 my-skill/
 ├── SKILL.md          # 필수
 ├── scripts/          # 선택: 결정론적 단계
-└── references/       # 선택: 긴 참고 문서
+├── references/       # 선택: 긴 참고 문서
+├── assets/           # 선택: 템플릿, 이미지, 출력 리소스
+└── agents/
+    └── openai.yaml   # 선택: UI metadata, 의존성, 호출 정책
 ```
+
+`templates/`는 공식적으로 약속된 표준 계층이 아닙니다. 팀에서 이 디렉터리를 계속 쓴다면 프로젝트 규약으로 명시하거나 템플릿을 `assets/`에 두세요. `agents/openai.yaml`은 화면 표시용 메타데이터, MCP 의존성, 암시적 호출 허용 여부를 기술할 수 있으며, 필드는 현재 공식 schema를 따릅니다.
 
 `SKILL.md` 최소 예시:
 
@@ -68,7 +72,7 @@ description: 현재 브랜치의 main 대비 diff를 검토하고 위험과 테�
 | 사용자 Skill | 사용자 skills 디렉터리(공식 문서 참고) | 개인, 프로젝트 간 |
 | 공식 선별 | 설치 도구로 설치 | 경로는 설치 도구가 관리. 수동 디렉터리와 혼동하지 말 것 |
 
-오래된 튜토리얼의 잘못된 경로나 가상의 `trigger:` 필드를 **그대로 베끼지 마세요**. [공식 Skills 문서](https://developers.openai.com/codex/skills)를 기준으로 하세요.
+오래된 튜토리얼의 잘못된 경로나 가상의 `trigger:` 필드를 **그대로 베끼지 마세요**. [공식 Skills 문서](https://learn.chatgpt.com/docs/build-skills)를 기준으로 하세요.
 
 ## 트리거 방식
 
@@ -121,4 +125,4 @@ Skill은 시작에 필수인 요소가 아니라, 이미 반복되는 절차를 
 - 분명하게 서술할 수 있는 단계를 스크립트로 대체해 유지보수가 어려워짐
 
 ## 참고 출처
-- OpenAI Codex Skills 문서
+- [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills)

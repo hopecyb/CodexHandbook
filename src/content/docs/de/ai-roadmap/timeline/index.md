@@ -3,15 +3,23 @@ title: Index der Ereignisse und Themen
 description: Themen der KI-Anwendungsentwicklung anhand datierter Quellenereignisse lesen, ohne Veröffentlichungen mit Konzeptursprüngen gleichzusetzen.
 locale: de
 source_locale: zh-CN
-source_revision: "847b43b"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+source_revision: 'b930f0c'
+translation_status: draft
+translated_at: '2026-12-22'
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: Diese Seite pflegt nur den Index der Themenereignisse; aktuelle Produktänderungen übernehmen der eigene Einstieg auf der Roadmap-Startseite und das offizielle Changelog.
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
 ---
 
 Diese Übersicht trennt überprüfbare öffentliche Ereignisse von Lernempfehlungen. **Ein Datum bezieht sich nur auf die in seiner Zeile genannte Studie, Ankündigung oder den Artikel; es kennzeichnet nicht automatisch die Entstehung eines Konzepts, seine Verbreitung in der Branche oder die Reife einer Fähigkeit.** Verschiedene Techniken lassen sich zugleich nutzen. Die zeitliche Reihenfolge ist keine vorgeschriebene Folge von Lern- oder Entwicklungsschritten.
 
 Jede Themenseite bietet Primärquellen, Einsatzgrenzen und eine Übung auf dieser Website. Ein Quellenabgleich ist kein Software-Probelauf. Bestehende URLs bleiben erhalten; die darin enthaltenen Jahres- und Monatszahlen können vom korrigierten Ereignisdatum abweichen. Maßgeblich ist der Text der Seite.
+
+Produktänderungen wie aktuelle Modelle, Hooks, Automations, Record & Replay oder Appshots fließen nicht in diese Themen-Zeitleiste ein. Siehe den [Einstieg zu aktuellen Produktänderungen auf der Roadmap-Startseite](/de/ai-roadmap/#einstieg-zu-aktuellen-produktänderungen) und das [offizielle Changelog](https://learn.chatgpt.com/docs/changelog).
 
 | Datum | Art | Thema und konkretes Ereignis |
 |---|---|---|

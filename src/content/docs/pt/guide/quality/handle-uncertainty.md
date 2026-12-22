@@ -3,17 +3,12 @@ title: Lidar com incerteza
 description: Quando a informação falta, exigir perguntas em vez de inventar.
 locale: pt
 source_locale: zh-CN
-source_revision: "839ce22"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: 'c5f1a4e'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 50
-legacyVerification:
-  status: verified
-  products: App / CLI / IDE / Cloud
-  basis: Esta página só explica princípios de perguntar e corrigir quando a informação falta; conceitos, frases de Prompt e ordem de tratamento foram revistos, e o corpo não depende de factos voláteis de produto.
-  checkedAt: '2026-07-26'
+legacyVerification: {"status": "verified", "products": "App / CLI / IDE / Cloud", "basis": "Esta página só explica princípios de perguntar e corrigir quando a informação falta; conceitos, frases de Prompt e ordem de tratamento foram revistos, e o corpo não depende de factos voláteis de produto.", "checkedAt": "2026-07-26"}
 ---
 
 Quando a informação não chega, confirme primeiro e só depois continue.
@@ -65,7 +60,7 @@ O mais importante são duas coisas:
 
 ### 3. Fazer perguntas não atrasa necessariamente a eficiência
 
-Na superfície há um passo a mais; em geral reduz retrabalho.
+Na superfície há um passo a mais, mas isso pode expor primeiro uma premissa que falta e evitar que as alterações continuem a crescer sobre uma hipótese não confirmada. Este site não mediu o efeito desta prática na quantidade de retrabalho.
 
 Muitos problemas começam a crescer a partir de «adivinhar primeiro e fazer».
 

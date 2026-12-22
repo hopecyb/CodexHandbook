@@ -3,10 +3,9 @@ title: 첫 Skill 만들기
 description: 커밋 가능한 pr-review Skill을 처음부터 만들고, 테스트와 팀 공유 단계까지 다룹니다.
 locale: ko
 source_locale: zh-CN
-source_revision: 'aa4baf7'
-translation_status: stale
+source_revision: 'dd4569d'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: App / CLI / IDE

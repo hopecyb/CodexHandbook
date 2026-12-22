@@ -3,15 +3,14 @@ title: Skill のセキュリティとバージョン
 description: インストール元、権限境界、アップグレードとロールバック——チーム Skill をガバナンス可能に。
 locale: ja
 source_locale: zh-CN
-source_revision: 'f61cb1f'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: 'c41bfa7'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: OpenAI Help《Skills in ChatGPT》は Skill に instructions、supporting files、code を含め得ると確認。アップロード前後もユーザーがソースとリスクを審査する必要がある。本ページのガバナンス助言はその原則と一致。
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 ---
 
 Skill は単なるプロンプトテンプレートではありません。
@@ -104,14 +103,22 @@ Skill が長期にわたり複数人で使われるなら「誰かが DM でパ�
 
 ## `$skill` 呼び出しとの関係
 
-明示的 `$name` は意図が明確。**モデル自動選択**時は `AGENTS.md` で利用可能 Skill とシーンを制限。
+ユーザーが `$name` で明示的に呼び出すと、意図は明確です。モデルが description に基づいて Skill を暗黙的に選ぶこともあります。`AGENTS.md` は行動の指針を示せますが、無効化のスイッチではありません。ローカルの Skill を無効にするには、現在の設定の `[[skills.config]]` を使います。
+
+```toml
+[[skills.config]]
+path = "/absolute/path/to/skill/SKILL.md"
+enabled = false
+```
+
+公式のルールに従って `name` セレクターを使うこともできます。各項目にはセレクターを 1 種類だけ指定してください。チームで一律に無効化したり同梱したりするポリシーは、自然言語の制約を一文書くだけでなく、管理設定や組織の設定で実現してください。
 
 ## チームガバナンスチェックリスト
 
 - [ ] 許可 Skill ソースのホワイトリスト
 - [ ] 新人オンボーディングは「基本パック」のみ
 - [ ] 四半期ごとにまだ必要な Skill を再確認
-- [ ] [許可と拒否パターン](/ja/guide/customization/rules/allow-and-deny-patterns/) と整合
+- [ ] [許可と拒否ルール](/ja/guide/customization/rules/allow-and-deny-patterns/) と整合
 
 ## よくあるミス
 
@@ -120,5 +127,5 @@ Skill が長期にわたり複数人で使われるなら「誰かが DM でパ�
 - アップグレード後にスモークタスクを走らせない
 - `SKILL.md` を読まず挙動を信頼
 
-## 参考
-- OpenAI Codex Skills セキュリティガイダンス
+## 参考ソース
+- [OpenAI：Build skills（ローカル Skills の有効化と無効化）](https://learn.chatgpt.com/docs/build-skills#enable-or-disable-local-codex-skills)

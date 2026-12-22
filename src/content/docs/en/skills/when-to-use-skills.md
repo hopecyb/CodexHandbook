@@ -8,10 +8,9 @@ title: When to use Skills
 description: Decide whether a task fits a Skill, and how Skills divide work with slash commands and MCP.
 locale: en
 source_locale: zh-CN
-source_revision: '7b72e00'
-translation_status: stale
+source_revision: '48390fa'
+translation_status: draft
 translated_at: 2026-07-26
-reviewed_at: "2026-10-25"
 ---
 
 When you first encounter Skills, a common question is: is this worth packaging as a Skill?

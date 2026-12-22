@@ -26,10 +26,9 @@ next:
   label: Начать исправление ошибки с проверкой
 locale: ru
 source_locale: zh-CN
-source_revision: "6740f00"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: "2026-11-30"
+source_revision: '3de655f'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 На одном небольшом примере корзины покупок выполните четыре вида работы: объясните код, исправьте ошибку, проведите Review различий и передайте свидетельства. Предварительно осваивать все клиенты, конфигурацию или возможности нескольких Agent не требуется.
@@ -40,17 +39,35 @@ reviewed_at: "2026-11-30"
 
 Используйте `examples/complete-workflows/developer/verified-bug-fix/` из [исходного репозитория руководства](https://github.com/hopecyb/CodexHandbook). Сначала прочитайте `brief.md` и `README.md`, не открывая `solution/`. Полный учебный процесс описан в разделе [Исправление ошибки с проверкой](/ru/cases/use-cases/software-development/fix-a-bug-with-verification/).
 
-Выполните в каталоге упражнения:
+Выполните в этом каталоге упражнения.
 
-```sh
-# Если work/ уже создан при прохождении примера, используйте его. Чтобы начать заново, возьмите чистую копию всего каталога упражнения.
-test ! -e work && cp -R starter work
-mkdir -p evidence
+Выберите один из двух вариантов. Если вы уже подготовили два каталога и исходные отпечатки по странице примера, пропустите этот шаг; для повторной тренировки возьмите чистый каталог.
+
+**Bash (macOS / Linux):**
+
+```bash
+# Первое прохождение; если каталог уже есть, остановитесь и проверьте записи прошлого раза.
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (всё выполняйте в одном терминале):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 Исправляйте код в `work/`, сохранив в `starter/` исходное состояние с ошибкой, а в `solution/` — эталонный ответ. Сохраните приведённые ниже шаблоны в `evidence/`. Загружаемые шаблоны руководства не содержат полный код и должны использоваться вместе с упражнением из указанного репозитория.
 
-| Этап | Входные данные | Результат | Критерии завершения |
+| Этап | Что нужно заранее | Результат | Критерии завершения |
 |---|---|---|---|
 | 1. Чтение кода | brief и work | code-map.md | Входные данные, путь данных, сбой и первопричина подтверждаются файлами |
 | 2. Исправление и проверка | Первопричина и неизменённые тесты | work/cart.js, red.txt, green.txt | Сначала воспроизведён сбой, затем пройден тот же набор тестов |
@@ -69,11 +86,23 @@ mkdir -p evidence
 
 Все следующие команды выполняются в каталоге `verified-bug-fix/`:
 
-```sh
+**Bash:**
+
+```bash
 node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
 ```
 
-Ожидаемый код завершения — 1, один из трёх тестов падает. Откройте `evidence/red.txt` и убедитесь, что тест скидки показывает фактическое значение -360 и ожидаемое 36. Если проходят все тесты, сначала проверьте, не использован ли эталонный ответ и не был ли файл изменён заранее; не продолжайте, считая красный тест воспроизведённым.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
+```
+
+Ожидаемый код завершения этой команды — 1, один из трёх тестов падает. Откройте `evidence/red.txt` и убедитесь, что тест скидки показывает фактическое значение -360 и ожидаемое 36. Если проходят все тесты, сначала проверьте, не использован ли эталонный ответ и не был ли файл изменён заранее; не продолжайте, считая красный тест воспроизведённым.
 
 В описании задачи можно сразу задать полную область выполнения:
 
@@ -91,12 +120,44 @@ node --test work/cart.test.js > evidence/red.txt 2>&1
 
 [Загрузите шаблон Review](/downloads/developer-path/review-template.md) и укажите фактическую область сравнения. В этом упражнении сравниваются сохранённая `starter/` и ваша `work/`; по умолчанию не используется сравнение с main и не предполагается какое-либо состояние незафиксированных изменений репозитория.
 
-```sh
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-Первая команда должна показать различие в преобразовании процентов. Код завершения 1 означает наличие различий, а не ошибку команды. Вторая команда не должна выводить ничего и должна завершиться с кодом 0. Попросите Codex провести Review только для чтения на основании настоящих различий и журналов красного и зелёного тестов, а затем записать находки, свидетельства, непокрытые случаи и решение в `evidence/review.md`. Запустите также `node --test starter/cart.test.js`. В исходном варианте по-прежнему ожидается один сбой. Если прошли все тесты, убедитесь, что случайно не исправили исходную версию.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+Оба варианта читают один и тот же код. Зелёный результат — это **3 пройдено, код 0**; diff реализации должен менять только преобразование процентов (код 1 означает наличие различий), а diff тестов не должен ничего выводить и должен завершиться с кодом 0. Откройте `evidence/original.txt`: повторный запуск оригинала по-прежнему должен дать **2 пройдено, 1 сбой, код 1**, а отпечатки обоих исходных файлов должны совпасть с начальными. Одного наличия файла или кода завершения без чтения утверждений и различий недостаточно.
+
+Попросите Codex провести Review только для чтения на основании настоящих различий и журналов красного и зелёного тестов, а затем записать находки, свидетельства, непокрытые случаи и решение в `evidence/review.md`.
+
+Объём проверки: вариант Bash выше фактически выполнен на macOS; вариант Windows ещё предстоит запустить на Windows. Выполнив `.\verify-windows.ps1` в корне упражнения, можно сверить эталонный процесс во временном каталоге; для передачи всё равно нужны журналы вашей собственной копии.
 
 Критерии завершения: тесты не ослаблены, API не изменён, лишние зависимости и посторонние правки отсутствуют. Явно укажите, что упражнение не покрывает точность денежных вычислений, налоги и недопустимые входные данные; успешность трёх тестов не доказывает безопасность производственной среды. Для сравнения доступна [авторская справка Review](/downloads/developer-path/review-reference.md).
 

@@ -8,10 +8,9 @@ title: เมื่อใดควรใช้ Skills
 description: ตัดสินว่างานเหมาะจะบรรจุเป็น Skill หรือไม่ และแบ่งหน้าที่กับคำสั่ง slash และ MCP
 locale: th
 source_locale: zh-CN
-source_revision: '7b72e00'
-translation_status: stale
+source_revision: '48390fa'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 เมื่อเพิ่งรู้จัก Skill คำถามที่พบบ่อยคือ งานนี้คุ้มค่าที่จะทำเป็น Skill โดยเฉพาะหรือไม่

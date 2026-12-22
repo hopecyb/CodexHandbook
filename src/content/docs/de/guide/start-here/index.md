@@ -8,10 +8,9 @@ title: Hier starten
 description: "Verstehe, was Codex ist, für wen es geeignet ist, und wähle deinen Lernpfad."
 locale: de
 source_locale: zh-CN
-source_revision: "953fb89"
-translation_status: stale
+source_revision: '23cfb81'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 1
 ---

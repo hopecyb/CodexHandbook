@@ -8,9 +8,8 @@ title: Desktop app
 description: Installation, interface, and everyday workflows for the desktop app.
 locale: en
 source_locale: zh-CN
-source_revision: 'd1a9007'
-translation_status: stale
-reviewed_at: 2026-10-25
+source_revision: '34b2f8a'
+translation_status: draft
 translated_at: '2026-09-20'
 sidebar:
   order: 10

@@ -8,10 +8,9 @@ title: เครื่องมือ
 description: การเลือกเครื่องมือและหัวข้อสำหรับ Codex Agent เช่น เทอร์มินัล Search เบราว์เซอร์ และ Computer Use
 locale: th
 source_locale: zh-CN
-source_revision: "5939a9d"
-translation_status: stale
+source_revision: 'b8415eb'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 20
 ---

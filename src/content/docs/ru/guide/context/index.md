@@ -10,10 +10,9 @@ sidebar:
   order: 16
 locale: ru
 source_locale: zh-CN
-source_revision: 'd2baf42'
-translation_status: stale
+source_revision: 'd9cd048'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Контекст — это информация, которую модель может эффективно использовать прямо сейчас. Если контекстом не управлять, даже хороший промпт затеряется в шуме.

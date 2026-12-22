@@ -3,17 +3,16 @@ title: Mode non interactif
 description: Intégrez codex exec aux scripts et aux pipelines de CI, aux tâches planifiées et à l'automatisation.
 locale: fr
 source_locale: zh-CN
-source_revision: '1f37961'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: '2026-10-26'
+source_revision: '748356a'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 legacyVerification:
   status: verified
   products: CLI
   basis: comparaison avec la documentation actuelle du mode non interactif concernant `codex exec`, `--cd`, le bac à sable en lecture seule par défaut, la progression sur `stderr` et la réponse finale sur `stdout`.
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Le mode non interactif permet à Codex d'accomplir une tâche **sans conversation dans un TTY**. C'est le point d'entrée destiné aux développeurs qui souhaitent intégrer un Agent à des scripts ou à la CI.
@@ -52,11 +51,26 @@ Le point d'entrée actuel est `codex exec`. Après toute mise à jour, relancez 
 codex exec --cd . "Liste les risques de sécurité du diff par rapport à main ; ne modifie aucun fichier"
 ```
 
-Par défaut, `codex exec` utilise un bac à sable en lecture seule. La progression est écrite sur `stderr`, tandis que la réponse finale de l'Agent est envoyée sur `stdout`. Vous pouvez donc rediriger uniquement le résultat final :
+Par défaut, `codex exec` utilise un bac à sable en lecture seule. Pendant l'exécution, la progression est écrite sur `stderr` et la réponse finale de l'Agent sur `stdout`. Mais le shell crée ou tronque le fichier cible de `>` avant le démarrage de Codex ; en cas d'échec, il peut aussi rester un fichier vide ou à moitié écrit. N'appelez donc pas « sûr » un écrasement direct. Préférez écrire avec `-o` dans un nouveau fichier temporaire, puis contrôlez le code de sortie et le contenu avant de remplacer le fichier officiel :
 
 ```bash
-codex exec --cd . "Rédige les notes de version des 10 derniers commits" > release-notes.md
+tmp=$(mktemp ./release-notes.XXXXXX)
+if codex exec --cd . \
+  --output-last-message "$tmp" \
+  "Rédige les notes de version des 10 derniers commits" && test -s "$tmp"; then
+  mv "$tmp" release-notes.md || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+Le fichier temporaire est placé dans le répertoire de destination pour que `mv` réalise un remplacement atomique au sein du même système de fichiers ; si le remplacement lui-même échoue, il faut aussi nettoyer et renvoyer un état non nul.
 
 Conseils pratiques :
 

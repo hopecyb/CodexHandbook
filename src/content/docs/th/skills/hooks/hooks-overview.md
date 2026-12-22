@@ -21,10 +21,9 @@ title: ภาพรวม Hooks
 description: ทำความเข้าใจการค้นพบการตั้งค่า การตรวจความน่าเชื่อถือ ตัวประมวลผล และขอบเขตความปลอดภัยของ Hook
 locale: th
 source_locale: zh-CN
-source_revision: '595bd2a'
-translation_status: stale
+source_revision: '1d2eb43'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Hooks ช่วยให้คุณรันสคริปต์คำสั่งหรือเครื่องมือจากเซิร์ฟเวอร์ MCP ที่เชื่อมต่อแล้วใน Agent loop ของ Codex การใช้งานทั่วไป ได้แก่ สแกน secret ในพรอมป์ กำหนดนโยบายการเรียกเครื่องมือ บันทึก audit สรุป session และตรวจสอบก่อนหยุด

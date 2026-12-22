@@ -7,10 +7,9 @@ title: Plugins im Überblick
 description: Verstehe Bestandteile, unterstützte Oberflächen, Installationsprüfung und Vertrauensgrenzen eines Plugins.
 locale: de
 source_locale: zh-CN
-source_revision: "4efe5a8"
-translation_status: stale
+source_revision: 'bdec3c7'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
 ---
 
 ChatGPT und Codex verwenden dieselbe öffentliche Plugin-Sammlung. Ein Plugin bündelt zusammengehörige Funktionen in einem auffindbaren und installierbaren Workflow, statt ein neues Werkzeugaufrufprotokoll zu erfinden.

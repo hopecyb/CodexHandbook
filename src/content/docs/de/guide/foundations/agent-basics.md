@@ -8,10 +8,9 @@ title: Agent-Grundlagen
 description: "Erklärt, wie ein Agent um ein Ziel herum Werkzeuge aufruft und iterativ vorgeht."
 locale: de
 source_locale: zh-CN
-source_revision: "14ab120"
-translation_status: stale
+source_revision: '6bffbed'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 20
 ---

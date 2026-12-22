@@ -7,10 +7,9 @@ title: Skills
 description: เรียนรู้การใช้ เขียน ทดสอบ และดูแล Codex Skills
 locale: th
 source_locale: zh-CN
-source_revision: '2871994'
-translation_status: stale
+source_revision: '1f362ba'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Skills ใช้บรรจุวิธีทำงานที่เสถียร เอกสารอ้างอิง เทมเพลต และสคริปต์ให้เป็นความสามารถที่นำกลับมาใช้ได้ คุณค่าของ Skills ไม่ใช่เพียง “ทำให้ Codex ทำได้อีกอย่าง” แต่คือทำให้ workflow หนึ่งชุดมีอินพุต ผลลัพธ์ ขอบเขตสิทธิ์ และวิธีทดสอบที่ชัดเจน

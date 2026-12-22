@@ -26,10 +26,9 @@ next:
   label: "検証付きのバグ修正を始める"
 locale: ja
 source_locale: zh-CN
-source_revision: "6740f00"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: "2026-11-30"
+source_revision: '3de655f'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 小さな買い物かごの練習を使い、コードの説明、バグ修正、差分レビュー、証拠の引き継ぎという4つの作業を行います。すべてのクライアント、設定、マルチエージェント機能を先に学ぶ必要はありません。
 
@@ -39,12 +38,30 @@ reviewed_at: "2026-11-30"
 
 [ハンドブックのソースリポジトリ](https://github.com/hopecyb/CodexHandbook)にある`examples/complete-workflows/developer/verified-bug-fix/`を使います。`solution/`を見ずに、先に`brief.md`と`README.md`を読んでください。詳しい手順は[検証付きでバグを修正する](/ja/cases/use-cases/software-development/fix-a-bug-with-verification/)にあります。
 
-練習ディレクトリで実行します。
+練習ディレクトリで作業します。
 
-```sh
-# ケースの手順で作った work/ があれば、そのまま使います。最初からやり直す場合は新しい演習ディレクトリを用意します。
-test ! -e work && cp -R starter work
-mkdir -p evidence
+以下はどちらか一方を選びます。ケースのページに従って 2 つのディレクトリと開始時のフィンガープリントを準備済みなら、この手順は飛ばします。改めて練習する場合は、新しいディレクトリを用意してください。
+
+**Bash（macOS / Linux）：**
+
+```bash
+# 初回の練習用。ディレクトリがすでにある場合は中止して、前回の記録を確認します。
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell（同じターミナルで最後まで実行）：**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 修正は`work/`で行い、`starter/`は失敗する元の状態、`solution/`は参考解答として残します。以下のテンプレートを`evidence/`へ別名で保存します。ダウンロードできるテンプレートには完全なコードが含まれないため、上記リポジトリの練習と併用してください。
@@ -68,11 +85,23 @@ mkdir -p evidence
 
 以下のコマンドはすべて`verified-bug-fix/`で実行します。
 
-```sh
+**Bash：**
+
+```bash
 node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
 ```
 
-期待する終了コードは1で、3件中1件が失敗します。`evidence/red.txt`を開き、割引テストが実際値-360、期待値36を示すことを確認してください。すべて成功したら、参考解答を使ったか、ファイルを先に変更したかを調べます。赤い状態を再現したと決めつけないでください。
+**Windows PowerShell：**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
+```
+
+このコマンドの期待する終了コードは 1 で、3 件中 1 件が失敗します。`evidence/red.txt`を開き、割引テストが実際値 -360、期待値 36 を示すことを確認してください。すべて成功した場合は、参考解答を誤って使ったか、ファイルを先に変更していないかをまず調べます。赤い状態を再現できたと決めつけて先に進まないでください。
 
 実行範囲は次のように直接指定できます。
 
@@ -88,16 +117,48 @@ brief.md と evidence/code-map.md に基づき、work/cart.js の百分率換算
 
 ## 3. 差分と見落としをレビューする
 
-[レビューテンプレートをダウンロード](/downloads/developer-path/review-template.md)し、実際の比較範囲を記入します。この練習では残した`starter/`と自分の`work/`を比較します。既定で`main`とは比較せず、リポジトリに未コミットの変更があるかにも依存しません。
+[レビューテンプレートをダウンロード](/downloads/developer-path/review-template.md)し、実際の比較範囲を記入します。この練習で比較するのは、残しておいた`starter/`と自分の`work/`です。既定で`main`とは比較せず、リポジトリに未コミットの変更があるかにも依存しません。
 
-```sh
+**Bash：**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-1つ目は百分率換算の差分を示すはずです。終了コード1は差分があるという意味で、コマンドの故障ではありません。2つ目は出力なしで終了コード0になるはずです。Codexに実際の差分と赤・緑のログを読み取り専用でレビューさせ、発見、根拠、未確認部分、判断を`evidence/review.md`に記録します。 さらに `node --test starter/cart.test.js` を実行します。元のコードでは引き続き 1 件が失敗するはずです。すべて成功した場合は原本を誤って修正していないか確認してください。
+**Windows PowerShell：**
 
-テストの期待値を緩めず、APIを変えず、依存関係や無関係な変更を追加していないことを確認します。通貨の精度、税金、不正な入力は対象外です。3件の成功を本番環境の安全性と同一視しないでください。[著者のレビュー参考](/downloads/developer-path/review-reference.md)とも照合できます。
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+2 つの手順は同じコードを読みます。緑の結果は **3 件成功、終了コード 0** になるはずです。実装の diff は百分率換算の変更だけになり（終了コード 1 は差分があるという意味）、テストの diff は出力なしで終了コード 0 になるはずです。`evidence/original.txt`を開いてください。原本を再実行すると引き続き **2 件成功・1 件失敗、終了コード 1** になり、2 つの原本のフィンガープリントも開始時と同じはずです。ファイルの存在や終了コードだけを見て、アサーションと差分を読まなければ、合格とは言えません。
+
+Codex に実際の差分と赤・緑のログを読み取り専用でレビューさせ、発見、根拠、未確認の項目、判断を`evidence/review.md`に書きます。
+
+検証範囲：上の Bash の手順は macOS で実行済みです。Windows の手順は Windows での実行待ちです。練習のルートディレクトリで `.\verify-windows.ps1` を実行すると、一時ディレクトリで参考の流れを確認できます。ただし引き継ぎには、自分のコピーのログを提出する必要があります。
+
+完了条件：テストが緩められておらず、API が変わらず、追加の依存関係や無関係な変更がないことです。通貨の精度、税金、不正な入力など、この練習がカバーしない点を明記してください。3 件のテストが通ったことを、本番環境で安全になったと書かないでください。[著者のレビュー参考](/downloads/developer-path/review-reference.md)とも照合できます。
 
 ## 4. 引き継ぎを書き、ファイルから再開する
 

@@ -2,114 +2,118 @@
 legacyVerification:
   status: "verified"
   products: "CLI / App"
-  basis: "OpenAI’s current Codex/plugin permission documentation continues to emphasize layering among read/write actions, approval, source boundaries, and role-based access control; this page does not declare specific rule file syntax and explains allow/deny as an execution-boundary pattern, distinct from sandbox, approval, and team review flows."
-  checkedAt: "2026-07-26"
-title: Allow and Deny Rules
-description: Constrain what the Agent can run with command and path rules—personal habits and team bottom lines.
+  basis: "Checked against the current experimental Rules documentation for `.rules`, `prefix_rule`, the three decisions, active configuration layers, and `codex execpolicy check`; paths and network are no longer wrongly described as Rules capabilities."
+  checkedAt: "2026-11-19"
+title: Allow and deny rules
+description: Use experimental prefix_rule entries to control which commands may run outside the sandbox, need approval, or are forbidden.
 locale: en
 source_locale: zh-CN
-source_revision: '521ecc9'
-translation_status: stale
-translated_at: 2026-07-26
-reviewed_at: 2026-10-25
+source_revision: '4d26d48'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 ---
 
-**Rules** declare in configuration or project files which shell commands, paths, and tool calls are **allowed or denied**, reducing manual approval each time while preventing dangerous automation.
+**Rules** are the current experimental policy for commands leaving the sandbox. A `.rules` file uses `prefix_rule` to decide whether a command requesting to run outside the sandbox should be `allow`, `prompt`, or `forbidden`. It is not a general allow/deny system for paths, network, or arbitrary tools.
 
 ## Contents
 
-- How Allow / Deny rules work
-- Relationship with sandbox, approval dialogs, and `AGENTS.md`
+- How `allow` / `prompt` / `forbidden` work
+- Relationship to the sandbox, approval prompts, and `AGENTS.md`
 - Team rule examples
 
-## What Rules Actually Do
+## What rules actually do
 
-If “rules” feels abstract, start here: agree in advance what Codex may and may not do, instead of judging and clicking approve every time.
+Think of a rule this way: when Codex wants a command to leave the current sandbox, it decides in advance whether to allow it, ask every time, or block it.
 
-Their value is mainly twofold:
+Its value is mainly of two kinds:
 
-- Reduce repeated approval requests for everyday low-risk operations
-- Block high-risk operations that should not run automatically
+- Cut down on low-risk operations that happen every day yet keep needing confirmation
+- Stop high-risk operations that should not happen automatically before they do
 
-## Rule Types (Conceptual)
+## Rule types (conceptual)
 
-| Type | Example |
+| decision | Behavior |
 |---|---|
-| Command allowlist | Allow `npm test`, `git status` |
-| Command denylist | Deny `rm -rf`, `curl \| bash` |
-| Paths | Deny writing `../`, deny reading `~/.ssh` |
-| Network | Deny outbound or allow only registry domains |
+| `allow` | A matching command may run outside the sandbox with no further prompt |
+| `prompt` | Approval is requested on every match |
+| `forbidden` | Blocked outright, with no approval prompt |
 
-Compare with [Permission Matrix](/en/guide/reference/permission-matrix/): rules are **configurable** enforcement; the matrix describes **typical defaults**.
+Rules match only command argument prefixes. The read/write scope of paths is controlled by the sandbox; the network is controlled by the sandbox, approvals, or organization policy; MCP and other tools have their own permissions. When comparing with the [Permission matrix](/en/guide/reference/permission-matrix/), do not merge these layers into one mechanism.
 
-## Recommended Layering
+## Recommended layering
 
 ```text
-Organization managed policy (cannot override)
+Organization-managed policy (cannot be overridden)
     ↓
-Project rules + AGENTS.md (Git review)
+rules in the active configuration layer + AGENTS.md (different jobs)
     ↓
-Personal allowlist supplement (local only)
+User-level rules (for example ~/.codex/rules/default.rules)
     ↓
-Single-task prompt constraints
+Constraints in the single-task prompt
 ```
 
-## Common Misconceptions
+## Common misconceptions
 
-### Rules are not only for fewer dialogs
+### Rules are not only about fewer prompts
 
-Many people first hear “allowlist” and think the goal is fewer popups.
+Many people hearing about an allowlist for the first time assume its goal is fewer prompts and fewer interruptions.
 
-Fewer popups is only part of it; more important is allowing low-risk actions and blocking high-risk ones.
+Fewer prompts is only part of it. What matters more is letting low-risk actions through and stopping high-risk ones.
 
 ### Rules are not the sandbox
 
-Sandbox limits “how far you can reach”; rules agree “which actions should not happen in principle.”
+The sandbox limits “what can be reached at most”; Rules only decide whether a matching command may leave the sandbox. Path and network boundaries still belong in the sandbox, permissions, and managed config.
 
-Use both; do not pick one to replace the other.
+It is best to use both together rather than pick one as a substitute for the other.
 
-### Team bottom lines cannot live on one person’s machine
+### A team baseline cannot live only on one person's machine
 
-If only your local rules know “no push” or “do not touch `.env`,” others can still step in.
+If only your local rules know “no push” and “do not touch `.env`”, others can still fall into the trap.
 
-Team bottom lines should live where they can be reviewed.
+Team baselines should be carried by managed configuration or trusted project configuration, and be reviewed. A project's `<repo>/.codex/rules/` is loaded only when that project configuration layer is trusted.
 
-## Team Example (Illustrative—not copy-paste ready)
+## Team example (illustrative, not for copy and use)
 
 **Allow:**
 
-- Package manager install of **in-project** dependencies
-- Test scripts from documentation
+- Package manager installs of dependencies **inside the project**
+- Running the test scripts described in the documentation
 
 **Deny:**
 
 - `git push`, `git reset --hard`
-- Read/write `.env*` (unless explicit task)
-- POST requests to the public internet containing repo content
+- Reading or writing `.env*` (unless the task explicitly requires it)
+- POSTing requests containing repository content to the public internet
 
-Rules should live in team-reviewable files, not verbal agreement alone.
+Rules should be written in files the team can review, not just agreed verbally; for the real syntax, see [Command rules](/en/guide/customization/rules/command-rules/).
 
-## Common Mistakes
+## Common mistakes
 
-- Allowlist too broad (allowing `bash` is like allowing everything)
-- Only deny, no allow—still too many approvals
-- Rules contradict `AGENTS.md`
+- An allowlist that is too broad (directly matching a shell wrapper can magnify risk)
+- Only deny and no allow, so there are still too many approvals
+- Rules that contradict `AGENTS.md`
+- Using Rules in place of path, network, or MCP permission configuration
 
-## Getting Started
+## Where to start
 
-When organizing rules, you do not need a full policy on day one. These two steps are enough:
+When you first organize rules, you do not need a complete policy right away. These two steps are already enough:
 
-1. List 3–5 daily, low-risk commands explicitly
-2. List a few high-risk actions you never want automated
+1. List 3 to 5 commands you run every day that carry low risk
+2. List a few high-risk actions you never want executed automatically
 
-Run the minimum boundary first; refine later.
+Get the minimal boundary working first, then refine gradually.
 
-## Security Boundaries
+## Security boundaries
 
 - Rules **cannot** replace code review and branch protection
-- Malicious prompts may try to bypass rules—keep sandbox defaults strict
-- Rule changes go through PR; treat like CI changes
+- Rules are still experimental; rerun rule tests after upgrades
+- Malicious prompts may induce the Agent to try to bypass rules. Keep the sandbox strict by default
+- Change rules through PRs, treating them like CI changes
 
-Good allow/deny rules state in advance which actions are reasonable and which should not happen.
+Good allow/deny rules state up front which actions are reasonable and which should not happen.
+
+## Official sources
+
+- [OpenAI: Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)

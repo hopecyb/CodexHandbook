@@ -9,10 +9,9 @@ sidebar:
   order: 70
 locale: fr
 source_locale: zh-CN
-source_revision: 'c38e374'
-translation_status: stale
+source_revision: 'c999528'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
 ---
 
 N’utilisez pas un tableau fixe des fenêtres d’approbation de l’App, du CLI, de l’IDE et du Cloud pour deviner les permissions. Le comportement réel dépend du lieu d’exécution, de la configuration effective, des exigences de l’organisation, du système d’exploitation et de l’action demandée.

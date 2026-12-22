@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "CLI"
   basis: "ตรวจเทียบกับหน้า Non-interactive mode อย่างเป็นทางการล่าสุดแล้ว ยืนยัน `codex exec`, `--cd`, sandbox แบบอ่านอย่างเดียวโดยปริยาย และพฤติกรรม pipeline ที่ส่งความคืบหน้าไป `stderr` กับคำตอบสุดท้ายไป `stdout`"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: โหมดไม่โต้ตอบ
 description: เชื่อม `codex exec` กับ pipeline ของสคริปต์ เหมาะกับ CI งานตามกำหนดเวลา และระบบอัตโนมัติ
 locale: th
 source_locale: zh-CN
-source_revision: "1f37961"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '748356a'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 ---
@@ -54,11 +53,26 @@ sidebar:
 codex exec --cd . "ระบุความเสี่ยงด้านความปลอดภัยใน diff เทียบกับ main โดยไม่แก้ไขไฟล์"
 ```
 
-`codex exec` ใช้ sandbox แบบอ่านอย่างเดียวโดยปริยาย ระหว่างรันจะเขียนความคืบหน้าไป `stderr` และเขียนคำตอบสุดท้ายของ Agent ไป `stdout` จึงเปลี่ยนเส้นทางเฉพาะผลลัพธ์สุดท้ายให้ขั้นตอนถัดไปได้อย่างปลอดภัย:
+`codex exec` ใช้ sandbox แบบอ่านอย่างเดียวโดยปริยาย ระหว่างรันจะเขียนความคืบหน้าไป `stderr` และเขียนคำตอบสุดท้ายของ Agent ไป `stdout` แต่ shell จะสร้างหรือตัดเนื้อหาไฟล์ปลายทางของ `>` ก่อนที่ Codex จะเริ่มทำงาน เมื่อล้มเหลวก็อาจเหลือไฟล์ว่างหรือไฟล์ค้างครึ่งทาง จึงอย่าเรียกการเขียนทับโดยตรงว่า “ปลอดภัย” ให้ใช้ `-o` เขียนลงไฟล์ชั่วคราวใหม่ก่อน ตรวจ exit code และเนื้อหา แล้วจึงแทนที่ไฟล์จริง:
 
 ```bash
-codex exec --cd . "สร้างบันทึกประจำรุ่นจาก 10 commit ล่าสุด" > release-notes.md
+tmp=$(mktemp ./release-notes.XXXXXX)
+if codex exec --cd . \
+  --output-last-message "$tmp" \
+  "สร้างบันทึกประจำรุ่นจาก 10 commit ล่าสุด" && test -s "$tmp"; then
+  mv "$tmp" release-notes.md || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+ไฟล์ชั่วคราวต้องวางในไดเรกทอรีปลายทาง `mv` จึงจะแทนที่แบบ atomic ได้ภายในระบบไฟล์เดียวกัน หากการแทนที่ล้มเหลว ก็ต้องลบไฟล์ชั่วคราวและคืนสถานะไม่ใช่ศูนย์ด้วย
 
 คำแนะนำในการใช้งาน:
 

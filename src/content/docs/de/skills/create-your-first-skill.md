@@ -8,10 +8,9 @@ title: Ersten Skill erstellen
 description: Einen pr-review-Skill von Grund auf erstellen, testen und über das Repository mit dem Team teilen.
 locale: de
 source_locale: zh-CN
-source_revision: 'aa4baf7'
-translation_status: stale
+source_revision: 'dd4569d'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Wenn du Aufgaben schon verteilst, aber noch keinen echten Skill gebaut hast, zeigt diese Seite den Grundablauf.

@@ -3,10 +3,9 @@ title: 権限と承認
 description: Codex がいつ操作の承認を求めるかを説明する。
 locale: ja
 source_locale: zh-CN
-source_revision: '1beec63'
-translation_status: stale
+source_revision: '251419b'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 sidebar:
   order: 70
 legacyVerification:

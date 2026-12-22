@@ -8,10 +8,9 @@ title: What Is AGENTS.md
 description: Project-level persistent instruction file—a "collaboration contract" for Codex, not an architecture encyclopedia.
 locale: en
 source_locale: zh-CN
-source_revision: '47c5866'
-translation_status: stale
+source_revision: 'c35b67e'
+translation_status: draft
 translated_at: 2026-07-26
-reviewed_at: 2026-10-25
 sidebar:
   order: 10
 ---

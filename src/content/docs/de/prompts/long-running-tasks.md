@@ -8,10 +8,9 @@ title: Prompts für lange Aufgaben
 description: 'Phasen aufteilen, Checkpoints und Übergabeinformationen.'
 locale: de
 source_locale: zh-CN
-source_revision: "450ed9d"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'bfcc6ef'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Lange Aufgaben scheitern oft so:
@@ -43,7 +42,7 @@ Sie enthalten oft mehrere Arbeitstypen zugleich:
 - Überprüfung ausführen
 - Übergabenotiz schreiben
 
-Alles in einem „mach fertig“ erhöht das Risiko deutlich.
+Steckt all das in einem einzigen „einfach fertig machen“, lässt sich bei Abweichungen schwerer erkennen, ob das Problem im Verstehen, im Entwurf, in der Umsetzung oder in der Überprüfung liegt. Hier geht es um die Eingrenzbarkeit; wir behaupten nicht, eine einheitliche Veränderung der Fehlerquote gemessen zu haben.
 
 ## Häufige Missverständnisse
 

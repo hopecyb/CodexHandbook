@@ -8,10 +8,9 @@ title: ส่วนขยาย IDE
 description: ใช้ Codex ในเอดิเตอร์ ตั้งแต่การติดตั้ง บริบท งานในเครื่องและบนคลาวด์ ไปจนถึงการตรวจทานและการตั้งค่า
 locale: th
 source_locale: zh-CN
-source_revision: "c2fa50b"
-translation_status: stale
+source_revision: 'fe83f93'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 12
 ---

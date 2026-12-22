@@ -21,10 +21,9 @@ title: Hooks overview
 description: Understand Hook discovery, trust review, handlers, runtime behavior, and security boundaries.
 locale: en
 source_locale: zh-CN
-source_revision: '595bd2a'
-translation_status: stale
+source_revision: '1d2eb43'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-11-19
 ---
 
 Hooks run command scripts or tools from connected MCP servers inside the Codex Agent loop. Typical uses include prompt secret scanning, tool-call policy, audit logging, session summaries, and verification before stopping.

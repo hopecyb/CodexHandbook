@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "CLI / API / Cloud"
   basis: "Cross-checked against the current non-interactive subsection structure and entry links in this repo; this page only groups “non-interactive mode fits scripts, batch, and pipelines” without promising specific command flags."
-  checkedAt: "2026-07-26"
-title: Non-Interactive Mode
+  checkedAt: "2026-11-19"
+title: "Non-Interactive Mode Overview"
 description: Batch jobs, scripts, and pipelines—understand what tasks fit first, then commands and output design.
 locale: en
 source_locale: zh-CN
-source_revision: '2d542c9'
-translation_status: stale
+source_revision: 'e4b53c7'
+translation_status: draft
 translated_at: 2026-07-26
-reviewed_at: "2026-10-25"
 ---
 
 Many people first hear “non-interactive mode” and think of it as “Codex without chat.”

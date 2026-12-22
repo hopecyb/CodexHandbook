@@ -3,10 +3,9 @@ title: prompts pour tâches longues
 description: Découper en phases, points de contrôle et informations de passation.
 locale: fr
 source_locale: zh-CN
-source_revision: "450ed9d"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'bfcc6ef'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
@@ -43,7 +42,7 @@ Elles mélangent :
 - valider
 - documenter la passation
 
-Tout en « fais-le d'un coup », le risque monte vite.
+Si tout cela est mélangé dans un seul « fais-le d'un coup », il devient plus difficile, en cas d'écart, de savoir si le problème vient de la compréhension, de la conception, de l'implémentation ou de la validation. On insiste ici sur la capacité à localiser le problème, sans prétendre avoir mesuré une variation uniforme du taux d'échec.
 
 ## Idées reçues
 

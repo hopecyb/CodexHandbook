@@ -3,10 +3,9 @@ title: "Cơ bản về Agent"
 description: "Giải thích Agent gọi công cụ quanh mục tiêu và lặp để tiến tới như thế nào."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "14ab120"
-translation_status: stale
+source_revision: '6bffbed'
+translation_status: draft
 translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
 sidebar:
   order: 20
 legacyVerification:

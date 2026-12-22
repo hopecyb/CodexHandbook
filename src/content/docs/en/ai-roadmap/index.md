@@ -3,19 +3,38 @@ title: AI application roadmap
 description: Distinguish papers, product launches, engineering articles, and the author’s learning suggestions; then move from each topic into practice.
 locale: en
 source_locale: zh-CN
-source_revision: '1db64dd'
-translation_status: stale
-reviewed_at: 2026-10-25
-translated_at: 2026-10-24
+source_revision: '95054c7'
+translation_status: draft
+translated_at: '2026-12-22'
 prev: false
 next:
   link: /en/ai-roadmap/timeline/
   label: Events and topic index
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: Roadmap events are still organized by primary source; an entry point for current product changes was added so that topic history is not mistaken for a product changelog.
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
+    - label: OpenAI What's new
+      href: https://learn.chatgpt.com/docs/whats-new
 ---
 
 This map separates verifiable public events from learning suggestions. **Dates refer only to the papers, announcements, or articles listed in the table. They do not automatically mark when a concept was invented, adopted across an industry, or became mature.** Different techniques can be used together; chronological order is not a required learning sequence.
 
 Each topic page offers primary sources, scope limits, and a practice exercise on this site. Checking sources is not the same as running software. The original URLs are retained; a year or month in a URL may differ from the corrected event date. Follow the date in the article text.
+
+## Current product changes
+
+This page is a roadmap of topics and public events, **not a 2026 product changelog**. As of 2026-11-19, the current product also includes GPT‑6.2 Sol/Astra, Hooks GA, Automations/Team Tasks triggered by supported app events, Record & Replay, Appshots, browser annotations, mobile remote access, and other capabilities. Their plans, regions, clients, and maturity differ, so this roadmap alone cannot tell you whether your account has them.
+
+- Model selection: [How to choose a ChatGPT and Codex model](/en/guide/reference/model-selection/)
+- Automation: [Scheduled tasks](/en/skills/automations/)
+- Official news: [Changelog](https://learn.chatgpt.com/docs/changelog) · [What’s new](https://learn.chatgpt.com/docs/whats-new)
+- Official pages for new capabilities: [Hooks](https://learn.chatgpt.com/docs/hooks) · [Record & Replay](https://learn.chatgpt.com/docs/extend/record-and-replay) · [Appshots](https://learn.chatgpt.com/docs/appshots)
+
+Check product facts through the dated entry points above; the timeline below continues to cover only topic history and learning navigation.
 
 ![AI application engineering roadmap: Harness Engineering, Skills, context engineering, multi-agent collaboration, tool use, MCP, function calling, prompt engineering, and RAG in reverse chronological order, with the same dates as the table below](/illustrations/en/roadmap-ai-application.webp)
 

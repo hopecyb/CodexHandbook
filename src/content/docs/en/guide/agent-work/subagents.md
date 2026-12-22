@@ -2,16 +2,15 @@
 legacyVerification:
   status: verified
   products: App / CLI / IDE
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
   basis: "Compared with current subagent documentation; explains context isolation, inherited permissions, activity entry points, token cost, write conflicts, and main-Agent final responsibility."
 title: Subagents
 description: Delegate bounded work to independent contexts, then let the main Agent consolidate evidence, resolve conflicts, and accept the result.
 locale: en
 source_locale: zh-CN
-source_revision: 'b1cefc0'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '3e1a772'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 ---
@@ -34,7 +33,7 @@ The key rule is: **context isolation is not file isolation.** Divide ownership b
 
 Current Codex versions provide subagents by default, with activity visible in relevant desktop App, CLI, and IDE surfaces. UI details change; the stable pattern is to ask Codex to delegate independent work while the main thread consolidates it.
 
-Use `/agent` in the CLI to inspect or switch threads. Supporting IDE surfaces show background Agents, and the desktop App displays task thread activity. Exact controls depend on client and account.
+Use `/agents` in the CLI to inspect or switch threads. Supporting IDE surfaces show background Agents, and the desktop App displays task thread activity. Exact controls depend on client and account.
 
 ## When to split work
 

@@ -3,20 +3,19 @@ title: コマンドルール
 description: コマンドレベルの allow/deny で shell とツール呼び出しを制約——口頭約束より実行可能に。
 locale: ja
 source_locale: zh-CN
-source_revision: "fdb8651"
-translation_status: stale
-translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
+source_revision: '3430414'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
 legacyVerification:
   status: verified
   products: CLI / App
-  basis: OpenAI 現行 Codex CLI ドキュメントはコマンド実行、承認モード、サンドボックス隔離を中核セキュリティ境界として維持。本ページはコマンドルールを「高・低リスクコマンドを分けて管理する」工程パターンとして位置づけ、JSON の抜粋は概念例と明記。特定構文を公式事実として書かない。
-  checkedAt: "2026-07-26"
+  basis: 現在の実験的な Rules のドキュメントと照合済みです。例は実際の Starlark `prefix_rule` 構文を使い、`codex execpolicy check` の検証コマンドを示しています。
+  checkedAt: "2026-11-19"
 ---
 
-**コマンドルール**は「Agent がどのコマンドを、どの引数で実行できるか」に焦点を当てます。[許可と拒否ルール](/ja/guide/customization/rules/allow-and-deny-patterns/) の最も一般的な形で、通常はチームが review できる設定またはルールファイルに書きます。
+**コマンドルール**は「どのコマンドをサンドボックス外で実行でき、どれを必ず確認し、どれを直接禁止するか」に焦点を当てます。現在の `.rules` は Starlark の `prefix_rule` を使う実験的な機能です。サンドボックス内のコマンドが業務上の意図に沿っているかは判断しません。
 
 ## このページで扱うこと
 
@@ -60,30 +59,37 @@ allow/deny が「原則として何ができるか」を規定するなら、コ
 
 ## 最小実用手順
 
-1. **デフォルトで書き込み以外の危険コマンドを拒否**：`rm -rf`、`curl | bash`、`git push --force`
-2. **プロジェクト内の常用読み取り／ビルドコマンドを許可**：`git status`、`npm test`、`pnpm lint`
-3. **ルールを Git に入れ**、`AGENTS.md` の「テストコマンド」説明と一致させる
-4. **PR でルール変更を review**。Dockerfile 変更と同様に
+1. サンドボックスの外に出る必要が本当にある狭いコマンドだけ、まずプレフィックスを書きます。プロジェクト内のコマンドをすべて許可してはいけません。
+2. `match` / `not_match` をインラインの単体テストとして使います。
+3. プロジェクトのルールは、信頼されたプロジェクト設定レイヤーの `.codex/rules/` に置きます。組織の最低基準には管理設定を使います。
+4. `codex execpolicy check` で検証してから、PR で review します。
 
-概念例（形式は公式設定を基準に）：
+たとえば `~/.codex/rules/default.rules`：
 
-```json
-{
-  "rules": {
-    "allow": [
-      "npm run test",
-      "npm run lint",
-      "git diff",
-      "git status"
+```python
+prefix_rule(
+    pattern = ["gh", "pr", "view"],
+    decision = "prompt",
+    justification = "PR を表示する前にリポジトリと引数を確認する",
+    match = [
+        "gh pr view 7888",
+        "gh pr view --repo openai/codex",
     ],
-    "deny": [
-      "git push",
-      "git reset --hard",
-      "rm -rf"
-    ]
-  }
-}
+    not_match = [
+        "gh pr --repo openai/codex view 7888",
+    ],
+)
 ```
+
+保存したら Codex を再起動し、コマンドを一つテストします。
+
+```bash
+codex execpolicy check --pretty \
+  --rules ~/.codex/rules/default.rules \
+  -- gh pr view 7888 --json title,body,comments
+```
+
+複数のルールが同時に一致する場合は、最も厳しい決定が採用されます。`forbidden` は `prompt` より優先され、`prompt` は `allow` より優先されます。
 
 ## 推奨ワークフロー
 
@@ -121,3 +127,7 @@ allow/deny が「原則として何ができるか」を規定するなら、コ
 - [チームルール方針](/ja/guide/customization/rules/team-rules/)
 - [CLI 承認とサンドボックス](/ja/guide/cli/approvals-and-sandbox/)
 - [権限マトリクス](/ja/guide/reference/permission-matrix/)
+
+## 公式ソース
+
+- [OpenAI：Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)

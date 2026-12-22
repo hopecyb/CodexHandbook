@@ -3,10 +3,9 @@ title: 不確実性の扱い
 description: 情報不足のときは質問を求め、推測で補わない。
 locale: ja
 source_locale: zh-CN
-source_revision: "839ce22"
-translation_status: stale
-translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
+source_revision: 'c5f1a4e'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 50
 legacyVerification:
@@ -65,7 +64,7 @@ Codex を使うとき、最も厄介な状況の一つは、欠けている情�
 
 ### 3. 質問しても、必ずしも効率は下がらない
 
-表面上は一手増えますが、通常は手戻りを減らします。
+表面上は一手増えますが、足りない前提を先に表に出せるため、確認していない仮定の上で変更を広げ続けることを避けられます。このサイトでは、この方法が手戻りの量に与える影響を測定していません。
 
 多くの問題は「先に推測して進める」ことから広がります。
 

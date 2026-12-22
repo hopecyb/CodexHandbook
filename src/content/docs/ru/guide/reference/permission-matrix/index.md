@@ -9,10 +9,9 @@ sidebar:
   order: 70
 locale: ru
 source_locale: zh-CN
-source_revision: 'c38e374'
-translation_status: stale
+source_revision: 'c999528'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Не пытайтесь предсказать разрешения по фиксированной таблице «покажет ли App, CLI, IDE или Cloud диалог подтверждения». Фактическое поведение совместно определяется местом выполнения, эффективной конфигурацией, требованиями организации, операционной системой и запрошенным действием.

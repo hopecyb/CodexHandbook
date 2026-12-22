@@ -7,10 +7,9 @@ legacyVerification:
   checkedAt: "2026-08-25"
 locale: fr
 source_locale: zh-CN
-source_revision: '67b417d'
-translation_status: stale
+source_revision: '0f57973'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
 ---
 
 Ce chapitre suit les interfaces officielles actuelles pour réaliser un premier cycle complet : **ajouter le serveur → consulter sa configuration → confirmer les outils dans une session → faire un appel en lecture seule**.

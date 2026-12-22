@@ -3,17 +3,16 @@ title: Sous-agents
 description: Déléguez un travail bien délimité à des contextes indépendants, puis laissez l'Agent principal réunir les preuves, résoudre les conflits et accepter le résultat.
 locale: fr
 source_locale: zh-CN
-source_revision: 'b1cefc0'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: '2026-10-26'
+source_revision: '3e1a772'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: comparaison avec la documentation actuelle sur les sous-agents. Cette page explique l'isolation du contexte, l'héritage des autorisations, les points d'accès à l'activité, le coût en tokens, les conflits d'écriture et la responsabilité finale de l'Agent principal.
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 Un **sous-agent** est une unité de travail indépendante lancée par l'Agent principal pour traiter un sous-problème défini. Il dispose de son propre contexte et renvoie ses conclusions et ses preuves au fil principal. Les décisions globales et l'acceptation finale restent du ressort de l'Agent principal.
 
@@ -33,7 +32,7 @@ Règle essentielle : **l'isolation du contexte n'est pas l'isolation des fichier
 
 Les versions actuelles de Codex proposent les sous-agents par défaut et rendent leur activité visible dans les interfaces concernées de l'App de bureau, de la CLI et de l'IDE. Les détails de l'interface peuvent changer ; le principe stable consiste à demander à Codex de déléguer les travaux indépendants, tandis que le fil principal se charge de leur synthèse.
 
-Dans la CLI, utilisez `/agent` pour examiner les fils ou passer de l'un à l'autre. Les interfaces IDE compatibles affichent les Agents en arrière-plan, et l'App de bureau montre l'activité des fils de la tâche. Les contrôles exacts dépendent du client et du compte.
+Dans la CLI, utilisez `/agents` pour examiner les fils ou passer de l'un à l'autre. Les interfaces IDE compatibles affichent les Agents en arrière-plan, et l'App de bureau montre l'activité des fils de la tâche. Les contrôles exacts dépendent du client et du compte.
 
 ## Quand décomposer le travail
 

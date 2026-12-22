@@ -3,10 +3,9 @@ title: transferência e retoma
 description: Continuar trabalho inacabado entre sessões.
 locale: pt
 source_locale: zh-CN
-source_revision: "1ee17e9"
-translation_status: stale
+source_revision: '5e75df3'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 40
 legacyVerification: {"status": "verified", "products": "App / CLI / IDE / Cloud", "basis": "Cruzada com a documentação pública atual da OpenAI Developers sobre tarefas longas, objetivos contínuos e formas de colaboração do Codex; o conteúdo mantém só o método estável «o resumo de transferência deve ajudar a continuar da próxima vez», sem transformar botões ou fluxos concretos de um produto em regras fixas.", "checkedAt": "2026-07-26"}

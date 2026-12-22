@@ -7,9 +7,8 @@ title: Skills
 description: Skills in Codex nutzen, schreiben, testen und pflegen.
 locale: de
 source_locale: zh-CN
-source_revision: '2871994'
-translation_status: stale
-reviewed_at: 2026-10-26
+source_revision: '1f362ba'
+translation_status: draft
 translated_at: 2026-09-20
 ---
 

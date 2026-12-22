@@ -24,10 +24,9 @@ verification:
       href: https://openai.com/index/voyager/
 locale: ko
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: '2026-10-26'
-translated_at: 2026-10-25
-source_revision: '20eb508'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '9fea111'
 ---
 
 **복잡한 작업에는 GPT‑6.2 Sol을, 명확하고 작은 작업에는 Luna를 먼저 사용해 보세요. 결과 요구가 엄격한 어려운 문제라면 GPT‑6.3 Astra를 고려하세요. 일반 Chat에서는 Instant, Thinking, Pro 중에서 선택합니다.** 먼저 사용하는 제품을 확인한 뒤 해당 표를 참고하세요.

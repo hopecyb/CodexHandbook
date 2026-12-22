@@ -3,10 +3,9 @@ title: Tipos de eventos de Hook
 description: Elige eventos de los ciclos de vida de sesión, turno, llamada a herramienta, compactación y subagent.
 locale: es
 source_locale: zh-CN
-source_revision: '68a5b0e'
-translation_status: stale
+source_revision: 'b2c56f9'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 legacyVerification:
   status: verified
   products: Entornos que usan un host de Codex local

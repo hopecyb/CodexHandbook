@@ -3,15 +3,14 @@ title: 확장 기능 지도
 description: 작업, 규칙, 절차, 도구, 보호, 배포, 실행 시점, 병렬 분업의 여덟 역할로 Codex 확장 체계를 이해합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '32771c6'
-translation_status: stale
+source_revision: '9cd3aac'
+translation_status: draft
 translated_at: 2026-09-20
 legacyVerification:
   status: verified
   products: ChatGPT Web / 데스크톱 App / Codex CLI / IDE(각 방식의 지원 범위는 본문 참조)
   basis: 2026-08-25에 접근 가능한 OpenAI 공식 Skills, Plugins, MCP, Hooks, Scheduled tasks, Subagents 문서를 기준으로 역할 모델과 진입점 경계를 다시 구성했습니다.
   checkedAt: '2026-08-25'
-reviewed_at: '2026-10-26'
 ---
 
 확장 기능은 같은 작업 흐름에 함께 등장하기 때문에 혼동하기 쉽습니다. 하지만 각각 해결하는 문제는 다릅니다.

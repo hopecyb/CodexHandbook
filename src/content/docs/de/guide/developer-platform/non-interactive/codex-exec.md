@@ -3,17 +3,16 @@ legacyVerification:
   status: "verified"
   products: "CLI"
   basis: "Mit den aktuellen offiziellen Seiten zum nicht interaktiven Modus und zu Developer commands abgeglichen. Verifiziert wurden der stabile Einstieg `codex exec`, `--cd` / `-C`, die standardmäßig schreibgeschützte Sandbox, `workspace-write` sowie JSONL- und Schema-Ausgaben."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: codex exec
 description: Einstieg für nicht interaktive Ausführungen, der Skripten und CI einmalig eine vollständige Aufgabe übergibt.
 sidebar:
   order: 10
 locale: de
 source_locale: zh-CN
-source_revision: "6d7c481"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '6749824'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Während du mit dem interaktiven `codex` im Dialog arbeitest, übergibt **`codex exec`** eine Aufgabe in einem Durchlauf und liefert nach ihrer Ausführung ein Ergebnis zurück.
@@ -71,7 +70,7 @@ Standardmäßig läuft der Befehl in einer schreibgeschützten Sandbox. Wenn Än
 codex exec --cd . --sandbox workspace-write "Behebe die fehlschlagenden Tests und ändere nur src/auth und tests/auth"
 ```
 
-Fortschritt wird nach `stderr`, die abschließende Antwort nach `stdout` geschrieben. Verwende `--json`, wenn eine Maschine den vollständigen Ereignisstrom verarbeiten soll. Verwende `-o` / `--output-last-message`, wenn nur die letzte Nachricht in einer Datei benötigt wird, und ergänze `--output-schema`, wenn stabile Felder erforderlich sind.
+Fortschritt wird nach `stderr`, die abschließende Antwort nach `stdout` geschrieben. Verwende `--json`, wenn eine Maschine den vollständigen Ereignisstrom verarbeiten soll (ein JSONL-Ereignisstrom, kein einzelnes Geschäftsobjekt). Verwende `-o` / `--output-last-message`, wenn nur die letzte Nachricht in einer Datei benötigt wird, und ergänze `--output-schema`, wenn stabile Felder erforderlich sind.
 
 Grundregeln:
 

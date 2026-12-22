@@ -8,10 +8,9 @@ title: Bắt đầu từ đây
 description: Hiểu Codex là gì, dành cho ai, và chọn lộ trình học của bạn.
 locale: vi
 source_locale: zh-CN
-source_revision: "953fb89"
-translation_status: stale
+source_revision: '23cfb81'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 1
 ---

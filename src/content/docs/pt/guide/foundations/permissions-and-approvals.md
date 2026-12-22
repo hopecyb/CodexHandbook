@@ -3,10 +3,9 @@ title: Permissões e Aprovação
 description: Explica quando o Codex precisa da sua Aprovação para operar.
 locale: pt
 source_locale: zh-CN
-source_revision: "1beec63"
-translation_status: stale
+source_revision: '251419b'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 sidebar:
   order: 70
 legacyVerification:

@@ -3,15 +3,14 @@ legacyVerification:
   status: verified
   products: CLI / API / Cloud
   basis: Contrastado con la estructura actual del subcapítulo non-interactive y sus enlaces de entrada; esta página solo aclara que el modo no interactivo encaja en scripts, lotes y pipelines, sin comprometer parámetros concretos de comandos.
-  checkedAt: '2026-07-26'
-title: Modo no interactivo
+  checkedAt: '2026-11-19'
+title: "Resumen del modo no interactivo"
 description: 'Página sobre lotes, scripts y pipelines: primero qué tareas encajan, después comandos y diseño de salida.'
 locale: es
 source_locale: zh-CN
-source_revision: "2d542c9"
-translation_status: stale
+source_revision: 'e4b53c7'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 ---
 
 La primera vez que se ve «modo no interactivo», mucha gente lo entiende como «Codex normal sin chat».

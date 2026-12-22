@@ -4,10 +4,9 @@ title: Ngữ cảnh
 description: Quản lý ngữ cảnh dự án, tệp và hội thoại.
 locale: vi
 source_locale: zh-CN
-source_revision: "d2baf42"
-translation_status: stale
+source_revision: 'd9cd048'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 16
 ---

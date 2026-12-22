@@ -7,12 +7,11 @@ legacyVerification:
   checkedAt: "2026-08-26"
 locale: ko
 source_locale: zh-CN
-source_revision: 'a028309'
-translation_status: stale
+source_revision: '2955707'
+translation_status: draft
 translated_at: 2026-09-20
 sidebar:
   order: 30
-reviewed_at: '2026-10-26'
 ---
 
 병렬 작업의 기본 단위는 각각 독립적인 컨텍스트, 메시지, 결과, 목표를 가진 채팅입니다. 단순히 “단계가 많다”는 이유로 병렬로 나누는 것이 아닙니다. **작업이 서로 독립적이고 파일 경계가 분명하며 각각 따로 검증할 수 있을 때** 병렬 진행에 적합합니다.

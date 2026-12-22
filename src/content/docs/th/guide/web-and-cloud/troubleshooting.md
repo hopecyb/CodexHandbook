@@ -2,15 +2,14 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: การแก้ปัญหา Cloud
 description: วิเคราะห์ความล้มเหลวของ Cloud ตามห้าชั้น ได้แก่ repository, setup, เครือข่าย, Agent และการส่งมอบ
 locale: th
 source_locale: zh-CN
-source_revision: "019fac1"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '3d184ce'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 80
 ---
@@ -44,9 +43,9 @@ sidebar:
 
 ## ปัญหาที่พบบ่อย
 
-### setup อ่าน Secret ได้ แต่ Agent เห็นค่าว่าง
+### โปรแกรมอ่านได้ placeholder แต่คำขอยืนยันตัวตนยังล้มเหลว
 
-นี่เป็นพฤติกรรมตามการออกแบบ: Secret ถูกนำออกก่อนขั้น Agent ให้วางการติดตั้งที่ใช้ข้อมูลประจำตัวไว้ใน setup และอย่าเปลี่ยนเป็นตัวแปรสภาพแวดล้อมทั่วไปเพื่อข้ามการป้องกัน
+ยืนยันก่อนว่าตั้งค่าเป็น network secret และตรวจว่าคำขอเป็น HTTPS โดเมน/พอร์ตอยู่ในขอบเขตที่อนุญาต และเครื่องมือใส่ placeholder ในตำแหน่งยืนยันตัวตนที่ถูกต้องจริง ค่าจริงของ network secret จะถูก proxy แทนในคำขอที่ตรงกัน ไม่ได้ส่งให้โปรแกรมโดยตรง หากโปรแกรมต้องอ่านค่าจริง ให้ประเมินใหม่ว่าจะใช้ direct environment variable ที่มีขอบเขตเล็กมากหรือไม่ แทนที่จะมองว่า placeholder เป็นข้อมูลรับรองที่หมดอายุ
 
 ### setup เชื่อมอินเทอร์เน็ตได้ แต่ Agent เชื่อมไม่ได้
 
@@ -77,6 +76,6 @@ sidebar:
 
 ## แหล่งข้อมูลทางการ
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)

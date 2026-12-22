@@ -8,10 +8,9 @@ title: Prompt Injection
 description: When untrusted text enters context—recognition, mitigation, and team policy essentials.
 locale: en
 source_locale: zh-CN
-source_revision: '3e44fdf'
-translation_status: stale
+source_revision: 'd7a42e6'
+translation_status: draft
 translated_at: 2026-07-26
-reviewed_at: 2026-10-25
 sidebar:
   order: 30
 ---

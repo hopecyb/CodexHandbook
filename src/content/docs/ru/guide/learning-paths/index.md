@@ -14,10 +14,9 @@ sidebar:
   order: 5
 locale: ru
 source_locale: zh-CN
-source_revision: '2f7ff71'
-translation_status: stale
+source_revision: '661d1cd'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Маршруты обучения **только задают порядок** и не копируют большие материалы из руководства по продукту или тематических разделов.

@@ -2,15 +2,14 @@
 legacyVerification:
   status: "verified"
   products: "Cloud, GitHub"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Connect GitHub
 description: Configure GitHub access for Codex Cloud with the smallest repository scope.
 locale: en
 source_locale: zh-CN
-source_revision: 'b126a7e'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '2655bfd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 ---
@@ -32,7 +31,7 @@ Authorize only repositories needed for the work. For team repositories, confirm 
 
 - [ ] The target is not an unintended fork with the same name.
 - [ ] The default branch and task starting point are known.
-- [ ] Required local changes are pushed or explicitly excluded.
+- [ ] If starting directly from the web or a remote repository, the necessary local changes are pushed; if using IDE handoff, the local source changes allowed to be uploaded have been reviewed.
 - [ ] Direct, unreviewed writes to the main branch are blocked.
 - [ ] The environment has no unrestricted production credentials.
 - [ ] The first task changes only a low-risk file.
@@ -58,7 +57,7 @@ Codex posts a standard GitHub review. Automatic review must be enabled separatel
 - Repository missing: inspect the GitHub repository scope.
 - Organization repository returns 403: inspect organization policy, SSO, and integration installation.
 - Automatic review cannot be enabled: confirm the required GitHub push or admin permission.
-- Cloud cannot see a local commit: Cloud checks out the remote repository; push it to an explicit branch.
+- A web or remote-repository task cannot see a commit that exists only on your machine: push it to an explicit branch first; IDE handoff is a different path and can carry local source changes in the current context.
 
 Do not grant access to every private repository to resolve one 403. Identify the exact target and missing permission first.
 
@@ -66,3 +65,4 @@ Do not grant access to every private repository to resolve one 403. Identify the
 
 - [Codex Cloud quickstart](https://learn.chatgpt.com/docs/cloud)
 - [GitHub pull-request review](https://learn.chatgpt.com/docs/third-party/github)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

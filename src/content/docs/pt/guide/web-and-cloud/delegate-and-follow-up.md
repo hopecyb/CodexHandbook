@@ -1,16 +1,12 @@
 ---
 title: Delegar e acompanhar
 description: Inicie uma tarefa Cloud capaz de avançar autonomamente e use a mesma conversa para corrigir a direção e verificar o resultado.
-legacyVerification:
-  status: "verified"
-  products: "Cloud、App、IDE、CLI"
-  checkedAt: "2026-08-26"
+legacyVerification: {"status": "verified", "products": "Cloud、App、IDE、CLI", "checkedAt": "2026-11-19"}
 locale: pt
 source_locale: zh-CN
-source_revision: "38b322f"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+source_revision: '96a98dd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 ---
@@ -20,12 +16,12 @@ Delegar não é «atirar o problema para longe». É entregar objetivo, restriç
 ## Quando faz sentido delegar
 
 - A tarefa exige uma compilação ou testes demorados.
-- As entradas já se encontram num repositório remoto.
+- As entradas já se encontram num repositório remoto, ou foram explicitamente escolhidas, através do handoff do IDE, as alterações locais ao código-fonte que podem ser enviadas.
 - O ambiente pode ser recriado por scripts.
 - A tarefa pode avançar independentemente do trabalho atual.
 - Está disposto a rever o resultado antes de qualquer merge, em vez de o fundir diretamente.
 
-Mantenha no ambiente local as tarefas que dependem de alterações ainda não submetidas, de um serviço no seu computador ou de intervenção humana contínua.
+Deixe no ambiente local, por enquanto, as tarefas que dependem de um serviço no seu computador ou de intervenção humana contínua. Se alterações ainda não commitadas forem para o Cloud através do handoff do IDE, verifique antes de delegar o diff, os arquivos não rastreados e os secrets; se iniciar diretamente a partir da Web ou de um repositório remoto, faça primeiro push das alterações necessárias.
 
 ## Um pedido de delegação completo
 
@@ -74,3 +70,4 @@ os testes de auth. Se não foi, mantém a falha e regista-a explicitamente.
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [Trabalho de longa duração](https://learn.chatgpt.com/docs/long-running-work)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

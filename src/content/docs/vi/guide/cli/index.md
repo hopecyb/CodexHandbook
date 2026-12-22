@@ -4,10 +4,9 @@ title: CLI
 description: Hướng dẫn tối thiểu dùng được cho lối vào dòng lệnh.
 locale: vi
 source_locale: zh-CN
-source_revision: "a80ef7e"
-translation_status: stale
+source_revision: '054f001'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 11
 ---

@@ -1,16 +1,15 @@
 ---
 legacyVerification:
   status: "verified"
-  products: "ChatGPT Web / App de escritorio; CLI e IDE sirven para preparar y probar"
-  checkedAt: "2026-08-26"
+  products: "ChatGPT Web / App móvil / App de escritorio; CLI e IDE sirven para preparar y probar"
+  checkedAt: "2026-11-19"
 title: Guía completa de Scheduled tasks
 description: Elige entre una tarea independiente o dentro de un chat y configura proyectos, worktrees, permisos, prompts y revisión humana.
 locale: es
 source_locale: zh-CN
-source_revision: '532489c'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '859af51'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 La parte difícil de una Scheduled task no es elegir la hora. Es conseguir que cada ejecución desatendida tenga entradas estables, permisos limitados, resultados revisables y condiciones de parada.
@@ -28,6 +27,7 @@ La parte difícil de una Scheduled task no es elegir la hora. Es conseguir que c
 | Cliente | Qué permite | Restricción principal |
 |---|---|---|
 | ChatGPT Web | Crear, gestionar y consultar ejecuciones; usar archivos cargados, herramientas conectadas, Skills y Plugins | No puede acceder directamente a carpetas locales |
+| App móvil de ChatGPT | Crear, gestionar y consultar las tareas por hora o por eventos de App que la cuenta tenga habilitadas | No accede a directorios de proyectos locales; los tipos de evento dependen de las App conectadas y de la elegibilidad de la cuenta |
 | App de escritorio de ChatGPT | Crear y gestionar; elegir un proyecto local o un Git worktree | El equipo debe estar encendido, la App en ejecución y el proyecto disponible |
 | Codex CLI | Preparar y probar manualmente prompts, Skills y scripts | No ofrece una interfaz de gestión de Scheduled tasks |
 | Integración IDE | Verificar comandos y cambios en el workspace | No ofrece una interfaz de gestión de Scheduled tasks |
@@ -124,9 +124,11 @@ Una tarea duradera debe definir tres rutas:
 
 Para una tarea dentro del chat que consulta periódicamente un estado, añade condiciones de terminación como «el PR se ha fusionado o cerrado», «se ha repetido el mismo error tres veces» o «se requiere aprobación humana».
 
-## Una Scheduled task no es CI basada en eventos
+## Separa las tareas por hora, los eventos de App y CI
 
-Si la ejecución debe producirse inmediatamente después de un `push`, de la creación de un PR o de una publicación, usa GitHub Actions, CI, webhooks o Codex SDK. Consultar el estado cada minuto no equivale a una activación precisa por eventos.
+Las Automations actuales ya pueden responder, en las cuentas elegibles, a un conjunto de eventos de App compatibles, entre ellos PR review, comment, commit update y merge de GitHub, además de eventos de conectores como Gmail o Slack. Los eventos disponibles son los que muestre el menú del conector al crear la tarea.
+
+Siguen sin ser un webhook cualquiera: si la tarea debe responder a un `push` no incluido en la lista, a un evento personalizado del sistema o a un pipeline de publicación, usa GitHub Actions, CI, un webhook o Codex SDK. No trates el «consultar cada minuto» como un disparador de eventos preciso.
 
 ## Lista de aceptación
 
@@ -142,4 +144,5 @@ Si la ejecución debe producirse inmediatamente después de un `push`, de la cre
 ## Fuentes oficiales
 
 - [OpenAI: Scheduled tasks](https://learn.chatgpt.com/docs/automations)
-- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/permissions/sandboxing)
+- [OpenAI: What’s new](https://learn.chatgpt.com/docs/whats-new)
+- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/sandboxing)

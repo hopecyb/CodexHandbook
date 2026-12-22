@@ -8,10 +8,9 @@ title: Prompt injection
 description: "Khi văn bản không đáng tin vào Ngữ cảnh — nhận diện, giảm thiểu và điểm chính sách đội."
 locale: vi
 source_locale: zh-CN
-source_revision: "3e44fdf"
-translation_status: stale
+source_revision: 'd7a42e6'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 30
 ---

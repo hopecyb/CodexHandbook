@@ -3,17 +3,16 @@ title: "Tác vụ local và Cloud"
 description: "Chuyển giữa thực thi local và Cloud trong App."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "741f686"
-translation_status: stale
-translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
+source_revision: '084aaf2'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
 legacyVerification:
   status: "verified"
   products: "App"
   basis: "OpenAI Help Center hiện tại — *ChatGPT Work and Codex* và *Using Codex with your ChatGPT plan* — đều phân biệt rõ local workflows và cloud tasks; trang này chỉ tóm tắt trong ngữ cảnh Desktop App nguyên tắc chọn «local phù hợp lặp nhanh, Cloud phù hợp kho từ xa và tác vụ dài»."
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 ---
 
 Ở đây nói về việc trong ứng dụng Desktop, tác vụ chạy trên máy bạn hay môi trường từ xa.
@@ -26,6 +25,8 @@ Trong App, chọn nơi chạy tác vụ:
 Khái niệm: [Local và Cloud](/vi/guide/foundations/local-vs-cloud/) · Tổng quan: [Web và Cloud](/vi/guide/web-and-cloud/)
 
 Trước khi chuyển, xác nhận: khóa bí mật có nên xuất hiện trong môi trường đó không, chính sách mạng có cho phép không.
+
+Nếu handoff tác vụ từ IDE lên Cloud, ngữ cảnh cuộc trò chuyện hiện tại có thể bao gồm các thay đổi mã nguồn cục bộ. Trước khi giao, hãy kiểm tra diff, tệp chưa được theo dõi và secrets; đừng coi “chưa commit” là “sẽ không được tải lên”. Còn nếu khởi chạy trực tiếp từ Web bằng cách chọn kho từ xa thì điểm xuất phát vẫn là nhánh/commit trên remote.
 
 ## Hiểu nhầm thường gặp
 

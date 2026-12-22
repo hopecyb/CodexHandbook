@@ -11,10 +11,9 @@ sidebar:
   order: 10
 locale: de
 source_locale: zh-CN
-source_revision: "a129229"
-translation_status: stale
+source_revision: 'eb9edc2'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 Ein Plan beschreibt einen Ausführungsweg, den man prüfen und anpassen kann. Er macht Lücken bei Umfang, Abhängigkeiten und Abnahme früh sichtbar. Eine größere Aufgabe bedeutet aber nicht, dass man immer wieder auf Bestätigung warten muss.
 

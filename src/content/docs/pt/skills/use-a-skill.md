@@ -8,10 +8,9 @@ title: Usar um Skill
 description: Disparo explícito e implícito de Skills, e como escrever um bom campo description.
 locale: pt
 source_locale: zh-CN
-source_revision: '5fd7e53'
-translation_status: stale
+source_revision: 'a3b6c04'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Quem começa com Skill costuma achar que «depois de instalar, ele ativa sozinho». Usar um Skill é fazer o Codex seguir um roteiro de trabalho já escrito.

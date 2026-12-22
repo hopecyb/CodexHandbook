@@ -3,16 +3,15 @@ title: Accès à Internet
 description: Distinguez la connectivité du setup de celle de l'Agent, puis limitez les risques par domaine et méthode HTTP.
 locale: fr
 source_locale: zh-CN
-source_revision: "5bbb905"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '9a009e4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
 legacyVerification:
   status: verified
   products: Cloud
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Cloud comporte deux phases réseau distinctes :
@@ -52,9 +51,9 @@ Une tâche doit lire la documentation publique d'une API :
 5. Relancez la tâche et examinez chaque requête sortante dans le journal.
 6. Décidez ensuite s'il faut rétablir Off.
 
-## Relation avec les Secrets
+## Le lien essentiel avec les Secrets
 
-Les Secrets Cloud sont retirés avant la phase Agent, ce qui réduit le risque d'exfiltration directe d'un Secret de setup. Les variables d'environnement ordinaires, le contenu du dépôt et les données générées peuvent néanmoins être envoyés. Ne déguisez jamais une donnée sensible en variable ordinaire pour contourner le cycle de vie des Secrets.
+La valeur d'origine d'une direct environment variable peut être lue par les programmes de l'environnement ; un network secret, lui, est exposé sous forme de placeholder et n'est substitué par le proxy que dans les requêtes HTTPS vers un domaine autorisé. Les deux peuvent servir pendant la phase de tâche : ne supposez pas que les secrets disparaissent tous avant le démarrage de l'Agent. Restreignez les domaines, ports et méthodes, utilisez des identifiants au moindre privilège et examinez les journaux et les destinations sortantes.
 
 ## Liste de contrôle d'acceptation
 
@@ -68,4 +67,4 @@ Les Secrets Cloud sont retirés avant la phase Agent, ce qui réduit le risque d
 ## Sources officielles
 
 - [Accès Internet de l'Agent](https://learn.chatgpt.com/docs/cloud/internet-access)
-- [Environnements Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Environnements Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)

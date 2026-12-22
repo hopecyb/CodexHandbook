@@ -3,16 +3,15 @@ title: Environnements Cloud
 description: Configurez les runtimes, les dépendances, le setup, le cache et le point de départ du dépôt pour Codex Cloud.
 locale: fr
 source_locale: zh-CN
-source_revision: "1745f70"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '80b437f'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
 legacyVerification:
   status: verified
   products: Cloud
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Un environnement Cloud définit ce que Codex installe et exécute pour un dépôt. Il n'hérite pas de la configuration de votre ordinateur. Lorsqu'un travail réussit en local mais échoue dans Cloud, comparez d'abord les runtimes, les dépendances, les variables et l'accès réseau.
@@ -54,12 +53,12 @@ Cloud peut mettre en cache l'état du conteneur jusqu'à 12 heures afin d'accél
 
 Toute modification du setup, de la maintenance, des variables d'environnement ou des Secrets invalide automatiquement le cache. Utilisez **Reset cache** lorsque des changements dans le dépôt rendent le cache incompatible. Dans Business et Enterprise, les utilisateurs ayant accès à un environnement peuvent partager son cache ; une réinitialisation peut donc affecter d'autres personnes du workspace.
 
-## Variables d'environnement et Secrets
+## Variables d'environnement et Network secret
 
-- Les variables d'environnement sont disponibles pendant le setup et la phase Agent.
-- Les Secrets sont déchiffrés uniquement pour le setup, puis retirés avant le démarrage de l'Agent.
-- Le setup dispose d'un accès à Internet.
-- L'accès Internet de l'Agent est désactivé par défaut et peut être activé pour chaque environnement.
+- la valeur d'origine d'une direct environment variable peut être lue par les programmes de l'environnement ; elle est utilisable pendant le setup et la phase de tâche ;
+- un network secret n'expose à l'Agent qu'un placeholder ; le proxy ne substitue la vraie valeur que dans les requêtes HTTPS vers une cible autorisée ; il est aussi utilisable pendant le setup et la phase de tâche ;
+- la phase setup dispose d'un accès à Internet ;
+- la phase Agent est hors ligne par défaut ; l'accès peut être ouvert séparément pour chaque environnement.
 
 Ces limites sont faciles à confondre. Consultez [Secrets et variables d'environnement](/fr/guide/web-and-cloud/secrets-and-variables/).
 
@@ -76,5 +75,5 @@ Ces limites sont faciles à confondre. Consultez [Secrets et variables d'environ
 
 ## Sources officielles
 
-- [Environnements Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Environnements Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Image codex-universal](https://github.com/openai/codex-universal)

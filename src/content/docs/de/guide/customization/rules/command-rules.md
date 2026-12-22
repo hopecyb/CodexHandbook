@@ -3,21 +3,19 @@ title: Befehlsregeln
 description: "Befehlsweises Allow/Deny für Shell und Werkzeugaufrufe — ausführbarer als mündliche Absprachen."
 locale: de
 source_locale: zh-CN
-source_revision: "fdb8651"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: '3430414'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
 legacyVerification:
   status: verified
   products: "CLI / App"
-  basis: Aktuelle OpenAI-Codex-CLI-Dokumentation behandelt Befehlsausführung, Freigabemodi und Sandbox-Isolation weiterhin als Kern-Sicherheitsgrenze; diese Seite positioniert Befehlsregeln als Engineering-Muster
-    „Hoch-/Niedrigrisiko-Befehle getrennt verwalten“ und markiert JSON-Fragmente ausdrücklich als Schema, nicht als offizielle Syntax-Fakten.
-  checkedAt: '2026-07-26'
+  basis: Mit der aktuellen Dokumentation zu den experimentellen Rules abgeglichen; das Beispiel verwendet echte Starlark-Syntax mit `prefix_rule` und liefert den Prüfbefehl `codex execpolicy check`.
+  checkedAt: '2026-11-19'
 ---
 
-**Befehlsregeln** fokussieren „welche Befehle der Agent mit welchen Argumenten ausführen darf“. Sie sind die häufigste Form von [Erlauben und Ablehnen](/de/guide/customization/rules/allow-and-deny-patterns/) und stehen typischerweise in team-reviewbaren Config- oder Regeldateien.
+**Befehlsregeln** konzentrieren sich darauf, „welche Befehle außerhalb der Sandbox laufen dürfen, welche erfragt werden müssen und welche direkt verboten sind“. Die aktuellen `.rules` verwenden Starlark `prefix_rule` und sind eine experimentelle Funktion; sie entscheiden nicht, ob Befehle innerhalb der Sandbox der fachlichen Absicht entsprechen.
 
 ## Was diese Seite behandelt
 
@@ -63,32 +61,39 @@ Alles „Terminal-Befehl“ — Risiko völlig anders.
 
 Regeltechnisch öffnet das oft viele gefährliche Zusammensetzungen hinterher.
 
-## Minimal nutzbares Vorgehen
+## Kleinstes brauchbares Vorgehen
 
-1. **Gefährliche Befehle standardmäßig ablehnen**: `rm -rf`, `curl | bash`, `git push --force`
-2. **Häufige Nur-Lese-/Build-Befehle im Projekt erlauben**: `git status`, `npm test`, `pnpm lint`
-3. **Regeln nach Git**, konsistent mit „Testbefehlen“ in `AGENTS.md`
-4. **Regeländerungen in PRs reviewen**, wie ein Dockerfile
+1. Schreibe zuerst Präfixe für enge Befehle, die wirklich aus der Sandbox hinaus müssen; gib nicht alle Befehle im Projekt frei.
+2. Nutze `match` / `not_match` als eingebaute Unit-Tests.
+3. Projektregeln kommen in `.codex/rules/` der vertrauenswürdigen Projektkonfiguration; die Untergrenze der Organisation gehört in verwaltete Konfiguration.
+4. Prüfe mit `codex execpolicy check` und reviewe dann im PR.
 
-Schematisches Beispiel (das tatsächlich gültige Format steht in der offiziellen Konfiguration):
+Zum Beispiel `~/.codex/rules/default.rules`:
 
-```json
-{
-  "rules": {
-    "allow": [
-      "npm run test",
-      "npm run lint",
-      "git diff",
-      "git status"
+```python
+prefix_rule(
+    pattern = ["gh", "pr", "view"],
+    decision = "prompt",
+    justification = "Vor dem Ansehen eines PR Repository und Argumente bestätigen",
+    match = [
+        "gh pr view 7888",
+        "gh pr view --repo openai/codex",
     ],
-    "deny": [
-      "git push",
-      "git reset --hard",
-      "rm -rf"
-    ]
-  }
-}
+    not_match = [
+        "gh pr --repo openai/codex view 7888",
+    ],
+)
 ```
+
+Nach dem Speichern Codex neu starten und einen Befehl testen:
+
+```bash
+codex execpolicy check --pretty \
+  --rules ~/.codex/rules/default.rules \
+  -- gh pr view 7888 --json title,body,comments
+```
+
+Treffen mehrere Regeln gleichzeitig zu, gilt die strengste Entscheidung: `forbidden` vor `prompt`, `prompt` vor `allow`.
 
 ## Empfohlener Workflow
 
@@ -126,3 +131,7 @@ Befehlsregeln „merken“ keine Befehle — sie trennen Alltag von Aktionen, di
 - [Teamregel-Strategie](/de/guide/customization/rules/team-rules/)
 - [CLI-Freigabe und Sandbox](/de/guide/cli/approvals-and-sandbox/)
 - [Berechtigungsmatrix](/de/guide/reference/permission-matrix/)
+
+## Offizielle Quelle
+
+- [OpenAI: Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)

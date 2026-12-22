@@ -10,10 +10,9 @@ sidebar:
   order: 11
 locale: es
 source_locale: zh-CN
-source_revision: "a80ef7e"
-translation_status: stale
+source_revision: '054f001'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 ---
 
 La CLI encaja con usuarios de terminal y con la integración en scripts y CI.

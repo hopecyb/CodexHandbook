@@ -3,14 +3,13 @@ title: Scheduled task 完全ガイド
 description: 独立タスクまたはチャット内タスクを選び、ローカルプロジェクト、worktree、権限、プロンプト、レビューの循環を設定する。
 locale: ja
 source_locale: zh-CN
-source_revision: '532489c'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: "2026-10-26"
+source_revision: '859af51'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
-  products: ChatGPT Web / デスクトップ App。CLI と IDE は準備とテストに使用
-  checkedAt: '2026-08-26'
+  products: ChatGPT Web / モバイル App / デスクトップ App。CLI と IDE は準備とテストに使用
+  checkedAt: '2026-11-19'
 ---
 
 Scheduled task で本当に難しいのは「何時に実行するか」ではありません。無人実行のたびに、安定した入力、狭い権限、レビュー可能な出力、停止条件をそろえることです。
@@ -28,6 +27,7 @@ Scheduled task で本当に難しいのは「何時に実行するか」では�
 | 利用環境 | できること | 主な制限 |
 |---|---|---|
 | ChatGPT Web | 実行の作成、管理、確認。アップロードファイル、接続ツール、Skills、Plugins を利用 | ローカルフォルダーには直接アクセスできない |
+| ChatGPT モバイル App | アカウントで利用可能になっている時刻または App イベントのタスクを作成、管理、確認 | ローカルのプロジェクトディレクトリにはアクセスしない。イベントの種類は接続済みの App とアカウントの資格による |
 | ChatGPT デスクトップ App | 作成、管理。ローカルプロジェクトまたは Git worktree を選択可能 | ローカルファイルのタスクには、マシンの起動、App の実行、プロジェクトの存在が必要 |
 | Codex CLI | プロンプト、Skill、スクリプトを準備し、手動でテスト | Scheduled の管理画面はない |
 | IDE 拡張 | ワークスペースでコマンドと変更を検証 | Scheduled の管理画面はない |
@@ -122,9 +122,11 @@ Scheduled task は無人で実行され、デフォルトのサンドボック�
 
 チャット内のポーリングには、「PR がマージまたはクローズされた、同じエラーが 3 回続いた、人的承認が必要になったら停止する」のような終了条件も書きます。
 
-## Scheduled task はイベント駆動 CI ではない
+## 時刻のタスク、App のイベント、CI を分けて考える
 
-`push`、PR 作成、公開完了などのリポジトリイベント直後に実行する必要がある場合は、GitHub Actions、CI、webhook、Codex SDK などのイベント入口を使います。「毎分ポーリング」を正確なイベントトリガーとして扱わないでください。
+現在の Automations は、対象となるアカウントで、対応する一群の App イベントに反応できるようになっています。GitHub の PR review、comment、commit update、merge や、Gmail、Slack などのコネクターのイベントが含まれます。利用できるイベントは、タスク作成時のコネクターのメニューを必ず基準にしてください。
+
+それでも任意の webhook ではありません。一覧にない `push`、独自のシステムイベント、公開パイプラインに反応する必要がある場合は、GitHub Actions、CI、webhook、Codex SDK を使ってください。「毎分ポーリング」を正確なイベントトリガーとして扱わないでください。
 
 ## 受け入れチェックリスト
 
@@ -140,4 +142,5 @@ Scheduled task は無人で実行され、デフォルトのサンドボック�
 ## 公式ソース
 
 - [OpenAI：Scheduled tasks](https://learn.chatgpt.com/docs/automations)
-- [OpenAI：Sandboxing](https://learn.chatgpt.com/docs/permissions/sandboxing)
+- [OpenAI：What’s new](https://learn.chatgpt.com/docs/whats-new)
+- [OpenAI：Sandboxing](https://learn.chatgpt.com/docs/sandboxing)

@@ -7,10 +7,9 @@ title: Depurar conexiones MCP
 description: Diagnostica fallos de MCP en las capas de configuración, transporte, autenticación y herramientas.
 locale: es
 source_locale: zh-CN
-source_revision: 'de0bea5'
-translation_status: stale
+source_revision: 'fa1e1e7'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 ---
 
 «La herramienta MCP no funciona» oculta varias capas posibles de fallo. Identifica primero la capa y cambia después una sola variable.

@@ -8,10 +8,9 @@ title: Long-running tasks
 description: Phases, checkpoints, and handoff information.
 locale: en
 source_locale: zh-CN
-source_revision: '450ed9d'
-translation_status: stale
-translated_at: 2026-07-26
-reviewed_at: 2026-10-25
+source_revision: 'bfcc6ef'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Long tasks often fail like this:
@@ -43,7 +42,7 @@ They usually mix:
 - running verification
 - writing handoff notes
 
-Doing it all in one shot raises risk noticeably.
+If all of this is mixed into one “just finish it” run, it is harder to tell when something goes off whether understanding, design, implementation, or verification was the problem. The point here is being able to locate the problem; we do not claim to have measured a uniform change in failure rates.
 
 ## Common misconceptions
 

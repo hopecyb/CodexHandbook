@@ -8,10 +8,9 @@ title: Gỡ lỗi Prompt
 description: Khi kết quả lệch, định vị vấn đề Prompt thế nào.
 locale: vi
 source_locale: zh-CN
-source_revision: "efc3015"
-translation_status: stale
+source_revision: 'fa3399c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Khi kết quả sai, nguyên nhân thường gặp gồm:

@@ -2,16 +2,15 @@
 legacyVerification:
   status: "verified"
   products: "CLI / API"
-  basis: "OpenAI API model/comparison docs still list `Structured outputs`; this page is limited to general practice for stable non-interactive output interfaces; JSON schema, validation, and fallback patterns are engineering guidance."
-  checkedAt: "2026-07-26"
-reviewed_at: "2026-10-25"
-title: Structured Output
+  basis: "Checked against the current Non-interactive mode and CLI reference for the use of `--output-schema`, `-o/--output-last-message`, and the `--json` JSONL event stream."
+  checkedAt: "2026-11-19"
+title: Structured output
 description: Make exec produce machine-parseable results for downstream steps, dashboards, and gates.
 locale: en
 source_locale: zh-CN
-source_revision: 'e80b5d7'
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '68a69d7'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 ---
@@ -25,7 +24,7 @@ If a non-interactive task only emits free text, downstream steps struggle to jud
 ## What this page covers
 
 - When to require JSON / Markdown tables / fixed fields
-- Defining schema in prompts
+- How to bind a JSON Schema with `--output-schema`
 - Fallback when parsing fails
 
 ## Common misconceptions
@@ -47,39 +46,80 @@ It solves the output interface—not task definition and verification.
 
 If the next step is `jq`, scripts, dashboards, gate rules, or auto-comment bots, do not rely on free-form natural language alone.
 
-## Minimal approach
+## Minimum viable practice
 
-Fix format requirements at the end of the prompt:
+First save the output interface as a versioned JSON Schema, for example `schemas/review-output.json`:
 
-```text
-…(task body)…
-
-Output requirements:
-- Emit only one JSON object, no markdown code fences
-- Fields: {"pass": boolean, "findings": [{"severity":"P0|P1|P2", "file":"", "message":""}]}
-- If no issues, findings is an empty array
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pass", "findings"],
+  "properties": {
+    "pass": { "type": "boolean" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "message"],
+        "properties": {
+          "severity": { "enum": ["P0", "P1", "P2"] },
+          "file": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}
 ```
 
-Shell parsing (sketch):
+Have the CLI validate the final message and write it to a file, then let downstream verify the business condition:
 
 ```bash
-result=$(codex exec --cd . "$(cat prompts/structured-review.md)")
-echo "$result" | jq -e '.pass == true'
+mkdir -p artifacts
+tmp=$(mktemp artifacts/.review.XXXXXX)
+if codex exec --cd . \
+    --output-schema schemas/review-output.json \
+    --output-last-message "$tmp" \
+    "$(cat prompts/structured-review.md)" \
+  && jq -e '.pass == true' "$tmp" >/dev/null; then
+  mv "$tmp" artifacts/review.json || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+The temporary file sits in the same directory as the real artifact, and it replaces it atomically only when the command, the schema, and the business condition all pass. On failure the non-zero exit code is kept, and an old artifact is not mistaken for this run's result. The prompt should still describe the meaning of the fields, but format constraints are governed by the schema.
+
+## Distinguish three kinds of output
+
+| Entry point | What you get | Suited for |
+|---|---|---|
+| Default stdout | The final human-readable message | Viewing in a terminal, simple pipes |
+| `-o` / `--output-last-message` | Only the final message written to the specified file | Artifacts, combined with `--output-schema` |
+| `--json` | A JSONL event stream of the execution | Consuming progress, tool calls, and telemetry; not a single business JSON object |
 
 ## Common pitfalls
 
-### 1. “Output JSON” but not “only JSON”
+### 1. Relying only on the prompt saying “output JSON”
 
-A preamble before the JSON breaks parsers.
+The result may carry explanations or drift in its fields. With the current CLI, prefer `--output-schema`; prompt-only is just a compatibility approach for older versions.
 
-### 2. Field names change day to day
+### 2. One field name today, another tomorrow
 
-Once scripts depend on fields, treat schema as an interface.
+Once a script depends on a field, maintain the schema as an interface rather than changing it casually.
 
-### 3. Expecting structure to fix vague tasks
+### 3. Expecting structured output to solve every vague problem
 
-It stabilizes format. If the task is unclear, JSON will just be consistently wrong.
+What it solves is “stable format”. If the task itself is poorly defined, JSON will only deliver muddled results reliably.
 
 ## Recommended workflow
 
@@ -87,42 +127,43 @@ It stabilizes format. If the task is unclear, JSON will just be consistently wro
 Define schema (version v1)
     → prompt references schema file @schemas/review-output.json
     → exec run
-    → jq / custom validator
-    → exit 1 on failure
+    → validate with jq / custom validator
+    → exit 1 if it fails
 ```
 
-For large output, require a file path field; Agent writes to `artifacts/`, CI uploads artifact.
+For large output, you can require a file path field, have the Agent write to `artifacts/`, and have CI upload the artifact.
 
 ## How to decide
 
-If the next consumer is a program, prefer structure.
-If the result is mainly for human reading and discussion, free text is often fine.
+If the output needs to be consumed further by “the next program”, structure it where you can.
+If the result is mainly for people to read and discuss, free text is usually more natural.
 
-Whenever results feed another program, ask Codex to return agreed fields consistently.
+Whenever a result will be handed on to a program for processing, have Codex return it reliably with the agreed fields.
 
-## Compared to SDK
+## Compared with the SDK
 
-| | CLI + JSON prompt | SDK |
+| | CLI + output schema | SDK |
 |---|---|---|
 | Integration cost | Low | Medium |
-| Type safety | Convention + validation | SDK types |
-| Best for | CI scripts | Multi-tenant services |
+| Type safety | Convention + validation | SDK types available |
+| Suited for | CI scripts | Multi-tenant services |
 
 See [SDK overview](/en/guide/developer-platform/sdk-overview/).
 
 ## Common mistakes
 
-- Model adds explanation text; JSON parse fails—emphasize “JSON only” in prompt
-- Schema change without version bump; old CI mis-parses
-- Secrets in JSON fields logged
-- No explicit exit behavior on parse failure
+- Constraining JSON only through the prompt, so explanations mixed in by the model break parsing
+- Changing the schema without bumping the version, so old CI misparses
+- Putting secrets in JSON fields that get echoed into logs
+- Not designing explicit exit behavior for parse failures
 
 ## Acceptance checklist
 
-- [ ] Schema file or documented fields exist
+- [ ] There is a schema file or documented fields
 - [ ] CI fails explicitly on parse failure
-- [ ] Sample output in `fixtures/` for regression
-- [ ] Aligned with [exit codes](/en/guide/developer-platform/non-interactive/exit-codes-and-retries/) strategy
+- [ ] Sample output is kept in `fixtures/` for regression
+- [ ] Consistent with the [exit code](/en/guide/developer-platform/non-interactive/exit-codes-and-retries/) strategy
 
 ## Reference sources
-- OpenAI structured outputs general practice (conceptual alignment)
+- [OpenAI: Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)
+- [OpenAI: CLI reference](https://learn.chatgpt.com/docs/cli/reference)

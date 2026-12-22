@@ -7,10 +7,9 @@ title: Visão geral de MCP
 description: Compreende o cliente, o servidor, as ferramentas, a autenticação e os limites de segurança do MCP.
 locale: pt
 source_locale: zh-CN
-source_revision: "98a0626"
-translation_status: stale
+source_revision: 'f5574ab'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 O MCP transforma a intenção de um modelo usar uma capacidade externa numa chamada de ferramenta estruturada. Serve para ligar documentação de terceiros, navegadores, Figma, sistemas de tickets ou serviços internos.

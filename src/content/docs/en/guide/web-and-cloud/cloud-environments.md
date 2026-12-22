@@ -2,15 +2,14 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Cloud environments
 description: Configure runtimes, dependencies, setup, caching, and repository starting points for Codex Cloud.
 locale: en
 source_locale: zh-CN
-source_revision: '1745f70'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '80b437f'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
 ---
@@ -54,10 +53,10 @@ Cloud may cache container state for up to 12 hours to accelerate new and follow-
 
 Changing setup, maintenance, environment variables, or Secrets invalidates the cache automatically. Use **Reset cache** when repository changes make a cache incompatible. In Business and Enterprise, users with access to an environment may share its cache; resetting it can affect others in the workspace.
 
-## Environment variables and Secrets
+## Environment variables and Network secrets
 
-- Environment variables are available during setup and the Agent phase.
-- Secrets are decrypted only for setup and removed before the Agent starts.
+- The original value of a direct environment variable can be read by programs in the environment and can be used in both setup and task phases.
+- A network secret exposes a placeholder to the Agent; a proxy substitutes the real value only in HTTPS requests matching allowed destinations, and it can also be used in both setup and task phases.
 - Setup has internet access.
 - Agent internet access is off by default and can be enabled per environment.
 
@@ -76,5 +75,5 @@ These boundaries are easy to confuse. See [Secrets and environment variables](/e
 
 ## Official sources
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [codex-universal image](https://github.com/openai/codex-universal)

@@ -8,10 +8,9 @@ title: Skill を使う
 description: Skill の明示的・暗黙的トリガー、および description の書き方の要点。
 locale: ja
 source_locale: zh-CN
-source_revision: '5fd7e53'
-translation_status: stale
+source_revision: 'a3b6c04'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 ---
 
 Skill を初めて使うとき、よくある誤解は「入れたら自動で効く」ことです。Skill を使うとは、Codex に事前に書いた作業の型に従わせることです。

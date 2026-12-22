@@ -3,10 +3,9 @@ title: Permission matrix
 description: Distinguish local Permission Profiles, legacy sandboxing, and Cloud network policy.
 locale: en
 source_locale: zh-CN
-source_revision: 'c38e374'
-translation_status: stale
+source_revision: 'c999528'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 sidebar:
   order: 70
 legacyVerification:

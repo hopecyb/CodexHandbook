@@ -8,10 +8,9 @@ title: "Token บริบท และการบีบอัด"
 description: "ทำความเข้าใจ context window การใช้พื้นที่ และการบีบอัด"
 locale: th
 source_locale: zh-CN
-source_revision: "cd44efe"
-translation_status: stale
+source_revision: '1a5b40b'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 100
 ---

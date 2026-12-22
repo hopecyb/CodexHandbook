@@ -1,98 +1,63 @@
 ---
 title: Tạo Codex Pet
-description: "Hiểu nguyên lý tạo Codex Pet qua asset, spritesheet, metadata và giấy phép."
+description: "Chuẩn bị tài nguyên pet trong suốt theo đặc tả sprite sheet Web hiện tại, rồi tạo và kiểm chứng ngay trong sản phẩm máy tính."
 locale: vi
 source_locale: zh-CN
-translation_status: stale
-translated_at: 2026-09-20
-source_revision: 'afdf368'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '619777e'
 contentType: guide
-editorialStatus: review
+editorialStatus: verified
 verification:
-  kind: editorial
-  checkedAt: "2026-09-18"
-  summary: "Đã bổ sung giới hạn về định dạng và khôi phục, nhưng website chưa có hồ sơ thử nghiệm cài đặt, phát hoạt ảnh hoặc gỡ bỏ với một ứng dụng khách và gói Pet cụ thể. Hãy kiểm tra thư mục và menu theo phiên bản đích."
-reviewed_at: 2026-10-26
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: "Đã đối chiếu kích thước, định dạng và giới hạn dung lượng của sprite sheet Web, cùng quy trình tạo bằng hatch-pet trên máy tính; không suy đoán schema siêu dữ liệu chưa công bố."
+  evidence:
+    - label: OpenAI Pets
+      href: https://learn.chatgpt.com/docs/pets
 ---
 
-Website này chưa hoàn tất thử nghiệm khả năng tương thích của một ứng dụng khách và gói Pet cụ thể. Trước tiên hãy ghi phiên bản và nguồn, rồi dùng [hồ sơ tương thích và khôi phục](/vi/guide/reference/resource-compatibility/) để đối chiếu kết quả thực tế. Hình minh họa chỉ giải thích cấu trúc, không phải hợp đồng định dạng cho mọi phiên bản.
+Con đường tạo dễ tái lập nhất hiện nay là: chuẩn bị một tệp sprite sheet trong suốt đáp ứng yêu cầu tải lên trên Web, hoặc để Skill `hatch-pet` tích hợp sẵn tạo giúp tại **Settings → Pets → Create pet** trong App máy tính. Tài liệu công khai chính thức không đưa ra schema `pet.json` chung để tự bảo trì bằng tay, vì vậy trang này không còn cung cấp ví dụ siêu dữ liệu trông có vẻ cài được nhưng thực tế chưa được kiểm chứng.
 
+![Minh họa: quy trình từ bản phác thảo, kiểm tra nền trong suốt và kích thước đến việc tạo pet ngay trong sản phẩm](/illustrations/vi/pets-create.webp)
 
-Mục tiêu của việc tạo Codex Pet không phải chỉ là có một tấm ảnh đẹp, mà là có một gói tài nguyên mà Codex nhận diện được, tải được, phát được và chuyển đổi được giữa các trạng thái. Có thể hiểu nó là tổ hợp “metadata + atlas hoạt ảnh + ghi chú nguồn và giấy phép”.
+## Đặc tả sprite sheet cho Web
 
-![Minh họa: quy trình tạo pet từ bản phác thảo tay, căn lưới, bảng sprite đến thư mục pet hoàn chỉnh](/illustrations/vi/pets-create.webp)
+| Hạng mục | Yêu cầu hiện tại (đối chiếu ngày 2026-11-19) |
+|---|---|
+| Khung ảnh | 1536 × 1872 px |
+| Nền | Trong suốt |
+| Định dạng | PNG hoặc WebP |
+| Dung lượng | ≤ 20 MiB |
 
-Cấu trúc tối thiểu thường là:
+Lối tải lên: **Settings → Personalization → Pet → Upload pet**. Giới hạn của sản phẩm có thể thay đổi, hãy xem lại chỉ dẫn trên giao diện trước khi tạo và tải lên.
 
-```text
-<pet-id>/
-  pet.json
-  spritesheet.webp
-```
+## Chuẩn bị tài nguyên
 
-## Spritesheet là gì
+- Đường nét nhân vật rõ ràng, chừa đủ khoảng trống xung quanh.
+- Nền trong suốt không có viền màu, bóng mờ hay pixel bán trong suốt ngoài ý muốn.
+- Khi thu nhỏ xem trước vẫn nhận ra chủ thể, không đặt chi tiết quan trọng sát mép khung.
+- Sau khi xuất, kiểm tra kích thước pixel, định dạng, kênh alpha và dung lượng tệp, không chỉ nhìn phần mở rộng.
 
-![Minh họa: một bảng sprite có mỗi hàng một hành động, cắt một khung thành dải phim và phát trên màn hình](/illustrations/vi/pets-spritesheet.webp)
+## Tạo ngay trong App máy tính
 
-Spritesheet là cách gộp nhiều frame hoạt ảnh vào một ảnh lớn. Client không cần tải hàng chục tệp nhỏ; nó cắt từng frame từ ảnh lớn theo tọa độ hàng và cột, rồi phát liên tiếp.
+Sau khi mở **Settings → Pets → Create pet**, App sẽ cài Skill `hatch-pet` tích hợp sẵn, nạp lại Skills và mở một cuộc trò chuyện mới. Hãy mô tả pet bạn muốn; khi tác vụ xong, quay lại phần cài đặt, chọn **Refresh** rồi chọn pet mới. Sau đó ít nhất hãy kiểm tra:
 
-Hãy kiểm tra đặc tả atlas cùng với các trường phiên bản. Hình minh họa cũ trên trang này dùng 8 cột × 9 hàng, mỗi khung 192 × 208 px (cả ảnh 1536 × 1872 px); đây không phải đặc tả chung cho mọi ứng dụng khách. Trước khi tạo tài nguyên, hãy lấy tài liệu định dạng tương ứng với phiên bản ứng dụng khách hoặc công cụ, rồi xác nhận lưới khung, ánh xạ động tác và các trường phiên bản.
+1. Hiển thị có bình thường ở các trạng thái như thường, đang chờ, hoàn tất hoặc cần can thiệp không;
+2. Thu phóng và cắt khung có che mất chủ thể không;
+3. Chuyển về pet mặc định có khôi phục được không;
+4. Sau khi khởi động lại client, cài đặt có còn đúng như mong đợi không.
 
-Không thể mở rộng atlas bằng cách chỉ đổi chiều cao ảnh mà giữ nguyên siêu dữ liệu cũ. Nếu thiếu tài liệu định dạng có thể truy vết, hãy dừng việc tạo và xác định hợp đồng định dạng thay vì suy ra tính tương thích từ hình minh họa.
+Trang này chưa dùng tài khoản thật để ghi lại quy trình tạo trên mọi nền tảng, vì vậy nút bấm, trạng thái và khả năng sử dụng lấy client hiện tại làm chuẩn.
 
-## Chuẩn bị asset
+## Đừng suy đoán định dạng riêng
 
-Asset tốt thường đáp ứng:
-
-- Silhouette nhân vật rõ, nền có thể tách sạch.
-- Tỉ lệ, góc nhìn và đường baseline nhất quán giữa các hành động.
-- Nền trong suốt không có viền màu, bóng dư hoặc pixel thừa.
-- Nhân vật không sát mép để tránh bị cắt khi phát.
-- Hành động có thể tương ứng với làm việc, chờ, hoàn tất, lỗi, di chuyển hoặc rảnh.
-
-Nếu asset đến từ fan art, trò chơi, anime, thương hiệu hoặc tác phẩm của người khác, hãy xác nhận nguồn và giấy phép trước. Đừng mô tả asset chưa được phép là tài nguyên có thể dùng thương mại.
-
-## `pet.json` chịu trách nhiệm gì
-
-Ví dụ dưới đây chỉ minh họa trường nhận dạng và đường dẫn tài nguyên; nó không phải gói hoàn chỉnh đã được xác minh cài đặt được. Định dạng thực tế có thể còn yêu cầu trường phiên bản:
-
-```json
-{
-  "id": "my-pet",
-  "displayName": "My Pet",
-  "description": "A focused companion for Codex sessions.",
-  "spritesheetPath": "spritesheet.webp"
-}
-```
-
-Khuyến nghị:
-
-- `id` dùng chữ thường, số và dấu gạch ngang.
-- Tên thư mục khớp với `id`.
-- `spritesheetPath` dùng đường dẫn tương đối.
-- `description` mô tả rõ pet là gì.
-- Giữ thông tin tác giả, phiên bản, nguồn và giấy phép trong README hoặc LICENSE đi kèm gói; đừng mặc định ứng dụng khách chấp nhận trường bổ sung tùy ý.
-
-`pet.json` không lưu hoạt ảnh. Nó cho ứng dụng biết “gói này là gì, tài nguyên ở đâu và cần diễn giải như thế nào”. Nếu đường dẫn tài nguyên, tên tệp hoặc cấu trúc thư mục không khớp, ứng dụng thường không thể tải gói.
-
-## Kiểm tra cục bộ
-
-Trước khi phát hành hoặc chia sẻ, tối thiểu hãy kiểm tra:
-
-- `pet.json` là JSON hợp lệ.
-- `spritesheetPath` trỏ tới tệp tồn tại.
-- Kích thước spritesheet và lưới frame khớp hợp đồng hiện tại.
-- Mỗi hàng hoạt ảnh không nhảy, trôi hoặc bị cắt rõ rệt.
-- Nền trong suốt sạch.
-- Gói không chứa tệp tạm, ảnh nguồn hoặc asset không nên công khai.
+Hình minh họa cũ từng dùng 8 × 9 khung, mỗi khung 192 × 208 px (cả ảnh vừa đúng 1536 × 1872 px), kèm `pet.json`. Tài liệu công khai hiện tại xác nhận Web nhận sprite sheet đúng kích thước đã nêu, nhưng **không thể từ đó suy ra một schema JSON viết tay hay quy ước thư mục riêng nào**. Trên máy tính, ưu tiên để Skill tích hợp chính thức tạo ra; chỉ tự bảo trì gói tài nguyên bằng tay khi phiên bản đích đưa ra hợp đồng có thể truy vết.
 
 ## Giấy phép và nguồn
 
-Asset pet thường đến từ fan art, ảnh chụp màn hình, ảnh AI tạo, thư viện công khai hoặc tác phẩm của người khác. Khi tạo, hãy phân biệt:
+Khi tài nguyên đến từ fan art, trò chơi, anime, thương hiệu, thư viện ảnh hoặc tác phẩm của người khác, hãy xác nhận riêng điều kiện dùng cá nhân, chia sẻ công khai, phân phối lại và ghi công. Tài nguyên do AI tạo cũng cần lưu lại đầu vào, công cụ tạo, ngày tháng và lịch sử chỉnh sửa về sau; tạo ra được không đồng nghĩa với tự động có quyền đối với nhân vật hay nhãn hiệu của bên thứ ba.
 
-- Bạn có được dùng cá nhân không.
-- Bạn có được chia sẻ công khai không.
-- Bạn có được cho phép người khác phân phối lại không.
-- Bạn có cần ghi công hoặc giữ liên kết nguồn không.
+## Nguồn chính thức
 
-Giữ lại tệp dự án gốc và ghi chép nguồn sẽ giúp việc sửa mép, đổi hành động, đổi kích thước và bổ sung giấy phép dễ hơn về sau.
+- [OpenAI: Pets](https://learn.chatgpt.com/docs/pets)

@@ -1,18 +1,17 @@
 ---
-legacyVerification: {"status": "verified", "products": "CLI / App", "basis": "Tài liệu Codex CLI hiện tại của OpenAI vẫn coi thực thi lệnh, chế độ phê duyệt và cách ly Sandbox là ranh giới an toàn cốt lõi; trang này định vị quy tắc lệnh là mẫu kỹ thuật “tách quản lệnh rủi ro cao/thấp”, và đánh dấu đoạn JSON là minh họa, không viết cú pháp cụ thể thành sự kiện chính thức.", "checkedAt": "2026-07-26"}
+legacyVerification: {"status": "verified", "products": "CLI / App", "basis": "Đã đối chiếu tài liệu Rules đang thử nghiệm hiện tại; ví dụ dùng cú pháp Starlark `prefix_rule` thật và cung cấp lệnh kiểm tra `codex execpolicy check`.", "checkedAt": "2026-11-19"}
 title: Quy tắc lệnh
 description: Dùng allow/deny cấp lệnh để ràng buộc shell và gọi công cụ — thực thi được hơn ước định miệng.
 locale: vi
 source_locale: zh-CN
-source_revision: "fdb8651"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: '3430414'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
 ---
 
-**Quy tắc lệnh** tập trung vào «Agent chạy được lệnh nào, với tham số nào». Chúng là hình thái phổ biến nhất của [quy tắc cho phép và từ chối](/vi/guide/customization/rules/allow-and-deny-patterns/), thường viết trong cấu hình hoặc tệp quy tắc nhóm rà được.
+**Quy tắc lệnh** tập trung vào “lệnh nào được chạy ngoài sandbox, lệnh nào phải hỏi, lệnh nào bị cấm thẳng”. `.rules` hiện tại dùng Starlark `prefix_rule` và là tính năng thử nghiệm; nó không quyết định lệnh trong sandbox có đúng ý định nghiệp vụ hay không.
 
 ## Trang này sẽ nói gì
 
@@ -60,37 +59,44 @@ Nhưng từ góc quy tắc, thường bằng mở luôn hàng loạt hành độ
 
 ## Cách làm tối thiểu dùng được
 
-1. **Mặc định từ chối lệnh nguy hiểm ngoài thao tác ghi**: `rm -rf`, `curl | bash`, `git push --force`
-2. **Cho phép lệnh chỉ đọc/build thường dùng trong dự án**: `git status`, `npm test`, `pnpm lint`
-3. **Đưa quy tắc vào Git**, khớp mô tả «lệnh kiểm thử» trong `AGENTS.md`
-4. **Trong PR review thay đổi quy tắc**, như sửa Dockerfile
+1. Trước hết viết tiền tố cho các lệnh hẹp thật sự cần ra khỏi sandbox, đừng cho phép mọi lệnh trong dự án.
+2. Dùng `match` / `not_match` làm unit test nội tuyến.
+3. Quy tắc dự án đặt tại `.codex/rules/` của lớp cấu hình dự án đáng tin cậy; giới hạn tối thiểu của tổ chức dùng cấu hình có quản lý.
+4. Kiểm tra bằng `codex execpolicy check`, rồi review trong PR.
 
-Minh họa (định dạng lấy cấu hình chính thức làm chuẩn):
+Ví dụ `~/.codex/rules/default.rules`:
 
-```json
-{
-  "rules": {
-    "allow": [
-      "npm run test",
-      "npm run lint",
-      "git diff",
-      "git status"
+```python
+prefix_rule(
+    pattern = ["gh", "pr", "view"],
+    decision = "prompt",
+    justification = "Xác nhận kho và tham số trước khi xem PR",
+    match = [
+        "gh pr view 7888",
+        "gh pr view --repo openai/codex",
     ],
-    "deny": [
-      "git push",
-      "git reset --hard",
-      "rm -rf"
-    ]
-  }
-}
+    not_match = [
+        "gh pr --repo openai/codex view 7888",
+    ],
+)
 ```
+
+Lưu rồi khởi động lại Codex và thử một lệnh:
+
+```bash
+codex execpolicy check --pretty \
+  --rules ~/.codex/rules/default.rules \
+  -- gh pr view 7888 --json title,body,comments
+```
+
+Nếu nhiều quy tắc cùng khớp, quyết định nghiêm nhất được áp dụng: `forbidden` cao hơn `prompt`, `prompt` cao hơn `allow`.
 
 ## Quy trình khuyến nghị
 
 | Bước | Cách làm |
 |---|---|
 | Kiểm kê | Từ `package.json` scripts, Makefile, CI workflow trích lệnh thật |
-| Phân tầng | Danh sách cấm bắt buộc của tổ chức → bổ sung allow dự án → ngoại lệ máy cá nhân (nếu có) |
+| Phân tầng | Deny ở giới hạn tối thiểu của tổ chức → bổ sung allow của dự án → ngoại lệ máy cá nhân (nếu có) |
 | Thử chạy | Dùng tác vụ rủi ro thấp xác nhận «nên cho thì cho, nên chặn thì chặn» |
 | Khớp | Quy tắc cục bộ và [GitHub Action](/vi/guide/developer-platform/ci-cd/code-review-automation/) cố cùng nguồn |
 
@@ -121,3 +127,7 @@ Quy tắc lệnh không phải đang “nhớ lệnh”, mà đang phân rõ l�
 - [Chiến lược quy tắc nhóm](/vi/guide/customization/rules/team-rules/)
 - [Phê duyệt và Sandbox CLI](/vi/guide/cli/approvals-and-sandbox/)
 - [Ma trận quyền](/vi/guide/reference/permission-matrix/)
+
+## Nguồn chính thức
+
+- [OpenAI: Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)

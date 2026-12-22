@@ -2,21 +2,20 @@
 legacyVerification:
   status: "verified"
   products: "CLI / App"
-  basis: "เอกสาร Codex CLI ปัจจุบันของ OpenAI ยังคงกำหนดให้การเรียกใช้คำสั่ง โหมดการอนุมัติ และการแยกด้วยแซนด์บ็อกซ์เป็นขอบเขตความปลอดภัยหลัก หน้านี้วางตำแหน่งกฎคำสั่งเป็นรูปแบบทางวิศวกรรมสำหรับ ‘แยกจัดการคำสั่งความเสี่ยงสูงและต่ำ’ และระบุชัดว่าโค้ด JSON เป็นเพียงตัวอย่าง จึงไม่อ้างว่าไวยากรณ์เฉพาะดังกล่าวเป็นข้อเท็จจริงอย่างเป็นทางการ"
-  checkedAt: "2026-07-26"
+  basis: "ตรวจเทียบกับเอกสาร Rules ปัจจุบันที่ยังเป็นความสามารถทดลองแล้ว ตัวอย่างใช้ไวยากรณ์ Starlark `prefix_rule` จริง และมีคำสั่งตรวจสอบ `codex execpolicy check`"
+  checkedAt: "2026-11-19"
 title: กฎคำสั่ง
 description: ควบคุม shell และการเรียกเครื่องมือด้วย allow/deny ระดับคำสั่ง ซึ่งบังคับใช้ได้จริงกว่าข้อตกลงด้วยวาจา
 locale: th
 source_locale: zh-CN
-source_revision: 'fdb8651'
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '3430414'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
 ---
 
-**กฎคำสั่ง**มุ่งตอบว่า “Agent เรียกใช้คำสั่งใดได้บ้าง และใช้พารามิเตอร์แบบใด” กฎเหล่านี้เป็นรูปแบบที่พบบ่อยที่สุดของ [กฎการอนุญาตและปฏิเสธ](/th/guide/customization/rules/allow-and-deny-patterns/) และมักเขียนไว้ในการกำหนดค่าหรือไฟล์กฎที่ทีมตรวจทานได้
+**กฎคำสั่ง**มุ่งตอบว่า “คำสั่งใดรันนอก sandbox ได้ คำสั่งใดต้องถามก่อน และคำสั่งใดห้ามเลย” ไฟล์ `.rules` ปัจจุบันใช้ Starlark `prefix_rule` ซึ่งยังเป็นความสามารถทดลอง และไม่ได้ตัดสินว่าคำสั่งภายใน sandbox ตรงกับเจตนาทางธุรกิจหรือไม่
 
 ## บทนี้กล่าวถึงอะไร
 
@@ -64,30 +63,37 @@ sidebar:
 
 ## แนวทางขั้นต่ำที่ใช้งานได้
 
-1. **ปฏิเสธคำสั่งอันตรายที่เกินกว่าการเขียนทั่วไปเป็นค่าเริ่มต้น**: `rm -rf`, `curl | bash`, `git push --force`
-2. **อนุญาตคำสั่งแบบอ่านอย่างเดียวและคำสั่ง build ที่ใช้บ่อยในโปรเจกต์**: `git status`, `npm test`, `pnpm lint`
-3. **เก็บกฎไว้ใน Git** และทำให้ตรงกับคำอธิบาย “คำสั่งทดสอบ” ใน `AGENTS.md`
-4. **Review การเปลี่ยนแปลงกฎใน PR** เช่นเดียวกับการแก้ Dockerfile
+1. เขียน prefix สำหรับคำสั่งแคบ ๆ ที่จำเป็นต้องออกนอก sandbox จริงก่อน อย่าปล่อยคำสั่งทั้งหมดในโปรเจกต์
+2. ใช้ `match` / `not_match` เป็น unit test แบบ inline
+3. วางกฎของโปรเจกต์ใน `.codex/rules/` ของชั้นการตั้งค่าโปรเจกต์ที่เชื่อถือได้ ส่วนข้อกำหนดขั้นต่ำขององค์กรใช้การตั้งค่าที่มีการจัดการ
+4. ตรวจด้วย `codex execpolicy check` แล้ว Review ใน PR
 
-ตัวอย่าง (รูปแบบจริงให้ยึดตามการกำหนดค่าอย่างเป็นทางการ):
+ตัวอย่าง `~/.codex/rules/default.rules`:
 
-```json
-{
-  "rules": {
-    "allow": [
-      "npm run test",
-      "npm run lint",
-      "git diff",
-      "git status"
+```python
+prefix_rule(
+    pattern = ["gh", "pr", "view"],
+    decision = "prompt",
+    justification = "ยืนยัน repository และพารามิเตอร์ก่อนดู PR",
+    match = [
+        "gh pr view 7888",
+        "gh pr view --repo openai/codex",
     ],
-    "deny": [
-      "git push",
-      "git reset --hard",
-      "rm -rf"
-    ]
-  }
-}
+    not_match = [
+        "gh pr --repo openai/codex view 7888",
+    ],
+)
 ```
+
+บันทึกแล้วรีสตาร์ต Codex จากนั้นทดสอบหนึ่งคำสั่ง:
+
+```bash
+codex execpolicy check --pretty \
+  --rules ~/.codex/rules/default.rules \
+  -- gh pr view 7888 --json title,body,comments
+```
+
+หากมีหลายกฎตรงกันพร้อมกัน จะใช้ผลตัดสินที่เข้มงวดที่สุด: `forbidden` สูงกว่า `prompt` และ `prompt` สูงกว่า `allow`
 
 ## workflow ที่แนะนำ
 
@@ -125,3 +131,7 @@ sidebar:
 - [กลยุทธ์กฎสำหรับทีม](/th/guide/customization/rules/team-rules/)
 - [การอนุมัติและแซนด์บ็อกซ์ของ CLI](/th/guide/cli/approvals-and-sandbox/)
 - [เมทริกซ์สิทธิ์](/th/guide/reference/permission-matrix/)
+
+## แหล่งข้อมูลทางการ
+
+- [OpenAI: Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)

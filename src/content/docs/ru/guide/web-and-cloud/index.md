@@ -2,20 +2,19 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Обзор Web и Cloud
 description: Основной процесс удалённой задачи — от подключения репозитория и воспроизводимой среды до Review и Pull Request.
 sidebar:
   order: 13
 locale: ru
 source_locale: zh-CN
-source_revision: '86fa0ac'
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '7bba6c1'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
-Codex Cloud выполняет задачи разработки в изолированной облачной среде. Он подходит для длительной фоновой работы, параллельных экспериментов и задач, запущенных из GitHub, GitLab (Beta), Linear или Slack. Это не «удалённое управление вашим компьютером», и локальные неотправленные файлы автоматически ему недоступны.
+Codex Cloud выполняет задачи разработки в изолированной облачной среде. Он подходит для длительной фоновой работы, параллельных экспериментов и задач, запущенных из GitHub, GitLab (Beta), Linear или Slack. Это не «удалённое управление вашим компьютером». Если задача создаётся из Web с выбором удалённого репозитория, неотправленные локальные файлы не читаются автоматически; при делегировании из IDE в Cloud handoff может передать локальные изменения исходного кода из текущего диалога, поэтому перед отправкой проверьте diff, неотслеживаемые файлы и secrets.
 
 ![Иллюстрация: репозиторий в браузере соединён с изолированным облачным контейнером, где выполняется задача; результат возвращается в виде карточки Pull Request с зелёной галочкой](/illustrations/ru/web-and-cloud.webp)
 
@@ -65,4 +64,5 @@ Codex Cloud выполняет задачи разработки в изолир
 ## Официальные источники
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
-- [Среды Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Среды Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Prompting: передача контекста через IDE handoff](https://learn.chatgpt.com/docs/prompting)

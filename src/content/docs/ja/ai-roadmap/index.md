@@ -3,19 +3,38 @@ title: AI アプリケーションロードマップ
 description: 論文、製品発表、技術記事、筆者の学習提案を区別し、各テーマから実践へ進みます。
 locale: ja
 source_locale: zh-CN
-source_revision: '1db64dd'
-translation_status: stale
-translated_at: "2026-10-24"
+source_revision: '95054c7'
+translation_status: draft
+translated_at: '2026-12-22'
 prev: false
 next:
   link: /ja/ai-roadmap/timeline/
   label: 出来事とテーマの索引
-reviewed_at: "2026-10-26"
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: ロードマップの出来事は引き続き一次資料に基づいて整理しています。テーマの歴史を製品の更新履歴と取り違えないよう、現在の製品変更への入口を別に追加しました。
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
+    - label: OpenAI What's new
+      href: https://learn.chatgpt.com/docs/whats-new
 ---
 
 このマップでは、確認可能な公開上の出来事と学習上の提案を分けています。**日付が示すのは表に載せた論文、発表、記事だけです。概念の誕生、業界への普及、機能の成熟を自動的に意味するものではありません。** 異なる技術は併用でき、時系列が必須の学習順序になるわけでもありません。
 
 各テーマのページには一次資料、適用範囲の限界、サイト内の演習があります。出典の確認はソフトウェアの実行テストではありません。元の URL は維持しているため、URL 内の年月と修正後の出来事の日付が異なる場合があります。本文の日付を基準にしてください。
+
+## 現在の製品変更への入口
+
+このページはテーマと公開された出来事のロードマップであり、**2026 年の製品更新履歴ではありません**。2026-11-19 時点の現行製品には、このほかに GPT‑6.2 Sol/Astra、Hooks GA、対応する App のイベントをトリガーにする Automations/Team Tasks、Record & Replay、Appshots、ブラウザーの annotations、モバイルからのリモート操作などの機能があります。プラン、地域、クライアント、成熟度はそれぞれ異なるため、このロードマップだけで自分のアカウントで使えるかを判断しないでください。
+
+- モデル選び：[ChatGPT と Codex のモデルの選び方](/ja/guide/reference/model-selection/)
+- 自動化：[Scheduled tasks](/ja/skills/automations/)
+- 公式の最新情報：[Changelog](https://learn.chatgpt.com/docs/changelog) · [What’s new](https://learn.chatgpt.com/docs/whats-new)
+- 新機能の公式ページ：[Hooks](https://learn.chatgpt.com/docs/hooks) · [Record & Replay](https://learn.chatgpt.com/docs/extend/record-and-replay) · [Appshots](https://learn.chatgpt.com/docs/appshots)
+
+製品に関する事実は、上記の日付付きの入口で確認してください。以下の年表は、引き続きテーマの歴史と学習の道案内だけを扱います。
 
 ![AI アプリケーション工学ロードマップ：Harness Engineering、Skills、コンテキスト工学、マルチエージェント協調、ツール利用、MCP、関数呼び出し、プロンプト工学、RAG を新しい順に並べ、日付は下の表と一致](/illustrations/ja/roadmap-ai-application.webp)
 

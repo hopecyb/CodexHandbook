@@ -26,10 +26,9 @@ next:
   label: "Fehlerbehebung mit Überprüfung beginnen"
 locale: de
 source_locale: zh-CN
-source_revision: "6740f00"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: "2026-11-30"
+source_revision: '3de655f'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 Mit einer kleinen Warenkorbübung erledigst du vier Dinge: Code erklären, Fehler beheben, Unterschiede prüfen und Belege übergeben. Dafür musst du nicht vorher alle Clients, Konfigurationen oder Multi-Agent-Funktionen lernen.
 
@@ -41,10 +40,28 @@ Verwende `examples/complete-workflows/developer/verified-bug-fix/` im [Quellrepo
 
 Im Übungsverzeichnis:
 
-```sh
-# Benutze ein im Fallbeispiel angelegtes work/ weiter. Für einen Neustart nimm ein frisches Übungsverzeichnis.
-test ! -e work && cp -R starter work
-mkdir -p evidence
+Wähle eine der beiden Varianten. Hast du laut Fallbeispiel schon beide Verzeichnisse und die Ausgangs-Fingerabdrücke angelegt, überspringe den Schritt; für eine Wiederholung nimm ein frisches Verzeichnis.
+
+**Bash (macOS / Linux):**
+
+```bash
+# Erste Übung; existieren die Verzeichnisse schon, stoppen und den vorigen Lauf prüfen.
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (im selben Terminal durchführen):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 Behebe den Fehler in `work/`. Bewahre `starter/` als fehlgeschlagenen Ausgangszustand und `solution/` als Referenzlösung auf. Speichere die folgenden Vorlagen separat in `evidence/`. Die herunterladbaren Vorlagen enthalten nicht den vollständigen Code und müssen mit der Repository-Übung genutzt werden.
@@ -68,8 +85,20 @@ Vergleiche bei Bedarf mit der [Lesereferenz des Autors](/downloads/developer-pat
 
 Alle folgenden Befehle werden in `verified-bug-fix/` ausgeführt:
 
-```sh
+**Bash:**
+
+```bash
 node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
+```
+
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
 ```
 
 Erwartet wird Exit-Code 1: Einer von drei Tests schlägt fehl. Öffne `evidence/red.txt` und bestätige, dass der Rabatttest tatsächlich -360 und erwartet 36 meldet. Bestehen alle Tests, prüfe, ob du die Referenzlösung oder eine vorzeitig geänderte Datei verwendest; behaupte keine reproduzierte rote Phase.
@@ -90,12 +119,44 @@ Zum Abschluss müssen alle ursprünglichen drei Tests mit Exit-Code 0 bestehen u
 
 [Lade die Prüfvorlage herunter](/downloads/developer-path/review-template.md) und trage den tatsächlichen Vergleich ein: erhaltenes `starter/` gegen eigenes `work/`, nicht automatisch gegen `main`; uncommittete Änderungen im Repository sind dafür unerheblich.
 
-```sh
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-Der erste Befehl soll die Prozentumrechnung zeigen; Exit-Code 1 bedeutet eine Differenz, keinen Befehlsfehler. Der zweite soll ohne Ausgabe mit Code 0 enden. Lass Codex den echten Diff und die Rot-Grün-Logs nur lesend prüfen und notiere Befunde, Belege, ungedeckte Punkte und Entscheidungen in `evidence/review.md`. Führe auch `node --test starter/cart.test.js` aus. Im Original muss weiterhin genau ein Test fehlschlagen; sind alle grün, prüfe, ob du den Ausgangscode verändert hast.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+Beide Wege lesen denselben Code. Grün heißt **3 bestanden, Exit 0**; der Implementierungs-Diff darf nur die Prozentumrechnung ändern (Exit 1 bedeutet eine Differenz), der Test-Diff soll ohne Ausgabe mit Exit 0 enden. Öffne `evidence/original.txt`: Ein erneuter Lauf des Originals muss weiterhin **2 bestanden, 1 fehlgeschlagen, Exit 1** liefern, und die Fingerabdrücke beider Originaldateien müssen denen vom Beginn entsprechen. Nur auf vorhandene Dateien oder Exitcodes zu schauen, ohne Assertions und Diffs zu lesen, gilt nicht als bestanden.
+
+Lass Codex anhand des echten Diffs und der Rot-Grün-Logs nur lesend prüfen und notiere Befunde, Belege, ungedeckte Punkte und Entscheidungen in `evidence/review.md`.
+
+Prüfumfang: Der Bash-Weg oben wurde unter macOS tatsächlich ausgeführt; der Windows-Weg muss noch unter Windows laufen. Führe im Übungswurzelverzeichnis `.\verify-windows.ps1` aus, um den Referenzablauf in einem temporären Verzeichnis zu prüfen; deine Übergabe braucht trotzdem die Logs deiner eigenen Kopie.
 
 Prüfe zum Abschluss, dass Tests nicht abgeschwächt, API nicht geändert und keine zusätzlichen Abhängigkeiten oder irrelevanten Änderungen eingeführt wurden. Genauigkeit von Geldbeträgen, Steuern und ungültige Eingaben sind nicht abgedeckt; drei bestandene Tests beweisen keine Produktionssicherheit. Vergleiche mit der [Prüfreferenz des Autors](/downloads/developer-path/review-reference.md).
 

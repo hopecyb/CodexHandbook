@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE / Cloud"
   basis: "Die aktuelle Codex-Laufzeit nutzt weiterhin `SKILL.md` als Kern und erlaubt bei Bedarf Skripte und Referenzen; diese Seite fokussiert Verzeichnisrollen und bindet keine volatilen Produkteinstiege."
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: Skill-Aufbau
-description: Rollen von SKILL.md, references/, templates/ und scripts/ mit Beispielen.
+description: Aufgaben und Beispiele zu SKILL.md, references/, assets/, scripts/ und agents/openai.yaml.
 locale: de
 source_locale: zh-CN
-source_revision: 'c4b740a'
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-09-20
+source_revision: 'ffaf96d'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Beim ersten Blick auf ein Skill-Verzeichnis kennt man die Ordner oft, weiß aber nicht, warum sie so liegen.
@@ -30,18 +29,21 @@ my-skill/
 ├── SKILL.md          # Pflicht
 ├── scripts/          # Optional: deterministische Schritte
 ├── references/       # Optional: lange Referenzdokumente
-└── templates/        # Optional: Ausgabevorlagen
+├── assets/           # Optional: Vorlagen, Bilder und Ausgaberessourcen
+└── agents/
+    └── openai.yaml   # Optional: UI-Metadaten, MCP-Abhängigkeiten und Aufrufrichtlinie
 ```
 
 ## Was jede Ebene tut
 
 - `SKILL.md`: Hauptanleitung — was es ist, wann nutzen, welche Schritte
 - `references/`: Sammlung längerer Referenzmaterialien — nicht alles Hintergrundwissen in die Hauptdatei
-- `templates/`: fertige Ausgabe-Skelette — kein Improvisieren jedes Mal
+- `assets/`: Vorlagen, Bilder und Ausgaberessourcen; nur lesen oder kopieren, wenn die Aufgabe sie braucht
 - `scripts/`: deterministische Schritte als Skript, nicht nur natürliche Sprache
+- `agents/openai.yaml`: optionale Produktmetadaten; kann die UI-Darstellung, MCP-Abhängigkeiten und die Richtlinie für impliziten Aufruf deklarieren
 
 Am Anfang reicht oft nur `SKILL.md`.  
-Bei echter Komplexität `references/`, `templates/`, `scripts/` nachziehen.
+Bei echter Komplexität `references/`, `assets/`, `scripts/` nachziehen; `agents/openai.yaml` kommt erst hinzu, wenn Produktmetadaten nötig sind.
 
 ## Bei Bedarf laden statt alles auf einmal
 
@@ -51,7 +53,7 @@ Ein gut wartbarer Skill hat gewöhnlich drei Ebenen:
 |---|---|---|
 | Metadaten | Name, Beschreibung, Auslösesituationen | Hilft Codex zu entscheiden, ob der Skill passt |
 | Hauptanleitung | Pflichtschritte, Verbote, Fertigstellungskriterien | Wird beim Auslösen zuerst gelesen |
-| Anhänge | Vorlagen, Referenzen, Skripte, Beispiele | Nur öffnen oder ausführen, wenn die Aufgabe sie braucht |
+| Anhänge | assets, Referenzen, Skripte, Beispiele | Nur öffnen oder ausführen, wenn die Aufgabe sie braucht |
 
 So bleibt die Beschreibung zum Auslösen im Alltag kurz; Details werden erst bei der Ausführung geladen. Je mehr Skills es gibt, desto wichtiger ist diese Trennung.
 
@@ -90,8 +92,9 @@ Wenn ein Schritt stabil, deterministisch und wiederholbar sein soll, ist ein Skr
 |---|---|
 | `SKILL.md` | Hauptablauf, Auslösebedingungen, Verbote |
 | `references/` | Lange Docs, Normen, API-Hinweise |
-| `templates/` | Ausgabeformat, Report-Skelett |
+| `assets/` | Ausgabevorlagen, Bilder und zu kopierende Ressourcen |
 | `scripts/` | Deterministische Befehle und Checks |
+| `agents/openai.yaml` | UI-Metadaten, Abhängigkeiten und Aufrufrichtlinie; offizielles Schema verwenden |
 
 ## Wann Verzeichnisse aufteilen
 
@@ -111,7 +114,7 @@ Viele Teams beginnen nicht mit dem Entwurf eines Skills, sondern mit einem Promp
 | Einmal-Prompt | Aktueller Chat | Nur einmal nötig |
 | Vorlage | Prompt-Sammlung oder Teamdokument | Ähnliche Aufgaben wiederkehren, aber Schritte noch variieren |
 | Einzeldatei-Skill | Ein `SKILL.md` | Ablauf stabil und Auslöser klar |
-| Vollständiges Skill-Verzeichnis | `SKILL.md` + `templates/` + `references/` + `scripts/` | Ausgabeformat, Langreferenzen und deterministische Checks stabil sind |
+| Vollständiges Skill-Verzeichnis | `SKILL.md` + `assets/` + `references/` + `scripts/`, bei Bedarf `agents/openai.yaml` | Ausgabeformat, Langreferenzen und deterministische Checks stabil sind |
 
 Nicht jede Vorlage muss Skill werden. Sinnvoll ist es bei wiederholter Nutzung, klaren Erfolgskriterien und Teamkonsens.
 
@@ -129,3 +132,11 @@ Ein guter Skill ist nicht nur ein längerer Prompt, sondern zerlegt wiederholbar
 Beginne mit `SKILL.md` und lagere bei wachsender Komplexität Materialien, Vorlagen und Skripte schrittweise aus.
 
 Übung: [Ersten Skill erstellen](/de/skills/create-your-first-skill/).
+
+:::note[Eigene Verzeichnisse im Team]
+Nutzt ein bestehendes Repository `templates/`, kann das als Teamkonvention bleiben. Stelle es aber nicht als offizielle Standardebene von Codex dar; bei Weitergabe nach außen kommen die Dateien vorrangig nach `assets/`, und `SKILL.md` erklärt die Pfade.
+:::
+
+## Offizielle Quelle
+
+- [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills)

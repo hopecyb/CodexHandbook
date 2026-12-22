@@ -12,10 +12,9 @@ title: เส้นทางเรียนรู้
 description: จัดลำดับการอ่านตามบทบาทและเชื่อมไปยังเนื้อหาหลัก
 locale: th
 source_locale: zh-CN
-source_revision: "2f7ff71"
-translation_status: stale
+source_revision: '661d1cd'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 5
 ---

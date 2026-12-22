@@ -10,10 +10,9 @@ sidebar:
   order: 10
 locale: ru
 source_locale: zh-CN
-source_revision: '47c5866'
-translation_status: stale
+source_revision: 'c35b67e'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 `AGENTS.md` — это **инструкции проекта в формате Markdown**, расположенные в репозитории или его подкаталоге. Codex читает их при входе в проект, чтобы согласовать стиль кода, требования к тестам, правила коммитов и запретные области.

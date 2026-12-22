@@ -28,10 +28,9 @@ verification:
     href: https://openai.com/index/voyager/
 locale: pt
 source_locale: zh-CN
-translation_status: stale
-translated_at: 2026-10-25
-reviewed_at: '2026-10-26'
-source_revision: "20eb508"
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '9fea111'
 ---
 
 **Experimente GPT‑6.2 Sol para trabalhos complexos, Luna para tarefas pequenas e bem definidas e GPT‑6.3 Astra para problemas exigentes. No Chat, escolha Instant, Thinking ou Pro.** Identifique primeiro onde está trabalhando e consulte a tabela correspondente.
@@ -50,7 +49,7 @@ Estes cenários são recomendações editoriais. Comece pelo nível de raciocín
 
 | tarefa | Ponto de partida sugerido | Quando aumentar o raciocínio ou mudar de modelo | Prática e verificação |
 |---|---|---|---|
-| Extrair campos, converter formatos, fazer pequenas reescritas | GPT‑6 Luna | Experimente Sol se, com entradas claras, continuarem a faltar campos ou a falhar casos limite | [Registrar uso e retrabalho](/pt/guide/quality/usage-time-and-model-choice/) |
+| Extrair campos, converter formatos, fazer pequenas reescritas | GPT‑6 Luna | Experimente GPT‑6.2 Sol se, com entradas claras, continuarem a faltar campos ou a falhar casos limite | [Registrar uso e retrabalho](/pt/guide/quality/usage-time-and-model-choice/) |
 | Escrever a partir de várias fontes | GPT‑6.2 Sol | Considere GPT‑6.3 Astra se o modelo não conseguir lidar com conflitos entre fontes ou continuar omitindo requisitos | [Escrever um artigo](/pt/cases/write-an-article/) |
 | Analisar vendas e preparar um relatório semanal | GPT‑6.2 Sol | Aumente o nível se persistirem erros no tratamento de reembolsos, na remoção de duplicatas ou nos cálculos de variação em relação ao período anterior; verifique os resultados com cálculos independentes | [Relatório de vendas](/pt/cases/analyze-a-spreadsheet/) |
 | Corrigir um bug ou alterar vários arquivos | GPT‑6.2 Sol | Considere GPT‑6.3 Astra para dependências entre arquivos difíceis de localizar ou correções que falham repetidamente | [Corrigir e verificar um bug](/pt/cases/use-cases/software-development/fix-a-bug-with-verification/) |

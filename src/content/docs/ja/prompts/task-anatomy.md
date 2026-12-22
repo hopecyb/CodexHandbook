@@ -3,10 +3,9 @@ title: 良いタスクの構造
 description: 目標、背景、入力、制約、受け入れ基準、権限の境界を明確にします。
 locale: ja
 source_locale: zh-CN
-source_revision: 'b933eca'
-translation_status: stale
+source_revision: '6cbd785'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: "2026-10-26"
 legacyVerification:
   basis: "このページはタスク構造の方法だけを扱います。例とサイト内リンクは再確認済みで、本文は製品バージョン、価格、画面など変化しやすい事実に依存していません。"
   status: verified

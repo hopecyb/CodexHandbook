@@ -1,52 +1,53 @@
 ---
 title: Mascotas de Codex
-description: "Entiende qué son los Codex Pets, cómo funcionan y qué revisar al instalar o crear uno."
+description: "Los Codex Pets explicados de forma divulgativa: qué son, cómo funcionan y qué tener en cuenta al instalarlos y crearlos."
 locale: es
 source_locale: zh-CN
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: 2026-10-25
-source_revision: '9f607af'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: 'e4a422c'
 contentType: guide
-editorialStatus: review
+editorialStatus: verified
 verification:
-  kind: editorial
-  checkedAt: "2026-09-18"
-  summary: "Se añadieron límites de formato y recuperación, pero aquí aún no se han probado instalación, reproducción de animaciones ni desinstalación con un cliente y paquete Pet concretos. Verifica directorios y menús en la versión de destino."
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: "Contrastado con la documentación oficial de Pets y Commands; la vía principal pasa a ser la creación en escritorio, la subida en la Web y el comando de la CLI; el formato de directorios privado no se trata como contrato público."
+  evidence:
+    - label: OpenAI Pets
+      href: https://learn.chatgpt.com/docs/pets
+    - label: OpenAI Commands
+      href: https://learn.chatgpt.com/docs/reference/commands
 ---
 
-Este sitio todavía no ha probado la compatibilidad de un cliente y un paquete Pet concretos. Anota primero sus versiones y procedencia, y usa el [registro de compatibilidad y recuperación](/es/guide/reference/resource-compatibility/) para comprobar los resultados reales. El esquema solo explica la estructura; no es un contrato de formato para todas las versiones.
-
-
-Los Codex Pets son elementos animados de compañía que aparecen dentro del cliente Codex. No son capacidades del modelo ni herramientas de automatización, sino recursos visuales locales. El cliente puede usarlos para expresar estados como trabajo en curso, espera, finalización, error o necesidad de tu intervención.
+Los Codex Pets son elementos animados de compañía en la interfaz de ChatGPT/Codex. No son una capacidad del modelo ni cambian los permisos, las tareas o las salidas del Agent. Las entradas públicas actuales son crear, subir o elegir dentro del producto; no hace falta construir a mano un directorio `~/.codex/pets`.
 
 ![Ilustración: una pequeña mascota de pixel art asomada al borde de una ventana de código de Codex](/illustrations/es/pets-hero.webp)
 
-Esta sección es educativa. Explica el concepto básico, la estructura común del paquete, los límites de seguridad durante la instalación y la relación entre arte y metadatos al crear un Pet. Este sitio no ofrece una lista de recursos y no trata ninguna galería externa como fuente oficial.
+Esta sección explica las entradas públicas actuales, los límites de los archivos y la seguridad de los recursos. Este sitio no ofrece una lista de recursos de mascotas ni trata sitios externos de recursos como fuente oficial.
 
-## Qué suele incluir
+## Entradas públicas actuales
 
 ![Ilustración: una caja abierta de la que salen tres elementos: una ficha de metadatos, una hoja de sprites y un pergamino de licencia](/illustrations/es/pets-anatomy.webp)
 
-Un Pet suele entenderse como un pequeño paquete local:
+| Superficie | Entrada | Explicación |
+|---|---|---|
+| App de escritorio | Settings → Pets → Create pet | Se crea y gestiona dentro del producto; la interfaz cambia según la versión |
+| ChatGPT Web | Settings → Personalization → Pet → Upload pet | Se sube un único archivo de sprite sheet transparente que cumpla la especificación |
+| CLI | `/pets` o `/pet` | Requiere iTerm2 3.6+, Kitty graphics o Sixel; no está disponible en tmux/Zellij |
 
-- `pet.json`: metadatos como identidad, nombre visible, descripción y ruta de animación.
-- `spritesheet.webp`: atlas que reúne fotogramas en una imagen; el cliente los lee mediante una cuadrícula fija.
-- Carpeta del pet: directorio que mantiene juntos los metadatos y los recursos.
+El archivo subido en la Web debe ser actualmente de **1536 × 1872 px, fondo transparente, PNG o WebP y 20 MiB como máximo**. Los Web Pets solo aparecen en los ChatGPT Work chats compatibles; los Pets personalizados de escritorio se guardan en la máquina y no se sincronizan automáticamente con la Web. La extensión del IDE no ofrece selector de Pets ni Pet flotante. Son datos de producto con fecha; antes de usarlos, manda lo que indique la interfaz.
 
-Desde este punto de vista, un Codex Pet se parece más a un recurso de tema o a un pequeño widget visual que a un programa conectado a la red.
+## Por qué conviene conocerlo
 
-## Por qué conviene entenderlo
+Entender cómo están montados los Pets te ayuda a decidir tres cosas:
 
-Entender la estructura de Pets ayuda a responder tres preguntas prácticas:
-
-- Al instalar: dónde deben ir los archivos y qué scripts conviene revisar.
-- Al depurar: por qué no aparece una mascota o por qué no se reproduce una animación.
-- Al crear: qué responsabilidad tienen los fotogramas, el fondo transparente, los metadatos y las notas de licencia.
+- Al activarlos: elegir la entrada correcta del producto y no ejecutar scripts de instalación de origen desconocido.
+- Al depurar: comprobar la disponibilidad en tu cuenta, la versión del cliente, la compatibilidad del terminal y los límites de los archivos.
+- Al crearlos: resolver el fondo transparente, las dimensiones del lienzo y la licencia de los recursos.
 
 ## Ruta de lectura
 
-1. [Instalar un Codex Pet](./install/): entiende carpetas, activación y comprobaciones de seguridad.
-2. [Crear un Codex Pet](./create/): entiende cómo el arte se convierte en un recurso cargable.
+1. [Activar o subir un Codex Pet](./install/): sigue las tres vías de escritorio, Web y CLI.
+2. [Crear un Codex Pet](./create/): prepara la imagen única que hoy exige la subida en la Web y conserva la procedencia y las licencias.
 
-Tratar cada Pet como un paquete local pequeño y claro es más estable que pegar comandos de origen desconocido, y más fácil de mantener a largo plazo.
+El formato de directorio privado `pet.json + spritesheet.webp` de los tutoriales antiguos no aparece en el contrato público actual. Puede tratarse de una versión histórica, una implementación interna o una herramienta de la comunidad; salvo que la versión de destino ofrezca documentación verificable, no lo tomes como método de instalación general.

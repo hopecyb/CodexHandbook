@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "OpenAI Help \"Skills in ChatGPT\" confirms Skills can include instructions, supporting files, and code; users must review sources and risks before and after upload; this page's governance advice aligns with that principle."
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: Skill security and versioning
 description: Install sources, permission boundaries, upgrades and rollbacks—govern team Skills.
 locale: en
 source_locale: zh-CN
-source_revision: 'f61cb1f'
-translation_status: stale
-translated_at: 2026-07-26
-reviewed_at: "2026-10-25"
+source_revision: 'c41bfa7'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 A Skill is not just another prompt template.
@@ -106,7 +105,15 @@ Better:
 
 ## And `$skill` invocation
 
-Explicit `$name` calls are clear; for **model auto-selection**, limit available Skills and scenarios in `AGENTS.md`.
+Intent is clear when a user calls explicitly with `$name`; the model may also select a Skill implicitly from its description. `AGENTS.md` can give behavioral guidance, but it is not a disable switch. To disable a local Skill, use `[[skills.config]]` in the current configuration:
+
+```toml
+[[skills.config]]
+path = "/absolute/path/to/skill/SKILL.md"
+enabled = false
+```
+
+You can also use a `name` selector per the official rules; specify only one kind of selector per entry. Team-wide disabling or bundling policies should be enforced through managed configuration or organization settings, not just written as a natural-language constraint.
 
 ## Team governance checklist
 
@@ -123,4 +130,4 @@ Explicit `$name` calls are clear; for **model auto-selection**, limit available 
 - Trusting behavior without reading `SKILL.md`
 
 ## References
-- OpenAI Codex Skills security guidance
+- [OpenAI: Build skills (enable or disable local Skills)](https://learn.chatgpt.com/docs/build-skills#enable-or-disable-local-codex-skills)

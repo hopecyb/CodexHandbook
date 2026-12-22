@@ -3,10 +3,9 @@ title: "การวางแผน: ระบุเส้นทางดำเ�
 description: ใช้แผนจัดการขอบเขต การพึ่งพา และข้อแลกเปลี่ยน แยกการวางแผนออกจากการหยุดรอ และเดินหน้าต่อเนื่องตามสิทธิ์ที่ได้รับ
 locale: th
 source_locale: zh-CN
-source_revision: "a129229"
-translation_status: stale
+source_revision: 'eb9edc2'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 contentType: guide
 editorialStatus: review
 verification:

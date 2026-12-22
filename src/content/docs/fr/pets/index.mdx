@@ -1,52 +1,53 @@
 ---
 title: Mascottes Codex
-description: "Comprendre les Codex Pets : ce qu'ils sont, comment ils fonctionnent, et les points à vérifier avant d'en installer ou d'en créer un."
+description: "Comprendre les mascottes Codex de façon accessible : ce qu'elles sont, comment elles fonctionnent et les points à vérifier à l'installation et à la création."
+contentType: guide
+editorialStatus: verified
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: "Comparaison avec les documents officiels Pets et Commands : les voies principales sont désormais la création sur le bureau, l'envoi sur le Web et les commandes CLI ; le format de dossiers privé n'est pas traité comme un contrat public."
+  evidence:
+    - label: OpenAI Pets
+      href: https://learn.chatgpt.com/docs/pets
+    - label: OpenAI Commands
+      href: https://learn.chatgpt.com/docs/reference/commands
 locale: fr
 source_locale: zh-CN
-translation_status: stale
-translated_at: 2026-09-20
-source_revision: '9f607af'
-contentType: guide
-editorialStatus: review
-verification:
-  kind: editorial
-  checkedAt: "2026-09-18"
-  summary: "Les limites de format et de récupération ont été précisées, mais aucune installation, animation ou désinstallation n’a été testée ici avec un client et un paquet Pet précis. Vérifiez dossiers et menus dans la version cible."
-reviewed_at: '2026-10-26'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: 'e4a422c'
 ---
 
-Ce site n’a pas encore testé la compatibilité d’un client et d’un paquet Pet précis. Notez d’abord leurs versions et leurs sources, puis utilisez la [fiche de compatibilité et de récupération](/fr/guide/reference/resource-compatibility/) pour vérifier les résultats réels. Le schéma explique la structure ; il ne constitue pas un contrat de format valable pour toutes les versions.
-
-
-Les Codex Pets sont des éléments animés qui apparaissent dans le client Codex. Ce ne sont ni des capacités du modèle ni des outils d'automatisation, mais des ressources visuelles locales : le client peut afficher différents états pendant qu’une tâche est en cours, en attente, terminée, en échec ou nécessite votre intervention.
+Les mascottes Codex sont des compagnons animés dans l'interface de ChatGPT/Codex. Ce ne sont pas des capacités du modèle et elles ne changent ni les permissions, ni les tâches, ni les sorties de l'Agent. Les points d'entrée publics actuels sont la création, l'envoi ou le choix dans le produit ; il n'est pas nécessaire de construire à la main un dossier `~/.codex/pets`.
 
 ![Illustration : un petit compagnon en pixel art perché au bord d'une fenêtre de code Codex](/illustrations/fr/pets-hero.webp)
 
-Cette section a un objectif pédagogique : expliquer le concept, la structure courante des fichiers, les limites de sécurité lors de l'installation, ainsi que le lien entre les images et les métadonnées lors de la création d'un Pet. Le site ne fournit pas de liste de ressources et ne présente aucune galerie externe comme source officielle.
+Cette rubrique explique les points d'entrée publics actuels, les limites sur les fichiers et la sécurité des ressources. Ce site ne fournit pas de liste de ressources de mascottes et ne présente aucun site externe de ressources comme source officielle.
 
-## Composition courante
+## Points d'entrée publics actuels
 
 ![Illustration : une boîte ouverte d'où sortent trois éléments — une fiche de métadonnées, une planche d'animation et un parchemin de licence](/illustrations/fr/pets-anatomy.webp)
 
-Un Pet peut généralement être compris comme un petit paquet local :
+| Surface | Point d'entrée | Remarques |
+|---|---|---|
+| App de bureau | Settings → Pets → Create pet | Création et gestion dans le produit ; l'interface change selon les versions |
+| ChatGPT Web | Settings → Personalization → Pet → Upload pet | Envoi d'un seul fichier sprite sheet transparent conforme à la spécification |
+| CLI | `/pets` ou `/pet` | Nécessite iTerm2 3.6+, Kitty graphics ou Sixel ; indisponible dans tmux/Zellij |
 
-- `pet.json` : métadonnées comme l'identité, le nom affiché, la description et le chemin de l'animation.
-- `spritesheet.webp` : atlas d’images regroupant les images successives de l’animation, que le client lit selon une grille fixe.
-- Dossier du pet : dossier qui garde les métadonnées et les assets ensemble.
+Le fichier envoyé sur le Web doit actuellement mesurer **1536 × 1872 px, avoir un fond transparent, être au format PNG ou WebP et peser au maximum 20 MiB**. Un Pet Web n'apparaît que dans les chats ChatGPT Work pris en charge ; un Pet personnalisé de bureau est enregistré sur la machine et n'est pas synchronisé automatiquement avec le Web. L'extension IDE ne propose ni sélecteur de Pet ni Pet flottant. Ces faits sur le produit sont datés : avant usage, fiez-vous toujours aux indications de l'interface.
 
-Sous cet angle, un Codex Pet ressemble davantage à une ressource de thème ou à un petit widget visuel qu'à un programme connecté au réseau.
+## Pourquoi s'y intéresser
 
-## Pourquoi comprendre sa structure
+Connaître la structure des Pets vous aide à décider de trois choses :
 
-Comprendre les Pets aide à répondre à trois questions pratiques :
-
-- À l'installation : où placer les fichiers et quels scripts examiner avec prudence.
-- Au dépannage : pourquoi un pet n'apparaît pas ou pourquoi une animation ne se lance pas.
-- À la création : à quoi servent les frames, le fond transparent, les métadonnées et les notes de licence.
+- À l'activation : choisir le bon point d'entrée du produit, sans exécuter de script d'installation d'origine inconnue.
+- Au dépannage : vérifier l'ouverture de la fonction sur le compte, la version du client, la compatibilité du terminal et les limites sur les fichiers.
+- À la création : traiter le fond transparent, les dimensions du canevas et les droits sur les ressources.
 
 ## Parcours de lecture
 
-1. [Installer un Codex Pet](./install/) : comprendre les dossiers, l'activation et les contrôles de sécurité.
-2. [Créer un Codex Pet](./create/) : comprendre comment une image devient une ressource chargeable.
+1. [Activer ou envoyer un Codex Pet](./install/) : suivre la voie bureau, Web ou CLI.
+2. [Créer un Codex Pet](./create/) : préparer l'image unique requise pour l'envoi sur le Web actuel, en conservant la source et l'autorisation.
 
-Traiter chaque Pet comme un petit paquet local clair est plus fiable que copier une commande inconnue, et plus facile à maintenir dans le temps.
+Le format de dossier privé `pet.json + spritesheet.webp` des anciens tutoriels n'apparaît pas dans le contrat public actuel. Il peut relever d'une version historique, d'une implémentation interne ou d'un outil communautaire ; sauf si la version visée fournit une documentation vérifiable, ne le considérez pas comme un mode d'installation générique.

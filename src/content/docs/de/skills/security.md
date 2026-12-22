@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "OpenAI Help „Skills in ChatGPT“ bestätigt, dass Skills Instructions, Begleitdateien und Code enthalten können und Nutzer Quelle und Risiko vor/nach dem Upload prüfen müssen; die Governance-Hinweise hier passen dazu."
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: Skill-Sicherheit und Versionierung
 description: Installationsquellen, Berechtigungsgrenzen, Upgrade und Rollback — Skills teamfähig steuern.
 locale: de
 source_locale: zh-CN
-source_revision: 'f61cb1f'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'c41bfa7'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Ein Skill ist mehr als eine weitere Prompt-Vorlage.
@@ -105,7 +104,15 @@ Wenn ein Skill langfristig von vielen genutzt wird, nicht bei „jemand hat priv
 
 ## Zu `$skill`-Aufrufen
 
-Bei explizitem `$name` ist die Absicht klar; bei **automatischer Modell-Wahl** in `AGENTS.md` erlaubte Liste und Szenarien einschränken.
+Ruft der Nutzer explizit mit `$name` auf, ist die Absicht klar; das Modell kann einen Skill auch implizit anhand der Beschreibung wählen. `AGENTS.md` kann Verhaltenshinweise geben, ist aber kein Ausschalter. Um einen lokalen Skill zu deaktivieren, verwende `[[skills.config]]` in der aktuellen Konfiguration:
+
+```toml
+[[skills.config]]
+path = "/absolute/path/to/skill/SKILL.md"
+enabled = false
+```
+
+Nach den offiziellen Regeln lässt sich auch der Selektor `name` verwenden; je Eintrag wird nur eine Art von Selektor angegeben. Teamweite Deaktivierungs- oder Bündelungsrichtlinien sollten über verwaltete Konfiguration bzw. Organisationseinstellungen umgesetzt werden, nicht nur als Vorgabe in natürlicher Sprache.
 
 ## Team-Governance-Checkliste
 
@@ -122,4 +129,4 @@ Bei explizitem `$name` ist die Absicht klar; bei **automatischer Modell-Wahl** i
 - `SKILL.md` ungelesen vertrauen
 
 ## Quellen
-- OpenAI Codex Skills-Sicherheitsleitfaden
+- [OpenAI: Build skills (lokale Skills aktivieren oder deaktivieren)](https://learn.chatgpt.com/docs/build-skills#enable-or-disable-local-codex-skills)

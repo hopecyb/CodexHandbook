@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "IDE, Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Cloud-Aufgaben in der IDE
 description: Delegiere Langzeitaufgaben aus der IDE an Codex Cloud und kehre zu einem prüfbaren Ergebnis zurück.
 sidebar:
   order: 60
 locale: de
 source_locale: zh-CN
-source_revision: "d5369b5"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '2f19726'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Die IDE kann schnelle Iterationen lokal ausführen und zugleich eine Verbindung zu Codex im Web herstellen, um längere Aufgaben an Cloud zu delegieren. Der Einstieg bleibt im Editor, Ausführungsumgebung, Repository-Zustand und Netzwerkgrenzen liegen danach jedoch in der Cloud.
@@ -22,11 +21,11 @@ Die IDE kann schnelle Iterationen lokal ausführen und zugleich eine Verbindung 
 | Lokal bleiben | An Cloud delegieren |
 |---|---|
 | Die aktuelle Auswahl muss schnell und wiederholt angepasst werden | Die Aufgabe umfasst viele Schritte und läuft lange |
-| Die Aufgabe hängt von noch nicht committetem lokalem Zustand ab | Die Eingaben liegen im Remote-Repository oder können hochgeladen werden |
+| Du musst sofort lokal prüfen und willst die aktuellen Änderungen nicht hochladen | Die Eingaben liegen bereits im Remote-Repository oder dürfen nachweislich mit dem IDE-Handoff hochgeladen werden |
 | Lokale Spezialwerkzeuge sind erforderlich | Abhängigkeiten und Verifikation lassen sich in der Cloud-Umgebung reproduzieren |
 | Du musst den Prozess in Echtzeit bedienen | Du möchtest lokal währenddessen an etwas anderem arbeiten |
 
-Cloud besitzt nicht automatisch noch nicht committete lokale Dateien, lokale Zugangsdaten oder laufende Prozesse. Lege vor der Delegation eindeutig fest, von welchem Repository, Branch und Commit die Aufgabe ausgeht.
+Unterscheide zuerst den Einstieg: Eine direkt im Web bzw. aus einem Remote-Repository erstellte Aufgabe geht vom gewählten Repository, Branch oder Commit aus und liest keine lokalen Dateien automatisch. Nutzt du den Cloud-Handoff aus der IDE, wird der aktuelle Gesprächskontext mit übergeben, **der lokale Quellcodeänderungen enthalten kann**. Laufende lokale Prozesse wandern nicht mit. Prüfe vor der Delegation Diff, nicht versionierte Dateien und Kontext und bestätige, was hochgeladen werden darf; Zugangsdaten gehören weder in Dateien noch in Diffs oder Prompts.
 
 ## Checkliste vor der Delegation
 
@@ -34,7 +33,7 @@ Cloud besitzt nicht automatisch noch nicht committete lokale Dateien, lokale Zug
 - [ ] GitHub ist verbunden oder du verwendest die derzeit unterstützte GitLab-Beta-Integration
 - [ ] Die Cloud-Umgebung kann Installations- und Verifikationsskripte ausführen
 - [ ] Erforderliche Variablen und Secrets sind in der Umgebung konfiguriert und stehen nicht im Prompt
-- [ ] Lokale nicht committete Änderungen wurden behandelt oder ausdrücklich aus der Aufgabe ausgeschlossen
+- [ ] Lokaler Diff, nicht versionierte Dateien und Gesprächskontext sind geprüft, und der mit dem Handoff hochladbare Inhalt ist freigegeben
 - [ ] Ziel, erlaubte Pfade, Verbote und Abnahmebefehle sind eindeutig beschrieben
 
 ## End-to-End-Beispiel
@@ -71,3 +70,4 @@ Lies als Nächstes [Cloud-Umgebungen](/de/guide/web-and-cloud/cloud-environments
 
 - [Codex IDE](https://learn.chatgpt.com/docs/codex/ide)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
+- [Prompting: Kontextübergabe von der IDE an die Cloud](https://learn.chatgpt.com/docs/prompting)

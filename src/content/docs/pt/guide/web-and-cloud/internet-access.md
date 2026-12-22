@@ -1,16 +1,12 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "Cloud"
-  checkedAt: "2026-08-26"
+legacyVerification: {"status": "verified", "products": "Cloud", "checkedAt": "2026-11-19"}
 title: Acesso à Internet
 description: Distingue o acesso durante a instalação do acesso do Agent e limita o risco por domínio e método HTTP.
 locale: pt
 source_locale: zh-CN
-source_revision: "5bbb905"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+source_revision: '9a009e4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
 ---
@@ -54,7 +50,7 @@ Uma tarefa precisa de consultar documentação pública de uma API:
 
 ## Relação essencial com Secret
 
-Os Secrets do Cloud são removidos antes da fase do Agent, o que reduz o risco de este enviar diretamente um Secret usado no setup. Mesmo assim, variáveis de ambiente normais, conteúdo do repositório e dados produzidos pela tarefa ainda podem ser enviados para fora. Não disfarces valores sensíveis de variáveis normais para contornar o ciclo de vida dos Secrets.
+O valor original de uma direct environment variable pode ser lido pelos programas no ambiente; um network secret é exposto como placeholder e só é substituído pelo proxy em pedidos HTTPS para domínios permitidos. Ambos podem ter efeito na fase da tarefa; não podes presumir que um secret desaparece sempre antes de o Agent começar. Restringe domínios, portas e métodos, usa credenciais de privilégio mínimo e verifica os registos e os destinos de saída.
 
 ## Lista de aceitação
 
@@ -68,4 +64,4 @@ Os Secrets do Cloud são removidos antes da fase do Agent, o que reduz o risco d
 ## Fontes oficiais
 
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)

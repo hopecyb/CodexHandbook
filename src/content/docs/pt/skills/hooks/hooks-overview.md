@@ -21,10 +21,9 @@ title: Visão geral dos Hooks
 description: Compreender a descoberta da configuração, a revisão de confiança, os processadores e os limites de segurança dos Hooks.
 locale: pt
 source_locale: zh-CN
-source_revision: '595bd2a'
-translation_status: stale
+source_revision: '1d2eb43'
+translation_status: draft
 translated_at: "2026-09-20"
-reviewed_at: 2026-11-19
 ---
 
 Os Hooks permitem executar scripts de comando ou ferramentas de servidores MCP já ligados durante o ciclo do Agent Codex. Usos comuns incluem detectar segredos em prompts, aplicar regras às chamadas de ferramentas, manter logs de auditoria, resumir sessões e verificar o trabalho antes da paragem.

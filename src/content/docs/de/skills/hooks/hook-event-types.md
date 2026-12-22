@@ -7,10 +7,9 @@ title: Hook-Ereignistypen
 description: Wähle Ereignisse für Sitzung, Aufgabenrunde, Werkzeugaufruf, Komprimierung und Subagent-Lebenszyklus.
 locale: de
 source_locale: zh-CN
-source_revision: '68a5b0e'
-translation_status: stale
+source_revision: 'b2c56f9'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
 ---
 
 Die erste Frage bei der Hook-Auswahl lautet nicht „Wie schreibe ich das Skript?“, sondern „Muss die Nebenwirkung vor oder nach ihrem Auftreten behandelt werden?“ Ein falsch platziertes Ereignis kann selbst mit einem guten Skript nur noch nachträglich Bericht erstatten.

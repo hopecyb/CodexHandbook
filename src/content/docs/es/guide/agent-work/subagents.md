@@ -3,17 +3,16 @@ title: Subagents
 description: Delega trabajo bien delimitado en contextos independientes y deja que el Agent principal consolide las evidencias, resuelva conflictos y acepte el resultado.
 locale: es
 source_locale: zh-CN
-source_revision: 'b1cefc0'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '3e1a772'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: Comparado con la documentación actual sobre subagents de Codex; explica el aislamiento del contexto, la herencia de permisos, los puntos de entrada de actividad, el coste de tokens, los conflictos de escritura y la responsabilidad final del Agent principal.
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 Un **subagent** es una unidad de trabajo independiente que el Agent principal inicia para resolver un subproblema definido. Tiene su propio contexto y devuelve conclusiones y evidencias al hilo principal. El Agent principal conserva las decisiones globales y la aceptación final.
 
@@ -33,7 +32,7 @@ La regla clave es: **aislar el contexto no significa aislar los archivos.** Ante
 
 Las versiones actuales de Codex ofrecen subagents de forma predeterminada y muestran su actividad en las interfaces correspondientes de la App de escritorio, CLI e IDE. Los detalles de la interfaz cambian; el patrón estable consiste en pedir a Codex que delegue trabajo independiente mientras el hilo principal se encarga de consolidarlo.
 
-En la CLI, usa `/agent` para inspeccionar o cambiar de hilo. Las interfaces compatibles del IDE muestran Agents en segundo plano, y la App de escritorio presenta la actividad de los hilos de una tarea. Los controles exactos dependen del cliente y de la cuenta.
+En la CLI, usa `/agents` para inspeccionar o cambiar de hilo. Las interfaces compatibles del IDE muestran Agents en segundo plano, y la App de escritorio presenta la actividad de los hilos de una tarea. Los controles exactos dependen del cliente y de la cuenta.
 
 ## Cuándo dividir el trabajo
 
@@ -81,7 +80,7 @@ Alcance: packages/auth y sus pruebas; no edites.
 Pregunta: ¿puede reutilizarse un token antiguo después de que falle la renovación?
 Entrega: conclusión, archivos y líneas clave, ruta de reproducción y prueba recomendada.
 Verificación: cada afirmación debe poder comprobarse en el código o en las pruebas existentes.
-Respuesta: un máximo de 500 caracteres; el hilo principal decide si se edita.
+Respuesta: un máximo de 500 palabras; el hilo principal decide si se edita.
 ```
 
 Define la responsabilidad, el alcance, la pregunta, la prohibición, la verificación y quién toma la decisión.
@@ -99,6 +98,8 @@ Para una regresión intermitente del inicio de sesión:
 Cuando vuelvan los tres resultados, compara las evidencias antes de elegir una reparación. No permitas que A, B y C editen a la vez `src/auth/session.ts`.
 
 ## Aislar escrituras paralelas
+
+Reduce los conflictos dando preferencia a este orden:
 
 1. Divide las escrituras en directorios o componentes que no se solapen.
 2. Asigna worktrees o ramas independientes.

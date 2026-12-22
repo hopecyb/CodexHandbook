@@ -7,10 +7,9 @@ title: Типы событий Hook
 description: Выбирайте события по жизненному циклу сеанса, раунда задачи, вызова инструмента, сжатия и дочернего Agent.
 locale: ru
 source_locale: zh-CN
-source_revision: '68a5b0e'
-translation_status: stale
+source_revision: 'b2c56f9'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 При выборе Hook сначала спросите не «как написать скрипт», а «обрабатывать событие до или после побочного эффекта?». Если выбрать неправильный момент, даже идеальный скрипт сможет лишь сообщить о проблеме задним числом.

@@ -3,15 +3,23 @@ title: 사건과 주제 색인
 description: 발행일을 개념의 기원으로 간주하지 않고 출처가 분명한 사건을 통해 AI 응용 엔지니어링 주제를 읽습니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '847b43b'
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
+source_revision: 'b930f0c'
+translation_status: draft
+translated_at: '2026-12-22'
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: 이 페이지는 주제별 사건 색인만 관리합니다. 현재 제품 변화는 로드맵 첫 페이지의 별도 확인 경로와 공식 Changelog에서 다룹니다.
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
 ---
 
 이 지도는 확인 가능한 공개 사건과 학습 제안을 구분합니다. **날짜는 해당 행에 적힌 논문·발표·기사만 가리킵니다. 개념의 탄생, 업계 확산, 능력의 성숙을 자동으로 뜻하지 않습니다.** 여러 기술을 함께 쓸 수 있으며, 시간순이 반드시 따라야 할 학습 또는 업그레이드 순서는 아닙니다.
 
 각 주제 페이지에는 일차 출처, 적용 범위의 한계, 사이트 안의 연습을 제공합니다. 출처를 확인한 것과 소프트웨어를 실제로 실행한 것은 다릅니다. 기존 URL을 유지했으므로 URL 속 연월이 수정된 사건 날짜와 다를 수 있습니다. 본문에 적힌 날짜를 기준으로 하세요.
+
+현재 모델, Hooks, Automations, Record & Replay, Appshots 같은 제품 변화는 이 주제 연표에 합치지 않습니다. [로드맵 첫 페이지의 현재 제품 변화 확인 경로](/ko/ai-roadmap/#현재-제품-변화-확인-경로)와 [공식 Changelog](https://learn.chatgpt.com/docs/changelog)를 참조하세요.
 
 | 날짜 | 유형 | 주제와 구체적 사건 |
 |---|---|---|

@@ -2,15 +2,14 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Internet access
 description: Separate setup connectivity from Agent connectivity and constrain risk by domain and HTTP method.
 locale: en
 source_locale: zh-CN
-source_revision: '5bbb905'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '9a009e4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
 ---
@@ -54,7 +53,7 @@ A task must read public API documentation:
 
 ## Relationship to Secrets
 
-Cloud Secrets are removed before the Agent phase, reducing the risk of directly exfiltrating a setup Secret. Ordinary environment variables, repository content, and generated data can still be sent out. Never disguise sensitive data as an ordinary variable to bypass the Secret lifecycle.
+The original value of a direct environment variable can be read by programs in the environment; a network secret is exposed as a placeholder and substituted by a proxy only for HTTPS requests matching allowed domains. Both can be in play during the task phase, so do not assume secrets always disappear before the Agent starts. Narrow domains, ports, and methods, use least-privilege credentials, and check logs and outbound destinations.
 
 ## Acceptance checklist
 
@@ -68,4 +67,4 @@ Cloud Secrets are removed before the Agent phase, reducing the risk of directly 
 ## Official sources
 
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)

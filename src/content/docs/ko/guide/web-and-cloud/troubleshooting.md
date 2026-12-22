@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Cloud 문제 해결
 description: 저장소, setup, 네트워크, Agent 실행, 결과 전달의 다섯 단계에서 Cloud 실패 원인을 찾습니다.
 locale: ko
 source_locale: zh-CN
-source_revision: "019fac1"
-translation_status: stale
-translated_at: "2026-09-20"
+source_revision: '3d184ce'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 80
-reviewed_at: "2026-10-26"
 ---
 
 Cloud 작업을 다시 시도하면 시간이 다시 들지만, 빠진 권한이나 의존성, 네트워크 설정이 자동으로 채워지지는 않습니다. 먼저 어느 단계에서 실패했는지 판단하세요.
@@ -44,9 +43,9 @@ Cloud 작업을 다시 시도하면 시간이 다시 들지만, 빠진 권한이
 
 ## 자주 발생하는 문제
 
-### setup에서는 Secret을 읽지만 Agent에서는 값이 비어 있음
+### 프로그램이 placeholder를 읽었는데 인증 요청이 계속 실패함
 
-설계된 동작입니다. Secret은 Agent 단계가 시작되기 전에 제거됩니다. 자격 증명이 필요한 설치 작업은 setup에서 하세요. 보호 장치를 우회하려고 일반 환경 변수로 바꾸지 마세요.
+먼저 network secret으로 설정했는지 확인하고, 요청이 HTTPS인지, 도메인/포트가 허용 범위 안인지, 도구가 실제로 placeholder를 해당 인증 위치에 넣는지 점검하세요. Network secret의 원래 값은 일치하는 요청에서 프록시가 치환하며 프로그램에 직접 전달되지 않습니다. 프로그램이 원래 값을 반드시 읽어야 한다면, placeholder를 만료된 자격 증명으로 여기지 말고 범위가 아주 작은 direct environment variable을 쓸지 다시 평가하세요.
 
 ### setup에서는 인터넷에 연결되지만 Agent에서는 연결되지 않음
 
@@ -77,6 +76,6 @@ Node/Python 버전, lockfile, 시스템 의존성, 로컬의 숨은 설정, VPN/
 
 ## 공식 근거
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)

@@ -8,10 +8,9 @@ title: Utiliser un Skill
 description: Déclenchement explicite et implicite, et bien rédiger description.
 locale: fr
 source_locale: zh-CN
-source_revision: '5fd7e53'
-translation_status: stale
+source_revision: 'a3b6c04'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 ---
 
 Idée reçue : « installé = actif tout seul ». Utiliser un Skill, c'est faire suivre à Codex un **workflow prédéfini**.

@@ -2,15 +2,14 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Cloud troubleshooting
 description: Diagnose Cloud failures across repository, setup, network, Agent, and delivery layers.
 locale: en
 source_locale: zh-CN
-source_revision: '019fac1'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '3d184ce'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 80
 ---
@@ -44,9 +43,9 @@ This record points to a repair instead of forcing the next run to guess again.
 
 ## Frequent failures
 
-### Setup sees a Secret but the Agent does not
+### The program reads a placeholder, and the authenticated request still fails
 
-This is intentional: Secrets are removed before the Agent phase. Put credential-dependent installation in setup. Do not convert the value to an ordinary environment variable to bypass the protection.
+First confirm that what you configured is a network secret, and check whether the request is HTTPS, whether the domain and port are within the allowed range, and whether the tool really puts the placeholder in the corresponding authentication position. A proxy substitutes the original value of a network secret in matching requests; it is not handed directly to the program. If the program must read the original value, reassess whether to use a very narrowly scoped direct environment variable, rather than treating the placeholder as a broken credential.
 
 ### Setup has internet but the Agent does not
 
@@ -77,6 +76,6 @@ If a problem depends on a local service, or two consecutive runs are repairing t
 
 ## Official sources
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)

@@ -3,17 +3,16 @@ title: 승인과 샌드박스
 description: CLI에서 shell·디스크 쓰기·네트워크 요청의 승인 전략과, 샌드박스가 Agent 동작을 제한하는 방식.
 locale: ko
 source_locale: zh-CN
-source_revision: '35afd39'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: 'c5fe36a'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 legacyVerification:
   status: verified
   products: CLI
   basis: OpenAI Help Center 현행 CLI 입문 문서는 approval modes로 읽기/쓰기·명령 실행·샌드박스/네트워크 경계를 구분합니다. 이 페이지는 승인·샌드박스 개념과 대화형·무인 실행 상황의 위험 차이에 초점을 두며, 구체 버튼 문구나 모드 이름을 고정 사실로 쓰지 않습니다.
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 ---
 
 CLI에서 Agent는 **파일을 읽고, 쓰고, shell을 실행하고, 네트워크에 연결할 수** 있습니다. 승인과 샌드박스는 당신과 자동화 사이의 안전 밸브입니다. 구성이 잘못되면 대화형에서 팝업이 잦아지거나, CI 무인 실행에서 위험이 커집니다.
@@ -35,27 +34,26 @@ CLI에서 Agent는 **파일을 읽고, 쓰고, shell을 실행하고, 네트워�
 
 개념 기초: [권한과 승인](/ko/guide/foundations/permissions-and-approvals/) · [샌드박스와 네트워크](/ko/guide/foundations/sandbox-and-network/)
 
-## 승인이 일어나는 때
+## 현재 기본 조합을 이해하는 법
 
-전형적 트리거(제품 기준):
+흔히 쓰는 Auto 조합은 `workspace-write + on-request`입니다. 작업 공간 안의 일반적인 읽기/쓰기와 로컬 명령은 자동으로 실행될 수 있고, 작업 공간 밖으로 나가거나 네트워크에 접근하거나 그 밖의 제한된 기능을 쓸 때에만 정책에 따라 승인을 요청합니다. 조직 관리 정책, 신뢰하지 않는 프로젝트, 직접 선택한 모드는 더 엄격할 수 있습니다.
 
-| 조작 유형 | 위험 | 기본 경향 |
+| preset / 조합 | 작업 공간 안의 읽기/쓰기와 일반 명령 | 작업 공간 밖, 네트워크 등 제한된 동작 |
 |---|---|---|
-| 프로젝트 안 파일 쓰기 | 중 | 자주 확인 필요 |
-| 프로젝트 밖 경로 쓰기 | 고 | 거부하거나 엄격히 확인 |
-| shell 실행 | 고 | 명령 내용 확인 |
-| 네트워크 / curl | 고 | 대상과 데이터 확인 |
-| MCP 도구 호출 | 서버에 따라 | 도구 단위로 |
+| Auto(흔히 `workspace-write + on-request`) | 보통 자동 실행 | 승인을 요청하거나 정책에 따라 거부 |
+| Read-only | 읽기 전용 동작은 실행 가능, 쓰기는 차단 | 더 넓은 권한을 요청하거나 거부 |
+| Full access | 파일, 명령, 네트워크 경계를 크게 완화 | 보통 단계별 승인에 더는 의존하지 않으므로 신뢰하는 환경에서만 사용 |
+| 조직 관리 설정 | 관리자 설정을 따르며 위보다 더 엄격할 수 있음 | 사용자가 조직의 최소 기준을 우회할 수 없음 |
 
-대화형에서는 **한 번 허용 / 세션 허용 / 거부** 등의 옵션이 있습니다(이름은 버전에 따라 다름). **이해하지 못한 명령에 「항상 허용」을 누르지 마세요.**
+승인 팝업의 선택지와 지속 범위는 버전, 규칙, 조직 정책에 따라 달라집니다. **이해하지 못한 명령이나 지나치게 넓은 접두사에 장기 허용을 선택하지 마세요.** 현재 샌드박스 안에서 이미 허용된 동작은 보통 추가 팝업이 뜨지 않으므로, “팝업이 없음”이 “부작용이 없음”을 뜻하지는 않습니다.
 
 ## 샌드박스 등급(개념)
 
 | 등급 의도 | 적합 |
 |---|---|
-| 엄격 / 읽기 전용 | 신뢰할 수 없는 코드 검토, CI 읽기 전용 검토 |
-| 표준 | 일상 개발 저장소 |
-| 완화 | 개인 신뢰 환경, 회사 정책에 부합할 때 |
+| `read-only` | 신뢰할 수 없는 코드 검토, 읽기 전용 점검 |
+| `workspace-write` | 일상 개발 저장소, 쓰기를 작업 공간으로 제한 |
+| Full access / danger-full-access | 신뢰하는 환경과 명확히 필요한 작업에만, 회사 정책에 부합할 때 |
 
 샌드박스가 제한할 수 있는 것:
 
@@ -82,7 +80,7 @@ CI 필독: [비대화형 모드](/ko/guide/cli/non-interactive-mode/) · [사람
 
 ## allow/deny 규칙과의 관계
 
-프로젝트는 [허용과 거부 규칙](/ko/guide/customization/rules/allow-and-deny-patterns/)에서 「예상 가능 명령」을 선언할 수 있습니다. **규칙은 실제 제품 동작과 일치해야** 하며, 그렇지 않으면 Agent가 여전히 막히거나 오히려 과도하게 열립니다.
+실험적 기능인 Rules는 [허용과 거부 규칙](/ko/guide/customization/rules/allow-and-deny-patterns/)에서 명령이 샌드박스를 벗어날 때 allow, prompt, forbidden 중 무엇으로 처리할지 제어할 수 있습니다. Rules는 경로, 네트워크, MCP의 모든 권한을 담당하지 않으며 샌드박스를 대체하지도 않습니다.
 
 ## 흔한 실수
 
@@ -114,4 +112,5 @@ CLI를 막 배우기 시작하면 승인이 많은 편이 오히려 안전합니
 시작 단계에서는 CLI 승인과 샌드박스를 보수적으로 두는 편이 더 안정적입니다. 무엇을 여는지 정말 안 뒤에 조금씩 완화해도 늦지 않습니다.
 
 ## 참고 출처
-- OpenAI Codex CLI 보안·샌드박스 문서
+- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/sandboxing)
+- [OpenAI: Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

@@ -3,10 +3,9 @@ title: "Xử lý sự không chắc chắn"
 description: "Khi thiếu thông tin thì yêu cầu hỏi, đừng bịa."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "839ce22"
-translation_status: stale
-translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
+source_revision: 'c5f1a4e'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 50
 legacyVerification:
@@ -65,9 +64,9 @@ Quan trọng hơn là hai việc:
 
 ### 3. Nó đặt câu hỏi không nhất thiết làm chậm hiệu suất
 
-Trông như thêm một bước, thường lại giảm làm lại.
+Bề ngoài có vẻ thêm một bước, nhưng nó có thể làm lộ ra tiền đề còn thiếu trước, tránh tiếp tục mở rộng thay đổi trên một giả định chưa được xác nhận. Trang này không đo lường ảnh hưởng của cách làm này tới khối lượng làm lại.
 
-Nhiều vấn đề phình ra từ chỗ “đoán trước rồi làm”.
+Rất nhiều vấn đề bắt đầu phình ra từ chỗ “cứ đoán rồi làm trước”.
 
 ### 4. Phát hiện nó đoán rồi thì dừng trước rồi mới tiếp
 

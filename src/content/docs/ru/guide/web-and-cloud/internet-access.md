@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Доступ к интернету
 description: Различайте доступ к сети при установке и во время работы Agent, ограничивая риски доменами и методами HTTP.
 sidebar:
   order: 70
 locale: ru
 source_locale: zh-CN
-source_revision: '5bbb905'
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '9a009e4'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 В Cloud есть два разных этапа сетевого доступа:
@@ -54,7 +53,7 @@ reviewed_at: 2026-11-19
 
 ## Важная связь с Secret
 
-Secret Cloud удаляется до этапа Agent, что снижает риск его прямой отправки из setup. Однако обычные переменные среды, содержимое репозитория и данные, созданные задачей, всё ещё могут быть отправлены наружу. Не маскируйте чувствительные значения под обычные переменные ради обхода жизненного цикла Secret.
+Исходное значение direct environment variable могут прочитать программы в среде; network secret показывается как placeholder и подставляется прокси только в HTTPS-запросы к разрешённым доменам. Оба могут действовать на этапе задачи, поэтому нельзя считать, что secret обязательно исчезает до начала работы Agent. Сужайте домены, порты и методы, используйте учётные данные с минимальными правами и проверяйте журналы и исходящие адресаты.
 
 ## Контрольный список приёмки
 
@@ -68,4 +67,4 @@ Secret Cloud удаляется до этапа Agent, что снижает р�
 ## Официальные источники
 
 - [Доступ Agent к интернету](https://learn.chatgpt.com/docs/cloud/internet-access)
-- [Среды Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Среды Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)

@@ -1,17 +1,12 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "App / CLI / IDE / Cloud"
-  basis: "Esta página só descreve divisão de tarefas longas e transferência; links e exemplos de fases foram revistos; o corpo não depende de fatos voláteis do produto."
-  checkedAt: "2026-07-26"
+legacyVerification: {"status": "verified", "products": "App / CLI / IDE / Cloud", "basis": "Esta página só descreve divisão de tarefas longas e transferência; links e exemplos de fases foram revistos; o corpo não depende de fatos voláteis do produto.", "checkedAt": "2026-07-26"}
 title: Prompts para tarefas longas
 description: Divida em fases, checkpoints e informação de transferência.
 locale: pt
 source_locale: zh-CN
-source_revision: "450ed9d"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'bfcc6ef'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Falhas habituais em tarefas longas:
@@ -43,7 +38,7 @@ Costumam misturar vários tipos de trabalho:
 - correr verificação
 - escrever notas de transferência
 
-Se tudo for «faça tudo de uma vez», o risco sobe de forma clara.
+Se tudo isso for misturado num único «faça tudo de uma vez», quando surge um desvio fica mais difícil saber se o problema foi de compreensão, de desenho, de implementação ou de verificação. O que se destaca aqui é a facilidade de localizar o problema; não se afirma ter medido uma variação uniforme na taxa de falhas.
 
 ## Mal-entendidos comuns
 

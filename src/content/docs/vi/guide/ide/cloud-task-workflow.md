@@ -3,16 +3,15 @@ title: "Tác vụ Cloud từ IDE"
 description: "Giao tác vụ dài từ IDE cho Codex Cloud và quay lại xem kết quả có thể rà soát."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "d5369b5"
-translation_status: stale
-translated_at: "2026-09-20"
+source_revision: '2f19726'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 legacyVerification:
   status: "verified"
   products: "IDE, Cloud"
-  checkedAt: "2026-08-26"
-reviewed_at: "2026-10-26"
+  checkedAt: "2026-11-19"
 ---
 
 Bạn có thể giữ những lần chỉnh sửa nhanh ở máy cục bộ trong IDE, hoặc kết nối với Codex web để giao tác vụ mất nhiều thời gian hơn cho Cloud. Điểm bắt đầu vẫn nằm trong trình soạn thảo, nhưng môi trường thực thi, trạng thái kho lưu trữ và giới hạn truy cập mạng lúc này thuộc về môi trường Cloud.
@@ -22,11 +21,11 @@ Bạn có thể giữ những lần chỉnh sửa nhanh ở máy cục bộ tron
 | Giữ ở máy cục bộ | Giao cho Cloud |
 |---|---|
 | Cần chỉnh sửa qua lại nhanh với vùng chọn hiện tại | Tác vụ có nhiều bước hoặc chạy lâu |
-| Phụ thuộc vào các thay đổi cục bộ chưa commit | Dữ liệu đầu vào đã có trong kho lưu trữ từ xa hoặc có thể tải lên |
+| Cần kiểm chứng ngay trên máy và không muốn tải các thay đổi hiện tại lên | Dữ liệu đầu vào đã có trong kho lưu trữ từ xa, hoặc đã xác nhận được phép tải lên cùng IDE handoff |
 | Bắt buộc dùng công cụ chỉ có trên máy của bạn | Môi trường Cloud có thể thiết lập lại các thư viện phụ thuộc và chạy bước kiểm tra |
 | Cần tương tác với tiến trình theo thời gian thực | Muốn tiếp tục làm việc khác ở máy cục bộ |
 
-Cloud không tự động có các tệp chưa commit, thông tin đăng nhập hoặc tiến trình đang chạy trên máy bạn. Trước khi giao tác vụ, phải nêu rõ kho lưu trữ, nhánh và commit dùng làm điểm bắt đầu.
+Trước hết cần phân biệt lối vào: tác vụ tạo trực tiếp từ Web/kho từ xa lấy kho, nhánh hoặc commit đã chọn làm điểm bắt đầu và không tự đọc tệp trên máy bạn; còn khi dùng Cloud handoff từ IDE, ngữ cảnh hội thoại hiện tại sẽ được chuyển theo tác vụ, **trong đó có thể bao gồm các thay đổi mã nguồn cục bộ**. Các tiến trình đang chạy trên máy không được chuyển theo. Trước khi giao, hãy kiểm tra diff, tệp chưa được theo dõi và ngữ cảnh để xác nhận nội dung nào được phép tải lên; đừng đưa bất kỳ thông tin đăng nhập nào vào tệp, diff hay prompt.
 
 ## Danh sách kiểm tra trước khi giao tác vụ
 
@@ -34,7 +33,7 @@ Cloud không tự động có các tệp chưa commit, thông tin đăng nhập 
 - [ ] Đã kết nối GitHub hoặc đang dùng tích hợp GitLab Beta hiện được hỗ trợ.
 - [ ] Môi trường Cloud có thể chạy các tập lệnh cài đặt và kiểm tra.
 - [ ] Các biến và secret cần thiết đã được cấu hình trong môi trường, không ghi vào prompt.
-- [ ] Đã xử lý các thay đổi cục bộ chưa commit, hoặc đã nêu rõ chúng không thuộc tác vụ.
+- [ ] Đã kiểm tra diff cục bộ, tệp chưa được theo dõi và ngữ cảnh hội thoại, đồng thời xác nhận phần nội dung được phép tải lên cùng handoff.
 - [ ] Đã ghi rõ mục tiêu, các đường dẫn được phép sửa, phần cấm thay đổi và lệnh nghiệm thu.
 
 ## Ví dụ từ đầu đến cuối
@@ -71,3 +70,4 @@ Trạng thái “hoàn thành” trong Cloud chỉ cho biết quá trình thực
 
 - [Codex IDE](https://learn.chatgpt.com/docs/codex/ide)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
+- [Prompting: chuyển ngữ cảnh từ IDE lên Cloud](https://learn.chatgpt.com/docs/prompting)

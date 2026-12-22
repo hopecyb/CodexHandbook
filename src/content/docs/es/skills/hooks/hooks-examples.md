@@ -3,10 +3,9 @@ title: Ejemplo de configuración de Hooks
 description: Crea un guardián PreToolUse comprobable con un archivo hooks.json real y un script de la biblioteca estándar de Python.
 locale: es
 source_locale: zh-CN
-source_revision: 'a8abc38'
-translation_status: stale
+source_revision: '95d5398'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 legacyVerification:
   status: verified
   products: Entornos que usan un host de Codex local; usa `/hooks` de Codex CLI para gestionar la confianza

@@ -10,10 +10,9 @@ sidebar:
   order: 30
 locale: es
 source_locale: zh-CN
-source_revision: "543d14e"
-translation_status: stale
+source_revision: 'cd07b0c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 ---
 
 La producción central de Codex suele ser **cambios de archivos en el repositorio** o **artefactos recién generados** (documentos, imágenes, configuración). Este tema explica las mejores prácticas por tipo de archivo, para evitar «se generó pero no sirve».

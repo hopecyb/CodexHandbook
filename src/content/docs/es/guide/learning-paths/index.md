@@ -14,10 +14,9 @@ sidebar:
   order: 5
 locale: es
 source_locale: zh-CN
-source_revision: '2f7ff71'
-translation_status: stale
+source_revision: '661d1cd'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-25
 ---
 
 Las rutas de aprendizaje **solo organizan el orden de lectura**; no duplican los artículos extensos del manual de producto ni de las guías de capacidades.

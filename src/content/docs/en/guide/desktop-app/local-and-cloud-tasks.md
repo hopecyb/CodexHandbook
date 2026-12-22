@@ -3,15 +3,14 @@ legacyVerification:
   status: verified
   products: App
   basis: 'Current OpenAI Help Center articles on ChatGPT Work and Codex and on using Codex with a ChatGPT plan distinguish local workflows from cloud tasks. This page summarizes only the desktop app choice: local work suits quick iteration; cloud work suits remote repositories and longer tasks.'
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 title: Local and cloud tasks
 description: Choose between local and cloud execution in the app.
 locale: en
 source_locale: zh-CN
-source_revision: '741f686'
-translation_status: stale
-reviewed_at: 2026-10-25
-translated_at: '2026-09-20'
+source_revision: '084aaf2'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
 ---
@@ -26,6 +25,8 @@ Choose where the task runs:
 For the concepts, see [Local versus cloud](/en/guide/foundations/local-vs-cloud/). For an overview, see [Web and cloud](/en/guide/web-and-cloud/).
 
 Before switching, check whether secrets belong in the chosen environment and whether network policy permits the access.
+
+If you hand a task off from the IDE to Cloud, the current chat context can include local source changes. Before delegating, check the diff, untracked files, and secrets; do not treat “not yet committed” as “will not be uploaded”. A task started from the web by selecting a remote repository still begins from the remote branch or commit.
 
 ## Common misunderstandings
 

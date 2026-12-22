@@ -3,14 +3,13 @@ title: Diagnosticar antes de corrigir
 description: Problemas de produção e bugs teimosos — construa primeiro a cadeia de evidências, só depois intervir.
 locale: pt
 source_locale: zh-CN
-source_revision: "18193b0"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: '884f0ca'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification: {"status": "verified", "products": "App / CLI / IDE / Cloud", "basis": "Cruzado com os capítulos já verificados deste manual sobre planejamento, qualidade e recuperação de falhas; esta página confirma apenas o método estável de diagnóstico «cadeia de evidências primeiro, correção mínima depois», sem depender de implementações concretas de produto.", "checkedAt": "2026-07-26"}
 ---
 
-Pedir ao Codex para corrigir o bug de imediato costuma gerar muito retrabalho. O fluxo de diagnóstico enfatiza: **sintoma → hipótese → evidência → correção mínima**.
+Alterar um bug antes de confirmar a causa raiz facilita introduzir mudanças sem relação e deixa as decisões seguintes sem base de comparação. Aqui vai uma sugestão editorial: **sintoma → hipótese → evidência → correção mínima**. Este site não tem estatísticas de «taxa de retrabalho»; a ordem serve para tornar o trabalho mais fácil de revisar, não é garantia de resultado.
 
 ## Quando usar
 

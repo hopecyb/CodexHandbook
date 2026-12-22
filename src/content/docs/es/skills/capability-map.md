@@ -8,10 +8,9 @@ title: Mapa de capacidades de extensión
 description: 'Comprende el sistema de extensiones de Codex mediante ocho responsabilidades: tarea, reglas, proceso, herramientas, protección, distribución, activación y paralelismo.'
 locale: es
 source_locale: zh-CN
-source_revision: '32771c6'
-translation_status: stale
+source_revision: '9cd3aac'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 ---
 
 Los mecanismos de extensión se confunden con facilidad porque suelen aparecer en un mismo flujo de trabajo, aunque resuelven problemas distintos.

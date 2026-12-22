@@ -8,10 +8,9 @@ title: "A estrutura de uma boa tarefa"
 description: "Objetivo, contexto, entradas, restrições, critérios de aceitação e limites de permissão."
 locale: pt
 source_locale: zh-CN
-source_revision: 'b933eca'
-translation_status: stale
+source_revision: '6cbd785'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 Ao descrever uma demanda, é fácil dispersar as informações quando há muito a dizer: os materiais estão presentes, mas o resultado esperado, os limites e os critérios de aceitação ficam misturados. O Codex acaba tendo que preencher as lacunas por conta própria.

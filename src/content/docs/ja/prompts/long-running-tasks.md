@@ -3,10 +3,9 @@ title: 長時間タスクのプロンプト
 description: フェーズ分割、チェックポイント、引き継ぎ情報。
 locale: ja
 source_locale: zh-CN
-source_revision: "450ed9d"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: "2026-10-26"
+source_revision: 'bfcc6ef'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   basis: "本ページは長時間タスクの分割と引き継ぎ手法のみを説明。サイト内リンクとフェーズ例を再確認済みで、本文は製品バージョン・価格・UI などの変わりやすい事実に依存しない。"
   status: verified
@@ -43,7 +42,7 @@ legacyVerification:
 - 検証の実行
 - 引き継ぎメモ
 
-これらを「一気に完了」にするとリスクが上がります。
+これらをすべて一度の「そのまま完了まで」に混ぜると、ずれが生じたときに、理解、設計、実装、検証のどこに問題があったのかを判断しにくくなります。ここで強調しているのは問題を特定しやすいことであり、失敗率の一律な変化を測定したという主張ではありません。
 
 ## よくある誤解
 

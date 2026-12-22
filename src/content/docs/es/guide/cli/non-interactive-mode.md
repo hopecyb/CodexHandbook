@@ -2,23 +2,24 @@
 legacyVerification:
   status: verified
   products: CLI
-  basis: Comparado con la documentación actual de Non-interactive mode para `codex exec`, `--cd`, el sandbox predeterminado de solo lectura, el progreso en `stderr` y la respuesta final en `stdout`.
-  checkedAt: '2026-08-26'
+  basis: Contrastado con la documentación oficial actual de Non-interactive mode para `codex exec`, `--cd`, el sandbox predeterminado de solo lectura y el comportamiento en pipelines, con el progreso en `stderr` y la respuesta final en `stdout`.
+  checkedAt: '2026-11-19'
 title: Modo no interactivo
 description: Integra codex exec con scripts y pipelines para CI, tareas programadas y automatización.
 locale: es
 source_locale: zh-CN
-source_revision: "1f37961"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '748356a'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 ---
 
 El modo no interactivo permite que Codex complete una tarea **sin una conversación mediante TTY**. Es el punto de entrada para que los desarrolladores lo integren en scripts y CI.
 
-En vez de mantener una conversación, se envía la tarea completa para una única ejecución al estilo de un comando.
+En pocas palabras, el modo no interactivo no es un chat de ida y vuelta: le entregas la tarea de una vez para que la ejecute.
+
+Se parece más a una llamada imperativa.
 
 ## Contenido de esta página
 
@@ -52,11 +53,26 @@ El punto de entrada actual es `codex exec`. Después de actualizar la CLI, vuelv
 codex exec --cd . "Enumera los riesgos de seguridad del diff respecto a main; no modifiques archivos"
 ```
 
-`codex exec` usa de forma predeterminada un sandbox de solo lectura. El progreso se escribe en `stderr` y la respuesta final del Agent en `stdout`, de modo que puedes redirigir únicamente el resultado final:
+`codex exec` usa de forma predeterminada un sandbox de solo lectura. Durante la ejecución, el progreso se escribe en `stderr` y la respuesta final del Agent en `stdout`. Sin embargo, el shell crea o trunca el archivo de destino de `>` antes de que Codex arranque; si falla, también puede quedar un archivo vacío o a medias, así que no llames «segura» a la sobrescritura directa. Es preferible escribir en un archivo temporal nuevo con `-o` y sustituir el archivo definitivo después de comprobar el código de salida y el contenido:
 
 ```bash
-codex exec --cd . "Escribe notas de publicación para los últimos 10 commits" > release-notes.md
+tmp=$(mktemp ./release-notes.XXXXXX)
+if codex exec --cd . \
+  --output-last-message "$tmp" \
+  "Genera las notas de publicación de los últimos 10 commits" && test -s "$tmp"; then
+  mv "$tmp" release-notes.md || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+El archivo temporal se coloca en el directorio de destino para que `mv` pueda hacer una sustitución atómica dentro del mismo sistema de archivos; si la propia sustitución falla, también hay que limpiar y devolver un estado distinto de cero.
 
 Recomendaciones prácticas:
 
@@ -106,9 +122,13 @@ Un prompt no interactivo debe parecerse a una orden de trabajo: límites claros,
 
 ### 1. Si es más eficiente, ¿debe aprenderse primero?
 
-No. Se ejecuta deprisa y deja poco espacio para aclaraciones.
+No se recomienda.
+
+Para quien lo usa por primera vez, el modo no interactivo suele ser demasiado rápido y rígido, y deja poco espacio para aclaraciones de ida y vuelta.
 
 ### 2. ¿Cuál es la diferencia principal?
+
+La diferencia esencial se puede ver así:
 
 - **Interactivo:** permite preguntar, ajustar y aprobar durante la ejecución.
 - **No interactivo:** ejecuta una vez a partir de una especificación predefinida.

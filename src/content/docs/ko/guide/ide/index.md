@@ -5,10 +5,9 @@ sidebar:
   order: 12
 locale: ko
 source_locale: zh-CN
-source_revision: 'c2fa50b'
-translation_status: stale
+source_revision: 'fe83f93'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: IDE

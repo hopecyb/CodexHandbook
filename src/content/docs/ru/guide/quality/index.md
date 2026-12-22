@@ -8,9 +8,8 @@ title: Качество и проверка
 description: Проверяйте diff, запускайте тесты, подтверждайте источники и определяйте критерии завершения.
 locale: ru
 source_locale: zh-CN
-source_revision: '90d62fb'
-translation_status: stale
-reviewed_at: 2026-11-19
+source_revision: '00f9efd'
+translation_status: draft
 translated_at: 2026-11-19
 sidebar:
   order: 21

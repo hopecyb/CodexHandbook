@@ -28,10 +28,9 @@ verification:
       href: https://openai.com/index/voyager/
 locale: "vi"
 source_locale: "zh-CN"
-translation_status: stale
-reviewed_at: "2026-10-26"
-translated_at: "2026-10-25"
-source_revision: "20eb508"
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '9fea111'
 ---
 
 **Hãy thử GPT‑6.2 Sol cho công việc phức tạp, Luna cho tác vụ nhỏ và rõ ràng, GPT‑6.3 Astra cho bài toán khó. Trong Chat thông thường, chọn Instant, Thinking hoặc Pro.** Xác định sản phẩm đang dùng trước khi tra bảng tương ứng.

@@ -3,19 +3,18 @@ title: Web と Cloud（概要）
 description: リポジトリ接続、再現可能な環境、レビュー、Pull Request までのリモートタスクの流れを理解します。
 locale: ja
 source_locale: zh-CN
-source_revision: "86fa0ac"
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '7bba6c1'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 13
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: verified
   products: Cloud
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
-Codex Cloud は隔離されたクラウド環境でコーディングタスクを実行します。バックグラウンドの長時間タスク、並行した試行、GitHub、GitLab（Beta）、Linear、Slack から開始する作業に適しています。「PC を遠隔操作する」ものではなく、ローカルでまだ push していないファイルを自動的に参照することもありません。
+Codex Cloud は隔離されたクラウド環境でコーディングタスクを実行します。バックグラウンドの長時間タスク、並行した試行、GitHub、GitLab（Beta）、Linear、Slack から開始する作業に適しています。「PC を遠隔操作する」ものではありません。Web からリモートリポジトリを選んでタスクを作成する場合、ローカルでまだ push していないファイルを自動で読むことはありません。IDE から Cloud に委任する場合は、handoff で現在の会話にあるローカルのソースコード変更を持ち込めるため、送信前に diff、未追跡ファイル、secrets を確認してください。
 
 ![イラスト：ブラウザー上のリポジトリがクラウドの隔離コンテナにつながり、結果が緑のチェック付きプルリクエストとして戻る](/illustrations/ja/web-and-cloud.webp)
 
@@ -65,4 +64,5 @@ Cloud の価値は隔離、再現性、並行処理にあり、レビューを�
 ## 公式情報
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
-- [Cloud 環境](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud 環境](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Prompting：IDE handoff](https://learn.chatgpt.com/docs/prompting)

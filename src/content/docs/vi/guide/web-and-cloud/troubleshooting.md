@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Xử lý sự cố Cloud
 description: Xác định lỗi Cloud theo năm lớp là kho mã, setup, mạng, Agent và bàn giao.
 locale: vi
 source_locale: zh-CN
-source_revision: "019fac1"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '3d184ce'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 80
-reviewed_at: 2026-10-26
 ---
 
 Chạy lại một tác vụ Cloud sẽ tốn thêm thời gian nhưng không tự bổ sung quyền, phần phụ thuộc hoặc cấu hình mạng còn thiếu. Trước tiên hãy xác định lỗi xảy ra ở giai đoạn nào.
@@ -44,9 +43,9 @@ Bản ghi như vậy giúp chỉ ra cách sửa trực tiếp thay vì để lư
 
 ## Vấn đề thường gặp
 
-### Đọc được Secret trong setup nhưng Agent thấy rỗng
+### Chương trình đọc được placeholder, yêu cầu xác thực vẫn thất bại
 
-Đây là hành vi theo thiết kế: Secret bị xóa trước giai đoạn Agent. Hãy thực hiện bước cài đặt cần thông tin xác thực trong setup; đừng chuyển nó thành biến môi trường thông thường để né cơ chế bảo vệ.
+Trước hết xác nhận bạn đã cấu hình network secret, rồi kiểm tra yêu cầu có dùng HTTPS không, tên miền/cổng có nằm trong phạm vi được phép không, công cụ có thật sự đặt placeholder vào đúng vị trí xác thực không. Giá trị gốc của network secret do proxy thay trong yêu cầu khớp, không được giao trực tiếp cho chương trình. Nếu chương trình bắt buộc đọc giá trị gốc, hãy đánh giá lại việc dùng direct environment variable với phạm vi cực nhỏ, thay vì coi placeholder là thông tin xác thực đã hết hiệu lực.
 
 ### Setup dùng được mạng nhưng Agent không dùng được
 
@@ -77,6 +76,6 @@ Nếu vấn đề phụ thuộc vào dịch vụ trên máy bạn hoặc hai lư
 
 ## Nguồn chính thức
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)

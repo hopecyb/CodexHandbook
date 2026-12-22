@@ -10,10 +10,9 @@ sidebar:
   order: 16
 locale: es
 source_locale: zh-CN
-source_revision: "d2baf42"
-translation_status: stale
+source_revision: 'd9cd048'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 ---
 
 El contexto es la información que el modelo «puede aprovechar de forma efectiva en este momento». Si no lo gestionas bien, hasta el mejor prompt se ahoga en ruido.

@@ -7,10 +7,9 @@ title: Skills
 description: Học cách dùng, viết, kiểm thử và duy trì Codex Skills.
 locale: vi
 source_locale: zh-CN
-source_revision: '2871994'
-translation_status: stale
+source_revision: '1f362ba'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 Skills dùng để đóng gói phương pháp ổn định, tài liệu tham chiếu, template và script thành năng lực có thể tái sử dụng.

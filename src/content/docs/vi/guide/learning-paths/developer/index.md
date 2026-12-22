@@ -30,10 +30,9 @@ next:
   label: "Bắt đầu sửa bug có kiểm chứng"
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "6740f00"
-translation_status: stale
-translated_at: "2026-09-20"
-reviewed_at: "2026-11-30"
+source_revision: '3de655f'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 Dùng một bài tập giỏ hàng nhỏ để làm bốn việc: giải thích mã, sửa lỗi, rà soát thay đổi và bàn giao bằng chứng. Bạn không cần học trước mọi ứng dụng khách, cấu hình hoặc tính năng nhiều Agent.
 
@@ -43,12 +42,30 @@ Dùng một bài tập giỏ hàng nhỏ để làm bốn việc: giải thích 
 
 Dùng `examples/complete-workflows/developer/verified-bug-fix/` trong [kho mã nguồn của sổ tay](https://github.com/hopecyb/CodexHandbook). Đọc `brief.md` và `README.md` trước, chưa xem `solution/`. Các bước đầy đủ nằm ở [Sửa bug kèm kiểm chứng](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/).
 
-Chạy trong thư mục bài tập:
+Thao tác trong thư mục bài tập đó:
 
-```sh
-# Nếu đã tạo work/ theo trang ví dụ, hãy dùng lại. Muốn làm lại từ đầu, hãy dùng một thư mục bài tập mới.
-test ! -e work && cp -R starter work
-mkdir -p evidence
+Chọn một trong hai cách sau; nếu đã chuẩn bị hai thư mục và dấu vân tay ban đầu theo trang ví dụ thì bỏ qua; muốn làm lại, hãy dùng một thư mục sạch khác.
+
+**Bash (macOS / Linux):**
+
+```bash
+# Lần luyện đầu tiên; nếu thư mục đã tồn tại, hãy dừng và kiểm tra bản ghi lần trước.
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (thực hiện trong cùng một terminal):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 Sửa trong `work/`, giữ `starter/` làm trạng thái ban đầu thất bại và `solution/` làm đáp án tham khảo. Lưu các mẫu dưới đây vào `evidence/`. Mẫu tải từ sổ tay không có toàn bộ mã; phải dùng cùng bài tập trong kho mã nguồn.
@@ -70,13 +87,25 @@ Có thể xem [tài liệu đọc mã tham khảo của tác giả](/downloads/d
 
 ## 2. Lưu kết quả đỏ rồi sửa tối thiểu
 
-Các lệnh sau đều chạy trong `verified-bug-fix/`:
+Các lệnh sau đều chạy trong thư mục `verified-bug-fix/`:
 
-```sh
+**Bash:**
+
+```bash
 node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
 ```
 
-Mã thoát mong đợi là 1: một trong ba bài kiểm thử thất bại. Mở `evidence/red.txt` và xác nhận bài kiểm thử giảm giá hiển thị giá trị thực -360, giá trị mong đợi 36. Nếu tất cả đều đạt, kiểm tra xem bạn dùng đáp án tham khảo hoặc sửa tệp trước hay không; đừng mặc định đã tái hiện kết quả đỏ.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
+```
+
+Mã thoát mong đợi của lệnh này là 1: một trong ba bài kiểm thử thất bại. Mở `evidence/red.txt` và xác nhận bài kiểm thử giảm giá thật sự hiển thị giá trị thực -360, giá trị mong đợi 36. Nếu tất cả đều đạt, trước hết kiểm tra xem bạn có dùng nhầm đáp án tham khảo hoặc đã sửa tệp từ trước hay không; đừng tiếp tục giả định rằng kết quả đỏ đã được tái hiện.
 
 Có thể giới hạn toàn bộ phạm vi thực thi như sau:
 
@@ -94,14 +123,46 @@ Hoàn thành khi cả ba bài kiểm thử gốc đạt với mã thoát 0 và t
 
 [Tải mẫu rà soát](/downloads/developer-path/review-template.md) và ghi phạm vi so sánh thực tế: `starter/` được giữ lại so với `work/` của bạn, không mặc định so với `main` và không phụ thuộc kho có thay đổi chưa commit hay không.
 
-```sh
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-Lệnh đầu phải hiện phần thay đổi quy đổi phần trăm; mã thoát 1 nghĩa là có khác biệt, không phải lệnh lỗi. Lệnh thứ hai phải không có đầu ra và có mã thoát 0. Cho Codex rà soát chỉ đọc diff thực và log đỏ/xanh, rồi ghi phát hiện, bằng chứng, phần chưa bao phủ và quyết định vào `evidence/review.md`. Chạy thêm `node --test starter/cart.test.js`. Bản gốc vẫn phải còn một phép thử thất bại như dự kiến; nếu tất cả đều đạt, hãy kiểm tra xem bạn có vô tình sửa bản gốc không.
+**Windows PowerShell:**
 
-Xác nhận kiểm thử không bị nới lỏng, API không đổi, không thêm thư viện phụ thuộc hoặc sửa ngoài phạm vi. Độ chính xác tiền tệ, thuế và đầu vào không hợp lệ chưa được bao phủ; ba kiểm thử đạt không có nghĩa hệ thống an toàn cho production. Đối chiếu với [tài liệu rà soát tham khảo của tác giả](/downloads/developer-path/review-reference.md).
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+Hai cách đọc cùng một bộ mã. Kết quả xanh phải là **3 đạt, thoát 0**; diff phần triển khai chỉ được đổi phần quy đổi phần trăm (thoát 1 nghĩa là có khác biệt), diff kiểm thử phải không có đầu ra và thoát 0. Mở `evidence/original.txt`: chạy lại bản gốc vẫn phải là **2 đạt 1 thất bại, thoát 1**, và dấu vân tay của hai tệp gốc cũng phải giống lúc bắt đầu. Chỉ thấy tệp tồn tại hoặc mã thoát mà không đọc các khẳng định và khác biệt thì chưa tính là đạt.
+
+Cho Codex rà soát chỉ đọc dựa trên diff thực và log đỏ/xanh, rồi ghi phát hiện, bằng chứng, phần chưa bao phủ và quyết định vào `evidence/review.md`.
+
+Phạm vi kiểm chứng: cách dùng Bash ở trên đã chạy thật trên macOS; cách dùng Windows còn chờ chạy trên Windows. Chạy `.\verify-windows.ps1` tại thư mục gốc bài tập để đối chiếu quy trình tham khảo trong thư mục tạm; phần bàn giao của bạn vẫn phải cung cấp log từ bản sao của chính bạn.
+
+Điều kiện hoàn thành: kiểm thử không bị nới lỏng, API không đổi, không thêm thư viện phụ thuộc hay sửa ngoài phạm vi. Nêu rõ bài tập chưa bao phủ độ chính xác tiền tệ, thuế phí và đầu vào không hợp lệ; đừng ghi việc ba kiểm thử đạt thành “môi trường production đã an toàn”. Có thể đối chiếu với [tài liệu rà soát tham khảo của tác giả](/downloads/developer-path/review-reference.md).
 
 ## 4. Viết bàn giao rồi khôi phục từ tệp
 

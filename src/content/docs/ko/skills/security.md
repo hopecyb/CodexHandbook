@@ -3,15 +3,14 @@ title: Skill 보안과 버전
 description: 설치 출처, 권한 경계, 업그레이드와 롤백으로 팀 Skill을 관리합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: 'f61cb1f'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: 'c41bfa7'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: OpenAI Help 《Skills in ChatGPT》는 Skills가 instructions, supporting files, code를 포함할 수 있으며, 업로드 전후에도 사용자가 출처와 위험을 직접 검토해야 한다고 확인합니다. 이 페이지의 보안 거버넌스 제안은 그 원칙과 일치합니다.
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 ---
 
 Skill은 프롬프트 템플릿이 하나 더 생긴 것만이 아닙니다.
@@ -106,7 +105,15 @@ Skill이 장기적으로 여러 사람에게 재사용된다면 「누가 DM으�
 
 ## `$skill` 호출과의 관계
 
-사용자가 `$name`으로 명시 호출하면 의도가 분명합니다. **모델이 Skill을 자동 선택**할 때는 `AGENTS.md`에서 사용 가능한 목록과 사용 상황을 제한하세요.
+사용자가 `$name`으로 명시 호출하면 의도가 분명합니다. 모델도 description에 따라 Skill을 암시적으로 선택할 수 있습니다. `AGENTS.md`는 행동 지침을 줄 수 있지만 비활성화 스위치는 아닙니다. 로컬 Skill을 끄려면 현재 설정의 `[[skills.config]]`를 사용해야 합니다.
+
+```toml
+[[skills.config]]
+path = "/absolute/path/to/skill/SKILL.md"
+enabled = false
+```
+
+공식 규칙에 따라 `name` 선택자를 사용할 수도 있습니다. 항목마다 선택자는 하나만 지정합니다. 팀 차원의 일괄 비활성화나 번들 정책은 자연어 제약만 써 두지 말고 관리형 설정/조직 설정으로 적용해야 합니다.
 
 ## 팀 거버넌스 체크리스트
 
@@ -123,4 +130,4 @@ Skill이 장기적으로 여러 사람에게 재사용된다면 「누가 DM으�
 - `SKILL.md`를 읽지도 않고 동작을 바로 신뢰
 
 ## 참고 출처
-- OpenAI Codex Skills 보안 지침
+- [OpenAI: Build skills(로컬 Skills 활성화 또는 비활성화)](https://learn.chatgpt.com/docs/build-skills#enable-or-disable-local-codex-skills)

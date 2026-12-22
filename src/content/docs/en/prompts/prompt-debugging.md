@@ -8,10 +8,9 @@ title: Prompt debugging
 description: How to locate prompt problems when results drift.
 locale: en
 source_locale: zh-CN
-source_revision: 'efc3015'
-translation_status: stale
+source_revision: 'fa3399c'
+translation_status: draft
 translated_at: 2026-07-26
-reviewed_at: 2026-10-25
 ---
 
 When results are wrong, common causes include:

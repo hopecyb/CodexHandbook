@@ -8,10 +8,9 @@ title: CLI
 description: คำอธิบายขั้นต่ำสำหรับเริ่มใช้ผ่านบรรทัดคำสั่ง
 locale: th
 source_locale: zh-CN
-source_revision: "a80ef7e"
-translation_status: stale
+source_revision: '054f001'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 11
 ---

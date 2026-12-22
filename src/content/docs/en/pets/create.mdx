@@ -1,98 +1,63 @@
 ---
 title: Create a Codex Pet
-description: "Understand Codex Pet creation through assets, spritesheets, metadata, and licensing."
+description: "Prepare transparent pet art to the current web sprite sheet specification, then create and verify it inside the desktop product."
 locale: en
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: "2026-10-25"
-translated_at: 2026-09-20
-source_revision: 'afdf368'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '619777e'
 contentType: guide
-editorialStatus: review
+editorialStatus: verified
 verification:
-  kind: editorial
-  checkedAt: "2026-09-18"
-  summary: "We added boundaries for file formats and recovery, but have not tested installation, animation playback, or removal with a specific client and pet package. Check directories and menus against the target version."
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: "Checked the web sprite sheet dimensions, format, and size limit, and the desktop hatch-pet creation flow; no unpublished metadata schema is inferred."
+  evidence:
+    - label: OpenAI Pets
+      href: https://learn.chatgpt.com/docs/pets
 ---
 
-This site has not completed compatibility tests for a specific client and pet package. Record their versions and sources first, then use the [compatibility and recovery record](/en/guide/reference/resource-compatibility/) to check actual results. The illustration explains the structure; it is not a file-format contract for every version.
+The most reproducible way to make one today is to prepare a transparent sprite sheet file that meets the web upload requirements, or to let the built-in `hatch-pet` Skill create it under **Settings → Pets → Create pet** in the desktop App. The official public documentation gives no general-purpose `pet.json` schema for hand maintenance, so this site no longer offers metadata examples that look installable but have not been verified.
 
+![Illustration: the flow from sketch, transparent background, and size check to creating a pet inside the product](/illustrations/en/pets-create.webp)
 
-Creating a Codex Pet is not just making a nice image. The goal is to produce a package that Codex can identify, load, animate, and switch between states. Think of it as metadata plus an animation atlas plus source and license notes.
+## Web sprite sheet specification
 
-![Illustration: the pet-making workflow from a hand-drawn sketch to grid alignment, a sprite sheet and a finished pet folder](/illustrations/en/pets-create.webp)
+| Item | Current requirement (verified on 2026-11-19) |
+|---|---|
+| Canvas | 1536 × 1872 px |
+| Background | Transparent |
+| Format | PNG or WebP |
+| Size | ≤ 20 MiB |
 
-The smallest common structure is:
+Upload entry: **Settings → Personalization → Pet → Upload pet**. Product limits change, so check the interface hints again before creating and uploading.
 
-```text
-<pet-id>/
-  pet.json
-  spritesheet.webp
-```
+## Prepare assets
 
-## What a Spritesheet Is
+- The character has a clear silhouette with enough padding on all sides.
+- The transparent background has no color fringes, ghosting, or unexpected semi-transparent pixels.
+- The subject is still recognizable in a scaled-down preview, and important details are not placed against the canvas edge.
+- After export, check pixel dimensions, format, alpha channel, and file size, not only the file extension.
 
-![Illustration: a sprite sheet with actions in rows, one frame cut out into a film strip and played on a screen](/illustrations/en/pets-spritesheet.webp)
+## Create inside the desktop App
 
-A spritesheet combines many animation frames into one larger image. The client does not need to load dozens of small files; it crops frames from the larger image by row and column, then plays them in sequence.
+After you open **Settings → Pets → Create pet**, the App installs the built-in `hatch-pet` Skill, reloads Skills, and opens a new chat. Describe the Pet you want; when the task finishes, go back to settings, choose **Refresh**, and select the new Pet. After that, check at least that:
 
-Check the atlas specification and version fields together. An older illustration on this site uses 8 columns × 9 rows, 192 × 208 px per frame (1536 × 1872 px overall). It is not a universal specification for every client. Before creating assets, obtain the format documentation for the target client or creation tool version and confirm the grid, action mapping, and version fields.
+1. it displays correctly in states such as normal, waiting, complete, or needing your intervention;
+2. scaling and cropping do not hide the subject;
+3. you can get back to the default pet after switching away;
+4. the setting still behaves as expected after restarting the client.
 
-You cannot extend the atlas by changing only the image height while retaining old metadata. Without traceable format documentation, pause creation and establish the contract instead of inferring compatibility from an illustration.
+This site has not recorded the creation flow on every platform with a real account, so go by your current client for buttons, states, and availability.
 
-## Prepare Assets
+## Do not infer private formats
 
-Good source assets usually have:
+An old illustration used 8 × 9 frames of 192 × 208 px each (the whole image being exactly 1536 × 1872 px), together with `pet.json`. Current public material confirms that the web accepts a sprite sheet of the specified size, but **you cannot derive from it a hand-written JSON schema or a private directory convention**. On desktop, prefer letting the official built-in Skill generate it, and maintain a resource package by hand only when the target version provides a traceable contract.
 
-- A clear character silhouette and removable background.
-- Consistent scale, view, and baseline across actions.
-- Transparent backgrounds without color fringes or leftover pixels.
-- Enough padding so the character is not cropped during playback.
-- Actions that map to working, waiting, complete, failed, moving, or idle states.
+## Licensing and sources
 
-If the art is fan content or comes from a game, anime, brand, or another creator, confirm the source and license first. Do not describe unlicensed assets as commercial-use resources.
+When assets come from fan works, games, anime, brands, image libraries, or other people's work, confirm separately the conditions for personal use, public sharing, redistribution, and attribution. For AI-generated assets, also keep the inputs, generation tool, date, and later edit history; generating something does not automatically give you rights to third-party characters or trademarks.
 
-## What `pet.json` Does
+## Official sources
 
-The following shows only identity and asset-path fields, not a complete package verified to install. The actual format may also require version fields:
-
-```json
-{
-  "id": "my-pet",
-  "displayName": "My Pet",
-  "description": "A focused companion for Codex sessions.",
-  "spritesheetPath": "spritesheet.webp"
-}
-```
-
-Keep these habits:
-
-- Use lowercase letters, numbers, and hyphens for `id`.
-- Match the folder name to the `id`.
-- Use a relative `spritesheetPath`.
-- Make `description` specific to the pet.
-- Keep author, version, source, and license information in the package README or LICENSE; do not assume the client accepts arbitrary additional fields.
-
-`pet.json` does not store the animation itself. It tells the client who this package is, where the asset is, and how to interpret it. If the path, filename, or folder structure does not line up, the client usually cannot load the Pet.
-
-## Local Checks
-
-Before publishing or sharing, check:
-
-- `pet.json` is valid JSON.
-- `spritesheetPath` points to an existing file.
-- The spritesheet dimensions and frame grid match the current contract.
-- Animation rows do not jump, drift, or crop badly.
-- Transparent backgrounds are clean.
-- The package does not include temporary files, source images, or private assets.
-
-## Licensing and Sources
-
-Pet artwork may come from fan art, screenshots, AI-generated images, public image libraries, or another creator's work. Separate these questions:
-
-- Can you use it personally?
-- Can you share it publicly?
-- Can other people redistribute it?
-- Do you need attribution or a source link?
-
-Keep the original project files and source notes so later edge cleanup, action edits, size changes, and license notes are easier.
+- [OpenAI: Pets](https://learn.chatgpt.com/docs/pets)

@@ -3,16 +3,15 @@ title: Tareas de Cloud desde el IDE
 description: Delega tareas largas desde el IDE a Codex Cloud y vuelve a resultados que se puedan revisar.
 locale: es
 source_locale: zh-CN
-source_revision: "d5369b5"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '2f19726'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 legacyVerification:
   status: verified
   products: IDE / Cloud
-  checkedAt: '2026-08-26'
-reviewed_at: 2026-10-25
+  checkedAt: '2026-11-19'
 ---
 Desde el IDE puedes mantener las iteraciones rápidas en local o conectarte a Codex web y delegar las tareas más largas a Cloud. El punto de partida sigue estando en el editor, pero el entorno de ejecución, el estado del repositorio y los límites de acceso a la red pasan a ser los de Cloud.
 
@@ -21,11 +20,11 @@ Desde el IDE puedes mantener las iteraciones rápidas en local o conectarte a Co
 | Seguir en local | Delegar a Cloud |
 |---|---|
 | Necesitas hacer cambios rápidos y sucesivos en la selección actual | La tarea tiene muchos pasos o tarda bastante tiempo |
-| Dependes de cambios locales que aún no has confirmado | Los datos de entrada ya están en el repositorio remoto o se pueden subir |
+| Necesitas verificar de inmediato en local y no quieres subir los cambios actuales | Los datos de entrada ya están en el repositorio remoto o has confirmado que pueden subirse con el handoff del IDE |
 | Debes usar herramientas exclusivas de tu equipo | El entorno de Cloud puede reconstruir las dependencias y ejecutar las comprobaciones |
 | Necesitas interactuar con el proceso en tiempo real | Quieres seguir trabajando en otras cosas en local |
 
-Cloud no dispone automáticamente de los archivos sin confirmar, las credenciales ni los procesos en ejecución de tu equipo. Antes de delegar, deja claro desde qué repositorio, rama y commit debe empezar la tarea.
+Primero distingue la entrada: una tarea creada directamente desde la web o un repositorio remoto parte del repositorio, la rama o el commit elegidos y no lee automáticamente los archivos de tu equipo; si usas el handoff a Cloud desde el IDE, el contexto de la conversación actual se transmite con la delegación, **y puede incluir cambios locales del código fuente**. Los procesos en ejecución en tu equipo no se trasladan. Antes de delegar, revisa el diff, los archivos sin seguimiento y el contexto, y confirma qué contenido puede subirse; no pongas ninguna credencial en archivos, diffs ni prompts.
 
 ## Lista de comprobación antes de delegar
 
@@ -33,7 +32,7 @@ Cloud no dispone automáticamente de los archivos sin confirmar, las credenciale
 - [ ] Has conectado GitHub o utilizas la integración con GitLab Beta, si está disponible para ti.
 - [ ] El entorno de Cloud puede ejecutar los scripts de instalación y comprobación.
 - [ ] Las variables y los secretos necesarios están configurados en el entorno, sin incluirlos en el prompt.
-- [ ] Has gestionado los cambios locales sin confirmar o has indicado expresamente que quedan fuera de la tarea.
+- [ ] Has revisado el diff local, los archivos sin seguimiento y el contexto de la conversación, y has confirmado qué contenido se permite subir con el handoff.
 - [ ] Has definido el objetivo, las rutas permitidas, las zonas excluidas y los comandos de aceptación.
 
 ## Ejemplo de principio a fin
@@ -70,3 +69,4 @@ Continúa con [Entornos de Cloud](/es/guide/web-and-cloud/cloud-environments/) y
 
 - [Codex IDE](https://learn.chatgpt.com/docs/codex/ide)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
+- [Prompting: transferencia de contexto del IDE a Cloud](https://learn.chatgpt.com/docs/prompting)

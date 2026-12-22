@@ -3,15 +3,14 @@ legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: Las reglas actuales de carga de Skills en el runtime de Codex (`SKILL.md`, lectura bajo demanda del archivo completo) coinciden con la definición de Skill como workflow reutilizable en OpenAI Help «Skills in ChatGPT»; esta página se centra en conceptos y organización de directorios, sin depender de UI volátil.
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 title: Descripción general de Skills
 description: Enseña a Codex flujos de trabajo reutilizables con SKILL.md; escríbelo una vez y llámalo cuando haga falta.
 locale: es
 source_locale: zh-CN
-source_revision: "3147d2c"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-25
+source_revision: '725522c'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Un **Skill** es un directorio que contiene `SKILL.md` (y, opcionalmente, scripts y material de referencia) que empaqueta un flujo fijo en una capacidad que Codex puede **invocar automáticamente o de forma explícita**.
@@ -42,8 +41,13 @@ Nota: la lista de Skills tiene un **presupuesto inicial de caracteres** (una fra
 my-skill/
 ├── SKILL.md          # Obligatorio
 ├── scripts/          # Opcional: pasos deterministas
-└── references/       # Opcional: documentación de referencia larga
+├── references/       # Opcional: documentación de referencia larga
+├── assets/           # Opcional: plantillas, imágenes y recursos de salida
+└── agents/
+    └── openai.yaml   # Opcional: UI metadata, dependencias y política de invocación
 ```
+
+`templates/` no es una capa estándar establecida oficialmente; si el equipo conserva ese directorio, debe describirlo como convención del proyecto o poner las plantillas en `assets/`. `agents/openai.yaml` puede describir metadatos de interfaz, dependencias MCP y si se permite la invocación implícita; los campos se rigen por el schema oficial actual.
 
 Ejemplo mínimo de `SKILL.md`:
 
@@ -68,7 +72,7 @@ description: Revisa el diff de la rama actual frente a main; señala riesgos y h
 | Skill de usuario | Directorio de skills del usuario (ver docs oficiales) | Personal, entre proyectos |
 | Selección oficial | Instalado mediante el instalador | Ruta gestionada por el instalador; no confundir con directorios escritos a mano |
 
-**No** copies rutas erróneas de tutoriales obsoletos ni campos inventados como `trigger:`; sigue la [documentación oficial de Skills](https://developers.openai.com/codex/skills).
+**No** copies rutas erróneas de tutoriales obsoletos ni campos inventados como `trigger:`; sigue la [documentación oficial de Skills](https://learn.chatgpt.com/docs/build-skills).
 
 ## Formas de activación
 
@@ -121,4 +125,4 @@ Un Skill no es obligatorio al empezar; encaja mejor para organizar flujos que ya
 - Sustituir con scripts pasos que bastaría describir con claridad, y volverse difíciles de mantener
 
 ## Fuentes de referencia
-- Documentación de OpenAI Codex Skills
+- [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills)

@@ -8,10 +8,9 @@ title: การกู้คืนจากความล้มเหลว
 description: เมื่องานหลุดทิศ การทดสอบกลายเป็นสีแดง หรือบริบทหมด ให้ย้อนกลับอย่างปลอดภัยแล้วทำต่อ
 locale: th
 source_locale: zh-CN
-source_revision: "847e22a"
-translation_status: stale
+source_revision: '73eafcb'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 **การกู้คืนจากความล้มเหลว** อธิบายวิธีควบคุมสถานการณ์เมื่องานหลุดทิศหรือหยุดชะงัก แล้วจึงเดินหน้าต่อ บทนี้ให้ขั้นตอนที่ทำซ้ำได้คือ **ตรวจพบ → จำกัดความเสียหาย → กู้คืน → ทบทวน** และใช้ร่วมกับ [ย้อนกลับและกู้คืน](/th/guide/getting-started/undo-and-recover/) รวมถึง [จัดการงานระยะยาว](/th/cases/workflows/long-running-task-management/) ได้

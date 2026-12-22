@@ -8,12 +8,11 @@ title: Bac à sable et réseau
 description: Comprendre l'isolation d'exécution, l'accès réseau et les limites de risque.
 locale: fr
 source_locale: zh-CN
-source_revision: "2cf2c46"
-translation_status: stale
+source_revision: '897c139'
+translation_status: draft
 translated_at: '2026-09-20'
 sidebar:
   order: 80
-reviewed_at: '2026-10-26'
 ---
 « Bac à sable » et « réseau » désignent deux choses différentes : le premier limite ce que Codex peut toucher, tandis que le second limite les destinations auxquelles il peut se connecter.
 

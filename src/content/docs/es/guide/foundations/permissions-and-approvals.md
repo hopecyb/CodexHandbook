@@ -3,10 +3,9 @@ title: Permisos y Aprobaciones
 description: Explica cuándo Codex necesita que apruebes una operación.
 locale: es
 source_locale: zh-CN
-source_revision: '1beec63'
-translation_status: stale
+source_revision: '251419b'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-25'
 sidebar:
   order: 70
 legacyVerification:

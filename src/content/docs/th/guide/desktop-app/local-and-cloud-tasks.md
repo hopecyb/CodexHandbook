@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App"
   basis: "OpenAI Help Center ฉบับปัจจุบันทั้ง “ChatGPT Work and Codex” และ “Using Codex with your ChatGPT plan” แยก local workflows ออกจาก cloud tasks อย่างชัดเจน หน้านี้สรุปเฉพาะหลักการเลือกในบริบท Desktop App ว่า “งานในเครื่องเหมาะกับการวนแก้เร็ว ส่วน Cloud เหมาะกับ repository ระยะไกลและงานยาว”"
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: "งานในเครื่องและ Cloud"
 description: "สลับระหว่างการทำงานในเครื่องกับ Cloud ภายใน App"
 locale: th
 source_locale: zh-CN
-source_revision: "741f686"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '084aaf2'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
 ---
@@ -26,6 +25,8 @@ sidebar:
 แนวคิด: [ในเครื่องกับ Cloud](/th/guide/foundations/local-vs-cloud/) · ภาพรวม: [Web และ Cloud](/th/guide/web-and-cloud/)
 
 ก่อนสลับ ให้ตรวจว่า secret ควรอยู่ในสภาพแวดล้อมนั้นหรือไม่ และนโยบายเครือข่ายอนุญาตหรือไม่
+
+หาก handoff งานจาก IDE ไปยัง Cloud บริบทการสนทนาปัจจุบันอาจมีการแก้ไขซอร์สโค้ดในเครื่องรวมอยู่ด้วย ก่อนมอบหมายให้ตรวจ diff ไฟล์ที่ยังไม่ติดตาม และ secrets อย่าถือว่า “ยังไม่ commit” เท่ากับ “จะไม่ถูกอัปโหลด” ส่วนการเลือก remote repository จาก Web แล้วเริ่มงานโดยตรง ยังใช้ remote branch/commit เป็นจุดเริ่มต้น
 
 ## ความเข้าใจผิดที่พบบ่อย
 

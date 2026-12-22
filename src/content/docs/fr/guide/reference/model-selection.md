@@ -24,10 +24,9 @@ verification:
       href: https://openai.com/index/voyager/
 locale: fr
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: '2026-10-26'
-translated_at: 2026-10-25
-source_revision: '20eb508'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '9fea111'
 ---
 
 **Essayez GPT‑6.2 Sol pour les tâches complexes, Luna pour les petites tâches bien définies et GPT‑6.3 Astra pour les problèmes particulièrement exigeants. Dans Chat, choisissez Instant, Thinking ou Pro.** Identifiez d’abord le produit utilisé, puis consultez le tableau correspondant.
@@ -46,7 +45,7 @@ Ces scénarios sont des recommandations de la rédaction. Commencez par le nivea
 
 | Tâche | Point de départ conseillé | Quand augmenter le niveau ou changer de modèle | Mise en pratique et vérification |
 |---|---|---|---|
-| Extraire des champs, convertir des formats, reformuler un court passage | GPT‑6 Luna | Essayez Sol si des données claires produisent encore des champs manquants ou des erreurs sur les cas limites | [Mesurer l’utilisation et les reprises](/fr/guide/quality/usage-time-and-model-choice/) |
+| Extraire des champs, convertir des formats, reformuler un court passage | GPT‑6 Luna | Essayez GPT‑6.2 Sol si des données claires produisent encore des champs manquants ou des erreurs sur les cas limites | [Mesurer l’utilisation et les reprises](/fr/guide/quality/usage-time-and-model-choice/) |
 | Rédiger à partir de plusieurs documents | GPT‑6.2 Sol | Envisagez GPT‑6.3 Astra si les contradictions entre sources restent irrésolues ou si des exigences sont régulièrement oubliées | [Rédiger un article](/fr/cases/write-an-article/) |
 | Analyser les ventes et préparer un rapport hebdomadaire | GPT‑6.2 Sol | Augmentez le niveau si le traitement des remboursements, la déduplication ou les calculs d’évolution par rapport à la période précédente restent incorrects ; vérifiez les résultats à l’aide de calculs indépendants | [Rapport de ventes](/fr/cases/analyze-a-spreadsheet/) |
 | Corriger un bug ou modifier plusieurs fichiers | GPT‑6.2 Sol | Envisagez GPT‑6.3 Astra si les dépendances entre fichiers sont difficiles à localiser ou si les corrections échouent à répétition | [Corriger et vérifier un bug](/fr/cases/use-cases/software-development/fix-a-bug-with-verification/) |

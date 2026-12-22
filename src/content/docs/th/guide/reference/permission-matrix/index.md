@@ -7,10 +7,9 @@ title: เมทริกซ์สิทธิ์
 description: แยกความแตกต่างระหว่าง Permission Profile ภายในเครื่อง, sandbox แบบเดิม และนโยบายเครือข่ายของ Cloud
 locale: th
 source_locale: zh-CN
-source_revision: "c38e374"
-translation_status: stale
+source_revision: 'c999528'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 70
 ---

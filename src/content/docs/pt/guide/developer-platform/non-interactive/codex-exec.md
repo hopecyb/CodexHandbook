@@ -1,19 +1,14 @@
 ---
 title: codex exec
 description: Entrada de execução não interativa para entregar uma tarefa completa de uma só vez em scripts e CI.
-legacyVerification:
-  status: verified
-  products: CLI
-  basis: Comparado com as páginas oficiais atuais de Non-interactive mode e Developer commands para confirmar que `codex exec` é Stable, `--cd` / `-C`, a sandbox predefinida de leitura, `workspace-write`, a saída JSONL e a saída por schema.
-  checkedAt: '2026-08-26'
+legacyVerification: {"status": "verified", "products": "CLI", "basis": "Comparado com as páginas oficiais atuais de Non-interactive mode e Developer commands para confirmar que `codex exec` é Stable, `--cd` / `-C`, a sandbox predefinida de leitura, `workspace-write`, a saída JSONL e a saída por schema.", "checkedAt": "2026-11-19"}
 locale: pt
 source_locale: zh-CN
-source_revision: "6d7c481"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '6749824'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
-reviewed_at: '2026-10-26'
 ---
 
 Se o `codex` interativo permite conversar enquanto trabalha, **`codex exec`** aproxima-se de entregar uma tarefa de uma só vez e receber o resultado quando ela termina.
@@ -71,7 +66,7 @@ Por predefinição, a execução usa uma sandbox de leitura. Se precisar de perm
 codex exec --cd . --sandbox workspace-write "Corrige o teste que falha; modifica apenas src/auth e tests/auth"
 ```
 
-O progresso é escrito em `stderr` e a resposta final em `stdout`. Use `--json` quando um programa precisar de consumir o fluxo completo de eventos, `-o` / `--output-last-message` quando precisar apenas do ficheiro com a última resposta e `--output-schema` quando forem necessários campos estáveis.
+O progresso é escrito em `stderr` e a resposta final em `stdout`. Use `--json` quando um programa precisar de consumir o fluxo completo de eventos (fluxo JSONL, não um único objeto de negócio), `-o` / `--output-last-message` quando precisar apenas do ficheiro com a última resposta e `--output-schema` quando forem necessários campos estáveis.
 
 Princípios:
 

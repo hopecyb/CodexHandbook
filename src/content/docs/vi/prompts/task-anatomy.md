@@ -8,10 +8,9 @@ title: Cấu trúc của một tác vụ tốt
 description: Xác định mục tiêu, bối cảnh, đầu vào, ràng buộc, tiêu chí nghiệm thu và phạm vi quyền hạn.
 locale: vi
 source_locale: zh-CN
-source_revision: 'b933eca'
-translation_status: stale
+source_revision: '6cbd785'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 Khi mô tả yêu cầu, càng có nhiều thông tin, nội dung càng dễ trở nên rời rạc: tài liệu thì nhiều, nhưng kết quả mong muốn, giới hạn và tiêu chí nghiệm thu lại lẫn vào nhau. Codex phải tự lấp các khoảng trống đó.

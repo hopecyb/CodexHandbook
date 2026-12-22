@@ -10,10 +10,9 @@ sidebar:
   order: 20
 locale: vi
 source_locale: zh-CN
-source_revision: "5939a9d"
-translation_status: stale
+source_revision: 'b8415eb'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Agent dùng **Công cụ** để đọc tệp, chạy lệnh, tìm trên mạng, mở trình duyệt, v.v. Chọn đúng công cụ và viết rõ ranh giới giúp giảm tự ý lên mạng hoặc sửa quá mức.

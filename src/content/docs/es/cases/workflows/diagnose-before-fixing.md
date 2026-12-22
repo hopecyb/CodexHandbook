@@ -3,17 +3,16 @@ title: Diagnosticar antes de corregir
 description: Problemas de producción y bugs persistentes — construye primero una cadena de evidencia, después aplica la corrección.
 locale: es
 source_locale: zh-CN
-source_revision: "18193b0"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-25
+source_revision: '884f0ca'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
   basis: Contrastado con los capítulos ya verificados de planificación, calidad y recuperación ante fallos. Esta página solo confirma el método estable «cadena de evidencia primero, corrección mínima después», sin depender de una implementación concreta de producto.
   checkedAt: '2026-07-26'
 ---
-Pedir a Codex que «arregle el bug» de entrada suele generar mucho retrabajo. El flujo de diagnóstico insiste en: **síntoma → hipótesis → evidencia → corrección mínima**.
+Modificar un bug cuando aún no se ha confirmado la causa raíz suele introducir a la vez cambios ajenos y deja los juicios posteriores sin punto de comparación. Aquí adoptamos una recomendación editorial: **síntoma → hipótesis → evidencia → corrección mínima**. Este sitio no tiene estadísticas de «tasa de retrabajo»; este orden sirve para que el trabajo sea más fácil de revisar, no garantiza ningún resultado.
 
 ## Cuándo usarlo
 

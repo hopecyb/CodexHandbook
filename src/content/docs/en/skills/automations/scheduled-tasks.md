@@ -1,16 +1,15 @@
 ---
 legacyVerification:
   status: "verified"
-  products: "ChatGPT Web / desktop App; CLI and IDE prepare and test"
-  checkedAt: "2026-08-26"
+  products: "ChatGPT Web / mobile App / desktop App; CLI and IDE prepare and test"
+  checkedAt: "2026-11-19"
 title: Complete Scheduled tasks guide
 description: Choose standalone or in-chat scheduling and configure projects, worktrees, permissions, prompts, and human review.
 locale: en
 source_locale: zh-CN
-source_revision: '532489c'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '859af51'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 The hard part is not choosing a time. It is making every unattended run use stable inputs, narrow permissions, reviewable output, and stop conditions.
@@ -28,6 +27,7 @@ The hard part is not choosing a time. It is making every unattended run use stab
 | Surface | Capability | Constraint |
 |---|---|---|
 | ChatGPT Web | Create, manage, inspect runs; use uploads, connected tools, Skills, Plugins | Cannot directly access local folders |
+| ChatGPT mobile App | Create, manage, and view time-based or app-event tasks enabled for your account | No access to local project directories; event types depend on connected apps and account eligibility |
 | ChatGPT desktop App | Create and manage; select local project or Git worktree | Computer awake, App running, project present |
 | Codex CLI | Prepare and manually test prompts, Skills, scripts | No Scheduled management UI |
 | IDE integration | Verify commands and edits in workspace | No Scheduled management UI |
@@ -123,9 +123,11 @@ A durable task defines:
 
 For in-chat polling, add termination such as PR merged/closed, three identical failures, or approval required.
 
-## Scheduled is not event-driven CI
+## Keep time-based tasks, app events, and CI separate
 
-Use GitHub Actions, CI, webhooks, or Codex SDK when execution must follow a push, PR, or release event immediately. Minute-by-minute polling is not precise event triggering.
+Automations can now respond, on eligible accounts, to a set of supported app events, including GitHub PR review, comment, commit update, and merge, as well as connector events such as Gmail and Slack. The available events are whatever the connector menu shows when you create the task.
+
+It is still not an arbitrary webhook: if a task must respond to an unlisted `push`, a custom system event, or a release pipeline, use GitHub Actions, CI, webhooks, or the Codex SDK. Do not treat “polling every minute” as a precise event trigger.
 
 ## Acceptance checklist
 
@@ -141,4 +143,5 @@ Use GitHub Actions, CI, webhooks, or Codex SDK when execution must follow a push
 ## Official sources
 
 - [OpenAI: Scheduled tasks](https://learn.chatgpt.com/docs/automations)
-- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/permissions/sandboxing)
+- [OpenAI: What’s new](https://learn.chatgpt.com/docs/whats-new)
+- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/sandboxing)

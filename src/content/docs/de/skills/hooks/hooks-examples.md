@@ -7,10 +7,9 @@ title: Beispiele für Hook-Konfigurationen
 description: Implementiere mit einer echten hooks.json und einem Python-Skript aus der Standardbibliothek einen testbaren PreToolUse-Schutz.
 locale: de
 source_locale: zh-CN
-source_revision: 'a8abc38'
-translation_status: stale
+source_revision: '95d5398'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
 ---
 
 Dieses Kapitel enthält keine veralteten Beispielereignisse und Konfigurationsfelder mehr. Das Beispiel entspricht der aktuellen offiziellen Struktur von `hooks.json` und enthält ausführbare Tests.

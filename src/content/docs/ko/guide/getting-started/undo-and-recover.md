@@ -3,8 +3,8 @@ title: 실행 취소와 복구
 description: 결과가 마음에 들지 않을 때 안전하게 되돌립니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '8aa3171'
-translation_status: stale
+source_revision: '4d736a5'
+translation_status: draft
 translated_at: '2026-09-20'
 sidebar:
   order: 100
@@ -13,7 +13,6 @@ legacyVerification:
   products: App / CLI / IDE
   basis: 이 안내서의 검증된 승인, 결과 확인, 실패 복구, Git 및 작업 공간 입문 내용을 교차 검토했습니다. 이 페이지는 '일단 멈춤, 범위 확인, 실행 취소 우선, 안전한 상태로 복구'라는 안정적인 방법만 설명하며 특정 클라이언트의 취소 버튼을 고정된 동작 보장으로 다루지 않습니다.
   checkedAt: '2026-07-26'
-reviewed_at: '2026-10-26'
 ---
 
 Codex를 처음 쓸 때 많은 사람이 가장 걱정하는 것은: 잘못 고치면 돌아갈 수 있는가?

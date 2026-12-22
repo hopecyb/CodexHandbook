@@ -8,10 +8,9 @@ title: scripts/ y pruebas
 description: Añade scripts deterministas a un Skill y verifica su comportamiento.
 locale: es
 source_locale: zh-CN
-source_revision: '05a2f68'
-translation_status: stale
+source_revision: '3dc133c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 ---
 
 Al empezar un Skill, lo habitual es meterlo todo en `SKILL.md`. En flujos simples vale; pero cuando un paso debe ejecutarse de forma **estable, repetible y verificable**, un script es más fiable que solo prosa.

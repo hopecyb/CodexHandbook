@@ -8,10 +8,9 @@ title: Empieza aquí
 description: Entiende qué es Codex, para quién sirve y elige tu ruta de aprendizaje.
 locale: es
 source_locale: zh-CN
-source_revision: '953fb89'
-translation_status: stale
+source_revision: '23cfb81'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 sidebar:
   order: 1
 ---

@@ -10,10 +10,9 @@ sidebar:
   order: 20
 locale: pt
 source_locale: zh-CN
-source_revision: "5939a9d"
-translation_status: stale
+source_revision: 'b8415eb'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 O Agent usa **ferramentas** para ler arquivos, correr comandos, pesquisar na rede, abrir o navegador, etc. Escolher a ferramenta certa e clarificar limites reduz saída de rede não autorizada ou alterações excessivas.

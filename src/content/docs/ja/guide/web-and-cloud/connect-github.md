@@ -3,16 +3,15 @@ title: GitHub を接続する
 description: 最小限のリポジトリ範囲で Codex Cloud の GitHub アクセスを設定します。
 locale: ja
 source_locale: zh-CN
-source_revision: "b126a7e"
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '2655bfd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: verified
   products: Cloud、GitHub
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Codex Cloud では、最初に GitHub または GitLab（Beta）を接続し、次にリポジトリ用の環境を作成します。GitHub で認可した範囲により、Codex が参照できるリポジトリが決まります。ローカルの clone とまだ push していない変更は、その範囲に含まれません。
@@ -32,7 +31,7 @@ Codex Cloud では、最初に GitHub または GitLab（Beta）を接続し、�
 
 - [ ] 対象リポジトリが、誤って選んだ同名の fork ではない
 - [ ] デフォルトブランチとタスクの開始点を確認済み
-- [ ] 必要なローカル変更を push 済み、またはタスクに含めないことを明示済み
+- [ ] Web やリモートリポジトリから直接開始する場合は、必要なローカル変更を push 済み。IDE から handoff する場合は、アップロードを許可するローカルのソースコード変更を確認済み
 - [ ] main ブランチへのレビューなしの直接書き込みを禁止している
 - [ ] 環境に本番用の全権限認証情報がない
 - [ ] 最初のタスクは低リスクのファイルだけを変更する
@@ -58,7 +57,7 @@ Codex は通常の GitHub review を投稿します。自動レビューは Code
 - リポジトリが一覧にない：GitHub で認可したリポジトリ範囲を確認する
 - 組織リポジトリで 403：組織ポリシー、SSO、インストール許可を確認する
 - 自動 review を有効にできない：設定に必要な GitHub の push または admin 権限があるか確認する
-- Cloud からローカル commit が見えない：Cloud はリモートリポジトリからだけ checkout するため、明確なブランチへ先に push する
+- Web やリモートリポジトリのタスクからローカルにしかない commit が見えない：明確なブランチへ先に push する。IDE handoff は別の経路で、現在のコンテキストにあるローカルのソースコード変更を持ち込める
 
 一つの 403 を解決するために、すべての private リポジトリを直接認可しないでください。対象リポジトリと不足している具体的な権限を先に確認します。
 
@@ -66,3 +65,4 @@ Codex は通常の GitHub review を投稿します。自動レビューは Code
 
 - [Codex Cloud クイックスタート](https://learn.chatgpt.com/docs/cloud)
 - [GitHub Pull Request review](https://learn.chatgpt.com/docs/third-party/github)
+- [Prompting：IDE handoff](https://learn.chatgpt.com/docs/prompting)

@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Среды Cloud
 description: Настройка среды выполнения, зависимостей, setup, кеша и исходной точки репозитория для Codex Cloud.
 sidebar:
   order: 20
 locale: ru
 source_locale: zh-CN
-source_revision: '1745f70'
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '80b437f'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Среда Cloud определяет, что Codex устанавливает и запускает для конкретного репозитория. Она не наследует конфигурацию вашего ноутбука. Если локально всё работает, а в Cloud — нет, сначала сравните среду выполнения, зависимости, переменные и сеть.
@@ -54,14 +53,14 @@ Cloud может кешировать состояние контейнера д
 
 Изменение setup, maintenance, переменных среды или secrets автоматически сбрасывает кеш. Если он стал несовместим из-за изменений репозитория, вручную выберите **Reset cache**. В средах Business и Enterprise кеш может быть общим для пользователей с доступом к среде, поэтому сброс затронет и других участников рабочей области.
 
-## Переменные среды и Secret
+## Переменные среды и Network secret
 
-- Переменные среды доступны на этапах setup и Agent;
-- Secret расшифровывается только на этапе setup и удаляется до запуска Agent;
-- На этапе setup доступен интернет;
-- На этапе Agent сеть по умолчанию отключена и включается отдельно для каждой среды.
+- исходное значение direct environment variable могут прочитать программы в среде; такие переменные применимы на этапах setup и задачи;
+- network secret показывает Agent placeholder; прокси подставляет настоящее значение только в HTTPS-запросы к разрешённым адресатам; он тоже применим на этапах setup и задачи;
+- на этапе setup доступен интернет;
+- на этапе Agent сеть по умолчанию отключена и открывается отдельно для каждой среды.
 
-Эти границы часто путают. Подробнее см. в следующей главе: [Secrets и переменные среды](/ru/guide/web-and-cloud/secrets-and-variables/).
+Эти границы часто путают. Подробнее — в следующей главе: [Secrets и переменные среды](/ru/guide/web-and-cloud/secrets-and-variables/).
 
 ## Контрольный список согласования среды
 
@@ -76,5 +75,5 @@ Cloud может кешировать состояние контейнера д
 
 ## Официальные источники
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Образ codex-universal](https://github.com/openai/codex-universal)

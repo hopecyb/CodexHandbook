@@ -8,10 +8,9 @@ title: Когда использовать Skills
 description: Определите, стоит ли упаковывать задачу в Skill, и разграничьте ответственность Skill, slash-команд и MCP.
 locale: ru
 source_locale: zh-CN
-source_revision: '7b72e00'
-translation_status: stale
+source_revision: '48390fa'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 При первом знакомстве со Skill часто возникает вопрос: стоит ли вообще оформлять эту задачу как отдельный Skill?

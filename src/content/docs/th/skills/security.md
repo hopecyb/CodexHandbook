@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "บทความ OpenAI Help เรื่อง Skills in ChatGPT ยืนยันว่า Skills สามารถมี instructions, supporting files และ code ได้ และผู้ใช้ยังต้องตรวจแหล่งที่มากับความเสี่ยงด้วยตนเองทั้งก่อนและหลังอัปโหลด คำแนะนำด้านการกำกับความปลอดภัยในหน้านี้สอดคล้องกับหลักการดังกล่าว"
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: ความปลอดภัยและเวอร์ชันของ Skill
 description: จัดการแหล่งติดตั้ง ขอบเขตสิทธิ์ การอัปเกรด และการย้อนกลับ เพื่อให้ Skill ของทีมกำกับดูแลได้
 locale: th
 source_locale: zh-CN
-source_revision: 'f61cb1f'
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: 'c41bfa7'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Skill ไม่ได้เป็นเพียงเทมเพลตพรอมป์อีกหนึ่งชุด
@@ -106,7 +105,15 @@ Plugin สามารถแพ็กและแจก Skill แบบรวม
 
 ## ความสัมพันธ์กับการเรียก `$skill`
 
-เมื่อผู้ใช้เรียกด้วย `$name` อย่างชัดเจน เจตนาจะชัดกว่า ส่วนเมื่อ **โมเดลเลือก Skill อัตโนมัติ** ควรจำกัดรายการและสถานการณ์ที่ใช้ได้ใน `AGENTS.md`
+เมื่อผู้ใช้เรียกด้วย `$name` อย่างชัดเจน เจตนาจะชัด ส่วนโมเดลก็อาจเลือกใช้ Skill โดยนัยตามคำอธิบายได้ `AGENTS.md` ให้คำแนะนำด้านพฤติกรรมได้ แต่ไม่ใช่สวิตช์ปิดการใช้งาน หากต้องการปิด Skill ในเครื่อง ให้ใช้ `[[skills.config]]` ในการตั้งค่าปัจจุบัน:
+
+```toml
+[[skills.config]]
+path = "/absolute/path/to/skill/SKILL.md"
+enabled = false
+```
+
+ใช้ตัวเลือก `name` ตามกฎทางการได้เช่นกัน โดยแต่ละรายการระบุตัวเลือกเพียงแบบเดียว นโยบายปิดใช้งานหรือการรวมแพ็กของทั้งทีมควรบังคับผ่านการตั้งค่าที่มีการจัดการ/การตั้งค่าองค์กร ไม่ใช่เขียนเพียงข้อจำกัดเป็นภาษาธรรมชาติ
 
 ## รายการกำกับดูแลของทีม
 
@@ -123,4 +130,4 @@ Plugin สามารถแพ็กและแจก Skill แบบรวม
 - เชื่อถือพฤติกรรมโดยไม่เปิดดู `SKILL.md`
 
 ## แหล่งอ้างอิง
-- แนวทางความปลอดภัย OpenAI Codex Skills
+- [OpenAI: Build skills (เปิดหรือปิด Skills ในเครื่อง)](https://learn.chatgpt.com/docs/build-skills#enable-or-disable-local-codex-skills)

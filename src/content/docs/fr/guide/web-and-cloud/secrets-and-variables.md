@@ -1,71 +1,62 @@
 ---
 title: Secrets et variables d'environnement
-description: Choisissez correctement entre les Secrets de setup Cloud et les variables ordinaires disponibles pendant toute la conversation.
+description: Distinguer les variables d'environnement directes et les network secrets de Cloud, pour comprendre la visibilité de la valeur d'origine, la substitution par le proxy et les limites réseau.
 locale: fr
 source_locale: zh-CN
-source_revision: "78937be"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: 'dbcba7c'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 legacyVerification:
   status: verified
   products: Cloud
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
+Cloud distingue aujourd'hui les direct environment variables des network secrets. La question n'est plus « tout est supprimé après le setup », mais : les programmes de la tâche peuvent-ils lire la valeur d'origine, quand le proxy la substitue-t-il et vers où la requête est-elle autorisée à partir ?
 
-Les variables d'environnement Cloud et les Secrets n'ont pas le même cycle de vie. Cette distinction détermine les usages qu'ils peuvent prendre en charge sans risque ; le masquage dans l'interface n'est pas leur seule différence.
+| Type | Ce que voient l'Agent et les programmes | Phases | Contenu adapté |
+|---|---|---|---|
+| Environment variable | Les programmes de l'environnement peuvent lire la valeur d'origine | setup et phase de tâche, selon la configuration de l'environnement | Configuration non sensible, ou identifiant temporaire à droits très réduits dont la valeur d'origine doit réellement être lue |
+| Network secret | L'Agent voit un placeholder ; le proxy réseau substitue la vraie valeur dans les requêtes correspondantes | Utilisable en setup comme en phase de tâche | Requêtes d'authentification HTTPS vers des domaines explicitement autorisés |
 
-| Type | Phase de disponibilité | Contenu adapté |
-|---|---|---|
-| Variable d'environnement | Setup et Agent | Configuration non sensible, comme le mode d'exécution ou l'URL de base d'une API publique |
-| Secret | Script de setup uniquement | Tokens de paquets privés et identifiants nécessaires à l'installation des dépendances |
+Un network secret n'est ni « absent pendant la phase de tâche », ni une variable dont n'importe quel programme peut lire directement la valeur d'origine. Le proxy ne substitue le placeholder que dans les requêtes HTTPS vers une cible autorisée ; réduisez tout de même au minimum les domaines, les ports, les méthodes et les droits des identifiants.
 
-Un Secret est stocké avec un chiffrement supplémentaire, déchiffré uniquement pendant l'exécution de la tâche, puis retiré avant le début de la phase Agent. Il ne s'agit pas d'un canal général permettant à un Agent d'appeler une API de production pendant son exécution.
+## Exemple : accéder à un registre de paquets privé
 
-## Exemple correct : installer un paquet privé
+Évaluez d'abord un network secret : autorisez uniquement le domaine du registry privé et laissez le proxy substituer le placeholder lorsque le gestionnaire de paquets envoie une requête à cette cible HTTPS. N'affichez pas la variable dans les journaux et n'ouvrez pas de domaines sans rapport.
 
-Créez un Secret `NPM_TOKEN` dans les paramètres de l'environnement. Le script de setup l'utilise pour créer une configuration d'authentification temporaire et installer les dépendances :
-
-```bash
-set -euo pipefail
-printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > ~/.npmrc
-pnpm install --frozen-lockfile
-rm -f ~/.npmrc
-```
-
-Pendant la phase Agent, le token n'est plus nécessaire : l'Agent utilise les dépendances déjà installées. N'utilisez jamais `echo` pour écrire un Secret dans les journaux du setup.
+N'envisagez une direct environment variable que si l'outil doit lire la valeur d'origine du token dans son processus et ne peut pas passer par le proxy réseau ; utilisez alors un identifiant en lecture seule, de courte durée et à portée minimale. Soyez clair : les programmes de la tâche et leurs processus enfants peuvent accéder à la valeur d'origine ; on ne peut pas affirmer qu'elle disparaît automatiquement avant l'Agent.
 
 ## Exemple incorrect
 
 ```text
-Configurer une API_KEY de production comme variable d'environnement ordinaire,
-puis demander à l’Agent d'appeler le service externe avec curl pour vérifier une
-commande réelle.
+Configurer l'API_KEY de production comme variable d'environnement ordinaire,
+puis demander à l'Agent d'appeler l'interface externe avec curl pour vérifier
+une commande réelle.
 ```
 
-Le secret resterait ainsi exposé pendant toute la phase Agent. Si l'accès réseau est ouvert, cela crée un risque d'exfiltration ou d'opération accidentelle. Utilisez plutôt des fixtures, des mocks, des identifiants de test temporaires et strictement limités, ou cantonnez au setup les préparations qui exigent une authentification.
+La valeur sensible devient ainsi lisible par les programmes de la tâche et, avec un réseau ouvert, cela crée un risque d'exfiltration ou de fausse manœuvre. Utilisez plutôt des fixtures de test, des mocks ou des identifiants temporaires aux droits très réduits ; s'il s'agit seulement de s'authentifier auprès d'un service HTTPS fixe, préférez un network secret avec restriction de domaine.
 
-## Réviser la configuration
+## Contrôles de configuration
 
-1. Répertoriez les valeurs réellement nécessaires pendant les phases setup et Agent.
-2. Utilisez un Secret pour les valeurs sensibles requises uniquement lors de l'installation.
-3. Utilisez des variables d'environnement pour les réglages non sensibles auxquels l'Agent doit accéder.
-4. Ne placez jamais ces valeurs dans les prompts, issues, PR, le dépôt ou `AGENTS.md`.
+1. Répertoriez les valeurs réellement nécessaires à la phase setup et à la phase de tâche.
+2. Pour une simple authentification vers une cible HTTPS fixe, préférez un network secret.
+3. N'utilisez une direct environment variable que si le programme doit lire la valeur d'origine, et réduisez les droits de l'identifiant.
+4. N'écrivez pas ces valeurs dans les prompts, issues, PR, le dépôt ou `AGENTS.md`.
 5. Exécutez un scanner de secrets et examinez les journaux du setup.
-6. Renouvelez les identifiants et supprimez ceux qui ne sont plus nécessaires.
+6. Renouvelez régulièrement les identifiants et supprimez ceux qui ne servent plus.
 
-Le setup s'exécute dans une session Bash distincte. Un simple `export` ne persiste pas automatiquement pendant la phase Agent. Configurez directement comme variables d'environnement les valeurs non sensibles qui doivent rester disponibles pendant toute la conversation, au lieu de vous appuyer sur l'état temporaire du shell.
+Le setup s'exécute dans une session Bash distincte ; un `export` temporaire dans le script ne devient pas automatiquement une configuration d'environnement. Déclarez dans la configuration de l'environnement les valeurs dont les tâches suivantes ont besoin, sans dépendre de l'état temporaire d'un shell de setup.
 
 ## Relation avec la CI
 
-Les Secrets GitHub Actions et Codex Cloud sont stockés séparément et ne se synchronisent pas automatiquement. Réutiliser les mêmes **noms** de variables peut simplifier la documentation, mais ne copiez pas dans les deux systèmes un même token de production disposant de droits excessifs.
+Les Secrets GitHub Actions et les Secrets Codex Cloud relèvent de systèmes de stockage différents et ne se synchronisent pas automatiquement. Vous pouvez harmoniser les **noms** des variables pour faciliter la documentation, mais ne copiez pas un même token de production dont les droits dépassent les besoins de la tâche.
 
-## Après une exposition
+## Après une fuite
 
-Révoquez ou renouvelez immédiatement l'identifiant, puis retirez-le des journaux, conversations, issues et de l'historique Git. Supprimer uniquement le fichier actuel ne permet pas de retirer un Secret déjà propagé.
+Révoquez ou renouvelez immédiatement l'identifiant, puis nettoyez les expositions dans les journaux, conversations, issues et l'historique Git. Supprimer seulement le fichier actuel ne suffit pas à rappeler un Secret déjà diffusé.
 
 ## Source officielle
 
-- [Environnements Cloud : variables et Secrets](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments: variables and secrets](https://learn.chatgpt.com/docs/environments/cloud-environments)

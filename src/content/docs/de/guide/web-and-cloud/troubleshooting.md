@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Cloud-Fehlersuche
 description: Grenze Cloud-Fehler auf den fünf Ebenen Repository, Setup, Netzwerk, Agent und Auslieferung ein.
 sidebar:
   order: 80
 locale: de
 source_locale: zh-CN
-source_revision: "019fac1"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '3d184ce'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Ein neuer Cloud-Versuch verbraucht erneut Zeit, ergänzt aber fehlende Berechtigungen, Abhängigkeiten oder Netzwerkkonfiguration nicht automatisch. Bestimme zuerst, in welcher Phase der Fehler auftritt.
@@ -44,9 +43,9 @@ Eine solche Aufzeichnung weist direkt auf den Fix und verhindert, dass der näch
 
 ## Häufige Probleme
 
-### Secret im Setup verfügbar, in Agent aber leer
+### Das Programm liest einen Platzhalter und die Anmeldung schlägt trotzdem fehl
 
-Das ist das vorgesehene Verhalten: Secrets werden vor der Agent-Phase entfernt. Führe Installationsschritte mit Zugangsdaten im Setup aus. Wandle ein Secret nicht in eine normale Umgebungsvariable um, um die Schutzmaßnahme zu umgehen.
+Bestätige zuerst, dass ein network secret konfiguriert ist, und prüfe, ob die Anfrage per HTTPS erfolgt, Domain und Port erlaubt sind und das Werkzeug den Platzhalter wirklich an der richtigen Authentifizierungsstelle einsetzt. Den echten Wert eines network secret setzt der Proxy in passenden Anfragen ein; er wird nicht direkt an das Programm übergeben. Muss das Programm den echten Wert lesen, bewerte neu, ob eine direct environment variable mit sehr engem Umfang passt, statt den Platzhalter für ungültige Zugangsdaten zu halten.
 
 ### Netzwerk im Setup verfügbar, in Agent aber nicht
 
@@ -77,6 +76,6 @@ Wenn das Problem von einem lokalen Dienst abhängt oder zwei aufeinanderfolgende
 
 ## Offizielle Grundlage
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)

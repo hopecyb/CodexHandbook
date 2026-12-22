@@ -4,15 +4,14 @@ description: Cấu hình môi trường chạy, phụ thuộc, setup, bộ nhớ
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 locale: vi
 source_locale: zh-CN
-source_revision: "1745f70"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '80b437f'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
-reviewed_at: 2026-10-26
 ---
 
 Môi trường Cloud xác định những gì Codex sẽ cài đặt và chạy cho một kho mã. Môi trường này không kế thừa cấu hình trên máy tính của bạn. Khi công việc chạy được ở máy nhưng thất bại trên Cloud, trước tiên hãy so sánh phiên bản runtime, phụ thuộc, biến và quyền truy cập mạng.
@@ -54,14 +53,14 @@ Cloud có thể lưu trạng thái container tối đa 12 giờ để tăng tố
 
 Thay đổi setup, maintenance, biến môi trường hoặc Secrets sẽ tự động làm bộ nhớ đệm mất hiệu lực. Nếu thay đổi trong kho mã khiến bộ nhớ đệm không tương thích, hãy dùng **Reset cache**. Trong Business và Enterprise, người dùng có quyền truy cập cùng môi trường có thể dùng chung bộ nhớ đệm; việc đặt lại có thể ảnh hưởng đến người khác trong workspace.
 
-## Biến môi trường và Secrets
+## Biến môi trường và Network secret
 
-- Biến môi trường có mặt trong cả giai đoạn setup lẫn Agent.
-- Secrets chỉ được giải mã trong setup và bị gỡ trước khi Agent bắt đầu.
-- Giai đoạn setup có thể truy cập Internet.
-- Giai đoạn Agent mặc định không có Internet, nhưng có thể bật riêng cho từng môi trường.
+- Giá trị gốc của direct environment variable có thể được chương trình trong môi trường đọc, dùng được ở giai đoạn setup và giai đoạn tác vụ;
+- network secret chỉ để lộ placeholder cho Agent; proxy chỉ thay giá trị thật trong yêu cầu HTTPS khớp đích được phép, cũng dùng được ở giai đoạn setup và tác vụ;
+- giai đoạn setup có quyền truy cập Internet;
+- giai đoạn Agent mặc định ngắt mạng, có thể mở riêng theo từng môi trường.
 
-Những ranh giới này thường bị nhầm lẫn. Xem thêm [Secrets và biến môi trường](/vi/guide/web-and-cloud/secrets-and-variables/).
+Những ranh giới này thường bị nhầm lẫn. Chương tiếp theo sẽ triển khai chi tiết: [Secrets và biến môi trường](/vi/guide/web-and-cloud/secrets-and-variables/).
 
 ## Danh sách kiểm tra tính nhất quán
 
@@ -76,5 +75,5 @@ Những ranh giới này thường bị nhầm lẫn. Xem thêm [Secrets và bi�
 
 ## Nguồn chính thức
 
-- [Môi trường Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Môi trường Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Ảnh codex-universal](https://github.com/openai/codex-universal)

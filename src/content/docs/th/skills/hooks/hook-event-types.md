@@ -7,10 +7,9 @@ title: ประเภท event ของ Hook
 description: เลือก event ตามวงจรชีวิตของ session, รอบงาน, การเรียกเครื่องมือ, การบีบอัด และ Agent ย่อย
 locale: th
 source_locale: zh-CN
-source_revision: '68a5b0e'
-translation_status: stale
+source_revision: 'b2c56f9'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 คำถามแรกเมื่อเลือก Hook ไม่ใช่ “เขียนสคริปต์อย่างไร” แต่คือ “จัดการก่อนหรือหลังผลข้างเคียงเกิดขึ้น” หากวาง event ผิดจุด ต่อให้สคริปต์สมบูรณ์ก็อาจทำได้เพียงรายงานภายหลัง

@@ -8,10 +8,9 @@ title: Usar un Skill
 description: Activación explícita e implícita de Skills, y claves para escribir bien description.
 locale: es
 source_locale: zh-CN
-source_revision: '5fd7e53'
-translation_status: stale
+source_revision: 'a3b6c04'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 ---
 
 Un malentendido habitual al empezar es pensar: «una vez instalado, ya funciona solo». Usar un Skill es hacer que Codex siga un flujo de trabajo ya escrito.

@@ -3,17 +3,12 @@ title: Tarefas locais e Cloud
 description: Alternar execução local e Cloud na App.
 locale: pt
 source_locale: zh-CN
-source_revision: "741f686"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: '084aaf2'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
-legacyVerification:
-  status: verified
-  products: App
-  basis: A documentação atual do OpenAI Help Center (*ChatGPT Work and Codex* e *Using Codex with your ChatGPT plan*) distingue claramente local workflows e cloud tasks; esta página só resume, no contexto da App de desktop, o critério de que o local encaixa melhor com iteração rápida e Cloud com repositórios remotos e Tarefas longas.
-  checkedAt: '2026-07-26'
+legacyVerification: {"status": "verified", "products": "App", "basis": "A documentação atual do OpenAI Help Center (*ChatGPT Work and Codex* e *Using Codex with your ChatGPT plan*) distingue claramente local workflows e cloud tasks; esta página só resume, no contexto da App de desktop, o critério de que o local encaixa melhor com iteração rápida e Cloud com repositórios remotos e Tarefas longas.", "checkedAt": "2026-11-19"}
 ---
 
 Aqui trata-se de onde a tarefa corre na App de desktop: na máquina local ou num ambiente remoto.
@@ -26,6 +21,8 @@ Na App, escolha o local de execução da tarefa:
 Conceitos: [Local e Cloud](/pt/guide/foundations/local-vs-cloud/) · Visão geral: [Web e Cloud](/pt/guide/web-and-cloud/)
 
 Antes de alternar, confirme: as chaves devem aparecer nesse ambiente? A política de rede permite?
+
+Se você passar uma tarefa do IDE para o Cloud (handoff), o contexto da conversa atual pode incluir alterações locais no código-fonte. Antes de delegar, confira o diff, os arquivos não rastreados e os secrets; não trate «ainda não foi commitado» como «não será enviado». Já quando você escolhe um repositório remoto na Web e inicia direto, o ponto de partida continua sendo o branch/commit remoto.
 
 ## Mal-entendidos frequentes
 

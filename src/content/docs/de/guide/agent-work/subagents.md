@@ -5,16 +5,15 @@ sidebar:
   order: 30
 locale: de
 source_locale: zh-CN
-source_revision: 'b1cefc0'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '3e1a772'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: "App / CLI / IDE"
   basis: Mit der aktuellen offiziellen Codex-Dokumentation zu Subagents abgeglichen. Die Seite beschreibt Kontextisolierung, vererbte Berechtigungen, Zugriffsoberflächen, Tokenkosten und Konflikte bei parallelen
     Schreibzugriffen; Zusammenführung und endgültige Verifikation bleiben Aufgabe des Haupt-Agents.
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Ein **Subagent** ist eine unabhängige Arbeitseinheit, die der Haupt-Agent für ein eindeutig umrissenes Teilproblem startet. Sie besitzt einen eigenen Kontext und gibt anschließend Ergebnisse und Nachweise an den Hauptthread zurück. Die Verantwortung für übergreifende Entscheidungen und die endgültige Abnahme verbleibt beim Haupt-Agent.
@@ -35,7 +34,7 @@ Der wichtigste Satz lautet: **Kontextisolierung ist keine Dateiisolierung.** Wen
 
 Aktuelle Codex-Versionen stellen Subagents standardmäßig bereit; ihre Aktivität lässt sich in den entsprechenden Oberflächen der Desktop-App, CLI und IDE verfolgen. Einzelheiten der Oberfläche können sich ändern. Die stabile Vorgehensweise besteht darin, Codex ausdrücklich mit der Delegation unabhängiger Teilaufgaben zu beauftragen und den Hauptthread für die Zusammenführung verantwortlich zu machen.
 
-In der CLI kannst du Threads mit `/agent` anzeigen oder wechseln. Eine unterstützte IDE-Oberfläche zeigt Agents im Hintergrund, und die Desktop-App stellt Thread-Aktivitäten innerhalb einer Aufgabe dar. Ob ein bestimmtes Bedienelement sichtbar ist, hängt vom aktuellen Client und den Funktionen des Kontos ab.
+In der CLI kannst du Threads mit `/agents` anzeigen oder wechseln. Eine unterstützte IDE-Oberfläche zeigt Agents im Hintergrund, und die Desktop-App stellt Thread-Aktivitäten innerhalb einer Aufgabe dar. Ob ein bestimmtes Bedienelement sichtbar ist, hängt vom aktuellen Client und den Funktionen des Kontos ab.
 
 ## Wann sich eine Aufteilung lohnt
 

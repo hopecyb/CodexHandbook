@@ -8,10 +8,9 @@ title: Bản đồ các khả năng mở rộng
 description: "Hiểu hệ thống mở rộng của Codex qua tám vai trò: tác vụ, quy tắc, quy trình, công cụ, bảo vệ, phân phối, kích hoạt và làm việc song song."
 locale: vi
 source_locale: zh-CN
-source_revision: '32771c6'
-translation_status: stale
+source_revision: '9cd3aac'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 Các cơ chế mở rộng dễ gây nhầm lẫn vì chúng thường xuất hiện trong cùng một quy trình, nhưng mỗi cơ chế giải quyết một loại vấn đề khác nhau.

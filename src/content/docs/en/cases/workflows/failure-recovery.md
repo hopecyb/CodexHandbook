@@ -8,10 +8,9 @@ title: Failure recovery
 description: When tasks drift, tests go red, or context runs out—how to roll back safely and continue.
 locale: en
 source_locale: zh-CN
-source_revision: '847e22a'
-translation_status: stale
+source_revision: '73eafcb'
+translation_status: draft
 translated_at: 2026-07-26
-reviewed_at: 2026-10-25
 ---
 
 **Failure recovery** covers how to stabilize the situation after a task goes off track or stops mid-way. This chapter gives repeatable **detect → stop loss → recover → postmortem** steps—pair with [Undo and recover](/en/guide/getting-started/undo-and-recover/) and [Long-running task management](/en/cases/workflows/long-running-task-management/).

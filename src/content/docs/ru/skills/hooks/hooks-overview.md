@@ -21,10 +21,9 @@ title: Обзор Hooks
 description: Разберитесь в обнаружении конфигурации Hook, проверке доверия, обработчиках и границах безопасности.
 locale: ru
 source_locale: zh-CN
-source_revision: '595bd2a'
-translation_status: stale
+source_revision: '1d2eb43'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Hooks позволяют запускать в цикле Agent Codex командные скрипты или инструменты подключённого сервера MCP. Типичные применения: поиск секретов в промптах, политики вызова инструментов, аудит, сводки сеанса и проверка перед остановкой.

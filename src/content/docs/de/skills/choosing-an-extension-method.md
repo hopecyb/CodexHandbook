@@ -8,10 +8,9 @@ title: Den Erweiterungsmechanismus wählen
 description: Wähle Prompt, AGENTS.md, Skill, MCP, Hook, Plugin oder Scheduled task anhand dessen, was dauerhaft erhalten oder automatisch ausgelöst werden soll.
 locale: de
 source_locale: zh-CN
-source_revision: 'ef86d5a'
-translation_status: stale
+source_revision: '07c52ee'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
 ---
 
 Bei vielen Erweiterungsmechanismen besteht der häufigste Fehler darin, zuerst einen technischen Namen auszuwählen und anschließend ein passendes Problem zu suchen. Beginne stattdessen mit der Frage: **Was soll dauerhaft erhalten bleiben oder automatisch geschehen?**

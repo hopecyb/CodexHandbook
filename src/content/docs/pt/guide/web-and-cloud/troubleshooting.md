@@ -1,16 +1,12 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "Cloud"
-  checkedAt: "2026-08-26"
+legacyVerification: {"status": "verified", "products": "Cloud", "checkedAt": "2026-11-19"}
 title: Solução de problemas do Cloud
 description: Localize falhas do Cloud nas camadas de repositório, setup, rede, Agent e entrega.
 locale: pt
 source_locale: zh-CN
-source_revision: "019fac1"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+source_revision: '3d184ce'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 80
 ---
@@ -44,9 +40,9 @@ Esse registro aponta diretamente para a correção, sem exigir que a próxima te
 
 ## Problemas frequentes
 
-### O Secret está disponível no setup, mas vazio no Agent
+### O programa lê um placeholder e a requisição de autenticação continua falhando
 
-Esse é o comportamento previsto: o Secret é removido antes da etapa do Agent. Faça a instalação que precisa de credenciais no setup. Não o transforme em uma variável de ambiente comum para contornar essa proteção.
+Primeiro confirme que o que está configurado é um network secret e verifique se a requisição é HTTPS, se o domínio/porta está na faixa permitida e se a ferramenta realmente coloca o placeholder na posição de autenticação correspondente. O valor original de um network secret é substituído pelo proxy nas requisições correspondentes e não é entregue diretamente ao programa. Se o programa precisar ler o valor original, reavalie se vale usar uma direct environment variable de escopo mínimo, em vez de tratar o placeholder como uma credencial inválida.
 
 ### O setup tem acesso à rede, mas o Agent não
 
@@ -77,6 +73,6 @@ Se o problema depende de um serviço da sua máquina ou se duas tentativas conse
 
 ## Fontes oficiais
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)

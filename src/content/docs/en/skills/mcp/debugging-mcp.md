@@ -7,10 +7,9 @@ title: Debug MCP connections
 description: Diagnose MCP failures across configuration, transport, authentication, and tool layers.
 locale: en
 source_locale: zh-CN
-source_revision: 'de0bea5'
-translation_status: stale
+source_revision: 'fa1e1e7'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: "2026-10-25"
 ---
 
 “MCP tool does not work” hides several failure layers. Identify the layer first, then change one variable.

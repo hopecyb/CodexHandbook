@@ -3,10 +3,9 @@ title: Qué es AGENTS.md
 description: Archivo de instrucciones persistentes a nivel de proyecto — el «contrato de colaboración» para Codex, no una enciclopedia de arquitectura.
 locale: es
 source_locale: zh-CN
-source_revision: "47c5866"
-translation_status: stale
+source_revision: 'c35b67e'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 sidebar:
   order: 10
 legacyVerification:

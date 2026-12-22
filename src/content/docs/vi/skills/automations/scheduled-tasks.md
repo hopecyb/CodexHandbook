@@ -1,16 +1,15 @@
 ---
 legacyVerification:
   status: "verified"
-  products: "ChatGPT Web / ứng dụng máy tính; CLI và IDE dùng để chuẩn bị và kiểm thử"
-  checkedAt: "2026-08-26"
+  products: "ChatGPT Web / App di động / ứng dụng máy tính; CLI và IDE dùng để chuẩn bị và kiểm thử"
+  checkedAt: "2026-11-19"
 title: Hướng dẫn đầy đủ về tác vụ định kỳ
 description: Chọn tác vụ độc lập hoặc tác vụ trong cuộc trò chuyện, cấu hình dự án cục bộ, worktree, quyền, prompt và quy trình rà soát.
 locale: vi
 source_locale: zh-CN
-source_revision: '532489c'
-translation_status: stale
-translated_at: "2026-09-20"
-reviewed_at: 2026-10-26
+source_revision: '859af51'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Phần khó thực sự của tác vụ định kỳ không phải là “chạy lúc mấy giờ”, mà là bảo đảm mỗi lần chạy không có người giám sát đều có đầu vào ổn định, quyền hạn hẹp, đầu ra có thể rà soát và điều kiện dừng.
@@ -28,6 +27,7 @@ Phần khó thực sự của tác vụ định kỳ không phải là “chạy
 | Nền tảng | Có thể làm gì | Giới hạn quan trọng |
 |---|---|---|
 | ChatGPT Web | Tạo, quản lý, xem lần chạy; dùng tệp tải lên, công cụ kết nối, Skills, Plugins | Không truy cập trực tiếp thư mục trên máy cục bộ |
+| Ứng dụng ChatGPT di động | Tạo, quản lý và xem các tác vụ theo thời gian hoặc sự kiện App mà tài khoản đã được mở | Không truy cập thư mục dự án trên máy; loại sự kiện tùy App đã kết nối và điều kiện tài khoản |
 | Ứng dụng ChatGPT trên máy tính | Tạo, quản lý; có thể chọn dự án cục bộ hoặc Git worktree | Tác vụ dùng tệp cục bộ cần máy đang bật, ứng dụng đang chạy và dự án vẫn tồn tại |
 | Codex CLI | Chuẩn bị và kiểm thử thủ công prompt, Skill, script | Không có giao diện quản lý Scheduled |
 | Phần mở rộng IDE | Xác minh lệnh và thay đổi trong workspace | Không có giao diện quản lý Scheduled |
@@ -122,9 +122,11 @@ Tác vụ chạy lâu dài phải xác định ba trường hợp:
 
 Với tác vụ thăm dò trong cuộc trò chuyện, cần thêm điều kiện kết thúc, chẳng hạn “dừng khi PR được merge, đóng, gặp cùng một lỗi trong 3 lần liên tiếp hoặc cần con người phê duyệt”.
 
-## Scheduled task không phải CI kích hoạt theo sự kiện
+## Phân biệt tác vụ theo thời gian, sự kiện App và CI
 
-Nếu tác vụ phải chạy ngay sau một sự kiện trong kho mã như `push`, tạo PR hoặc hoàn tất phát hành, hãy dùng GitHub Actions, CI, webhook hoặc Codex SDK làm điểm kích hoạt. Đừng coi việc “thăm dò mỗi phút” là bộ kích hoạt sự kiện chính xác.
+Automations hiện tại đã có thể phản hồi một nhóm sự kiện App được hỗ trợ trên tài khoản đủ điều kiện, gồm PR review, comment, commit update, merge của GitHub, cùng các sự kiện của connector như Gmail, Slack. Sự kiện khả dụng phải lấy menu connector lúc tạo tác vụ làm chuẩn.
+
+Nó vẫn không phải webhook tùy ý: nếu tác vụ bắt buộc phản hồi `push` không được liệt kê, sự kiện hệ thống tùy chỉnh hoặc pipeline phát hành, hãy dùng GitHub Actions, CI, webhook hoặc Codex SDK. Đừng coi “thăm dò mỗi phút” là bộ kích hoạt sự kiện chính xác.
 
 ## Danh sách kiểm tra nghiệm thu
 
@@ -140,4 +142,5 @@ Nếu tác vụ phải chạy ngay sau một sự kiện trong kho mã như `pus
 ## Nguồn chính thức
 
 - [OpenAI: Scheduled tasks](https://learn.chatgpt.com/docs/automations)
-- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/permissions/sandboxing)
+- [OpenAI: What’s new](https://learn.chatgpt.com/docs/whats-new)
+- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/sandboxing)

@@ -3,12 +3,11 @@ title: 並行チャットと Agent
 description: 独立したチャットと worktree を使い、個別に検収できるタスクを並行して進めます。
 locale: ja
 source_locale: zh-CN
-source_revision: 'a028309'
-translation_status: stale
+source_revision: '2955707'
+translation_status: draft
 translated_at: "2026-08-26"
 sidebar:
   order: 30
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: verified
   products: App、CLI、IDE

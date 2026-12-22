@@ -8,10 +8,9 @@ title: Injeção de Prompt
 description: Quando texto não confiável entra no contexto — identificação, mitigação e pontos de política de equipe.
 locale: pt
 source_locale: zh-CN
-source_revision: "3e44fdf"
-translation_status: stale
+source_revision: 'd7a42e6'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 30
 ---

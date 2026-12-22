@@ -1,16 +1,12 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "Cloud / GitHub"
-  checkedAt: "2026-08-26"
+legacyVerification: {"status": "verified", "products": "Cloud / GitHub", "checkedAt": "2026-11-19"}
 title: Ligar o GitHub
 description: Configura o acesso do Codex Cloud ao GitHub com o menor conjunto de repositórios necessário.
 locale: pt
 source_locale: zh-CN
-source_revision: "b126a7e"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+source_revision: '2655bfd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 ---
@@ -32,7 +28,7 @@ Autoriza apenas os repositórios necessários para esta tarefa. Para repositóri
 
 - [ ] O repositório de destino não é um fork com o mesmo nome escolhido por engano.
 - [ ] O ramo padrão e o ponto de partida da tarefa estão confirmados.
-- [ ] As alterações locais necessárias já foram enviadas ou estão expressamente excluídas da tarefa.
+- [ ] Se inicias diretamente a partir da Web ou de um repositório remoto, as alterações locais necessárias já foram enviadas com push; se fazes handoff a partir do IDE, revistaste as alterações locais ao código-fonte que podem ser enviadas.
 - [ ] Escritas diretas no ramo principal sem revisão estão bloqueadas.
 - [ ] O ambiente não contém credenciais de produção com permissões totais.
 - [ ] A primeira tarefa altera apenas arquivos de baixo risco.
@@ -58,7 +54,7 @@ O Codex publica uma revisão padrão do GitHub. A revisão automática tem de se
 - **O repositório não aparece na lista**: verifica o escopo dos repositórios autorizados no GitHub.
 - **Um repositório da organização devolve 403**: verifica as políticas da organização, o SSO e a permissão para instalar a integração.
 - **Não é possível ativar a revisão automática**: confirma que tens as permissões GitHub push ou admin necessárias à configuração.
-- **O Cloud não vê um commit local**: o Cloud faz checkout apenas do repositório remoto; envia primeiro o commit para um ramo explícito.
+- **Uma tarefa da Web ou do repositório remoto não vê um commit que só existe na máquina local**: faz primeiro push para um ramo explícito; o handoff do IDE é outro caminho, que pode levar as alterações locais ao código-fonte presentes no contexto atual.
 
 Não autorizes todos os repositórios privados só para resolver um erro 403. Identifica primeiro o repositório pretendido e a permissão específica em falta.
 
@@ -66,3 +62,4 @@ Não autorizes todos os repositórios privados só para resolver um erro 403. Id
 
 - [Início rápido do Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [Revisão de Pull Requests do GitHub](https://learn.chatgpt.com/docs/third-party/github)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

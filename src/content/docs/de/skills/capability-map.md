@@ -8,10 +8,9 @@ title: Karte der Erweiterungsfunktionen
 description: Verstehe das Codex-Erweiterungssystem anhand der acht Bereiche Aufgaben, Regeln, Workflow, Werkzeuge, Schutz, Verteilung, Auslösung und Parallelisierung.
 locale: de
 source_locale: zh-CN
-source_revision: '32771c6'
-translation_status: stale
+source_revision: '9cd3aac'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
 ---
 
 Erweiterungsmechanismen werden leicht verwechselt, weil sie oft im selben Workflow vorkommen, aber unterschiedliche Probleme lösen.

@@ -8,10 +8,9 @@ title: Struktur einer guten Aufgabe
 description: Ziel, Hintergrund, Eingaben, Einschränkungen, Abnahme und Berechtigungsgrenzen.
 locale: de
 source_locale: zh-CN
-source_revision: 'b933eca'
-translation_status: stale
+source_revision: '6cbd785'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
 ---
 
 Je mehr Informationen eine Anforderung enthält, desto leichter verliert sie ihre Struktur: Materialien, Ergebnis, Grenzen und Abnahme stehen ungeordnet nebeneinander, und Codex muss die Lücken selbst füllen.

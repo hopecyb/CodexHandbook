@@ -26,14 +26,13 @@ next:
   label: "Iniciar una corrección de bug verificada"
 locale: es
 source_locale: zh-CN
-source_revision: "6740f00"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: "2026-11-30"
+source_revision: '3de655f'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 Con un pequeño ejercicio de carrito completarás cuatro tareas: explicar el código, corregir un error, revisar las diferencias y entregar las pruebas. No necesitas aprender antes todos los clientes, ajustes ni funciones multiagente.
 
-Requisitos: poder leer JavaScript sencillo y ejecutar pruebas Node.js en un terminal local. El entorno de referencia usa Node.js 22.16.0 y no requiere dependencias de terceros. Puedes usar la CLI, un IDE u otro cliente que acceda a archivos locales y al terminal; Node.js determina el comportamiento de las pruebas.
+Requisitos: poder leer JavaScript sencillo y ejecutar pruebas Node.js en un terminal local. El entorno de referencia usa Node.js 22.16.0 y para comparar archivos también necesitas Git; no hace falta instalar paquetes npm. Puedes usar la CLI, un IDE u otro cliente que acceda a archivos locales y al terminal; Node.js determina el comportamiento de las pruebas.
 
 ## Preparar el código y el directorio de registros
 
@@ -41,10 +40,28 @@ Usa `examples/complete-workflows/developer/verified-bug-fix/` del [repositorio f
 
 Desde el directorio del ejercicio:
 
-```sh
-# Si ya creaste work/ en la página del caso, reutilízalo. Para empezar de nuevo, usa un directorio de ejercicio limpio.
-test ! -e work && cp -R starter work
-mkdir -p evidence
+Elige una de las dos opciones siguientes; sáltalas si ya preparaste los dos directorios y las huellas iniciales siguiendo la página del caso. Para volver a practicar, usa otro directorio limpio.
+
+**Bash (macOS / Linux):**
+
+```bash
+# Primera práctica; si los directorios ya existen, detente y revisa el registro anterior.
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (complétalo en el mismo terminal):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 Corrige el error en `work/`. Conserva `starter/` como estado inicial que falla y `solution/` como solución de referencia. Guarda las plantillas siguientes en `evidence/`. Las plantillas descargables no incluyen todo el código: utilízalas junto con el ejercicio del repositorio.
@@ -68,8 +85,20 @@ Puedes consultar la [referencia de lectura del autor](/downloads/developer-path/
 
 Ejecuta estos comandos desde `verified-bug-fix/`:
 
-```sh
+**Bash:**
+
+```bash
 node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
+```
+
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
 ```
 
 Se espera código de salida 1: falla una de las tres pruebas. Abre `evidence/red.txt` y confirma que la prueba del descuento muestra -360 como valor real y 36 como esperado. Si todas pasan, comprueba si usaste la solución de referencia o modificaste algún archivo antes; no supongas que reprodujiste el fallo.
@@ -90,12 +119,44 @@ Para terminar, las tres pruebas originales deben pasar con código de salida 0 y
 
 [Descarga la plantilla de revisión](/downloads/developer-path/review-template.md) e indica la comparación real: el `starter/` conservado frente a tu `work/`, no `main` por defecto. Tampoco depende de si el repositorio tiene cambios sin confirmar.
 
-```sh
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-El primer comando debería mostrar la conversión del porcentaje; código de salida 1 significa que hay diferencias, no un fallo del comando. El segundo no debería mostrar nada y debe devolver 0. Pide a Codex una revisión de solo lectura del diff real y de los registros rojo/verde; anota hallazgos, pruebas, aspectos no cubiertos y decisiones en `evidence/review.md`. Ejecuta también `node --test starter/cart.test.js`. El original debe conservar un fallo esperado; si pasa todo, comprueba que no hayas modificado la base de comparación.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+Las dos vías leen el mismo código. El verde debe ser **3 superadas, salida 0**; el diff de implementación solo debe cambiar la conversión del porcentaje (salida 1 significa que hay diferencias) y el diff de pruebas no debe mostrar nada y debe devolver 0. Abre `evidence/original.txt`: al volver a ejecutar el original debe seguir habiendo **2 superadas y 1 fallida, salida 1**, y las huellas de los dos archivos originales también deben coincidir con las del principio. Mirar solo que el archivo existe o el código de salida, sin leer las aserciones ni las diferencias, no cuenta como superado.
+
+Pide a Codex una revisión de solo lectura que combine el diff real y los registros rojo/verde, y anota hallazgos, pruebas, aspectos no cubiertos y decisiones en `evidence/review.md`.
+
+Alcance de la verificación: la vía Bash anterior se ejecutó realmente en macOS; la vía Windows está pendiente de ejecutarse en Windows. Ejecutar `.\verify-windows.ps1` en la raíz del ejercicio permite comprobar el flujo de referencia en un directorio temporal; tu entrega debe seguir aportando los registros de tu propia copia.
 
 Comprueba que las pruebas no se hayan relajado, que la API siga igual y que no haya dependencias adicionales ni cambios ajenos. La precisión monetaria, los impuestos y las entradas inválidas quedan fuera del ejercicio; superar tres pruebas no demuestra seguridad en producción. Compara con la [referencia de revisión del autor](/downloads/developer-path/review-reference.md).
 

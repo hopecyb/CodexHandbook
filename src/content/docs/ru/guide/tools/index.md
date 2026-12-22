@@ -10,10 +10,9 @@ sidebar:
   order: 20
 locale: ru
 source_locale: zh-CN
-source_revision: '5939a9d'
-translation_status: stale
+source_revision: 'b8415eb'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 С помощью **инструментов** Agent читает файлы, выполняет команды, ищет информацию в интернете, открывает браузер и решает другие практические задачи. Правильный выбор инструмента и чёткие границы помогают избежать самовольного обращения к сети и избыточных изменений.

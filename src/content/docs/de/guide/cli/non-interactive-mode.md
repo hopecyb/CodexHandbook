@@ -5,16 +5,15 @@ sidebar:
   order: 30
 locale: de
 source_locale: zh-CN
-source_revision: "1f37961"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '748356a'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: "CLI"
   basis: Mit der aktuellen offiziellen Dokumentation zum nicht interaktiven Modus abgeglichen. Verifiziert wurden `codex exec`, `--cd`, die standardmäßig schreibgeschützte Sandbox sowie das Pipeline-Verhalten,
     bei dem Fortschritt nach `stderr` und die abschließende Antwort nach `stdout` geschrieben werden.
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Im nicht interaktiven Modus kann Codex Aufgaben **ohne TTY-Dialog** abschließen. So integrieren Entwickler den Agent in Skripte und CI.
@@ -55,11 +54,26 @@ Der aktuelle Einstieg für die nicht interaktive Ausführung ist `codex exec`. F
 codex exec --cd . "Liste Sicherheitsrisiken im Diff gegenüber main auf und ändere keine Dateien"
 ```
 
-`codex exec` verwendet standardmäßig eine schreibgeschützte Sandbox. Während des Laufs wird der Fortschritt nach `stderr` geschrieben, die abschließende Agent-Antwort dagegen nach `stdout`. Dadurch kannst du das Endergebnis sicher an einen nachgelagerten Schritt umleiten:
+`codex exec` verwendet standardmäßig eine schreibgeschützte Sandbox. Während des Laufs wird der Fortschritt nach `stderr` geschrieben, die abschließende Agent-Antwort dagegen nach `stdout`. Die Shell legt jedoch die Zieldatei von `>` an oder kürzt sie, bevor Codex startet; bei einem Fehlschlag kann außerdem eine leere oder halbfertige Datei zurückbleiben. Nenne das direkte Überschreiben deshalb nicht „sicher“. Schreibe besser mit `-o` in eine neue temporäre Datei, prüfe Exitcode und Inhalt und ersetze erst dann die eigentliche Datei:
 
 ```bash
-codex exec --cd . "Erstelle Versionshinweise aus den letzten 10 Commits" > release-notes.md
+tmp=$(mktemp ./release-notes.XXXXXX)
+if codex exec --cd . \
+  --output-last-message "$tmp" \
+  "Erstelle Versionshinweise aus den letzten 10 Commits" && test -s "$tmp"; then
+  mv "$tmp" release-notes.md || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+Die temporäre Datei liegt im Zielverzeichnis, damit `mv` die atomare Ersetzung innerhalb desselben Dateisystems ausführen kann. Schlägt die Ersetzung selbst fehl, muss ebenfalls aufgeräumt und ein Status ungleich null zurückgegeben werden.
 
 Empfehlungen für die Praxis:
 

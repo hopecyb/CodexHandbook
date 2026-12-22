@@ -7,10 +7,9 @@ title: Depurar uma ligação MCP
 description: "Localiza falhas MCP em quatro camadas: configuração, transporte, autenticação e ferramentas."
 locale: pt
 source_locale: zh-CN
-source_revision: 'de0bea5'
-translation_status: stale
+source_revision: 'fa1e1e7'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 É comum resumir todas as falhas MCP a “a ferramenta não funciona”. É mais rápido identificar primeiro em que camada ocorre a falha e depois alterar apenas uma variável de cada vez.

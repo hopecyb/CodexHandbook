@@ -11,10 +11,9 @@ sidebar:
   order: 10
 locale: ru
 source_locale: zh-CN
-source_revision: 'a129229'
-translation_status: stale
+source_revision: 'eb9edc2'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Результат планирования — маршрут выполнения, который можно проверять и корректировать. Он помогает заранее обнаружить пробелы в области задачи, зависимостях и критериях приёмки, но не означает, что с ростом задачи нужно всё чаще останавливаться в ожидании подтверждения.

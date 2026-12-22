@@ -7,10 +7,9 @@ title: Einen MCP-Server verbinden
 description: Konfiguriere, authentifiziere und verifiziere den ersten MCP-Server mit CLI oder config.toml.
 locale: de
 source_locale: zh-CN
-source_revision: '67b417d'
-translation_status: stale
+source_revision: '0f57973'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
 ---
 
 Dieses Kapitel verwendet die aktuellen offiziellen Schnittstellen für einen minimalen Zyklus: **Server hinzufügen → Konfiguration anzeigen → Werkzeuge in einer Sitzung bestätigen → schreibgeschützten Aufruf ausführen**.

@@ -3,16 +3,15 @@ title: Connecter GitHub
 description: Configurez l'accès de Codex Cloud à GitHub avec le périmètre de dépôts le plus restreint possible.
 locale: fr
 source_locale: zh-CN
-source_revision: "b126a7e"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '2655bfd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 legacyVerification:
   status: verified
   products: Cloud, GitHub
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Codex Cloud se connecte à GitHub ou à GitLab (Beta) avant de créer un environnement pour un dépôt. Le périmètre de l'autorisation GitHub détermine les dépôts visibles. Un clone local et les modifications non poussées restent hors de ce périmètre.
@@ -32,7 +31,7 @@ N'autorisez que les dépôts nécessaires au travail. Pour un dépôt d'équipe,
 
 - [ ] La cible n'est pas un fork involontaire portant le même nom.
 - [ ] La branche par défaut et le point de départ de la tâche sont connus.
-- [ ] Les modifications locales nécessaires sont poussées ou explicitement exclues.
+- [ ] Pour un lancement direct depuis le web ou un dépôt distant, les modifications locales nécessaires ont été poussées ; pour un handoff depuis l'IDE, les modifications locales du code source autorisées à être envoyées ont été examinées.
 - [ ] Les écritures directes et non révisées sur la branche principale sont bloquées.
 - [ ] L'environnement ne contient aucun identifiant de production sans restriction.
 - [ ] La première tâche ne modifie qu'un fichier à faible risque.
@@ -58,7 +57,7 @@ Codex publie une revue GitHub standard. La révision automatique doit être acti
 - Dépôt absent : examinez le périmètre de dépôts GitHub autorisé.
 - Un dépôt d'organisation renvoie 403 : examinez la politique de l'organisation, le SSO et l'installation de l'intégration.
 - La révision automatique ne peut pas être activée : vérifiez les droits GitHub requis pour pousser ou administrer le dépôt.
-- Cloud ne voit pas un commit local : Cloud extrait le dépôt distant ; poussez le commit sur une branche explicite.
+- Une tâche web ou sur dépôt distant ne voit pas un commit qui n'existe que sur votre machine : poussez-le d'abord sur une branche explicite ; le handoff depuis l'IDE est un autre chemin, qui peut emporter les modifications locales du code source présentes dans le contexte actuel.
 
 N'accordez pas l'accès à tous les dépôts privés pour résoudre un seul code 403. Identifiez d'abord la cible exacte et l'autorisation manquante.
 
@@ -66,3 +65,4 @@ N'accordez pas l'accès à tous les dépôts privés pour résoudre un seul code
 
 - [Démarrage rapide de Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [Révision de pull request GitHub](https://learn.chatgpt.com/docs/third-party/github)
+- [Prompting : handoff depuis l'IDE](https://learn.chatgpt.com/docs/prompting)

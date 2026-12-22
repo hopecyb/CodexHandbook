@@ -3,19 +3,38 @@ title: Roteiro de aplicações de IA
 description: Distingue artigos científicos, lançamentos de produtos, artigos de engenharia e sugestões de aprendizagem do autor, ligando cada tema à prática.
 locale: pt
 source_locale: zh-CN
-source_revision: '1db64dd'
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-10-24
+source_revision: '95054c7'
+translation_status: draft
+translated_at: '2026-12-22'
 prev: false
 next:
   link: /pt/ai-roadmap/timeline/
   label: Índice de eventos e temas
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: Os eventos do roteiro continuam organizados por fontes primárias; foi acrescentada uma entrada para as mudanças atuais de produto, para que a história dos temas não seja confundida com um registro de atualizações.
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
+    - label: OpenAI What's new
+      href: https://learn.chatgpt.com/docs/whats-new
 ---
 
 Este mapa separa eventos públicos verificáveis de sugestões de aprendizagem. **As datas referem-se apenas aos artigos científicos, anúncios ou textos da tabela. Não indicam automaticamente quando um conceito surgiu, se difundiu no setor ou atingiu maturidade.** Diferentes técnicas podem ser usadas em conjunto; a cronologia não é uma ordem de aprendizagem obrigatória.
 
 Cada página temática oferece fontes primárias, limites de aplicação e um exercício do site. Conferir fontes não é o mesmo que executar software. As URLs originais são mantidas; o ano ou mês no endereço pode diferir da data corrigida do evento. Siga a data indicada no texto.
+
+## Onde acompanhar as mudanças atuais de produto
+
+Esta página é um roteiro de temas e eventos públicos, **não um registro de atualizações de produto de 2026**. Em 2026-11-19, os produtos atuais incluíam ainda capacidades como GPT‑6.2 Sol/Astra, Hooks GA, Automations/Team Tasks disparados por eventos de Apps compatíveis, Record & Replay, Appshots, annotations no navegador e acesso remoto pelo celular. Planos, regiões, clientes e maturidade variam, e este roteiro sozinho não permite saber se a sua conta tem acesso.
+
+- Escolha de modelo: [como escolher modelos no ChatGPT e no Codex](/pt/guide/reference/model-selection/)
+- Automação: [Scheduled tasks](/pt/skills/automations/)
+- Novidades oficiais: [Changelog](https://learn.chatgpt.com/docs/changelog) · [What’s new](https://learn.chatgpt.com/docs/whats-new)
+- Páginas oficiais das novas capacidades: [Hooks](https://learn.chatgpt.com/docs/hooks) · [Record & Replay](https://learn.chatgpt.com/docs/extend/record-and-replay) · [Appshots](https://learn.chatgpt.com/docs/appshots)
+
+Confira os fatos de produto nas entradas datadas acima; a cronologia abaixo continua servindo apenas à história dos temas e à navegação de estudo.
 
 ![Roteiro de engenharia de aplicações de IA: Harness Engineering, Skills, engenharia de contexto, colaboração multiagente, uso de ferramentas, MCP, chamadas de função, engenharia de prompts e RAG em ordem cronológica inversa, com as mesmas datas da tabela abaixo](/illustrations/pt/roadmap-ai-application.webp)
 

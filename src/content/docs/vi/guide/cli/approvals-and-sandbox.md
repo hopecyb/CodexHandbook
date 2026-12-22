@@ -1,13 +1,12 @@
 ---
-legacyVerification: {"status": "verified", "products": "CLI", "basis": "Tài liệu nhập môn CLI hiện tại trên OpenAI Help Center vẫn phân biệt biên đọc/ghi, thực thi lệnh và Sandbox/mạng theo approval modes; trang này tập trung khái niệm phê duyệt và Sandbox, khác biệt rủi ro giữa tương tác và không người canh — không viết văn bản nút hay tên chế độ cụ thể thành sự thật cố định.", "checkedAt": "2026-07-26"}
+legacyVerification: {"status": "verified", "products": "CLI", "basis": "Tài liệu nhập môn CLI hiện tại trên OpenAI Help Center vẫn phân biệt biên đọc/ghi, thực thi lệnh và Sandbox/mạng theo approval modes; trang này tập trung khái niệm phê duyệt và Sandbox, khác biệt rủi ro giữa tương tác và không người canh — không viết văn bản nút hay tên chế độ cụ thể thành sự thật cố định.", "checkedAt": "2026-11-19"}
 title: Phê duyệt và Sandbox
 description: Chiến lược phê duyệt yêu cầu shell, ghi đĩa và mạng trong CLI, và Sandbox hạn chế hành vi Agent thế nào.
 locale: vi
 source_locale: zh-CN
-source_revision: "35afd39"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'c5fe36a'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 ---
@@ -31,27 +30,26 @@ Hai thứ phối hợp sẽ ảnh hưởng trực tiếp CLI dùng nghiêng bả
 
 Nền khái niệm: [Quyền và phê duyệt](/vi/guide/foundations/permissions-and-approvals/) · [Sandbox và mạng](/vi/guide/foundations/sandbox-and-network/)
 
-## Phê duyệt xảy ra khi nào
+## Hiểu tổ hợp mặc định hiện tại thế nào
 
-Điểm kích hoạt điển hình (cụ thể theo sản phẩm):
+Tổ hợp Auto thường gặp là `workspace-write + on-request`: đọc ghi thông thường và lệnh cục bộ trong không gian làm việc có thể tự chạy; chỉ khi vượt ra ngoài không gian làm việc, truy cập mạng hoặc chạm tới năng lực bị hạn chế khác, nó mới yêu cầu phê duyệt theo chính sách. Chính sách do tổ chức quản lý, dự án không được tin cậy và chế độ bạn chọn rõ ràng có thể nghiêm ngặt hơn.
 
-| Loại thao tác | Rủi ro | Xu hướng mặc định |
+| preset / tổ hợp | Đọc ghi và lệnh thông thường trong không gian làm việc | Hành động bị hạn chế như ngoài không gian làm việc, mạng |
 |---|---|---|
-| Ghi tệp trong dự án | Trung bình | Thường cần xác nhận |
-| Ghi đường dẫn ngoài dự án | Cao | Nên từ chối hoặc xác nhận chặt |
-| Chạy shell | Cao | Xác nhận nội dung lệnh |
-| Lên mạng / curl | Cao | Xác nhận đích và dữ liệu |
-| Lời gọi công cụ MCP | Tùy máy chủ | Theo từng công cụ |
+| Auto (thường là `workspace-write + on-request`) | Thường tự chạy | Yêu cầu phê duyệt hoặc từ chối theo chính sách |
+| Read-only | Hành động chỉ đọc được chạy; ghi bị chặn | Yêu cầu quyền rộng hơn hoặc từ chối |
+| Full access | Biên của tệp, lệnh và mạng được nới rộng đáng kể | Thường không còn dựa vào phê duyệt từng bước, chỉ nên dùng trong môi trường tin cậy |
+| Cấu hình do tổ chức quản lý | Theo thiết lập của quản trị viên, có thể nghiêm ngặt hơn các dòng trên | Người dùng không thể vượt qua giới hạn tối thiểu của tổ chức |
 
-Khi tương tác bạn có tùy chọn kiểu **cho phép một lần / cho phép phiên / từ chối** (tên đổi theo phiên bản). **Đừng bấm «luôn cho phép» với lệnh chưa hiểu.**
+Các lựa chọn trong popup phê duyệt và phạm vi hiệu lực của chúng thay đổi theo phiên bản, quy tắc và chính sách tổ chức. **Đừng chọn cho phép lâu dài với lệnh bạn chưa hiểu hoặc tiền tố quá rộng.** Hành động đã được phép trong sandbox hiện tại thường không bật thêm popup, vì vậy “không có popup” không đồng nghĩa với “không có tác dụng phụ”.
 
 ## Mức Sandbox (khái niệm)
 
 | Ý đồ mức | Phù hợp |
 |---|---|
-| Chặt / chỉ đọc | Rà mã không đáng tin, rà soát chỉ đọc trên CI |
-| Chuẩn | Kho phát triển hàng ngày |
-| Nới | Môi trường cá nhân đáng tin, và khớp chính sách công ty |
+| `read-only` | Rà mã không đáng tin, kiểm tra chỉ đọc |
+| `workspace-write` | Kho phát triển hàng ngày; giới hạn việc ghi trong không gian làm việc |
+| Full access / danger-full-access | Chỉ môi trường tin cậy và tác vụ thật sự cần, đồng thời khớp chính sách công ty |
 
 Sandbox có thể hạn chế:
 
@@ -78,7 +76,7 @@ Nguyên tắc CI khuyến nghị:
 
 ## Với quy tắc allow/deny
 
-Dự án có thể khai báo «lệnh dự kiến được» trong [Quy tắc cho phép và từ chối](/vi/guide/customization/rules/allow-and-deny-patterns/). **Quy tắc phải khớp hành vi sản phẩm thực**, nếu không Agent vẫn bị chặn hoặc ngược lại quá rộng.
+Rules đang thử nghiệm có thể dùng trong [Quy tắc cho phép và từ chối](/vi/guide/customization/rules/allow-and-deny-patterns/) để kiểm soát lệnh khi ra khỏi sandbox là allow, prompt hay forbidden. Rules không đảm nhiệm toàn bộ quyền về đường dẫn, mạng hay MCP, cũng không thay thế sandbox.
 
 ## Lỗi thường gặp
 
@@ -110,4 +108,5 @@ Vấn đề: biên an toàn phải theo rủi ro tác vụ — không nên vì l
 Giai đoạn đầu chỉnh phê duyệt và Sandbox CLI nghiêng bảo thủ thường ổn hơn. Khi thật sự biết mình đang nới gì, từ từ nới cũng chưa muộn.
 
 ## Nguồn tham khảo
-- Tài liệu an toàn và Sandbox OpenAI Codex CLI
+- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/sandboxing)
+- [OpenAI: Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

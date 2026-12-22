@@ -7,10 +7,9 @@ title: Hook 설정 예시
 description: 실제 hooks.json과 Python 표준 라이브러리 스크립트로 테스트 가능한 PreToolUse 보호 장치를 구현합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: 'a8abc38'
-translation_status: stale
+source_revision: '95d5398'
+translation_status: draft
 translated_at: "2026-09-20"
-reviewed_at: '2026-10-26'
 ---
 
 이 장에서는 이전 버전의 예시 이벤트 이름과 설정 필드를 제거했습니다. 예시는 현재 공식 `hooks.json` 구조를 따르며 실행 가능한 테스트가 포함되어 있습니다.

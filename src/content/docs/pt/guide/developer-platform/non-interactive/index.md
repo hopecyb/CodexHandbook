@@ -1,17 +1,16 @@
 ---
-title: Modo não interativo
+title: "Visão geral do modo não interativo"
 description: Página de orientação para lotes, scripts e pipelines — compreende primeiro que Tarefas encaixam, depois comandos e desenho da saída.
 locale: pt
 source_locale: zh-CN
-source_revision: "2d542c9"
-translation_status: stale
+source_revision: 'e4b53c7'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: CLI / API / Cloud
   basis: Cruzado com a estrutura atual do subcapítulo non-interactive e as ligações de entrada; esta página só explica que o modo não interativo serve a scripts, lotes e pipelines, sem comprometer parâmetros concretos de comandos.
-  checkedAt: '2026-07-26'
+  checkedAt: '2026-11-19'
 ---
 
 Muita gente, na primeira vez que vê «modo não interativo», interpreta-o como «Codex normal sem chat».

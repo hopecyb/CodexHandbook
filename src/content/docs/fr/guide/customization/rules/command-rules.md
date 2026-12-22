@@ -3,19 +3,18 @@ title: Règles de commandes
 description: Allow/deny au niveau commande pour les appels shell et outils — plus exécutable qu'un accord verbal.
 locale: fr
 source_locale: zh-CN
-source_revision: "fdb8651"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: '3430414'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
 legacyVerification:
   status: verified
   products: CLI / App
-  basis: La documentation CLI Codex actuelle d'OpenAI traite encore l'exécution de commandes, les modes d'approbation et l'isolation du bac à sable comme frontières de sécurité centrales ; cette page positionne les règles de commandes comme un modèle d'ingénierie pour séparer les commandes à haut et faible risque et marque le snippet JSON comme illustratif, pas syntaxe officielle.
-  checkedAt: '2026-07-26'
+  basis: "Comparaison avec la documentation actuelle des Rules expérimentales : l'exemple utilise la vraie syntaxe Starlark `prefix_rule` et fournit la commande de vérification `codex execpolicy check`."
+  checkedAt: '2026-11-19'
 ---
-Les **règles de commandes** se concentrent sur « quelles commandes l'Agent peut exécuter et avec quels arguments ». C'est la forme la plus courante des [Règles Allow et Deny](/fr/guide/customization/rules/allow-and-deny-patterns/), généralement dans la configuration ou les fichiers de règles revus par l'équipe.
+Les **règles de commandes** portent sur « quelles commandes peuvent s'exécuter hors du bac à sable, lesquelles doivent faire l'objet d'une demande et lesquelles sont interdites ». Les fichiers `.rules` actuels utilisent `prefix_rule` en Starlark ; la fonction est expérimentale et ne juge pas si une commande exécutée dans le bac à sable correspond à l'intention métier.
 
 ## Ce que cette page couvre
 
@@ -63,30 +62,37 @@ Du point de vue des règles, cela autorise généralement beaucoup de compositio
 
 ## Pratique minimale viable
 
-1. **Interdire par défaut les commandes dangereuses hors opérations d'écriture** : `rm -rf`, `curl | bash`, `git push --force`
-2. **Autoriser les commandes courantes en lecture seule/build dans le projet** : `git status`, `npm test`, `pnpm lint`
-3. **Mettre les règles dans Git**, cohérent avec les « commandes de test » dans `AGENTS.md`
-4. **Revoir les changements de règles en PR**, comme les changements Dockerfile
+1. Écrivez d'abord des préfixes pour les commandes étroites qui doivent réellement sortir du bac à sable ; n'autorisez pas toutes les commandes du projet.
+2. Utilisez `match` / `not_match` comme tests unitaires intégrés.
+3. Placez les règles du projet dans `.codex/rules/`, dans la couche de configuration d'un projet de confiance ; le socle de l'organisation relève de la configuration gérée.
+4. Vérifiez avec `codex execpolicy check`, puis faites relire dans une PR.
 
-Illustratif (format selon configuration officielle) :
+Par exemple, `~/.codex/rules/default.rules` :
 
-```json
-{
-  "rules": {
-    "allow": [
-      "npm run test",
-      "npm run lint",
-      "git diff",
-      "git status"
+```python
+prefix_rule(
+    pattern = ["gh", "pr", "view"],
+    decision = "prompt",
+    justification = "Confirmer le dépôt et les arguments avant de consulter la PR",
+    match = [
+        "gh pr view 7888",
+        "gh pr view --repo openai/codex",
     ],
-    "deny": [
-      "git push",
-      "git reset --hard",
-      "rm -rf"
-    ]
-  }
-}
+    not_match = [
+        "gh pr --repo openai/codex view 7888",
+    ],
+)
 ```
+
+Après l'enregistrement, redémarrez Codex et testez une commande :
+
+```bash
+codex execpolicy check --pretty \
+  --rules ~/.codex/rules/default.rules \
+  -- gh pr view 7888 --json title,body,comments
+```
+
+Si plusieurs règles correspondent en même temps, la décision la plus stricte l'emporte : `forbidden` prime sur `prompt`, et `prompt` sur `allow`.
 
 ## Flux de travail recommandé
 
@@ -124,3 +130,7 @@ Les règles de commandes ne sont pas « mémoriser les commandes » — elles s�
 - [Politique de règles d'équipe](/fr/guide/customization/rules/team-rules/)
 - [Approbation et bac à sable CLI](/fr/guide/cli/approvals-and-sandbox/)
 - [Matrice des permissions](/fr/guide/reference/permission-matrix/)
+
+## Source officielle
+
+- [OpenAI : Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)

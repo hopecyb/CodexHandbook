@@ -7,10 +7,9 @@ title: Подключение сервера MCP
 description: Настройте первый сервер MCP через CLI или config.toml, выполните аутентификацию и проверку.
 locale: ru
 source_locale: zh-CN
-source_revision: '67b417d'
-translation_status: stale
+source_revision: '0f57973'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 В этой главе с помощью актуальных официальных интерфейсов выполняется минимальный полный цикл: **добавить сервер -> просмотреть конфигурацию -> подтвердить инструменты в сеансе -> выполнить один вызов только для чтения**.

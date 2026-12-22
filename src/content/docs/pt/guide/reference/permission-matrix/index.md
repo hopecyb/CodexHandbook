@@ -7,10 +7,9 @@ legacyVerification:
   checkedAt: "2026-08-26"
 locale: pt
 source_locale: zh-CN
-source_revision: 'c38e374'
-translation_status: stale
+source_revision: 'c999528'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 sidebar:
   order: 70
 ---

@@ -7,10 +7,9 @@ title: Skills
 description: Aprenda a usar, escrever, testar e manter Codex Skills.
 locale: pt
 source_locale: zh-CN
-source_revision: '2871994'
-translation_status: stale
+source_revision: '1f362ba'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 

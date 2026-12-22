@@ -7,10 +7,9 @@ title: "แชตและ Agent แบบขนาน"
 description: "ใช้แชตและ worktree แยกกันเพื่อทำงานที่ตรวจรับได้อย่างอิสระพร้อมกัน"
 locale: th
 source_locale: zh-CN
-source_revision: "a028309"
-translation_status: stale
+source_revision: '2955707'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 30
 ---

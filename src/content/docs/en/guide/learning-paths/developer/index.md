@@ -26,25 +26,42 @@ next:
   label: "Start a bug fix with verification"
 locale: en
 source_locale: zh-CN
-source_revision: "6740f00"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: "2026-11-30"
+source_revision: '3de655f'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 Use one small shopping-cart exercise to do four things: explain code, fix a bug, review the diff, and hand off evidence. You do not need to learn every client, configuration option, or multi-agent feature first.
 
-Prerequisites: read simple JavaScript and run Node.js tests in a local terminal. The reference environment is Node.js 22.16.0; no third-party dependencies are needed. You may use the CLI, IDE, or another client with access to local files and a terminal. Node.js determines test behavior.
+Prerequisites: read simple JavaScript and run Node.js tests in a local terminal. The reference environment is Node.js 22.16.0; comparing files also requires Git, and no npm packages need to be installed. You may use the CLI, IDE, or another client with access to local files and a terminal. Node.js determines test behavior.
 
 ## Prepare the code and evidence directory
 
 Use `examples/complete-workflows/developer/verified-bug-fix/` in the [handbook source repository](https://github.com/hopecyb/CodexHandbook). Read `brief.md` and `README.md` first, without looking at `solution/`. The full teaching steps are in [Fix a bug with verification](/en/cases/use-cases/software-development/fix-a-bug-with-verification/).
 
-Run these commands in the exercise directory:
+Work in that exercise directory:
 
-```sh
-# Reuse work/ if you created it on the case page. To start again, use a fresh exercise directory.
-test ! -e work && cp -R starter work
-mkdir -p evidence
+Choose one of the two below. Skip this if you already prepared both directories and the starting fingerprints as on the case page; to practice again, use another clean directory.
+
+**Bash (macOS / Linux):**
+
+```bash
+# First run; if the directories already exist, stop and check the previous records.
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (complete everything in the same terminal):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 Make the fix in `work/`. Keep `starter/` as the original failing state and `solution/` as the reference answer. Save the following templates separately in `evidence/`. The downloadable handbook templates do not contain the full code; use them together with the repository exercise above.
@@ -66,13 +83,25 @@ You can compare with the [author’s code-reading reference](/downloads/develope
 
 ## 2. Save the red result, then make the smallest fix
 
-Run all commands below from `verified-bug-fix/`:
+Run all commands below from the `verified-bug-fix/` directory:
 
-```sh
+**Bash:**
+
+```bash
 node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
 ```
 
-The expected exit code is 1: one of three tests fails. Open `evidence/red.txt` and confirm the discount test reports actual -360 and expected 36. If all tests pass, check whether you used the reference solution or changed a file early; do not assume you reproduced the red result.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
+```
+
+This command is expected to exit with code 1: one of three tests fails. Open `evidence/red.txt` and confirm the discount test reports actual -360 and expected 36. If all tests pass, check whether you used the reference solution or changed a file early; do not assume you reproduced the red result.
 
 You can give Codex the full execution boundary directly:
 
@@ -90,14 +119,46 @@ Completion requires the original three tests to pass with exit code 0 and a chan
 
 [Download the review template](/downloads/developer-path/review-template.md) and fill in the real comparison scope: this exercise compares the retained `starter/` with your own `work/`, not `main` by default, and does not depend on whether the repository has uncommitted changes.
 
-```sh
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-The first command should show the percentage conversion change; exit code 1 means a diff exists, not that the command failed. The second should have no output and exit code 0. Ask Codex to review the real diff and red/green logs in read-only mode, then record findings, evidence, uncovered areas, and decisions in `evidence/review.md`. Run `node --test starter/cart.test.js` as well. The original should still have one expected failure; if it passes, check whether you accidentally edited the baseline.
+**Windows PowerShell:**
 
-To finish, confirm the tests were not weakened, the API did not change, and there are no extra dependencies or unrelated edits. State that currency precision, taxes, and invalid inputs are outside this exercise; three passing tests do not establish production safety. Compare with the [author’s review reference](/downloads/developer-path/review-reference.md).
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+Both routes read the same code. Green should be **3 passing, exit 0**; the implementation diff should change only the percentage conversion (exit 1 means there is a difference), and the test diff should have no output and exit 0. Open `evidence/original.txt`: rerunning the original should still give **2 passing and 1 failing, exit 1**, and the fingerprints of both original files should also match those at the start. Looking only at whether files exist or at exit codes, without reading the assertions and diffs, does not count as passing.
+
+Have Codex do a read-only review combining the real diff with the red/green logs, and write findings, evidence, uncovered items, and decisions to `evidence/review.md`.
+
+Verification scope: the Bash route above has been run on macOS; the Windows route is still awaiting a run on Windows. Running `.\verify-windows.ps1` in the exercise root checks the reference flow in a temporary directory; your handoff must still provide logs from your own copy.
+
+To finish: the tests were not loosened, the API did not change, and there are no extra dependencies or unrelated edits. State clearly that currency precision, taxes, and invalid input are not covered by the exercise; do not write three passing tests up as proof that production is safe. You can compare with the [author’s review reference](/downloads/developer-path/review-reference.md).
 
 ## 4. Write a handoff, then recover from files
 

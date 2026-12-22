@@ -8,10 +8,9 @@ title: scripts/와 테스트
 description: Skill에 결정론적 스크립트를 넣고 동작을 검증합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '05a2f68'
-translation_status: stale
+source_revision: '3dc133c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 ---
 
 Skill을 처음 만들 때 흔한 방법은 모든 것을 `SKILL.md`에 쓰는 것입니다. 간단한 절차에는 괜찮지만, 어떤 단계가 **안정·반복·검증 가능**하게 실행되어야 한다면 스크립트가 순수 텍스트 설명보다 더 신뢰할 수 있습니다.

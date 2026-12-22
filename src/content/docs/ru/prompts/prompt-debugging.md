@@ -8,10 +8,9 @@ title: Отладка промптов
 description: Как найти проблему в промпте, если результат отклонился от ожиданий.
 locale: ru
 source_locale: zh-CN
-source_revision: 'efc3015'
-translation_status: stale
+source_revision: 'fa3399c'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Если результат не соответствует ожиданиям, обычно это связано с одной из следующих причин:

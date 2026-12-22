@@ -4,15 +4,14 @@ description: Configura el entorno de ejecución, las dependencias, la preparaci�
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 locale: es
 source_locale: zh-CN
-source_revision: '1745f70'
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '80b437f'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
-reviewed_at: 2026-10-25
 ---
 
 Un entorno Cloud define qué instala y ejecuta Codex para un repositorio. No hereda la configuración de tu portátil. Si algo funciona en local pero falla en Cloud, compara primero las versiones de ejecución, las dependencias, las variables y el acceso a la red.
@@ -54,12 +53,12 @@ Cloud puede conservar en caché el estado del contenedor hasta 12 horas para ace
 
 Cambiar setup, maintenance, variables de entorno o Secrets invalida automáticamente la caché. Usa **Reset cache** manualmente si un cambio del repositorio vuelve incompatible la caché. En Business y Enterprise, los usuarios con acceso al entorno pueden compartir su caché; reiniciarla puede afectar a otras personas del espacio de trabajo.
 
-## Variables de entorno y Secrets
+## Variables de entorno y network secret
 
-- Las variables de entorno están disponibles tanto en setup como en la fase Agent.
-- Los Secrets se descifran solo durante setup y se eliminan antes de que empiece la fase Agent.
+- El valor original de una direct environment variable pueden leerlo los programas del entorno, y puede usarse en setup y en la fase de la tarea.
+- Un network secret expone al Agent un placeholder; el proxy sustituye el valor real solo en solicitudes HTTPS que coinciden con los destinos permitidos, y también puede usarse en setup y en la fase de la tarea.
 - La fase setup tiene acceso a Internet.
-- La fase Agent no tiene acceso a Internet de forma predeterminada, aunque puede activarse para cada entorno.
+- La fase Agent no tiene red de forma predeterminada, aunque puede abrirse por separado para cada entorno.
 
 Estas diferencias se confunden a menudo. Se explican con más detalle en [Secrets y variables de entorno](/es/guide/web-and-cloud/secrets-and-variables/).
 
@@ -76,5 +75,5 @@ Estas diferencias se confunden a menudo. Se explican con más detalle en [Secret
 
 ## Fuentes oficiales
 
-- [Entornos Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Entornos Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Imagen codex-universal](https://github.com/openai/codex-universal)

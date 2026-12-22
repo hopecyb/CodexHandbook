@@ -3,18 +3,37 @@ title: Hoja de ruta de aplicaciones de IA
 description: Distingue artículos académicos, lanzamientos de productos, artículos de ingeniería y recomendaciones de aprendizaje del autor, y conecta cada tema con la práctica.
 locale: es
 source_locale: zh-CN
-source_revision: '1db64dd'
-translation_status: stale
-translated_at: 2026-10-24
+source_revision: '95054c7'
+translation_status: draft
+translated_at: '2026-12-22'
 prev: false
 next:
   link: /es/ai-roadmap/timeline/
   label: Índice de eventos y temas
-reviewed_at: 2026-10-25
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: Los eventos de la hoja de ruta se siguen organizando según fuentes primarias; se añade una entrada a los cambios actuales de los productos para no confundir la historia de los temas con un registro de actualizaciones.
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
+    - label: OpenAI What's new
+      href: https://learn.chatgpt.com/docs/whats-new
 ---
 Este mapa separa los eventos públicos verificables de las recomendaciones de aprendizaje. **Las fechas se refieren solo a los artículos académicos, anuncios o textos de la tabla. No indican automáticamente cuándo nació un concepto, cuándo se generalizó en el sector ni cuándo maduró una capacidad.** Pueden usarse distintas técnicas a la vez; la cronología no es un orden de aprendizaje obligatorio.
 
 Cada página temática ofrece fuentes primarias, límites de aplicación y una práctica del sitio. Comprobar fuentes no equivale a ejecutar software. Se conservan las URL originales; el año o mes de una URL puede diferir de la fecha corregida del evento. Prevalece el texto de la página.
+
+## Cambios actuales de los productos
+
+Esta página es una hoja de ruta de temas y eventos públicos, **no un registro de actualizaciones de productos de 2026**. A fecha de 2026-11-19, los productos actuales incluyen además GPT‑6.2 Sol/Astra, Hooks GA, Automations/Team Tasks activados por eventos de las App compatibles, Record & Replay, Appshots, las annotations del navegador y el acceso remoto desde el móvil, entre otras capacidades. Difieren en planes, regiones, clientes y grado de madurez, así que no puedes saber solo con esta hoja de ruta si tu cuenta las tiene disponibles.
+
+- Elección de modelo: [Cómo elegir modelos de ChatGPT y Codex](/es/guide/reference/model-selection/)
+- Automatización: [Scheduled tasks](/es/skills/automations/)
+- Novedades oficiales: [Changelog](https://learn.chatgpt.com/docs/changelog) · [What’s new](https://learn.chatgpt.com/docs/whats-new)
+- Páginas oficiales de las capacidades nuevas: [Hooks](https://learn.chatgpt.com/docs/hooks) · [Record & Replay](https://learn.chatgpt.com/docs/extend/record-and-replay) · [Appshots](https://learn.chatgpt.com/docs/appshots)
+
+Contrasta los datos de producto en las entradas fechadas anteriores; la cronología que sigue se ocupa solo de la historia de los temas y de la orientación del aprendizaje.
 
 ![Hoja de ruta de ingeniería de aplicaciones de IA: Harness Engineering, Skills, ingeniería del contexto, colaboración multiagente, uso de herramientas, MCP, llamadas a funciones, ingeniería de prompts y RAG en orden cronológico inverso, con las mismas fechas que la tabla siguiente](/illustrations/es/roadmap-ai-application.webp)
 

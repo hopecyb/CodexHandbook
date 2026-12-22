@@ -7,10 +7,9 @@ title: ภาพรวม MCP
 description: ทำความเข้าใจ MCP client, server, เครื่องมือ, การยืนยันตัวตน และขอบเขตความปลอดภัย
 locale: th
 source_locale: zh-CN
-source_revision: '98a0626'
-translation_status: stale
+source_revision: 'f5574ab'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 MCP เปลี่ยน “โมเดลต้องการใช้ความสามารถภายนอก” ให้เป็นการเรียกเครื่องมือแบบมีโครงสร้าง เหมาะสำหรับเชื่อมเอกสารภายนอก เบราว์เซอร์ Figma ระบบ ticket หรือบริการภายใน

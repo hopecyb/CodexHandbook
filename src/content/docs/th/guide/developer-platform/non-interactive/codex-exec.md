@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "CLI"
   basis: "ตรวจเทียบกับเอกสาร Non-interactive mode และ Developer commands ปัจจุบันแล้ว ยืนยันว่า `codex exec` เป็น Stable รองรับ `--cd` / `-C` ใช้ sandbox แบบอ่านอย่างเดียวโดยค่าเริ่มต้น และรองรับ `workspace-write`, JSONL และ output ตาม schema"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: "codex exec"
 description: "จุดเข้าแบบไม่โต้ตอบสำหรับส่งงานครบถ้วนครั้งเดียวในสคริปต์และ CI"
 locale: th
 source_locale: zh-CN
-source_revision: "6d7c481"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '6749824'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 ---
@@ -73,7 +72,7 @@ codex exec --cd . "อ่านอย่างเดียว: เปรีย�
 codex exec --cd . --sandbox workspace-write "แก้การทดสอบที่ล้มเหลว โดยแก้เฉพาะ src/auth และ tests/auth"
 ```
 
-ความคืบหน้าเขียนไปที่ `stderr` และคำตอบสุดท้ายเขียนไปที่ `stdout` หากเครื่องต้องใช้ event stream ทั้งหมด ให้ใช้ `--json` หากต้องการเพียงไฟล์ข้อความสุดท้าย ให้ใช้ `-o` / `--output-last-message` และเมื่อจำเป็นต้องมี field คงที่จึงเพิ่ม `--output-schema`
+ความคืบหน้าเขียนไปที่ `stderr` และคำตอบสุดท้ายเขียนไปที่ `stdout` หากเครื่องต้องใช้ event stream ทั้งหมด ให้ใช้ `--json` (เป็น event stream แบบ JSONL ไม่ใช่ business object เดี่ยว) หากต้องการเพียงไฟล์ข้อความสุดท้าย ให้ใช้ `-o` / `--output-last-message` และเมื่อจำเป็นต้องมี field คงที่จึงเพิ่ม `--output-schema`
 
 หลักการ:
 

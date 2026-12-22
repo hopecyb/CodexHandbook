@@ -3,14 +3,13 @@ title: Guide complet des tâches planifiées
 description: Choisir une tâche autonome ou liée à une conversation, puis définir le projet local, le worktree, les permissions, le prompt et la boucle de contrôle.
 legacyVerification:
   status: "verified"
-  products: "ChatGPT Web / App de bureau ; CLI et IDE pour préparer et tester"
-  checkedAt: "2026-08-26"
+  products: "ChatGPT Web / App mobile / App de bureau ; CLI et IDE pour préparer et tester"
+  checkedAt: "2026-11-19"
 locale: fr
 source_locale: zh-CN
-source_revision: '532489c'
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+source_revision: '859af51'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Le plus difficile dans une tâche planifiée n’est pas de choisir son heure d’exécution. Chaque exécution sans surveillance doit disposer d’entrées stables, de permissions limitées, d’un résultat facile à examiner et de conditions d’arrêt.
@@ -28,6 +27,7 @@ Le plus difficile dans une tâche planifiée n’est pas de choisir son heure d�
 | Interface | Possibilités | Limite essentielle |
 |---|---|---|
 | ChatGPT Web | Créer, gérer et consulter les exécutions ; utiliser des fichiers importés, des outils connectés, des Skills et des Plugins | N’accède pas directement aux dossiers de l’ordinateur |
+| App mobile ChatGPT | Créer, gérer et consulter les tâches horaires ou d’événements d’App ouvertes au compte | N’accède pas aux dossiers de projet locaux ; les types d’événements dépendent des Apps connectées et de l’éligibilité du compte |
 | App de bureau ChatGPT | Créer et gérer ; choisir un projet local ou un Git worktree | Pour les fichiers locaux, l’ordinateur doit être allumé, l’App en cours d’exécution et le projet disponible |
 | Codex CLI | Préparer et tester manuellement prompts, Skills et scripts | Pas d’interface de gestion Scheduled |
 | Extension IDE | Vérifier commandes et modifications dans le workspace | Pas d’interface de gestion Scheduled |
@@ -127,9 +127,11 @@ Une tâche durable doit définir trois chemins :
 
 Pour une tâche de suivi dans une conversation, ajoutez aussi une condition de fin, par exemple : « arrêter lorsque la PR est fusionnée ou fermée, après trois occurrences consécutives de la même erreur, ou lorsqu’une approbation humaine est nécessaire ».
 
-## Une tâche Scheduled n’est pas une CI déclenchée par événement
+## Distinguer tâches horaires, événements d’App et CI
 
-Si la tâche doit démarrer immédiatement après un `push`, la création d’une PR ou une publication, utilisez une entrée événementielle telle que GitHub Actions, une CI, un webhook ou le Codex SDK. Ne considérez pas une vérification « toutes les minutes » comme un déclencheur précis.
+Les Automations actuelles peuvent réagir, sur les comptes éligibles, à un ensemble d’événements d’Apps prises en charge, dont les PR review, comment, commit update et merge de GitHub, ainsi que des événements de connecteurs tels que Gmail et Slack. Les événements disponibles sont ceux qu’affiche le menu du connecteur au moment de créer la tâche.
+
+Ce n’est toujours pas un webhook quelconque : si la tâche doit réagir à un `push` non listé, à un événement système personnalisé ou à un pipeline de publication, utilisez GitHub Actions, une CI, un webhook ou le Codex SDK. Ne considérez pas une vérification « toutes les minutes » comme un déclencheur précis.
 
 ## Liste de vérification
 
@@ -145,4 +147,5 @@ Si la tâche doit démarrer immédiatement après un `push`, la création d’un
 ## Sources officielles
 
 - [OpenAI : Scheduled tasks](https://learn.chatgpt.com/docs/automations)
-- [OpenAI : Sandboxing](https://learn.chatgpt.com/docs/permissions/sandboxing)
+- [OpenAI : What’s new](https://learn.chatgpt.com/docs/whats-new)
+- [OpenAI : Sandboxing](https://learn.chatgpt.com/docs/sandboxing)

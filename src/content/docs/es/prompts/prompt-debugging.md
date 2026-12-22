@@ -8,10 +8,9 @@ title: Depuración de prompts
 description: Cómo localizar problemas del prompt cuando el resultado se desvía.
 locale: es
 source_locale: zh-CN
-source_revision: 'efc3015'
-translation_status: stale
+source_revision: 'fa3399c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 ---
 
 Cuando el resultado no encaja, las causas habituales son:

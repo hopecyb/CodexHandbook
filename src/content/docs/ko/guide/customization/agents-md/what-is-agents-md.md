@@ -3,10 +3,9 @@ title: AGENTS.md란
 description: 프로젝트 수준의 지속 지침 파일 — Codex를 위한 「협업 계약」이며, 아키텍처 백과가 아닙니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '47c5866'
-translation_status: stale
+source_revision: 'c35b67e'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 sidebar:
   order: 10
 legacyVerification:

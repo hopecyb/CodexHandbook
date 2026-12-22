@@ -2,20 +2,19 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Tổng quan Web và Cloud
 description: Luồng tác vụ từ kết nối kho mã, môi trường tái tạo được đến rà soát và Pull Request.
 sidebar:
   order: 13
 locale: vi
 source_locale: zh-CN
-source_revision: "86fa0ac"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: 2026-10-26
+source_revision: '7bba6c1'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
-Codex Cloud chạy tác vụ lập trình trong môi trường đám mây tách biệt. Nó phù hợp với tác vụ dài chạy nền, nhiều phương án song song và công việc bắt đầu từ GitHub, GitLab (Beta), Linear hoặc Slack. Nó không điều khiển máy của bạn từ xa và cũng không tự thấy những tệp cục bộ chưa đẩy lên kho mã.
+Codex Cloud chạy tác vụ lập trình trong môi trường đám mây tách biệt. Nó phù hợp với tác vụ dài chạy nền, nhiều phương án song song và công việc bắt đầu từ GitHub, GitLab (Beta), Linear hoặc Slack. Nó không phải “điều khiển từ xa máy tính của bạn”. Khi tạo tác vụ từ Web bằng cách chọn kho mã từ xa, nó không tự đọc các tệp trên máy chưa được push; khi giao từ IDE lên Cloud, handoff có thể mang theo các thay đổi mã nguồn cục bộ trong cuộc trò chuyện hiện tại, vì vậy trước khi gửi hãy kiểm tra diff, tệp chưa được theo dõi và secrets.
 
 ![Minh họa: kho mã trên trình duyệt nối tới các container đám mây cô lập, kết quả trả về dưới dạng thẻ pull request có dấu tích xanh](/illustrations/vi/web-and-cloud.webp)
 
@@ -65,4 +64,5 @@ Chọn một kho mã thử nghiệm không chứa thông tin xác thực sản x
 ## Nguồn chính thức
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
-- [Môi trường Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Môi trường Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

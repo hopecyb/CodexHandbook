@@ -24,10 +24,9 @@ verification:
       href: https://openai.com/index/voyager/
 locale: de
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-10-25
-source_revision: "20eb508"
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '9fea111'
 ---
 
 **Probiere GPT‑6.2 Sol für komplexe Aufgaben, Luna für klar umrissene kleine Aufgaben und GPT‑6.3 Astra für besonders anspruchsvolle Probleme. Wähle im normalen Chat Instant, Thinking oder Pro.** Kläre zuerst, welches Produkt du verwendest, und lies dann die passende Tabelle.
@@ -46,7 +45,7 @@ Diese Szenarien sind redaktionelle Empfehlungen. Beginne mit der Standardeinstel
 
 | Aufgabe | Empfohlener Ausgangspunkt | Wann mehr Denkaufwand oder ein anderes Modell sinnvoll ist | Praxis und Prüfung |
 |---|---|---|---|
-| Felder extrahieren, Formate umwandeln, kurze Texte überarbeiten | GPT‑6 Luna | Probiere Sol, wenn trotz klarer Eingaben weiterhin Felder fehlen oder Grenzfälle falsch behandelt werden | [Nutzung und Nacharbeit erfassen](/de/guide/quality/usage-time-and-model-choice/) |
+| Felder extrahieren, Formate umwandeln, kurze Texte überarbeiten | GPT‑6 Luna | Probiere GPT‑6.2 Sol, wenn trotz klarer Eingaben weiterhin Felder fehlen oder Grenzfälle falsch behandelt werden | [Nutzung und Nacharbeit erfassen](/de/guide/quality/usage-time-and-model-choice/) |
 | Aus mehreren Quellen einen Artikel schreiben | GPT‑6.2 Sol | Erwäge GPT‑6.3 Astra, wenn Quellenwidersprüche ungelöst bleiben oder Anforderungen wiederholt übersehen werden | [Einen Artikel schreiben](/de/cases/write-an-article/) |
 | Verkaufsdaten analysieren und einen Wochenbericht erstellen | GPT‑6.2 Sol | Erhöhe den Denkaufwand, wenn die Verarbeitung von Erstattungen, die Entfernung von Dubletten oder Berechnungen zur Veränderung gegenüber der Vorperiode weiterhin fehlerhaft sind; prüfe die Ergebnisse durch unabhängige Kontrollrechnungen | [Verkaufsbericht](/de/cases/analyze-a-spreadsheet/) |
 | Fehler beheben oder mehrere Dateien ändern | GPT‑6.2 Sol | Erwäge GPT‑6.3 Astra bei schwer auffindbaren Dateiabhängigkeiten oder wiederholt fehlgeschlagenen Korrekturen | [Einen Bug beheben und prüfen](/de/cases/use-cases/software-development/fix-a-bug-with-verification/) |

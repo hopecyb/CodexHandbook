@@ -8,10 +8,9 @@ title: Cómo elegir un método de extensión
 description: Elige entre prompts, AGENTS.md, Skills, MCP, Hooks, Plugins o Scheduled tasks según lo que deba persistir.
 locale: es
 source_locale: zh-CN
-source_revision: 'ef86d5a'
-translation_status: stale
+source_revision: '07c52ee'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 ---
 
 El error más común es elegir primero el nombre de una tecnología y buscar después un problema al que aplicarla. Pregunta antes: **¿qué quiero conservar o qué debería suceder automáticamente?**

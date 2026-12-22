@@ -8,10 +8,9 @@ title: "Sandbox และเครือข่าย"
 description: "ทำความเข้าใจการแยกสภาพแวดล้อม การเข้าถึงเครือข่าย และขอบเขตความเสี่ยง"
 locale: th
 source_locale: zh-CN
-source_revision: "2cf2c46"
-translation_status: stale
+source_revision: '897c139'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 80
 ---

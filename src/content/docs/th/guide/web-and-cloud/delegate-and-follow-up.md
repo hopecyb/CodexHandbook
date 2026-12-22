@@ -2,15 +2,14 @@
 legacyVerification:
   status: "verified"
   products: "Cloud / App / IDE / CLI"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: มอบหมายและติดตามงาน
 description: เริ่มงาน Cloud ที่รันได้อย่างอิสระ แล้วใช้แชตเดิมปรับทิศทางและตรวจรับผลลัพธ์
 locale: th
 source_locale: zh-CN
-source_revision: "38b322f"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '96a98dd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 ---
@@ -20,12 +19,12 @@ sidebar:
 ## งานแบบใดเหมาะกับการมอบหมาย
 
 - ต้อง build หรือทดสอบเป็นเวลานาน
-- อินพุตอยู่ใน remote repository แล้ว
+- อินพุตอยู่ใน remote repository แล้ว หรือได้เลือกการแก้ไขซอร์สโค้ดในเครื่องที่อัปโหลดได้ผ่าน IDE handoff อย่างชัดเจน
 - สร้างสภาพแวดล้อมใหม่ด้วยสคริปต์ได้
 - งานเดินหน้าแยกจากงานปัจจุบันได้
 - คุณพร้อม Review ผลลัพธ์ภายหลัง แทนการ merge ทันที
 
-งานที่พึ่งสถานะในเครื่องซึ่งยังไม่ commit บริการบนเครื่อง หรือการควบคุมจากมนุษย์อย่างต่อเนื่อง ควรทำในเครื่องก่อน
+งานที่พึ่งบริการบนเครื่องหรือการควบคุมจากมนุษย์อย่างต่อเนื่อง ควรทำในเครื่องก่อน หากการเปลี่ยนแปลงที่ยังไม่ commit เข้าสู่ Cloud ผ่าน IDE handoff ต้องตรวจ diff ไฟล์ที่ยังไม่ติดตาม และ secrets ก่อนมอบหมาย ส่วนการเริ่มจาก Web/remote repository โดยตรงต้อง push การเปลี่ยนแปลงที่จำเป็นก่อน
 
 ## ตัวอย่างการมอบหมายที่ครบถ้วน
 
@@ -71,3 +70,4 @@ sidebar:
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [งานระยะยาว](https://learn.chatgpt.com/docs/long-running-work)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

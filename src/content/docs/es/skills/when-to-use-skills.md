@@ -8,10 +8,9 @@ title: Cuándo usar Skills
 description: Decide si una tarea encaja como Skill, y cómo se reparte el trabajo con comandos slash y MCP.
 locale: es
 source_locale: zh-CN
-source_revision: '7b72e00'
-translation_status: stale
+source_revision: '48390fa'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 ---
 
 Al empezar con Skills, la pregunta habitual es: ¿merece la pena convertir esto en un Skill dedicado?

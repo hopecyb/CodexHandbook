@@ -3,10 +3,9 @@ title: วิธีเลือกโมเดล ChatGPT และ Codex
 description: เลือกโมเดลและระดับการคิดตามงานแชต งานเขียน สเปรดชีต การเขียนโปรแกรม และงานวิจัย แล้วจึงพิจารณาว่าแพ็กเกจและการใช้งานจริงเหมาะสมหรือไม่
 locale: th
 source_locale: zh-CN
-source_revision: 20eb508
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '9fea111'
+translation_status: draft
+translated_at: '2026-12-22'
 contentType: reference
 audiences: [beginner, creator, developer, team]
 level: beginner

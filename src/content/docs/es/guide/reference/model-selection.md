@@ -24,10 +24,9 @@ verification:
       href: https://openai.com/index/voyager/
 locale: es
 source_locale: zh-CN
-translation_status: stale
-translated_at: 2026-10-25
-reviewed_at: '2026-10-25'
-source_revision: '20eb508'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '9fea111'
 ---
 
 **Prueba GPT‑6.2 Sol para trabajos complejos, Luna para tareas pequeñas y bien definidas y GPT‑6.3 Astra para problemas exigentes. En Chat, elige Instant, Thinking o Pro.** Identifica primero dónde trabajas y consulta la tabla correspondiente.
@@ -46,7 +45,7 @@ Estos escenarios son recomendaciones editoriales. Empieza con el nivel de razona
 
 | Tarea | Punto de partida recomendado | Cuándo aumentar el razonamiento o cambiar de modelo | Práctica y verificación |
 |---|---|---|---|
-| Extraer campos, convertir formatos, hacer pequeñas reescrituras | GPT‑6 Luna | Prueba Sol si, con entradas claras, siguen faltando campos o fallan los casos límite | [Registrar uso y trabajo repetido](/es/guide/quality/usage-time-and-model-choice/) |
+| Extraer campos, convertir formatos, hacer pequeñas reescrituras | GPT‑6 Luna | Prueba GPT‑6.2 Sol si, con entradas claras, siguen faltando campos o fallan los casos límite | [Registrar uso y trabajo repetido](/es/guide/quality/usage-time-and-model-choice/) |
 | Escribir a partir de varias fuentes | GPT‑6.2 Sol | Considera GPT‑6.3 Astra si no logra resolver los conflictos entre fuentes u omite requisitos repetidamente | [Escribir un artículo](/es/cases/write-an-article/) |
 | Analizar ventas y preparar un informe semanal | GPT‑6.2 Sol | Aumenta el nivel si siguen fallando devoluciones, deduplicación o comparaciones entre periodos; verifica los resultados con cálculos independientes | [Informe de ventas](/es/cases/analyze-a-spreadsheet/) |
 | Corregir un bug o modificar varios archivos | GPT‑6.2 Sol | Considera GPT‑6.3 Astra ante dependencias entre archivos difíciles de localizar o correcciones que fallan repetidamente | [Corregir y verificar un bug](/es/cases/use-cases/software-development/fix-a-bug-with-verification/) |

@@ -9,10 +9,9 @@ sidebar:
   order: 70
 locale: de
 source_locale: zh-CN
-source_revision: 'c38e374'
-translation_status: stale
+source_revision: 'c999528'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
 ---
 
 Versuche Berechtigungen nicht mit einer starren Tabelle vorherzusagen, die nur fragt, ob App, CLI, IDE oder Cloud einen Dialog anzeigen. Das tatsächliche Verhalten hängt gemeinsam von Ausführungsort, wirksamer Konfiguration, Organisationsanforderungen, Betriebssystem und konkreter Aktion ab.

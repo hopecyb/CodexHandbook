@@ -8,10 +8,9 @@ title: Schnellstart
 description: "Von Konto und Installation bis zur ersten prüfbaren Aufgabe."
 locale: de
 source_locale: zh-CN
-source_revision: "62fb65d"
-translation_status: stale
+source_revision: '04a4189'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 4
 ---

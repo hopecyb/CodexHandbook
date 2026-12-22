@@ -8,10 +8,9 @@ title: "ไฟล์และ artifact"
 description: "แนวทางที่ Codex อ่านและเขียนไฟล์ประเภทต่าง ๆ จัดการสิ่งที่สร้าง และตรวจรับผลลัพธ์"
 locale: th
 source_locale: zh-CN
-source_revision: "543d14e"
-translation_status: stale
+source_revision: 'cd07b0c'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 30
 ---

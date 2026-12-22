@@ -3,16 +3,15 @@ title: Cloud のトラブルシューティング
 description: リポジトリ、setup、ネットワーク、Agent、成果物の 5 層に分けて Cloud の失敗原因を特定します。
 locale: ja
 source_locale: zh-CN
-source_revision: "019fac1"
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '3d184ce'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 80
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: verified
   products: Cloud
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Cloud で再試行すると、再び時間を消費します。しかし、不足している権限、依存関係、ネットワーク設定が自動的に補われるわけではありません。まず、どの段階で失敗したかを判断してください。
@@ -44,9 +43,9 @@ Cloud で再試行すると、再び時間を消費します。しかし、不�
 
 ## 頻出する問題
 
-### setup では Secret を読めるが、Agent では空になる
+### プログラムには placeholder が読めるが、認証リクエストが失敗する
 
-これは設計どおりの動作です。Secret は Agent フェーズの前に削除されます。認証情報が必要なインストール処理は setup に置いてください。保護を回避するために通常の環境変数へ変更してはいけません。
+まず、network secret を設定していることを確認し、リクエストが HTTPS か、ドメインとポートが許可範囲内か、ツールが placeholder を実際に該当する認証の位置に入れているかを調べます。Network secret の元の値は、一致するリクエストで proxy が置き換えるもので、プログラムに直接渡されることはありません。プログラムが元の値を読む必要がある場合は、placeholder を失効した認証情報とみなすのではなく、範囲がごく小さい direct environment variable を使うかを改めて検討してください。
 
 ### setup はネットワークに接続できるが、Agent は接続できない
 
@@ -77,6 +76,6 @@ Cloud がリポジトリに設定されていること、Code review が有効�
 
 ## 公式情報
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)

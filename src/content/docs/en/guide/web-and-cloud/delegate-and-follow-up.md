@@ -2,15 +2,14 @@
 legacyVerification:
   status: "verified"
   products: "Cloud, App, IDE, CLI"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Delegate and follow up
 description: Start an independently runnable Cloud task and use the same chat to correct direction and verify the result.
 locale: en
 source_locale: zh-CN
-source_revision: '38b322f'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-25
+source_revision: '96a98dd'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 ---
@@ -20,12 +19,12 @@ Delegation does not mean throwing a problem over the wall. It means giving an in
 ## When delegation fits
 
 - Builds or tests take a long time.
-- Inputs are already in a remote repository.
+- Inputs are already in a remote repository, or you have explicitly chosen via IDE handoff which local source changes may be uploaded.
 - Scripts can recreate the environment.
 - Work can progress independently of your current task.
 - You will review the result instead of merging it directly.
 
-Keep tasks local when they depend on uncommitted local state, a local service, or continuous human interaction.
+Keep tasks local when they depend on local services or continuous human interaction. If uncommitted changes go to Cloud via IDE handoff, check the diff, untracked files, and secrets before delegating; when starting directly from the web or a remote repository, push the necessary changes first.
 
 ## Complete delegation prompt
 
@@ -72,3 +71,4 @@ the failure and record it explicitly.
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 - [Long-running work](https://learn.chatgpt.com/docs/long-running-work)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

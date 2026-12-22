@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "OpenAI Help “Skills in ChatGPT” xác nhận Skills có thể gồm instructions, supporting files và code; trước/sau khi tải lên người dùng vẫn cần tự review nguồn và rủi ro — gợi ý quản trị bảo mật trang này khớp nguyên tắc đó."
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: Bảo mật và phiên bản Skill
 description: Nguồn cài đặt, ranh giới Quyền, nâng cấp và rollback — để Skill nhóm có thể quản trị.
 locale: vi
 source_locale: zh-CN
-source_revision: 'f61cb1f'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'c41bfa7'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Skill không chỉ là thêm một template Prompt.
@@ -106,7 +105,15 @@ Cách phù hợp hơn:
 
 ## Với lời gọi `$skill`
 
-Khi người dùng gọi tường minh bằng `$name`, ý định rõ; khi **model tự chọn Skill**, hãy hạn chế danh sách và kịch bản khả dụng trong `AGENTS.md`.
+Khi người dùng gọi tường minh bằng `$name`, ý định rõ ràng; model cũng có thể ngầm chọn Skill theo mô tả. `AGENTS.md` có thể đưa ra hướng dẫn hành vi nhưng không phải công tắc vô hiệu hóa. Muốn tắt một Skill cục bộ, hãy dùng `[[skills.config]]` trong cấu hình hiện hành:
+
+```toml
+[[skills.config]]
+path = "/absolute/path/to/skill/SKILL.md"
+enabled = false
+```
+
+Cũng có thể dùng bộ chọn `name` theo quy tắc chính thức; mỗi mục chỉ chỉ định một loại bộ chọn. Chính sách vô hiệu hóa hoặc đóng gói thống nhất cho cả nhóm nên được thực thi qua cấu hình được quản lý/cài đặt tổ chức, thay vì chỉ viết một đoạn ràng buộc bằng ngôn ngữ tự nhiên.
 
 ## Checklist quản trị nhóm
 
@@ -123,4 +130,4 @@ Khi người dùng gọi tường minh bằng `$name`, ý định rõ; khi **mod
 - Chưa đọc `SKILL.md` đã tin hành vi của nó
 
 ## Nguồn tham chiếu
-- Hướng dẫn bảo mật OpenAI Codex Skills
+- [OpenAI: Build skills (bật hoặc tắt Skills cục bộ)](https://learn.chatgpt.com/docs/build-skills#enable-or-disable-local-codex-skills)

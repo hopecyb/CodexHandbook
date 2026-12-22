@@ -1,31 +1,31 @@
 ---
 title: Reglas de permitir y denegar
-description: Restringe con reglas de comandos y rutas lo que el Agent puede ejecutar — hábitos personales y línea roja del equipo.
+description: Controla con la regla experimental prefix_rule qué comandos pueden ejecutarse fuera del sandbox, cuáles necesitan aprobación y cuáles están prohibidos.
 locale: es
 source_locale: zh-CN
-source_revision: "521ecc9"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-25
+source_revision: '4d26d48'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 legacyVerification:
   status: verified
   products: CLI / App
-  basis: La documentación actual de permisos de Codex/plugins de OpenAI sigue enfatizando la estratificación de acciones de lectura/escritura, aprobación, límites de origen y control de acceso por rol; esta página no declara la sintaxis concreta de archivos de reglas, sino que explica allow/deny como un patrón de límite de ejecución, separado de sandbox, aprobación y flujos de revisión del equipo.
-  checkedAt: '2026-07-26'
+  basis: Contrastado con la documentación actual de las Rules experimentales para `.rules`, `prefix_rule`, los tres tipos de decision, las capas de configuración activas y `codex execpolicy check`; las rutas y la red ya no se describen erróneamente como capacidades de Rules.
+  checkedAt: '2026-11-19'
 ---
-Las **Rules (reglas)** declaran en la configuración o en archivos del proyecto qué comandos shell, rutas y llamadas a herramientas están **permitidos o prohibidos**, para reducir clics de aprobación manual y a la vez impedir que se automaticen operaciones peligrosas.
+
+Las **Rules (reglas)** son la política experimental actual para los comandos que salen del sandbox. Los archivos `.rules` usan `prefix_rule` para decidir si un comando que pide ejecutarse fuera del sandbox debe ser `allow`, `prompt` o `forbidden`. No son un sistema allow/deny general para rutas, red ni herramientas cualesquiera.
 
 ## Contenido
 
-- Cómo funcionan las reglas Allow / Deny
+- Cómo funcionan `allow` / `prompt` / `forbidden`
 - Relación con sandbox, ventanas de aprobación y `AGENTS.md`
 - Ejemplos de reglas de equipo
 
 ## Qué hacen realmente las reglas
 
-Si «reglas» te suena abstracto, puedes verlas primero como: acordar de antemano qué puede hacer Codex y qué no, en lugar de depender cada vez del juicio del momento y de aprobar a mano.
+Puedes entender las reglas así: cuando Codex quiere que un comando salga del sandbox actual, se decide de antemano si se permite directamente, se pregunta cada vez o se bloquea.
 
 Su valor es sobre todo de dos tipos:
 
@@ -34,23 +34,22 @@ Su valor es sobre todo de dos tipos:
 
 ## Tipos de reglas (concepto)
 
-| Tipo | Ejemplo |
+| decision | Comportamiento |
 |---|---|
-| Allowlist de comandos | Permitir `npm test`, `git status` |
-| Denylist de comandos | Prohibir `rm -rf`, `curl \| bash` |
-| Rutas | Prohibir escritura en `../`, prohibir lectura de `~/.ssh` |
-| Red | Prohibir salida a internet o permitir solo dominios del registry |
+| `allow` | El comando que coincide puede ejecutarse fuera del sandbox sin volver a preguntar |
+| `prompt` | Cada coincidencia pide aprobación |
+| `forbidden` | Se bloquea directamente, sin ventana de aprobación |
 
-Contrasta con la [matriz de permisos](/es/guide/reference/permission-matrix/): las reglas son mecanismos de control **configurables**; la matriz describe **valores predeterminados habituales**.
+Las reglas solo comparan prefijos de argumentos de comando. El alcance de lectura y escritura de rutas lo controla el sandbox; la red la controlan el sandbox, las aprobaciones o la política de la organización; MCP y otras herramientas tienen sus propios permisos. Al contrastar con la [matriz de permisos](/es/guide/reference/permission-matrix/), no fusiones estas capas en un solo mecanismo.
 
 ## Capas recomendadas
 
 ```text
 Política gestionada de la organización (no anulable)
     ↓
-Rules del proyecto + AGENTS.md (revisión en Git)
+rules de la capa de configuración activa + AGENTS.md (responsabilidades distintas)
     ↓
-Allowlist personal complementaria (solo esta máquina)
+rules de la capa de usuario (por ejemplo ~/.codex/rules/default.rules)
     ↓
 Restricciones del prompt de una sola tarea
 ```
@@ -63,9 +62,9 @@ La primera vez que oyen allowlist, mucha gente cree que el objetivo es menos ven
 
 Menos ventanas es solo una parte; lo más importante es dejar pasar lo de bajo riesgo y bloquear lo de alto riesgo.
 
-### Reglas ≠ sandbox
+### Las reglas no son el sandbox
 
-El sandbox limita «hasta dónde puede llegar como máximo»; las reglas acuerdan «qué acciones no deberían hacerse en principio».
+El sandbox limita «hasta dónde puede llegar como máximo»; las Rules solo deciden si un comando que coincide puede salir del sandbox. Los límites de rutas y red deben seguir en el sandbox, los permissions y la managed config.
 
 Conviene usar ambos juntos, no elegir uno para sustituir al otro.
 
@@ -73,7 +72,7 @@ Conviene usar ambos juntos, no elegir uno para sustituir al otro.
 
 Si solo las reglas de tu máquina saben «prohibido push» o «no tocar `.env`», los demás pueden seguir cayendo.
 
-La línea roja del equipo debería vivir, en la medida de lo posible, donde se pueda hacer review.
+La línea roja del equipo debe estar en la configuración gestionada o en la configuración de un proyecto de confianza, y someterse a review. El `<repo>/.codex/rules/` del proyecto solo se carga cuando se confía en la capa de configuración de ese proyecto.
 
 ## Ejemplo de equipo (ilustrativo, no copiar tal cual)
 
@@ -88,13 +87,14 @@ La línea roja del equipo debería vivir, en la medida de lo posible, donde se p
 - Lectura/escritura de `.env*` (salvo tarea explícita)
 - POST a internet público con contenido del repositorio
 
-Las reglas deben escribirse en archivos que el equipo pueda revisar, no solo en acuerdos orales.
+Las reglas deben escribirse en archivos que el equipo pueda revisar, no solo en acuerdos orales; para la sintaxis real, consulta [Reglas de comandos](/es/guide/customization/rules/command-rules/).
 
 ## Errores habituales
 
-- Allowlist demasiado ancha (permitir `bash` equivale a permitirlo casi todo)
+- Allowlist demasiado ancha (hacer coincidir directamente un shell wrapper puede amplificar el riesgo)
 - Solo deny sin allow: siguen saliendo demasiadas aprobaciones
 - Reglas en contradicción con `AGENTS.md`
+- Usar Rules en lugar de la configuración de permisos de rutas, red o MCP
 
 ## Sugerencia para empezar
 
@@ -108,7 +108,12 @@ Primero haz funcionar el límite mínimo; luego refina.
 ## Límites de seguridad
 
 - Las reglas **no** sustituyen code review ni protección de ramas
+- Rules sigue siendo una función experimental; vuelve a ejecutar las pruebas de reglas después de actualizar
 - Un prompt malicioso puede inducir al Agent a intentar saltarse las reglas — mantén el sandbox estricto por defecto
 - Cambia las reglas por PR, como si cambiaras CI
 
 Una buena regla allow/deny deja claro de antemano qué acciones son razonables y cuáles no deberían ocurrir.
+
+## Fuentes oficiales
+
+- [OpenAI: Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)

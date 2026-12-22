@@ -2,16 +2,15 @@
 legacyVerification:
   status: "verified"
   products: "CLI"
-  basis: "Compared with current Non-interactive mode documentation for `codex exec`, `--cd`, the default read-only sandbox, `stderr` progress, and `stdout` final response."
-  checkedAt: "2026-08-26"
+  basis: "Checked against the current official Non-interactive mode documentation for `codex exec`, `--cd`, the default read-only sandbox, and the pipeline behavior of progress going to `stderr` and the final response going to `stdout`."
+  checkedAt: "2026-11-19"
 title: Non-interactive mode
 description: Integrate codex exec with scripts and pipelines for CI, scheduled tasks, and automation.
 locale: en
 source_locale: zh-CN
-source_revision: '1f37961'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: "2026-10-25"
+source_revision: '748356a'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 ---
@@ -52,11 +51,26 @@ The current entry point is `codex exec`. After an upgrade, rerun `codex exec --h
 codex exec --cd . "List security risks in the diff against main; do not modify files"
 ```
 
-`codex exec` uses a read-only sandbox by default. Progress is written to `stderr`, while the final Agent response goes to `stdout`, so you can redirect only the final result:
+`codex exec` uses a read-only sandbox by default. During a run, progress is written to `stderr` and the final Agent response to `stdout`. However, the shell creates or truncates the target file of `>` before Codex starts, and a failure can also leave an empty or partial file, so do not call a direct overwrite “safe”. Prefer writing to a new temporary file with `-o`, then check the exit code and content before replacing the real file:
 
 ```bash
-codex exec --cd . "Write release notes for the last 10 commits" > release-notes.md
+tmp=$(mktemp ./release-notes.XXXXXX)
+if codex exec --cd . \
+  --output-last-message "$tmp" \
+  "Write release notes for the last 10 commits" && test -s "$tmp"; then
+  mv "$tmp" release-notes.md || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+Keeping the temporary file in the target directory lets `mv` perform an atomic replacement within the same filesystem; if the replacement itself fails, clean up and return a non-zero status as well.
 
 Practical guidance:
 

@@ -1,19 +1,14 @@
 ---
 title: Permissões e sandbox
 description: Compreenda sandbox, aprovações, acesso à rede e limites entre execução local e Cloud numa única sequência de decisão.
-legacyVerification:
-  status: verified
-  products: App / CLI / IDE / Cloud
-  basis: Comparado com as orientações atuais do Codex sobre sandbox, aprovações e segurança. Esta página distingue os limites de execução impostos pelo sistema operativo, a política de aprovação, as restrições da tarefa e a revisão humana, e explica separadamente os modelos de rede local e Cloud.
-  checkedAt: '2026-08-26'
+legacyVerification: {"status": "verified", "products": "App / CLI / IDE / Cloud", "basis": "Comparado com as orientações atuais do Codex sobre sandbox, aprovações e segurança. Esta página distingue os limites de execução impostos pelo sistema operativo, a política de aprovação, as restrições da tarefa e a revisão humana, e explica separadamente os modelos de rede local e Cloud.", "checkedAt": "2026-11-19"}
 locale: pt
 source_locale: zh-CN
-source_revision: '8fa3f8c'
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '493ddd4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 14
-reviewed_at: '2026-10-26'
 ---
 
 Para usar o Codex em segurança, considere duas camadas de controlo ao mesmo tempo: **a sandbox determina até onde uma ação pode chegar tecnicamente; a política de aprovação determina se é preciso pedir-lhe autorização antes de ultrapassar o limite atual.**
@@ -50,7 +45,14 @@ A sandbox também limita os subprocessos e comandos iniciados pelo Codex. Uma a�
 | tarefa local na App / CLI / IDE | Sandbox ao nível do sistema operativo e política de aprovação atual | Uma tarefa local não deve depender por defeito da Internet; aprove ou configure explicitamente quando necessário | Âmbito do workspace, comandos, caminhos exteriores e finalidade do acesso à rede |
 | tarefa Cloud | Contentor isolado gerido pela OpenAI | A fase de preparação pode ter rede conforme a configuração; na fase Agent a rede fica desligada por defeito, salvo ativação explícita | Repositório, configuração do ambiente, domínios permitidos, diff devolvido e provas de verificação |
 
-Os secrets do ambiente Cloud são usados na fase de preparação e removidos antes do início da fase Agent. Continue a aplicar privilégios mínimos e não coloque credenciais de produção sem relação com a tarefa no ambiente.
+Os valores sensíveis num ambiente Cloud não têm um ciclo de vida único:
+
+| Tipo | O que o Agent/programa vê | Fases disponíveis | Limite principal |
+|---|---|---|---|
+| Environment variable | Os programas no ambiente podem ler o valor original | Setup e fase da tarefa, conforme a configuração do ambiente | Coloque só os valores de que a tarefa realmente precisa; código, registos e subprocessos podem ter contacto com eles |
+| Network secret | O Agent vê um placeholder; o proxy só substitui pelo valor real nos pedidos correspondentes | Pode ser usado no setup e na fase da tarefa | A substituição só ocorre em pedidos HTTPS para domínios permitidos; não permite entregar o valor original ao programa e não equivale a risco zero de fuga |
+
+Já não presuma que os secrets são sempre removidos antes de o Agent começar. Escolha o tipo conforme a finalidade, restrinja os domínios e portas permitidos, evite colocar credenciais de produção sem relação no ambiente da tarefa e verifique registos, saída de build e destinos de rede.
 
 ## Quatro verificações perante um pedido de aprovação
 
@@ -111,3 +113,8 @@ Este texto esclarece a intenção, mas os limites reais de execução continuam 
 - **Hooks substituem a sandbox**: são uma camada adicional de proteção e auditoria, não uma alternativa ao isolamento imposto pelo sistema operativo.
 
 Para definições do produto, consulte [Aprovações e sandbox na CLI](/pt/guide/cli/approvals-and-sandbox/) e [Definições da App de desktop](/pt/guide/desktop-app/settings/). Para formular tarefas, consulte [Restrições e limites](/pt/prompts/constraints-and-boundaries/).
+
+## Fontes oficiais
+
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

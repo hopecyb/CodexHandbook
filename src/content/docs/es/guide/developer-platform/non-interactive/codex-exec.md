@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "CLI"
   basis: "Se contrastó con la documentación oficial actual de Non-interactive mode y Developer commands; se verificó que codex exec es Stable, así como --cd / -C, el sandbox predeterminado de solo lectura, workspace-write y las salidas JSONL y schema."
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: codex exec
 description: Punto de entrada no interactivo para entregar una tarea completa de una sola vez en scripts y CI.
 locale: es
 source_locale: zh-CN
-source_revision: "6d7c481"
-translation_status: stale
-translated_at: "2026-09-20"
-reviewed_at: 2026-10-25
+source_revision: '6749824'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 ---
@@ -71,7 +70,7 @@ De forma predeterminada, se ejecuta en un sandbox de solo lectura. Para permitir
 codex exec --cd . --sandbox workspace-write "Corrige las pruebas que fallan; modifica solo src/auth y tests/auth"
 ```
 
-El progreso se escribe en `stderr` y la respuesta final en `stdout`. Usa `--json` si una máquina va a consumir el flujo completo de eventos; usa `-o` / `--output-last-message` si solo necesitas guardar el mensaje final en un archivo. Añade `--output-schema` cuando necesites campos estables.
+El progreso se escribe en `stderr` y la respuesta final en `stdout`. Usa `--json` si una máquina va a consumir el flujo completo de eventos (es un flujo de eventos JSONL, no un único objeto de negocio); usa `-o` / `--output-last-message` si solo necesitas guardar el mensaje final en un archivo. Añade `--output-schema` cuando necesites campos estables.
 
 Principios:
 

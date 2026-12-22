@@ -3,8 +3,8 @@ title: Desfazer e recuperar
 description: Volte com segurança quando o resultado não satisfizer.
 locale: pt
 source_locale: zh-CN
-source_revision: "8aa3171"
-translation_status: stale
+source_revision: '4d736a5'
+translation_status: draft
 translated_at: '2026-09-20'
 sidebar:
   order: 100
@@ -13,7 +13,6 @@ legacyVerification:
   products: App / CLI / IDE
   basis: Revisado com os capítulos introdutórios já verificados sobre aprovações, análise de resultados, recuperação de falhas e Git/área de trabalho. Esta página confirma apenas o método estável «pausar, conferir o escopo, priorizar desfazer e voltar a um estado seguro», sem tratar a função de desfazer de um cliente como contrato fixo.
   checkedAt: '2026-07-26'
-reviewed_at: '2026-10-26'
 ---
 
 Na primeira vez com o Codex, muita gente teme: se ele alterar errado, ainda consigo voltar?

@@ -8,10 +8,9 @@ title: Prompt-Debugging
 description: Bei abweichenden Ergebnissen Prompt-Probleme eingrenzen.
 locale: de
 source_locale: zh-CN
-source_revision: "efc3015"
-translation_status: stale
+source_revision: 'fa3399c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Wenn das Ergebnis nicht passt, oft weil:

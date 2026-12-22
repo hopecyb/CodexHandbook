@@ -4,10 +4,9 @@ title: Ứng dụng Desktop
 description: Cài đặt, giao diện và quy trình làm việc hàng ngày của ứng dụng Desktop.
 locale: vi
 source_locale: zh-CN
-source_revision: "d1a9007"
-translation_status: stale
+source_revision: '34b2f8a'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 sidebar:
   order: 10
 ---

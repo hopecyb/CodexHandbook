@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE / Cloud"
   basis: "현재 Codex 런타임 스킬 설명은 여전히 `SKILL.md`를 핵심 파일로 쓰며, 필요 시 스크립트와 참고 자료를 확장할 수 있습니다. 이 페이지는 디렉터리 역할 구분에 초점을 두며, 자주 바뀌는 제품 입구에 묶이지 않습니다."
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: Skill 구조
-description: SKILL.md, references/, templates/, scripts/의 역할과 예시.
+description: SKILL.md, references/, assets/, scripts/, agents/openai.yaml의 역할과 예시.
 locale: ko
 source_locale: zh-CN
-source_revision: 'c4b740a'
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
+source_revision: 'ffaf96d'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Skill 디렉터리를 처음 볼 때 흔한 느낌은 「폴더는 다 아는데, 왜 이렇게 나눠 두는지 모르겠다」입니다.
@@ -30,18 +29,21 @@ my-skill/
 ├── SKILL.md          # 필수
 ├── scripts/          # 선택: 결정론적 단계
 ├── references/       # 선택: 긴 참고 문서
-└── templates/        # 선택: 출력 템플릿
+├── assets/           # 선택: 템플릿, 이미지, 출력 리소스
+└── agents/
+    └── openai.yaml   # 선택: UI metadata, MCP 의존성, 호출 정책
 ```
 
 ## 각 층의 역할
 
 - `SKILL.md`: 주 설명서. Codex에 「무엇인지, 언제 쓰는지, 어떤 단계로 하는지」를 먼저 알림
 - `references/`: 긴 자료함. 모든 배경을 주 파일에 억지로 넣지 않음
-- `templates/`: 바로 쓸 출력 골격. 매번 즉흥으로 만들지 않음
+- `assets/`: 템플릿, 이미지, 출력 리소스. 작업에 필요할 때만 읽거나 복사
 - `scripts/`: 결정론적으로 실행할 단계는 스크립트에 맡김. 전부 자연어로만 쓰지 않음
+- `agents/openai.yaml`: 선택 사항인 제품 메타데이터. UI 표시, MCP 의존성, 암시적 호출 정책을 선언할 수 있음
 
 처음에는 `SKILL.md` 하나만으로도 충분합니다.  
-나중에 정말 복잡해지면 `references/`, `templates/`, `scripts/`를 분리하세요.
+나중에 정말 복잡해지면 `references/`, `assets/`, `scripts/`를 분리하고, 제품 메타데이터가 필요할 때 `agents/openai.yaml`을 추가하세요.
 
 ## 한꺼번에 모두 읽지 않고 필요할 때 불러오기
 
@@ -51,7 +53,7 @@ my-skill/
 |---|---|---|
 | 메타정보 | 이름, 설명, 실행이 필요한 상황 | Codex가 사용할지 판단할 때 |
 | 핵심 지침 | 필수 단계, 금지 사항, 완료 기준 | Skill이 실행되면 먼저 읽기 |
-| 부속 자료 | 템플릿, 참고 자료, 스크립트, 예시 | 작업에 실제로 필요할 때만 열거나 실행 |
+| 부속 자료 | assets, 참고 자료, 스크립트, 예시 | 작업에 실제로 필요할 때만 열거나 실행 |
 
 평소에는 짧은 실행 설명만 보이고, 실행할 때 세부 내용을 불러옵니다. Skill이 많아질수록 이런 구분이 중요해집니다.
 
@@ -90,8 +92,9 @@ description: 현재 브랜치의 main 대비 diff를 검토하고 위험과 테�
 |---|---|
 | `SKILL.md` | 주 절차, 트리거 조건, 금지 항목 |
 | `references/` | 긴 문서, 규범, API 설명 |
-| `templates/` | 출력 형식, 보고서 골격 |
+| `assets/` | 출력 템플릿, 이미지, 복사해야 하는 리소스 |
 | `scripts/` | 결정론적 명령과 검사 |
+| `agents/openai.yaml` | UI metadata, 의존성, 호출 정책. 공식 schema 사용 |
 
 ## 언제 디렉터리를 나눌까
 
@@ -114,7 +117,7 @@ description: 현재 브랜치의 main 대비 diff를 검토하고 위험과 테�
 | 일회성 프롬프트 | 현재 대화 | 한 번만 사용 |
 | 템플릿 | 프롬프트 모음 또는 팀 문서 | 비슷한 작업은 반복되지만 단계는 아직 바뀜 |
 | 단일 파일 Skill | `SKILL.md` 하나 | 절차가 안정되고 트리거가 명확함 |
-| 완전한 Skill 디렉터리 | `SKILL.md` + `templates/` + `references/` + `scripts/` | 출력 형식, 긴 참고자료, 결정론적 검사가 안정됨 |
+| 완전한 Skill 디렉터리 | `SKILL.md` + `assets/` + `references/` + `scripts/`, 필요 시 `agents/openai.yaml` 추가 | 출력 형식, 긴 참고자료, 결정론적 검사가 안정됨 |
 
 모든 템플릿을 Skill로 바꿀 필요는 없습니다. 반복 사용, 명확한 성공 기준, 팀 합의가 있는 것만 남기세요.
 
@@ -132,3 +135,11 @@ description: 현재 브랜치의 main 대비 diff를 검토하고 위험과 테�
 먼저 `SKILL.md`로 통과시킨 뒤, 정말 복잡해질 때 자료·템플릿·스크립트를 단계적으로 빼내세요.
 
 전체 실습: [첫 Skill 만들기](/ko/skills/create-your-first-skill/).
+
+:::note[팀 자체 디렉터리]
+기존 저장소에서 `templates/`를 사용한다면 팀 규약으로 계속 써도 되지만, Codex의 공식 표준 계층처럼 쓰지는 마세요. 외부에 배포할 때는 `assets/`에 우선 넣고 `SKILL.md`에 경로를 설명하세요.
+:::
+
+## 공식 출처
+
+- [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills)

@@ -7,10 +7,9 @@ title: Introducción a los Plugins
 description: Comprende los componentes de un Plugin, las superficies compatibles, la verificación de la instalación y los límites de confianza.
 locale: es
 source_locale: zh-CN
-source_revision: "4efe5a8"
-translation_status: stale
+source_revision: 'bdec3c7'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 ---
 
 ChatGPT y Codex usan el mismo catálogo público de Plugins. Un Plugin compone capacidades relacionadas en un flujo de trabajo que se puede descubrir e instalar; no inventa un nuevo protocolo para llamar a herramientas.

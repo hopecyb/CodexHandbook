@@ -5,17 +5,16 @@ sidebar:
   order: 13
 locale: ko
 source_locale: zh-CN
-source_revision: "86fa0ac"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '7bba6c1'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: Cloud
-  checkedAt: '2026-08-26'
-reviewed_at: "2026-10-26"
+  checkedAt: '2026-11-19'
 ---
 
-Codex Cloud는 격리된 클라우드 환경에서 코딩 작업을 실행합니다. 백그라운드의 긴 작업, 병렬 시도, GitHub·GitLab(Beta)·Linear·Slack에서 시작하는 작업에 적합합니다. 사용자 컴퓨터를 원격 제어하는 방식이 아니며, 로컬에서 아직 푸시하지 않은 파일도 자동으로 볼 수 없습니다.
+Codex Cloud는 격리된 클라우드 환경에서 코딩 작업을 실행합니다. 백그라운드의 긴 작업, 병렬 시도, GitHub·GitLab(Beta)·Linear·Slack에서 시작하는 작업에 적합합니다. “사용자 컴퓨터를 원격 제어”하는 방식이 아닙니다. Web에서 원격 저장소를 선택해 작업을 만들 때는 로컬에서 푸시하지 않은 파일을 자동으로 읽지 않습니다. IDE에서 Cloud로 위임할 때는 handoff에 현재 대화의 로컬 소스 변경 사항이 함께 전달될 수 있으므로, 제출하기 전에 diff, 추적되지 않은 파일, secrets를 먼저 점검하세요.
 
 ![일러스트: 브라우저의 저장소가 클라우드의 격리 컨테이너로 연결되고, 결과가 초록 체크가 붙은 풀 리퀘스트 카드로 돌아온다](/illustrations/ko/web-and-cloud.webp)
 
@@ -65,4 +64,5 @@ Cloud의 장점은 격리, 재현 가능성, 병렬 실행입니다. 검토 과�
 ## 공식 출처
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
-- [Cloud 환경](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud 환경](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

@@ -3,10 +3,9 @@ title: Local vs cloud
 description: Compare local tasks and Cloud tasks and when to use each.
 locale: en
 source_locale: zh-CN
-source_revision: '9569b3c'
-translation_status: stale
+source_revision: 'd894e19'
+translation_status: draft
 translated_at: 2026-07-26
-reviewed_at: 2026-10-25
 sidebar:
   order: 50
 legacyVerification:

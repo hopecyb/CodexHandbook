@@ -1,13 +1,12 @@
 ---
-legacyVerification: {"status": "verified", "products": "App / CLI / IDE", "basis": "Đã đối chiếu với tài liệu chính thức hiện tại về Agent con của Codex. Trang này nêu rõ việc tách biệt ngữ cảnh, kế thừa quyền, nơi xem hoạt động, chi phí token và xung đột khi ghi song song; Agent chính vẫn chịu trách nhiệm tổng hợp và kiểm chứng cuối cùng.", "checkedAt": "2026-08-26"}
+legacyVerification: {"status": "verified", "products": "App / CLI / IDE", "basis": "Đã đối chiếu với tài liệu chính thức hiện tại về Agent con của Codex. Trang này nêu rõ việc tách biệt ngữ cảnh, kế thừa quyền, nơi xem hoạt động, chi phí token và xung đột khi ghi song song; Agent chính vẫn chịu trách nhiệm tổng hợp và kiểm chứng cuối cùng.", "checkedAt": "2026-11-19"}
 title: Agent con
 description: Giao các tác vụ con có ranh giới rõ ràng cho ngữ cảnh độc lập, để Agent chính tổng hợp bằng chứng, xử lý xung đột và nghiệm thu.
 locale: vi
 source_locale: zh-CN
-source_revision: 'b1cefc0'
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-09-20
+source_revision: '3e1a772'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 ---
@@ -30,7 +29,7 @@ sidebar:
 
 Các phiên bản Codex hiện tại cung cấp Agent con theo mặc định. Bạn có thể xem hoạt động của chúng trong giao diện tương ứng của ứng dụng máy tính, CLI và IDE. Chi tiết giao diện có thể thay đổi, nhưng cách dùng ổn định là yêu cầu Codex giao rõ các tác vụ con độc lập, còn luồng chính chịu trách nhiệm tổng hợp.
 
-Trong CLI, có thể dùng `/agent` để xem hoặc chuyển luồng; IDE hiển thị Agent chạy nền trong các giao diện được hỗ trợ; ứng dụng máy tính hiển thị hoạt động của các luồng trong tác vụ. Việc có thấy một điều khiển cụ thể hay không phụ thuộc vào phiên bản ứng dụng và khả năng của tài khoản hiện tại.
+Trong CLI, có thể dùng `/agents` để xem hoặc chuyển luồng; IDE hiển thị Agent chạy nền trong các giao diện được hỗ trợ; ứng dụng máy tính hiển thị hoạt động của các luồng trong tác vụ. Việc có thấy một điều khiển cụ thể hay không phụ thuộc vào phiên bản ứng dụng và khả năng của tài khoản hiện tại.
 
 ## Khi nào nên chia việc
 

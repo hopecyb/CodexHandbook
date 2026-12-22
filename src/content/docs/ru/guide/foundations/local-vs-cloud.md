@@ -10,10 +10,9 @@ sidebar:
   order: 50
 locale: ru
 source_locale: zh-CN
-source_revision: '9569b3c'
-translation_status: stale
+source_revision: 'd894e19'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 Слова «локально» и «в облаке» звучат технически, но смысл прост: локальная работа выполняется на вашем компьютере, а облачная — на удалённой машине.

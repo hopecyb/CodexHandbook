@@ -1,114 +1,118 @@
 ---
 title: Règles Allow et Deny
-description: Contraindre ce que l'Agent peut exécuter avec des règles de commandes et de chemins — habitudes personnelles et lignes de base d'équipe.
+description: Utiliser la fonction expérimentale prefix_rule pour décider quelles commandes peuvent s'exécuter hors du bac à sable, nécessitent une approbation ou sont interdites.
 locale: fr
 source_locale: zh-CN
-source_revision: "521ecc9"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: '4d26d48'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 legacyVerification:
   status: verified
   products: CLI / App
-  basis: La documentation actuelle des permissions Codex/plugin d'OpenAI continue d'accentuer la couche entre actions lecture/écriture, approbation, frontières de source et contrôle d'accès basé sur les rôles ; cette page ne déclare pas une syntaxe de fichier de règles spécifique et explique allow/deny comme un modèle de frontière d'exécution, distinct du bac à sable, l'approbation et les flux de revue d'équipe.
-  checkedAt: '2026-07-26'
+  basis: "Comparaison avec la documentation actuelle des Rules expérimentales : `.rules`, `prefix_rule`, les trois valeurs de decision, les couches de configuration actives et `codex execpolicy check` ; les chemins et le réseau ne sont plus présentés à tort comme des capacités des Rules."
+  checkedAt: '2026-11-19'
 ---
-Les **Rules** déclarent dans la configuration ou les fichiers projet quelles commandes shell, chemins et appels d'outils sont **autorisés ou interdits**, réduisant l'approbation manuelle à chaque fois tout en empêchant l'automatisation dangereuse.
+Les **Rules (règles)** constituent la politique, actuellement expérimentale, de sortie des commandes hors du bac à sable. Un fichier `.rules` utilise `prefix_rule` pour décider si une commande qui demande à s'exécuter hors du bac à sable relève de `allow`, `prompt` ou `forbidden`. Ce n'est pas un système allow/deny général pour les chemins, le réseau ou n'importe quel outil.
 
 ## Contenu
 
-- Comment fonctionnent les règles Allow / Deny
-- Relation avec le bac à sable, les dialogues d'approbation et `AGENTS.md`
-- Exemples de règles d'équipe
+- Fonctionnement de `allow` / `prompt` / `forbidden`
+- Relation avec le bac à sable, les fenêtres d'approbation et `AGENTS.md`
+- Exemple de règles d'équipe
 
 ## Ce que les règles font réellement
 
-Si « règles » semble abstrait, commencez ici : convenir à l'avance de ce que Codex peut et ne peut pas faire, au lieu de juger et cliquer approuver à chaque fois.
+Une règle décide à l'avance, lorsque Codex veut faire sortir une commande du bac à sable actuel, s'il faut l'autoriser directement, demander à chaque fois ou la bloquer.
 
-Leur valeur est principalement double :
+Leur intérêt est principalement double :
 
-- Réduire les confirmations répétées pour les opérations quotidiennes à faible risque
-- Bloquer les opérations à haut risque qui ne devraient pas s'exécuter automatiquement
+- réduire les confirmations répétées pour des opérations à faible risque qui ont lieu tous les jours ;
+- arrêter d'avance les opérations à haut risque qui ne devraient pas se produire automatiquement.
 
 ## Types de règles (conceptuels)
 
-| Type | Exemple |
+| decision | Comportement |
 |---|---|
-| Liste d'autorisation de commandes | Autoriser `npm test`, `git status` |
-| Liste de refus de commandes | Interdire `rm -rf`, `curl \| bash` |
-| Chemins | Interdire l'écriture `../`, interdire la lecture `~/.ssh` |
-| Réseau | Interdire l'outbound ou autoriser uniquement les domaines de registre |
+| `allow` | La commande correspondante peut s'exécuter hors du bac à sable, sans nouvelle demande |
+| `prompt` | Chaque correspondance demande une approbation |
+| `forbidden` | Blocage direct, sans fenêtre d'approbation |
 
-Comparer avec [Matrice des permissions](/fr/guide/reference/permission-matrix/) : les règles sont une application **configurable** ; la matrice décrit les **réglages par défaut courants**.
+Les règles ne comparent que le préfixe des arguments de la commande. Les droits de lecture et d'écriture sur les chemins relèvent du bac à sable ; le réseau relève du bac à sable, de l'approbation ou de la politique de l'organisation ; MCP et les autres outils ont aussi leurs propres permissions. En consultant la [matrice des permissions](/fr/guide/reference/permission-matrix/), ne fusionnez pas ces couches en un seul mécanisme.
 
 ## Couches recommandées
 
 ```text
-Politique gérée organisation (ne peut pas être annulée)
+Politique gérée par l'organisation (non contournable)
     ↓
-Règles projet + AGENTS.md (revue Git)
+rules de la couche de configuration active + AGENTS.md (rôles différents)
     ↓
-Supplément de liste d'autorisation personnelle (local uniquement)
+rules de la couche utilisateur (par exemple ~/.codex/rules/default.rules)
     ↓
-Contraintes de prompt de tâche unique
+Contraintes du prompt de la tâche unique
 ```
 
 ## Idées reçues courantes
 
-### Les règles ne visent pas seulement moins de dialogues
+### Les règles ne servent pas seulement à réduire les fenêtres
 
-Beaucoup entendent d'abord « liste d'autorisation » et pensent que l'objectif est moins de popups.
+Beaucoup, en entendant « liste d'autorisation », pensent que le but est d'avoir moins de fenêtres et moins d'interruptions.
 
-Moins de popups n'est qu'une partie ; plus important est d'autoriser les actions à faible risque et bloquer les actions à haut risque.
+Ce n'est qu'une partie ; l'essentiel est de laisser passer les actions à faible risque et d'arrêter les actions à haut risque.
 
 ### Les règles ne sont pas le bac à sable
 
-Le bac à sable limite « jusqu'où vous pouvez aller » ; les règles conviennent de « quelles actions ne devraient pas arriver en principe ».
+Le bac à sable limite « ce qu'on peut toucher au maximum » ; les Rules décident seulement si une commande correspondante peut en sortir. Les limites sur les chemins et le réseau restent à placer dans le bac à sable, les permissions et la configuration gérée.
 
-Utilisez les deux ; ne choisissez pas l'un pour remplacer l'autre.
+Utilisez-les ensemble plutôt que de choisir l'un à la place de l'autre.
 
-### Les lignes de base d'équipe ne peuvent pas vivre sur la machine d'une personne
+### Le socle d'équipe ne peut pas rester sur la machine d'une seule personne
 
-Si seules vos règles locales connaissent « pas de push » ou « ne pas toucher `.env` », les autres peuvent encore intervenir.
+Si seules vos règles locales savent qu'il est « interdit de faire un push » ou de « toucher `.env` », les autres peuvent toujours tomber dans le piège.
 
-Les lignes de base d'équipe devraient vivre où elles peuvent être revues.
+Le socle d'équipe doit reposer sur une configuration gérée ou une configuration de projet de confiance, soumise à revue. Le dossier `<repo>/.codex/rules/` du projet n'est chargé que si la couche de configuration de ce projet est approuvée.
 
-## Exemple d'équipe (illustratif — pas prêt à copier-coller)
+## Exemple d'équipe (illustratif, pas à copier tel quel)
 
 **Autoriser :**
 
-- Installation de dépendances **dans le projet** via le gestionnaire de paquets
-- Scripts de test depuis la documentation
+- l'installation par le gestionnaire de paquets de dépendances **propres au projet** ;
+- l'exécution des scripts de test décrits dans la documentation.
 
-**Interdire :**
+**Refuser :**
 
 - `git push`, `git reset --hard`
-- Lecture/écriture `.env*` (sauf tâche explicite)
-- Requêtes POST vers l'internet public contenant le contenu du dépôt
+- la lecture et l'écriture de `.env*` (sauf tâche explicite)
+- les requêtes POST vers l'internet public contenant des éléments du dépôt
 
-Les règles devraient vivre dans des fichiers revus par l'équipe, pas seulement dans un accord verbal.
+Les règles doivent être écrites dans des fichiers que l'équipe peut relire, pas seulement convenues oralement ; la syntaxe réelle figure dans [règles de commandes](/fr/guide/customization/rules/command-rules/).
 
 ## Erreurs courantes
 
-- Liste d'autorisation trop large (autoriser `bash` est comme tout autoriser)
-- Seulement deny, pas allow — encore trop d'approbations
+- Liste d'autorisation trop large (faire correspondre directement un wrapper shell peut amplifier le risque)
+- Seulement des refus et aucune autorisation : les approbations restent trop nombreuses
 - Règles en contradiction avec `AGENTS.md`
+- Employer les Rules à la place de la configuration des permissions sur les chemins, le réseau ou MCP
 
 ## Pour commencer
 
-En organisant les règles, vous n'avez pas besoin d'une politique complète le premier jour. Ces deux étapes suffisent :
+Au début, inutile de bâtir une politique complète. Ces deux étapes suffisent :
 
-1. Lister explicitement 3–5 commandes quotidiennes à faible risque
-2. Lister quelques actions à haut risque que vous ne voulez jamais automatiser
+1. énumérer explicitement 3 à 5 commandes exécutées tous les jours et à faible risque ;
+2. énumérer explicitement quelques actions à haut risque qui ne doivent jamais s'exécuter automatiquement.
 
-Exécuter d'abord la frontière minimale ; affiner plus tard.
+Faites d'abord fonctionner cette limite minimale, puis affinez.
 
-## Frontières de sécurité
+## Limites de sécurité
 
-- Les règles **ne peuvent pas** remplacer la revue de code et la protection de branche
-- Les prompts malveillants peuvent tenter de contourner les règles — garder des restrictions strictes par défaut dans le bac à sable
-- Les changements de règles passent par PR ; traiter comme les changements CI
+- Les règles **ne remplacent pas** la revue de code ni la protection de branche
+- Les Rules restent expérimentales : après une mise à jour, relancez les tests des règles
+- Un prompt malveillant peut pousser l'Agent à tenter de contourner les règles : gardez un bac à sable strict par défaut
+- Les changements de règles passent par une PR ; traitez-les comme une modification de la CI
 
-De bonnes règles allow/deny indiquent à l'avance quelles actions sont raisonnables et quelles ne devraient pas arriver.
+De bonnes règles allow/deny disent clairement à l'avance quelles actions sont raisonnables et lesquelles ne doivent pas se produire.
+
+## Source officielle
+
+- [OpenAI : Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)

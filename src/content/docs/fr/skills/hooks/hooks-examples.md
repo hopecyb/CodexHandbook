@@ -7,10 +7,9 @@ legacyVerification:
   checkedAt: '2026-08-25'
 locale: fr
 source_locale: zh-CN
-source_revision: 'a8abc38'
-translation_status: stale
+source_revision: '95d5398'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: '2026-10-26'
 ---
 Ce chapitre ne contient plus les anciens noms d’événements et champs de configuration donnés à titre indicatif. L’exemple suit la structure officielle actuelle de `hooks.json` et comprend des tests exécutables.
 

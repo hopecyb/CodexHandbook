@@ -8,13 +8,12 @@ title: Diagnose before fixing
 description: Production issues and stubborn bugs—build an evidence chain before changing code.
 locale: en
 source_locale: zh-CN
-source_revision: '18193b0'
-translation_status: stale
-translated_at: 2026-07-26
-reviewed_at: 2026-10-25
+source_revision: '884f0ca'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
-Asking Codex to fix a bug immediately often leads to substantial rework. The diagnostic workflow emphasizes: **symptoms → hypotheses → evidence → minimal fix**.
+Changing code to fix a bug before the root cause is confirmed can easily introduce unrelated changes and leaves later judgments without a baseline for comparison. Our editorial suggestion is: **symptoms → hypotheses → evidence → minimal fix**. This site has no statistics on “rework rates”; the order is meant to make the work easier to review, not to guarantee results.
 
 ## When to use
 

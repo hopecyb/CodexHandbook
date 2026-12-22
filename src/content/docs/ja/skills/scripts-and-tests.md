@@ -8,10 +8,9 @@ title: scripts/ とテスト
 description: Skill に同じ手順を確実に実行するスクリプトを追加し、挙動を検証する。
 locale: ja
 source_locale: zh-CN
-source_revision: '05a2f68'
-translation_status: stale
+source_revision: '3dc133c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 ---
 
 最初はすべてを `SKILL.md` に書きたくなります。単純なフローではそれで足りますが、**安定・反復・検証可能**に実行すべきステップがあるなら、文章よりスクリプトが信頼できます。

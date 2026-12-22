@@ -3,10 +3,9 @@ title: 샌드박스와 네트워크
 description: 실행 격리·네트워크 접근과 위험 경계를 이해합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '2cf2c46'
-translation_status: stale
+source_revision: '897c139'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 sidebar:
   order: 80
 legacyVerification:

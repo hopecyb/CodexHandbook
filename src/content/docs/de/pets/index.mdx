@@ -1,52 +1,53 @@
 ---
 title: Codex-Haustiere
-description: "Verstehe Codex Pets: was sie sind, wie sie funktionieren und worauf du beim Installieren oder Erstellen achten solltest."
+description: "Codex Pets verständlich erklärt: was sie sind, wie sie funktionieren und worauf du beim Installieren und Erstellen achten solltest."
 locale: de
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-09-20
-source_revision: '9f607af'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: 'e4a422c'
 contentType: guide
-editorialStatus: review
+editorialStatus: verified
 verification:
-  kind: editorial
-  checkedAt: "2026-09-18"
-  summary: "Format- und Wiederherstellungsgrenzen wurden ergänzt; Installation, Animationswiedergabe und Deinstallation wurden hier aber noch nicht mit einem konkreten Client und Pet-Paket getestet. Verzeichnisse und Menüs sind anhand der Zielversion zu prüfen."
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: "Mit den offiziellen Seiten zu Pets und Commands abgeglichen; Hauptwege sind jetzt Erstellen in der Desktop-App, Upload im Web und CLI-Befehle. Das private Verzeichnisformat wird nicht als öffentlicher Vertrag behandelt."
+  evidence:
+    - label: OpenAI Pets
+      href: https://learn.chatgpt.com/docs/pets
+    - label: OpenAI Commands
+      href: https://learn.chatgpt.com/docs/reference/commands
 ---
 
-Diese Site hat die Kompatibilität eines bestimmten Clients und Pet-Pakets noch nicht getestet. Notiere zuerst Versionen und Herkunft und prüfe die tatsächlichen Ergebnisse mit dem [Kompatibilitäts- und Wiederherstellungsprotokoll](/de/guide/reference/resource-compatibility/). Die Abbildung erklärt nur den Aufbau; sie ist keine Formatgarantie für jede Version.
-
-
-Codex Pets sind animierte Begleiter im Codex-Client. Sie sind keine Modellfähigkeit und kein Automatisierungswerkzeug, sondern lokale visuelle Ressourcen. Der Client kann damit Zustände ausdrücken, etwa laufende Arbeit, Warten, Abschluss, Fehler oder eine blockierte Aufgabe, die deine Eingabe braucht.
+Codex Pets sind animierte Begleiter in der Oberfläche von ChatGPT/Codex. Sie sind keine Modellfähigkeit und ändern weder Berechtigungen noch Aufgaben oder Ausgaben des Agents. Die aktuellen öffentlichen Einstiege sind Erstellen, Hochladen oder Auswählen im Produkt; ein Verzeichnis `~/.codex/pets` musst du nicht von Hand aufbauen.
 
 ![Illustration: ein kleines Pixel-Art-Haustier sitzt am Rand eines Codex-Codefensters](/illustrations/de/pets-hero.webp)
 
-Dieser Abschnitt ist als Einführung gedacht. Er erklärt das Grundkonzept, die übliche Paketstruktur, Sicherheitsgrenzen bei der Installation und die Beziehung zwischen Grafik und Metadaten beim Erstellen eines Pets. Diese Website stellt keine Ressourcenliste bereit und behandelt keine externe Galerie als offizielle Quelle.
+Dieser Abschnitt erklärt die aktuellen öffentlichen Einstiege, Dateigrenzen und die Sicherheit von Assets. Diese Website stellt keine Ressourcenliste bereit und behandelt externe Sammlungen nicht als offizielle Quelle.
 
-## Übliche Bestandteile
+## Aktuelle öffentliche Einstiege
 
 ![Illustration: eine offene Ressourcenbox, aus der drei Dinge schweben – eine Metadatenkarte, ein Animations-Spritesheet und eine Lizenzrolle](/illustrations/de/pets-anatomy.webp)
 
-Ein Pet lässt sich meist als kleines lokales Paket verstehen:
+| Oberfläche | Einstieg | Hinweis |
+|---|---|---|
+| Desktop-App | Settings → Pets → Create pet | Erstellen und Verwalten im Produkt; die Oberfläche ändert sich je nach Version |
+| ChatGPT Web | Settings → Personalization → Pet → Upload pet | Eine einzelne transparente Spritesheet-Datei nach Spezifikation hochladen |
+| CLI | `/pets` oder `/pet` | Erfordert iTerm2 3.6+, Kitty graphics oder Sixel; in tmux/Zellij nicht verfügbar |
 
-- `pet.json`: Metadaten wie Identität, Anzeigename, Beschreibung und Animationspfad.
-- `spritesheet.webp`: ein Bildatlas mit mehreren Animationsframes, die der Client anhand eines festen Rasters liest.
-- Pet-Ordner: das Verzeichnis, das Metadaten und Assets zusammenhält.
+Der Upload im Web verlangt derzeit **1536 × 1872 px, transparenten Hintergrund, PNG oder WebP, höchstens 20 MiB**. Web Pets erscheinen nur in unterstützten ChatGPT Work chats; eigene Desktop-Pets werden lokal gespeichert und nicht automatisch mit dem Web synchronisiert. Die IDE-Erweiterung bietet weder Pet picker noch schwebende Pets. Das sind datierte Produktfakten; maßgeblich bleiben die Hinweise in der Oberfläche.
 
-So betrachtet ist ein Codex Pet eher ein Theme-Asset oder kleines visuelles Widget als ein Netzwerkprogramm.
+## Warum das Wissen nützt
 
-## Warum die Struktur wichtig ist
+Wer den Aufbau von Pets kennt, kann drei Dinge besser beurteilen:
 
-Die Struktur von Pets hilft bei drei praktischen Fragen:
-
-- Beim Installieren: wohin Dateien gehören und welche Skripte man vorsichtig prüfen sollte.
-- Beim Debuggen: warum ein Pet nicht erscheint oder eine Animation nicht abgespielt wird.
-- Beim Erstellen: wofür Frames, transparenter Hintergrund, Metadaten und Lizenzhinweise zuständig sind.
+- Beim Aktivieren: den richtigen Einstieg im Produkt wählen und keine Installationsskripte unbekannter Herkunft ausführen.
+- Bei der Fehlersuche: Kontofreischaltung, Client-Version, Terminalkompatibilität und Dateigrenzen prüfen.
+- Beim Erstellen: transparenten Hintergrund, Leinwandgröße und Asset-Lizenzen beachten.
 
 ## Leseweg
 
-1. [Ein Codex Pet installieren](./install/): Ordner, Aktivierung und Sicherheitschecks verstehen.
-2. [Ein Codex Pet erstellen](./create/): verstehen, wie Artwork zu einer ladbaren Ressource wird.
+1. [Ein Codex Pet aktivieren oder hochladen](./install/): die drei Wege über Desktop, Web und CLI.
+2. [Ein Codex Pet erstellen](./create/): das Einzelbild für den aktuellen Web-Upload vorbereiten und Herkunft und Lizenz festhalten.
 
-Pets als kleine, klare lokale Pakete zu behandeln ist stabiler, als unbekannte Befehle einzufügen, und langfristig leichter zu pflegen.
+Das private Verzeichnisformat `pet.json + spritesheet.webp` aus älteren Anleitungen kommt im aktuellen öffentlichen Vertrag nicht vor. Es kann aus früheren Versionen, internen Implementierungen oder Community-Werkzeugen stammen; behandle es nicht als allgemeine Installationsmethode, solange die Zielversion keine überprüfbare Beschreibung liefert.

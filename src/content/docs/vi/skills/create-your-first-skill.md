@@ -8,10 +8,9 @@ title: Tạo Skill đầu tiên
 description: Làm từ đầu một Skill pr-review có thể commit, gồm kiểm thử và chia sẻ nhóm.
 locale: vi
 source_locale: zh-CN
-source_revision: 'aa4baf7'
-translation_status: stale
+source_revision: 'dd4569d'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Nếu bạn đã biết giao Tác vụ nhưng chưa từng làm Skill thật, trang này nói cách làm cơ bản cho Skill đầu tiên.

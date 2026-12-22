@@ -3,8 +3,8 @@ title: Rückgängig machen und wiederherstellen
 description: Bei unbefriedigendem Ergebnis sicher zurückrollen.
 locale: de
 source_locale: zh-CN
-source_revision: "8aa3171"
-translation_status: stale
+source_revision: '4d736a5'
+translation_status: draft
 translated_at: '2026-09-20'
 sidebar:
   order: 100
@@ -13,7 +13,6 @@ legacyVerification:
   products: App / CLI / IDE
   basis: Gegen die verifizierten Einstiegsabschnitte zu Freigaben, Ergebnisprüfung, Fehlerwiederherstellung und Git/Arbeitsbereich abgeglichen. Diese Seite beschreibt nur das stabile Vorgehen „anhalten, Umfang prüfen, Rückgängig bevorzugen, sicheren Zustand wiederherstellen“ und legt keinen festen Undo-Einstieg eines Clients fest.
   checkedAt: '2026-07-26'
-reviewed_at: 2026-10-26
 ---
 
 Beim ersten Codex-Einsatz fürchten viele: Es ändert falsch — komme ich zurück?

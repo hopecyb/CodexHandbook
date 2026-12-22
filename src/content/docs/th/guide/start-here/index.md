@@ -8,10 +8,9 @@ title: เริ่มต้นที่นี่
 description: ทำความเข้าใจว่า Codex คืออะไร เหมาะกับใคร และเลือกเส้นทางการเรียนรู้ของคุณ
 locale: th
 source_locale: zh-CN
-source_revision: "953fb89"
-translation_status: stale
+source_revision: '23cfb81'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 1
 ---

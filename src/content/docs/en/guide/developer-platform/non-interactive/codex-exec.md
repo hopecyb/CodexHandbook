@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "CLI"
   basis: "Compared with current Non-interactive mode and Developer commands documentation for Stable `codex exec`, `--cd` / `-C`, the default read-only sandbox, `workspace-write`, JSONL, and schema output."
-  checkedAt: "2026-08-26"
-reviewed_at: "2026-10-25"
+  checkedAt: "2026-11-19"
 title: codex exec
 description: Non-interactive execution entry—dispatch a complete task once in scripts and CI.
 locale: en
 source_locale: zh-CN
-source_revision: '6d7c481'
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '6749824'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 ---
@@ -71,7 +70,7 @@ Runs use a read-only sandbox by default. To permit workspace writes explicitly:
 codex exec --cd . --sandbox workspace-write "Fix the failing test; modify only src/auth and tests/auth"
 ```
 
-Progress is written to `stderr` and the final response to `stdout`. Use `--json` for the full machine-readable event stream, `-o` / `--output-last-message` for only the final response file, and `--output-schema` when downstream code requires stable fields.
+Progress is written to `stderr` and the final response to `stdout`. Use `--json` for the full machine-readable event stream (a JSONL event stream, not a single business object), `-o` / `--output-last-message` for only the final response file, and `--output-schema` when downstream code requires stable fields.
 
 Principles:
 

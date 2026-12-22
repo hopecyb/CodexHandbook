@@ -3,17 +3,16 @@ title: 서브 에이전트
 description: 경계가 명확한 하위 작업을 독립 컨텍스트에 위임하고, 주 Agent가 근거를 종합하고 충돌을 해결하며 최종 검수합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: 'b1cefc0'
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '3e1a772'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
 legacyVerification:
   status: verified
   products: App / CLI / IDE
   basis: 현재 Codex 서브 에이전트 공식 설명과 대조했습니다. 이 페이지는 컨텍스트 격리, 권한 상속, 활동 화면, token 비용과 병렬 쓰기 충돌을 명확히 설명하며, 최종 종합과 검증 책임은 주 Agent에 둡니다.
-  checkedAt: '2026-08-26'
-reviewed_at: '2026-10-26'
+  checkedAt: '2026-11-19'
 ---
 
 **서브 에이전트(Subagent)**는 주 Agent가 명확한 하위 문제 하나를 위해 시작하는 독립적인 작업 단위입니다. 자체 컨텍스트에서 작업하고 완료 후 결론과 근거를 주 스레드에 돌려줍니다. 전체적인 결정과 최종 검수 책임은 여전히 주 Agent에게 있습니다.
@@ -34,7 +33,7 @@ reviewed_at: '2026-10-26'
 
 현재 Codex 버전은 기본적으로 서브 에이전트 기능을 제공하며, 데스크톱 App, CLI, IDE의 해당 화면에서 활동을 볼 수 있습니다. 화면 구성은 바뀔 수 있지만 사용 방법의 핵심은 안정적입니다. Codex에 독립적인 하위 작업을 명시적으로 위임하고, 주 스레드에 결과 종합을 맡기세요.
 
-CLI에서는 `/agent`로 스레드를 보거나 전환할 수 있습니다. IDE는 지원 화면에 백그라운드 Agent를 표시하고, 데스크톱 App은 작업 중 스레드 활동을 보여 줍니다. 특정 컨트롤이 보이는지는 현재 클라이언트와 계정 기능에 따라 확인하세요.
+CLI에서는 `/agents`로 스레드를 보거나 전환할 수 있습니다. IDE는 지원 화면에 백그라운드 Agent를 표시하고, 데스크톱 App은 작업 중 스레드 활동을 보여 줍니다. 특정 컨트롤이 보이는지는 현재 클라이언트와 계정 기능에 따라 확인하세요.
 
 ## 언제 작업을 나눌 가치가 있나
 

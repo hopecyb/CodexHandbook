@@ -8,10 +8,9 @@ title: Cách chọn phương thức mở rộng
 description: Chọn lời nhắc, AGENTS.md, Skill, MCP, Hook, Plugin hoặc Scheduled task dựa trên thứ bạn muốn duy trì hoặc tự động hóa.
 locale: vi
 source_locale: zh-CN
-source_revision: 'ef86d5a'
-translation_status: stale
+source_revision: '07c52ee'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 Khi có nhiều cơ chế mở rộng, sai lầm thường gặp nhất là chọn tên công nghệ trước, rồi mới tìm vấn đề để áp dụng. Thứ tự vững chắc hơn là hỏi trước: **Rốt cuộc tôi muốn giữ lại điều gì, hoặc muốn điều gì tự động xảy ra?**

@@ -2,15 +2,14 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: สภาพแวดล้อม Cloud
 description: กำหนด runtime, dependency, setup, cache และจุดเริ่มต้นของ repository สำหรับ Codex Cloud
 locale: th
 source_locale: zh-CN
-source_revision: "1745f70"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '80b437f'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
 ---
@@ -54,10 +53,10 @@ Cloud อาจเก็บสถานะ container ไว้ใน cache ส�
 
 การแก้ setup, maintenance, ตัวแปรสภาพแวดล้อม หรือ secrets จะทำให้ cache หมดอายุอัตโนมัติ หากการเปลี่ยนแปลงใน repository ทำให้ cache ใช้ร่วมกันไม่ได้ ให้กด **Reset cache** ด้วยตนเอง Cache ของสภาพแวดล้อม Business และ Enterprise อาจใช้ร่วมกันระหว่างผู้ใช้ที่มีสิทธิ์เข้าถึง การรีเซ็ตจึงกระทบผู้ใช้คนอื่นใน workspace ได้
 
-## ตัวแปรสภาพแวดล้อมและ Secret
+## ตัวแปรสภาพแวดล้อมและ Network secret
 
-- ตัวแปรสภาพแวดล้อมมีผลตลอดขั้น setup และ Agent
-- Secret ถอดรหัสเฉพาะขั้น setup และจะถูกนำออกก่อน Agent เริ่ม
+- ค่าจริงของ direct environment variable โปรแกรมในสภาพแวดล้อมอ่านได้ ใช้ได้ทั้งขั้น setup และขั้นงาน
+- network secret เปิดให้ Agent เห็นเพียง placeholder โดย proxy จะแทนด้วยค่าจริงเฉพาะในคำขอ HTTPS ที่ตรงกับเป้าหมายที่อนุญาต และใช้ได้ทั้งขั้น setup และขั้นงาน
 - ขั้น setup เข้าถึงอินเทอร์เน็ตได้
 - ขั้น Agent ปิดอินเทอร์เน็ตโดยค่าเริ่มต้น และเปิดแยกตามสภาพแวดล้อมได้
 
@@ -76,5 +75,5 @@ Cloud อาจเก็บสถานะ container ไว้ใน cache ส�
 
 ## แหล่งข้อมูลทางการ
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [อิมเมจ codex-universal](https://github.com/openai/codex-universal)

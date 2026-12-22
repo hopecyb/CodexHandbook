@@ -3,17 +3,16 @@ title: Codex exec
 description: Point d'entrée d'exécution non interactive — dispatcher une tâche complète une fois dans scripts et CI.
 locale: fr
 source_locale: zh-CN
-source_revision: '6d7c481'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: '2026-10-26'
+source_revision: '6749824'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 10
 legacyVerification:
   status: verified
   products: CLI
   basis: 'Comparaison avec les pages officielles actuelles Non-interactive mode et Developer commands : statut Stable de `codex exec`, `--cd` / `-C`, bac à sable en lecture seule par défaut, `workspace-write`, JSONL et sortie selon un schéma.'
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Si `codex` interactif est le chat pendant que vous travaillez, **`codex exec`** est plus proche de confier un job ponctuel et obtenir un résultat à la fin.
@@ -71,7 +70,7 @@ Par défaut, l'exécution utilise un bac à sable en lecture seule. Pour autoris
 codex exec --cd . --sandbox workspace-write "Réparer les tests en échec, modifier uniquement src/auth et tests/auth"
 ```
 
-La progression est écrite sur `stderr` et la réponse finale sur `stdout`. Utilisez `--json` pour transmettre le flux complet d’événements à un programme, ou `-o` / `--output-last-message` pour enregistrer seulement le dernier message dans un fichier. Ajoutez `--output-schema` si des champs stables sont nécessaires.
+La progression est écrite sur `stderr` et la réponse finale sur `stdout`. Utilisez `--json` pour transmettre le flux complet d’événements à un programme (un flux d'événements JSONL, et non un unique objet métier), ou `-o` / `--output-last-message` pour enregistrer seulement le dernier message dans un fichier. Ajoutez `--output-schema` si des champs stables sont nécessaires.
 
 Principes :
 

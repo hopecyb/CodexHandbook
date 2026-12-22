@@ -3,17 +3,16 @@ title: 構造化出力
 description: exec の結果を機械が解析可能に——下流ステップ、ダッシュボード、ゲート向け。
 locale: ja
 source_locale: zh-CN
-source_revision: "e80b5d7"
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '68a69d7'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: CLI / API
-  basis: OpenAI API 現行モデル比較ドキュメントは依然 `Structured outputs` 能力を列挙。本ページは「非対話タスクの安定出力インターフェース設計」一般実践に限定。例の JSON schema、検証、フォールバックは実装パターンの説明。
-  checkedAt: '2026-07-26'
+  basis: 現在の Non-interactive mode と CLI reference に照合し、`--output-schema`、`-o/--output-last-message`、`--json` の JSONL イベントストリームの用途を確認済みです。
+  checkedAt: '2026-11-19'
 ---
 
 自動化を初めて組むと、Codex に「それらしい文章」を出させる前提にしがちです。人が読むには足りますが、スクリプトには不向きです。
@@ -25,7 +24,7 @@ legacyVerification:
 ## 本ページの内容
 
 - いつ JSON / Markdown 表 / 固定フィールドを要求するか
-- Prompt で schema をどう定義するか
+- `--output-schema` で JSON Schema を指定する方法
 - 解析失敗時のフォールバック
 
 ## よくある誤解
@@ -47,79 +46,122 @@ JSON、schema は実装上の細部へのこだわりではなく、次がスク
 
 ## 最小実用手順
 
-Prompt 末尾にフォーマット要求を固定：
+まず、出力インターフェースをバージョン管理する JSON Schema として保存します。たとえば `schemas/review-output.json` です。
 
-```text
-…（タスク本文）…
-
-出力要求：
-- JSON オブジェクトのみ出力。markdown コードフェンスは不要
-- フィールド：{"pass": boolean, "findings": [{"severity":"P0|P1|P2", "file":"", "message":""}]}
-- 問題なしなら findings は空配列
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pass", "findings"],
+  "properties": {
+    "pass": { "type": "boolean" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "message"],
+        "properties": {
+          "severity": { "enum": ["P0", "P1", "P2"] },
+          "file": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}
 ```
 
-Shell での解析（参考例）：
+CLI に最終メッセージを検証させてファイルに書き出し、下流で業務上の条件を検証します。
 
 ```bash
-result=$(codex exec --cd . "$(cat prompts/structured-review.md)")
-echo "$result" | jq -e '.pass == true'
+mkdir -p artifacts
+tmp=$(mktemp artifacts/.review.XXXXXX)
+if codex exec --cd . \
+    --output-schema schemas/review-output.json \
+    --output-last-message "$tmp" \
+    "$(cat prompts/structured-review.md)" \
+  && jq -e '.pass == true' "$tmp" >/dev/null; then
+  mv "$tmp" artifacts/review.json || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+一時ファイルは正式な artifact と同じディレクトリに置き、コマンド、schema、業務条件のすべてが通った場合にだけアトミックに置き換えます。失敗時は非ゼロの終了コードを保ち、古い artifact を今回の結果と取り違えることもありません。prompt には引き続きフィールドの意味を書きますが、形式の制約は schema が基準です。
+
+## 三つの出力を区別する
+
+| 入口 | 得られるもの | 向く用途 |
+|---|---|---|
+| デフォルトの stdout | 人が読める最終メッセージ | ターミナルでの確認、単純なパイプ |
+| `-o` / `--output-last-message` | 最終メッセージだけを指定ファイルに書き出す | artifact、`--output-schema` との併用 |
+| `--json` | 実行過程の JSONL イベントストリーム | 進捗、ツール呼び出し、テレメトリの処理。単一の業務 JSON オブジェクトではない |
 
 ## よくある落とし穴
 
-### 1. 「JSON を出力」とだけ言い「JSON だけ」と言わない
+### 1. prompt で「JSON を出力して」と言うだけに頼る
 
-モデルが先に説明し、その後 JSON——解析が壊れます。
+結果に説明が混ざったり、フィールドがずれたりすることがあります。現在の CLI では `--output-schema` を優先してください。prompt だけの方法は、古いバージョンとの互換用にとどめます。
 
 ### 2. 今日と明日でフィールド名が違う
 
-スクリプトがフィールドに依存するなら、schema はインターフェースとして保守。
+スクリプトがあるフィールドに依存したら、schema はその場で気軽に変えず、インターフェースとして保守してください。
 
-### 3. 構造化出力で曖昧問題を全部解決できると思う
+### 3. 構造化出力で曖昧な問題を全部解決できると思う
 
-解くのは「形式の安定」。タスク定義が曖昧なら、JSON も安定して曖昧な結果を返します。
+解けるのは「形式の安定」です。タスク自体の定義が曖昧なら、JSON でも曖昧な結果が安定して返るだけです。
 
 ## 推奨ワークフロー
 
 ```text
-schema 定義（バージョン v1）
+schema を定義（バージョン v1）
     → prompt が schema ファイルを参照 @schemas/review-output.json
-    → exec 実行
+    → exec を実行
     → jq / カスタム validator で検証
     → 不合格なら exit 1
 ```
 
-大きな出力はファイルパスフィールドを要求し、Agent が `artifacts/` に書き、CI が artifact をアップロード。
+大きな出力はファイルパスのフィールドを要求し、Agent に `artifacts/` へ書かせて、CI で artifact をアップロードできます。
 
 ## 判断方法
 
-出力を「次のプログラム」が消費するなら構造化を。人が読んで議論するなら自由文で自然。
+出力を「次のプログラム」が引き続き使うなら、できるだけ構造化します。  
+主に人が読んで議論する結果なら、自由文の方が自然なのが普通です。
 
-結果をプログラムに渡し続ける限り、約束したフィールドで安定返却させるべきです。
+結果をプログラムに渡して処理し続ける限り、決めておいたフィールドで Codex に安定して返させるべきです。
 
 ## SDK との比較
 
-| | CLI + JSON prompt | SDK |
+| | CLI + output schema | SDK |
 |---|---|---|
 | 統合コスト | 低 | 中 |
-| 型安全 | 約束 + 検証 | SDK 型を利用可 |
+| 型安全 | 約束 + 検証 | SDK の型を利用可 |
 | 向く用途 | CI スクリプト | マルチテナントサービス |
 
 [SDK 概要](/ja/guide/developer-platform/sdk-overview/) を参照。
 
 ## よくあるミス
 
-- モデル出力に説明文が混ざり JSON 解析失敗——prompt で「JSON のみ」を強調
-- Schema 変更でバージョン未更新。旧 CI が誤解析
-- 秘密鍵を JSON フィールドでログに返す
-- 解析失敗時の明確な終了挙動が未設計
+- prompt だけで JSON を制約し、モデルが説明を混ぜて解析に失敗する
+- Schema を変更してもバージョンを上げず、古い CI が誤解析する
+- 秘密鍵を JSON フィールドに入れてログに返す
+- 解析失敗時の明確な終了動作を設計していない
 
 ## 受け入れチェックリスト
 
-- [ ] schema ファイルまたはフィールド文書がある
-- [ ] CI が解析失敗を明示的に失敗扱い
-- [ ] サンプル出力が `fixtures/` に回帰用保存
-- [ ] [終了コード](/ja/guide/developer-platform/non-interactive/exit-codes-and-retries/) 方針と一致
+- [ ] schema ファイルまたは文書化されたフィールドがある
+- [ ] CI が解析失敗を明示的に失敗扱いにする
+- [ ] サンプル出力を回帰用に `fixtures/` に保存している
+- [ ] [終了コード](/ja/guide/developer-platform/non-interactive/exit-codes-and-retries/)の方針と一致している
 
-## 参考
-- OpenAI structured outputs 一般実践（概念整合）
+## 参考ソース
+- [OpenAI：Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)
+- [OpenAI：CLI reference](https://learn.chatgpt.com/docs/cli/reference)

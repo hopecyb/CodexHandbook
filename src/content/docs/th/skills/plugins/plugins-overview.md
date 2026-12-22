@@ -7,10 +7,9 @@ title: ภาพรวม Plugins
 description: ทำความเข้าใจส่วนประกอบ พื้นผิวที่รองรับ การตรวจหลังติดตั้ง และขอบเขตความน่าเชื่อถือของ Plugin
 locale: th
 source_locale: zh-CN
-source_revision: '4efe5a8'
-translation_status: stale
+source_revision: 'bdec3c7'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 ChatGPT และ Codex ใช้ไดเรกทอรี Plugin สาธารณะเดียวกัน Plugin รวมความสามารถที่เกี่ยวข้องเป็น workflow ที่ค้นพบและติดตั้งได้ ไม่ได้สร้างโปรโตคอลเรียกเครื่องมือชนิดใหม่

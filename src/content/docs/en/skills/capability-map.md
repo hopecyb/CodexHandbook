@@ -8,10 +8,9 @@ title: Extension capability map
 description: 'Understand Codex extensions through eight responsibilities: task, rules, process, tools, guards, distribution, triggering, and parallel work.'
 locale: en
 source_locale: zh-CN
-source_revision: '32771c6'
-translation_status: stale
+source_revision: '9cd3aac'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: "2026-10-25"
 ---
 
 Extension mechanisms are confusing because they appear in one workflow while solving different problems.

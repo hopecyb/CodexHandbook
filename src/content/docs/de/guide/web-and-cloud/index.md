@@ -2,20 +2,19 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Web und Cloud im Überblick
 description: Hauptablauf einer Remote-Aufgabe von Repository-Verbindung und reproduzierbarer Umgebung bis zu Review und Pull Request.
 sidebar:
   order: 13
 locale: de
 source_locale: zh-CN
-source_revision: "86fa0ac"
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '7bba6c1'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
-Codex Cloud führt Codierungsaufgaben in isolierten Cloud-Umgebungen aus. Es eignet sich für Langzeitaufgaben im Hintergrund, parallele Versuche und Arbeit, die über GitHub, GitLab (Beta), Linear oder Slack gestartet wird. Cloud steuert nicht einfach deinen Rechner aus der Ferne und sieht lokale noch nicht gepushte Dateien nicht automatisch.
+Codex Cloud führt Codierungsaufgaben in isolierten Cloud-Umgebungen aus. Es eignet sich für Langzeitaufgaben im Hintergrund, parallele Versuche und Arbeit, die über GitHub, GitLab (Beta), Linear oder Slack gestartet wird. Cloud ist keine „Fernsteuerung deines Rechners“. Erstellst du im Web eine Aufgabe aus einem Remote-Repository, werden lokale, nicht gepushte Dateien nicht automatisch gelesen. Delegierst du aus der IDE in die Cloud, kann der Handoff lokale Quellcodeänderungen aus dem aktuellen Gespräch mitnehmen; prüfe deshalb vor dem Absenden Diff, nicht versionierte Dateien und Secrets.
 
 ![Illustration: Ein Repository im Browser verbindet sich mit isolierten Cloud-Containern; das Ergebnis kommt als Pull-Request-Karte mit grünem Haken zurück](/illustrations/de/web-and-cloud.webp)
 
@@ -65,4 +64,5 @@ Wähle ein Test-Repository ohne Produktionszugangsdaten. Lass Codex nur Dokument
 ## Offizielle Grundlage
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Prompting: IDE handoff](https://learn.chatgpt.com/docs/prompting)

@@ -2,16 +2,15 @@
 legacyVerification:
   status: verified
   products: CLI
-  basis: La documentación de introducción a la CLI de OpenAI Help Center sigue distinguiendo lectura/escritura, ejecución de comandos y límites de sandbox/red según approval modes; esta página se centra en los conceptos de aprobación y sandbox y en las diferencias de riesgo entre escenarios interactivos y sin supervisión, sin fijar como hechos textos de botones o nombres de modo concretos.
-  checkedAt: '2026-07-26'
+  basis: La documentación de introducción a la CLI de OpenAI Help Center sigue distinguiendo lectura/escritura, ejecución de comandos y límites de sandbox/red según approval modes; esta página se centra en los conceptos de aprobación y sandbox, la interacción y las diferencias de riesgo en escenarios sin supervisión, sin fijar como hechos textos de botones o nombres de modo concretos.
+  checkedAt: '2026-11-19'
 title: Aprobaciones y sandbox
 description: Estrategia de aprobación para shell, escritura en disco y red en la CLI, y cómo el sandbox limita el comportamiento del Agent.
 locale: es
 source_locale: zh-CN
-source_revision: "35afd39"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-25
+source_revision: 'c5fe36a'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 ---
@@ -35,27 +34,26 @@ Juntos influyen en si el uso de la CLI es más conservador o si los límites se 
 
 Base conceptual: [permisos y aprobaciones](/es/guide/foundations/permissions-and-approvals/) · [sandbox y red](/es/guide/foundations/sandbox-and-network/)
 
-## Cuándo ocurre la aprobación
+## Cómo entender la combinación predeterminada actual
 
-Puntos típicos de disparo (el producto concreto manda):
+La combinación Auto habitual es `workspace-write + on-request`: la lectura y escritura corrientes y los comandos locales dentro del workspace pueden ejecutarse automáticamente; solo al salir del workspace, acceder a la red o activar otras capacidades restringidas se pide aprobación según la política. Las políticas gestionadas por la organización, los proyectos no confiables y los modos que elijas explícitamente pueden ser más estrictos.
 
-| Tipo de operación | Riesgo | Tendencia por defecto |
+| preset / combinación | Lectura/escritura y comandos corrientes dentro del workspace | Acciones restringidas (fuera del workspace, red, etc.) |
 |---|---|---|
-| Escribir archivos dentro del proyecto | Medio | Suele pedir confirmación |
-| Escribir rutas fuera del proyecto | Alto | Rechazar o confirmar con rigor |
-| Ejecutar shell | Alto | Confirmar el contenido del comando |
-| Red / curl | Alto | Confirmar destino y datos |
-| Llamada a herramienta MCP | Según el servidor | Por granularidad de herramienta |
+| Auto (habitualmente `workspace-write + on-request`) | Normalmente se ejecutan solas | Se pide aprobación o se rechazan según la política |
+| Read-only | Se pueden ejecutar acciones de solo lectura; la escritura queda bloqueada | Se piden permisos más amplios o se rechazan |
+| Full access | Los límites de archivos, comandos y red se amplían enormemente | Normalmente ya no se depende de aprobaciones paso a paso; úsalo solo en entornos de confianza |
+| Configuración gestionada por la organización | Manda la configuración del administrador, que puede ser más estricta que las anteriores | El usuario no puede saltarse los mínimos de la organización |
 
-En modo interactivo tienes opciones como **permitir una vez / permitir en la sesión / rechazar** (los nombres varían según la versión). **No pulses «permitir siempre» en un comando que no entiendas.**
+Las opciones del diálogo de aprobación y su alcance cambian según la versión, las reglas y la política de la organización. **No elijas permitir a largo plazo un comando que no entiendas ni un prefijo demasiado amplio.** Las acciones ya permitidas dentro del sandbox actual normalmente no muestran otra ventana, así que «no apareció ninguna ventana» no equivale a «no hay efectos secundarios».
 
 ## Niveles de sandbox (concepto)
 
 | Intención del nivel | Encaja con |
 |---|---|
-| Estricto / solo lectura | Revisar código no confiable, revisión de solo lectura en CI |
-| Estándar | Repositorio de desarrollo diario |
-| Relajado | Entorno personal de confianza, y conforme a la política de la empresa |
+| `read-only` | Revisar código no confiable, comprobaciones de solo lectura |
+| `workspace-write` | Repositorio de desarrollo diario; limita la escritura al workspace |
+| Full access / danger-full-access | Solo entornos de confianza y tareas que lo necesiten claramente, y conforme a la política de la empresa |
 
 El sandbox puede limitar:
 
@@ -82,7 +80,7 @@ Principios recomendados en CI:
 
 ## Relación con reglas allow/deny
 
-El proyecto puede declarar «comandos previsibles» en [Reglas de permitir y denegar](/es/guide/customization/rules/allow-and-deny-patterns/). **Las reglas deben coincidir con el comportamiento real del producto**; si no, el agente seguirá bloqueado o tendrá permisos demasiado amplios.
+Las Rules experimentales permiten controlar en [Reglas de permitir y denegar](/es/guide/customization/rules/allow-and-deny-patterns/) si un comando que sale del sandbox es allow, prompt o forbidden. Las Rules no se encargan de todos los permisos de rutas, red o MCP, ni sustituyen al sandbox.
 
 ## Errores frecuentes
 
@@ -114,4 +112,5 @@ El problema: el límite de seguridad debe seguir el riesgo de la tarea; no debe 
 Al principio, dejar aprobación y sandbox de la CLI un poco conservadores suele ser más estable. Cuando sepas de verdad qué estás abriendo, puedes flexibilizarlos poco a poco.
 
 ## Fuentes de referencia
-- Documentación de seguridad y sandbox de OpenAI Codex CLI
+- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/sandboxing)
+- [OpenAI: Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

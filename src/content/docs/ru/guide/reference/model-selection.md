@@ -24,10 +24,9 @@ verification:
       href: https://openai.com/index/voyager/
 locale: ru
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: 2026-11-19
-translated_at: 2026-11-19
-source_revision: '20eb508'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '9fea111'
 ---
 
 **Для сложной работы сначала попробуйте GPT‑6.2 Sol, для ясных небольших задач — Luna, а для особенно трудных проблем — GPT‑6.3 Astra. В обычном Chat выберите Instant, Thinking или Pro.** Прежде чем пользоваться соответствующей таблицей, определите поверхность продукта.

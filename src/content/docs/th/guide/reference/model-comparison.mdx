@@ -12,9 +12,15 @@ verification:
   checkedAt: "2026-12-16"
   summary: "ตรวจสอบคำอธิบายโมเดล ผลประเมินที่เผยแพร่ โหมดความเร็ว และอัตราค่าบริการแล้ว เว็บไซต์นี้ไม่ได้ทดสอบโมเดลภายใต้เงื่อนไขเดียวกัน"
   evidence:
-    - label: "คู่มือโมเดลทางการ"
-      href: https://learn.chatgpt.com/docs/model-selection
-    - label: "ผลประเมินที่เผยแพร่"
+    - label: "โมเดล Work และ Codex"
+      href: https://learn.chatgpt.com/docs/models
+    - label: "Fast และ Ultrafast"
+      href: https://learn.chatgpt.com/docs/agent-configuration/speed
+    - label: "อัตราเครดิต Work และ Codex"
+      href: https://learn.chatgpt.com/docs/pricing
+    - label: "ราคา API"
+      href: https://developers.openai.com/api/docs/pricing
+    - label: "ผลประเมินเปิดตัว GPT-6.2"
       href: https://openai.com/index/introducing-gpt-6-2-astra-sol/
     - label: "ประกาศเปิดตัว GPT-6.3 Astra"
       href: https://openai.com/index/introducing-gpt-6-3-astra/
@@ -22,18 +28,11 @@ verification:
       href: https://openai.com/index/voyager/
     - label: "System card ของ GPT-Ada"
       href: https://deploymentsafety.openai.com/gpt-ada
-    - label: "คู่มือความเร็วทางการ"
-      href: https://learn.chatgpt.com/docs/agent-configuration/speed
-    - label: "ราคา API"
-      href: https://developers.openai.com/api/docs/pricing
-    - label: "อัตราเครดิต"
-      href: https://learn.chatgpt.com/docs/pricing
 locale: th
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: 2026-12-16
-translated_at: 2026-12-16
-source_revision: '747c3ba'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '8d9a2a3'
 ---
 
 import ModelRates from '/src/components/ModelRates.astro';
@@ -55,7 +54,7 @@ import ModelRates from '/src/components/ModelRates.astro';
 | **GPT-6 Sol** | เขียนโค้ดและเอกสารทั่วไป ใช้เทียบกับกระบวนการเดิม | Standard / Fast | อินพุตไม่แคชและเอาต์พุตราคาเท่า GPT-6.2 Sol แต่อินพุตที่แคชแพงกว่า |
 | **GPT-6 Luna** | งานประจำที่ขอบเขตชัด: ดึงฟิลด์ แปลงรูปแบบ หรือแก้ไขเล็กน้อย | Standard / Fast | อัตราต่ำสุด ตรวจผลก่อนประมวลผลจำนวนมาก |
 
-[คู่มือโมเดลทางการ](https://learn.chatgpt.com/docs/model-selection) · OpenAI รายงานว่าในการประเมิน FrontierCode 2.0 ของ Cognition ซึ่งตั้งทั้งสองโมเดลไว้ที่ max คะแนนของ GPT-6.2 Sol ต่างจาก GPT-6.2 Astra ไม่เกิน 0.5 คะแนน โดยมีค่าใช้จ่ายประมาณหนึ่งในห้า ผลนี้จำกัดอยู่ที่การประเมินโค้ดดังกล่าว [ผลประเมินที่เผยแพร่](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+[คู่มือโมเดลทางการ](https://learn.chatgpt.com/docs/model-selection) · OpenAI รายงานว่าในการประเมิน FrontierCode 2.0 ของ Cognition ซึ่งตั้งทั้งสองโมเดลไว้ที่ `max` คะแนนของ GPT-6.2 Sol ต่างจาก GPT-6.2 Astra ไม่เกิน 0.5 คะแนน โดยมีค่าใช้จ่ายประมาณหนึ่งในห้า ผลนี้จำกัดอยู่ที่การประเมินโค้ดดังกล่าว [ผลประเมินที่เผยแพร่](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
 
 ## GPT-6.3 Astra เปลี่ยนอะไรบ้าง
 

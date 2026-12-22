@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "CLI / API / Cloud"
   basis: "Gegen die aktuelle non-interactive-Unterstruktur und Einstiegslinks abgeglichen; diese Seite übernimmt nur die Gruppenbeschreibung „Nicht-interaktiver Modus für Skripte, Batch und Pipelines“, ohne konkrete Befehlsparameter zu versprechen."
-  checkedAt: "2026-07-26"
-title: Nicht-interaktiver Modus
+  checkedAt: "2026-11-19"
+title: "Überblick: nichtinteraktiver Modus"
 description: 'Erläuterungsseite für Batch, Skripte und Pipelines — zuerst verstehen, wofür er geeignet ist, dann Befehle und Ausgabe gestalten.'
 locale: de
 source_locale: zh-CN
-source_revision: "2d542c9"
-translation_status: stale
+source_revision: 'e4b53c7'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 ---
 
 Viele verstehen „Nicht-interaktiver Modus“ zuerst als „Codex ohne Chat-Oberfläche“.

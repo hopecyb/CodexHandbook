@@ -17,10 +17,9 @@ title: Introducción a los Hooks
 description: Comprende cómo se descubren y revisan los Hooks, sus controladores, su ejecución y sus límites de seguridad.
 locale: es
 source_locale: zh-CN
-source_revision: '595bd2a'
-translation_status: stale
+source_revision: '1d2eb43'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-11-19
 legacyVerification:
   status: verified
   products: Entornos que usan un host de Codex local; la CLI proporciona `/hooks` para gestionar la confianza

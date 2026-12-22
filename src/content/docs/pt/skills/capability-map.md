@@ -8,10 +8,9 @@ title: "Mapa das capacidades de extensão"
 description: "Entenda o sistema de extensões do Codex por oito responsabilidades: tarefa, regras, processo, ferramentas, proteção, distribuição, acionamento e trabalho paralelo."
 locale: pt
 source_locale: zh-CN
-source_revision: '32771c6'
-translation_status: stale
+source_revision: '9cd3aac'
+translation_status: draft
 translated_at: 2026-09-20
-reviewed_at: 2026-10-26
 ---
 
 É fácil confundir os mecanismos de extensão porque eles costumam aparecer no mesmo fluxo de trabalho, embora resolvam tipos diferentes de problema.

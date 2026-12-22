@@ -8,10 +8,9 @@ title: Estructura de una buena tarea
 description: Objetivo, contexto, entradas, restricciones, aceptación y límites de permisos.
 locale: es
 source_locale: zh-CN
-source_revision: 'b933eca'
-translation_status: stale
+source_revision: '6cbd785'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-25
 ---
 
 Cuando una solicitud contiene mucha información sin organizar, el resultado esperado, los límites y la aceptación acaban mezclados. Codex tiene entonces que completar los vacíos por su cuenta.

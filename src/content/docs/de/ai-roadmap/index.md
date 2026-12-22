@@ -3,19 +3,38 @@ title: Roadmap für KI-Anwendungen
 description: Unterscheidet wissenschaftliche Arbeiten, Produktankündigungen, Engineering-Artikel und Lernempfehlungen des Autors und führt von jedem Thema zur Praxis.
 locale: de
 source_locale: zh-CN
-source_revision: '1db64dd'
-translation_status: stale
-translated_at: 2026-10-24
+source_revision: '95054c7'
+translation_status: draft
+translated_at: '2026-12-22'
 prev: false
 next:
   link: /de/ai-roadmap/timeline/
   label: Ereignis- und Themenindex
-reviewed_at: 2026-10-26
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: Die Roadmap-Ereignisse sind weiterhin nach Primärquellen geordnet; neu ist ein eigener Einstieg zu aktuellen Produktänderungen, damit die Themengeschichte nicht für ein Produkt-Änderungsprotokoll gehalten wird.
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
+    - label: OpenAI What's new
+      href: https://learn.chatgpt.com/docs/whats-new
 ---
 
 Diese Karte trennt überprüfbare öffentliche Ereignisse von Lernempfehlungen. **Die Daten beziehen sich nur auf die in der Tabelle genannten Arbeiten, Ankündigungen oder Artikel. Sie bezeichnen nicht automatisch die Entstehung eines Konzepts, seine Verbreitung in der Branche oder die Reife einer Fähigkeit.** Verschiedene Techniken lassen sich gleichzeitig nutzen; die Chronologie ist keine verpflichtende Lernreihenfolge.
 
 Jede Themenseite nennt Primärquellen, Geltungsgrenzen und eine Übung auf dieser Website. Quellenabgleich ist kein Software-Testlauf. Die ursprünglichen URLs bleiben erhalten; Jahr oder Monat im Pfad können vom korrigierten Ereignisdatum abweichen. Maßgeblich ist der Text der Seite.
+
+## Einstieg zu aktuellen Produktänderungen
+
+Diese Seite ist eine Roadmap zu Themen und öffentlichen Ereignissen, **kein Produkt-Änderungsprotokoll für 2026**. Stand 2026-11-19 gehören zum aktuellen Produkt außerdem GPT‑6.2 Sol/Astra, Hooks GA, durch Ereignisse unterstützter Apps ausgelöste Automations/Team Tasks, Record & Replay, Appshots, Browser-Annotationen, mobile Fernsteuerung und weitere Fähigkeiten. Tarife, Regionen, Clients und Reifegrade unterscheiden sich; ob Ihr Konto etwas nutzen kann, lässt sich nicht allein anhand dieser Roadmap beurteilen.
+
+- Modellwahl: [Wie Sie Modelle in ChatGPT und Codex wählen](/de/guide/reference/model-selection/)
+- Automatisierung: [Scheduled tasks](/de/skills/automations/)
+- Offizielle Neuigkeiten: [Changelog](https://learn.chatgpt.com/docs/changelog) · [What’s new](https://learn.chatgpt.com/docs/whats-new)
+- Offizielle Seiten zu neuen Fähigkeiten: [Hooks](https://learn.chatgpt.com/docs/hooks) · [Record & Replay](https://learn.chatgpt.com/docs/extend/record-and-replay) · [Appshots](https://learn.chatgpt.com/docs/appshots)
+
+Produktfakten prüfen Sie über die datierten Einstiege oben; die Zeitleiste unten dient weiterhin nur der Themengeschichte und der Lernnavigation.
 
 ![Roadmap für KI-Anwendungsentwicklung: Harness Engineering, Skills, Kontext-Engineering, Multi-Agent-Zusammenarbeit, Tool-Nutzung, MCP, Funktionsaufrufe, Prompt-Engineering und RAG in umgekehrter zeitlicher Reihenfolge, mit denselben Daten wie die Tabelle unten](/illustrations/de/roadmap-ai-application.webp)
 

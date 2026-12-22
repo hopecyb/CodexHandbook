@@ -8,10 +8,9 @@ title: いつ Skill を使うか
 description: タスクが Skill としてパッケージ化に適しているかの判断、およびスラッシュコマンド・MCP との役割分担。
 locale: ja
 source_locale: zh-CN
-source_revision: '7b72e00'
-translation_status: stale
+source_revision: '48390fa'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 ---
 
 Skill を初めて使うとき、よくある疑問は「これをわざわざ Skill にする価値があるか」です。

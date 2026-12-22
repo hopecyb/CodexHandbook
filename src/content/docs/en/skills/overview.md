@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "Consistent with current Codex runtime Skill loading (`SKILL.md`, on-demand full skill file) and OpenAI Help \"Skills in ChatGPT\" defining Skills as reusable workflows; this page focuses on concepts and directory layout, not volatile UI."
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: Skills overview
 description: Teach Codex reusable workflows with SKILL.md—write once, invoke on demand.
 locale: en
 source_locale: zh-CN
-source_revision: '3147d2c'
-translation_status: stale
-translated_at: 2026-07-26
-reviewed_at: "2026-10-25"
+source_revision: '725522c'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 A **Skill** is a directory containing `SKILL.md` (plus optional scripts and reference material) that packages a fixed workflow into a capability Codex can **invoke automatically or explicitly**.
@@ -42,8 +41,13 @@ Note: the Skill list has an **initial character budget** (a small fraction of co
 my-skill/
 ├── SKILL.md          # Required
 ├── scripts/          # Optional: deterministic steps
-└── references/       # Optional: long reference docs
+├── references/       # Optional: long reference docs
+├── assets/           # Optional: templates, images, and output resources
+└── agents/
+    └── openai.yaml   # Optional: UI metadata, dependencies, and invocation policy
 ```
+
+`templates/` is not a standard layer defined by the official convention; if your team keeps that directory, write it down as a project convention, or put templates in `assets/`. `agents/openai.yaml` can describe interface metadata, MCP dependencies, and whether implicit invocation is allowed; for fields, follow the current official schema.
 
 Minimal `SKILL.md` example:
 
@@ -68,7 +72,7 @@ description: Review the diff of the current branch against main; flag risks and 
 | User Skill | User skills directory (see official docs) | Personal, cross-project |
 | Official curated | Installed via installer | Path managed by installer; do not mix with hand-written dirs |
 
-**Do not** copy outdated tutorial paths or fictional `trigger:` fields; follow the [official Skills documentation](https://developers.openai.com/codex/skills).
+**Do not** copy outdated tutorial paths or fictional `trigger:` fields; follow the [official Skills documentation](https://learn.chatgpt.com/docs/build-skills).
 
 ## How Skills are triggered
 
@@ -121,4 +125,4 @@ Skills are not required to get started—they shine when you organize flows that
 - Replacing clear steps with scripts that are hard to maintain
 
 ## References
-- OpenAI Codex Skills documentation
+- [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills)

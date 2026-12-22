@@ -8,10 +8,9 @@ title: Crear tu primer Skill
 description: Crea desde cero un Skill pr-review que puedas incorporar al repositorio, con pruebas y pasos para compartirlo en el equipo.
 locale: es
 source_locale: zh-CN
-source_revision: 'aa4baf7'
-translation_status: stale
+source_revision: 'dd4569d'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-25
 ---
 
 Si ya sabes asignar tareas pero aún no has hecho un Skill de verdad, esta página cubre el método básico del primero.

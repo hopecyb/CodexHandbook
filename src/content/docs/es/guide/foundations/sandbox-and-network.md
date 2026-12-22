@@ -3,10 +3,9 @@ title: Sandbox y red
 description: Entiende el aislamiento de ejecución, el acceso a la red y los límites de riesgo.
 locale: es
 source_locale: zh-CN
-source_revision: '2cf2c46'
-translation_status: stale
+source_revision: '897c139'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-25'
 sidebar:
   order: 80
 legacyVerification:

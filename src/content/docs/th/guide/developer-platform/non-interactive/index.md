@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "CLI / API / Cloud"
   basis: "ตรวจเทียบกับโครงสร้างและลิงก์ทางเข้าของหัวข้อย่อย non-interactive ปัจจุบันใน repository นี้แล้ว หน้านี้มีหน้าที่เพียงจัดกลุ่มว่า “โหมดไม่โต้ตอบเหมาะกับสคริปต์ batch processing และ pipeline” โดยไม่รับรองพารามิเตอร์คำสั่งใดแยกต่างหาก"
-  checkedAt: "2026-07-26"
-title: "โหมดไม่โต้ตอบ"
+  checkedAt: "2026-11-19"
+title: "ภาพรวมโหมดไม่โต้ตอบ"
 description: "หน้าคำอธิบาย batch processing สคริปต์ และ pipeline ให้เข้าใจงานที่เหมาะก่อนดูคำสั่งและการออกแบบ output"
 locale: th
 source_locale: zh-CN
-source_revision: "2d542c9"
-translation_status: stale
+source_revision: 'e4b53c7'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 เมื่อเห็น “โหมดไม่โต้ตอบ” ครั้งแรก หลายคนเข้าใจว่าเป็น “Codex รุ่นปกติที่ไม่มีหน้าต่างแชต”

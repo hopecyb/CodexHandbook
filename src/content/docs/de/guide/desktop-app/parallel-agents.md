@@ -9,10 +9,9 @@ sidebar:
   order: 30
 locale: de
 source_locale: zh-CN
-source_revision: 'a028309'
-translation_status: stale
+source_revision: '2955707'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: 2026-10-26
 ---
 
 Die Grundeinheit paralleler Arbeit ist ein Chat mit eigenem Kontext, eigenen Nachrichten, Ergebnissen und Zielen. Viele Schritte allein machen eine Aufgabe noch nicht parallelisierbar. Geeignet sind Aufgaben, die **voneinander unabhängig sind, eindeutige Dateigrenzen besitzen und getrennt abgenommen werden können**.

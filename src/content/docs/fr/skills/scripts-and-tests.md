@@ -8,10 +8,9 @@ title: Scripts/ et tests
 description: Scripts déterministes dans un Skill et validation de leur comportement.
 locale: fr
 source_locale: zh-CN
-source_revision: '05a2f68'
-translation_status: stale
+source_revision: '3dc133c'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 ---
 
 Au début, on place souvent tout dans `SKILL.md`, ce qui convient à un processus simple. Dès qu’une étape doit s’exécuter de façon **stable, répétable et vérifiable**, un script est plus fiable qu’une simple description.

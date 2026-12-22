@@ -8,10 +8,9 @@ title: "ในเครื่องกับ Cloud"
 description: "เปรียบเทียบกรณีใช้งานของงานในเครื่องและงาน Cloud"
 locale: th
 source_locale: zh-CN
-source_revision: "9569b3c"
-translation_status: stale
+source_revision: 'd894e19'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 50
 ---

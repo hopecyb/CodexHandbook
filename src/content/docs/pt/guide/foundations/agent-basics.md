@@ -3,10 +3,9 @@ title: Fundamentos de Agent
 description: Explica como o Agent chama Ferramentas e avança de forma iterativa em torno de um objetivo.
 locale: pt
 source_locale: zh-CN
-source_revision: "14ab120"
-translation_status: stale
+source_revision: '6bffbed'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 sidebar:
   order: 20
 legacyVerification:

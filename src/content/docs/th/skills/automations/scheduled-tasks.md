@@ -1,16 +1,15 @@
 ---
 legacyVerification:
   status: "verified"
-  products: "ChatGPT Web / Desktop App; CLI และ IDE ใช้สำหรับเตรียมและทดสอบ"
-  checkedAt: "2026-08-26"
+  products: "ChatGPT Web / Mobile App / Desktop App; CLI และ IDE ใช้สำหรับเตรียมและทดสอบ"
+  checkedAt: "2026-11-19"
 title: คู่มือ Scheduled task ฉบับเต็ม
 description: เลือก task แยกหรือ task ในแชต ตั้งค่าโปรเจกต์ในเครื่อง worktree สิทธิ์ พรอมป์ และวงจรตรวจทาน
 locale: th
 source_locale: zh-CN
-source_revision: '532489c'
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '859af51'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 ส่วนที่ยากจริงของงานตามกำหนดเวลาไม่ใช่ “รันกี่โมง” แต่คือทำให้การรันแบบไม่มีผู้ดูแลแต่ละครั้งมีอินพุตเสถียร สิทธิ์แคบ ผลลัพธ์ที่ตรวจได้ และเงื่อนไขหยุด
@@ -28,6 +27,7 @@ reviewed_at: 2026-11-19
 | พื้นผิว | ทำอะไรได้ | ข้อจำกัดสำคัญ |
 |---|---|---|
 | ChatGPT Web | สร้าง จัดการ และดูการรัน ใช้ไฟล์อัปโหลด เครื่องมือเชื่อมต่อ Skills และ Plugins | เข้าถึงโฟลเดอร์ในเครื่องโดยตรงไม่ได้ |
+| ChatGPT Mobile App | สร้าง จัดการ และดูงานตามเวลาหรือเหตุการณ์จาก App ที่บัญชีเปิดให้ใช้ | ไม่เข้าถึงไดเรกทอรีโปรเจกต์ในเครื่อง ประเภทเหตุการณ์ขึ้นกับ App ที่เชื่อมต่อและสิทธิ์ของบัญชี |
 | ChatGPT Desktop App | สร้างและจัดการ เลือกโปรเจกต์ในเครื่องหรือ Git worktree ได้ | งานไฟล์ในเครื่องต้องเปิดเครื่อง App ทำงาน และโปรเจกต์ยังอยู่ |
 | Codex CLI | เตรียมและทดสอบพรอมป์ Skill และสคริปต์ด้วยตนเอง | ไม่มีอินเทอร์เฟซจัดการ Scheduled task |
 | IDE extension | ตรวจคำสั่งและการแก้ไขใน workspace | ไม่มีอินเทอร์เฟซจัดการ Scheduled task |
@@ -122,9 +122,11 @@ task ที่ทนทานต้องนิยามสาม path:
 
 การ polling ในแชตยังต้องมีเงื่อนไขยุติ เช่น “หยุดเมื่อ PR merge, ปิด, พบ error เดิมติดต่อกัน 3 ครั้ง หรือต้องให้มนุษย์อนุมัติ”
 
-## Scheduled task ไม่ใช่ CI ที่ขับเคลื่อนด้วย event
+## แยกงานตามเวลา เหตุการณ์จาก App และ CI ออกจากกัน
 
-หาก task ต้องรันทันทีหลังเกิด event ของรีโพซิทอรี เช่น `push`, สร้าง PR หรือเผยแพร่เสร็จ ให้ใช้ GitHub Actions, CI, webhook หรือ Codex SDK เป็นจุดเข้า อย่าใช้ “poll ทุกนาที” แทน event trigger ที่แม่นยำ
+Automations ปัจจุบันตอบสนองต่อเหตุการณ์จาก App ที่รองรับชุดหนึ่งได้ในบัญชีที่มีสิทธิ์ รวมถึง PR review, comment, commit update, merge ของ GitHub และเหตุการณ์จาก connector อย่าง Gmail, Slack เหตุการณ์ที่ใช้ได้ต้องยึดเมนู connector ตอนสร้างงานเป็นหลัก
+
+ยังไม่ใช่ webhook แบบใดก็ได้: หากงานต้องตอบสนองต่อ `push` ที่ไม่อยู่ในรายการ เหตุการณ์ระบบที่กำหนดเอง หรือ release pipeline ให้ใช้ GitHub Actions, CI, webhook หรือ Codex SDK อย่าใช้ “poll ทุกนาที” แทน event trigger ที่แม่นยำ
 
 ## รายการตรวจรับ
 
@@ -140,4 +142,5 @@ task ที่ทนทานต้องนิยามสาม path:
 ## แหล่งข้อมูลทางการ
 
 - [OpenAI: Scheduled tasks](https://learn.chatgpt.com/docs/automations)
-- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/permissions/sandboxing)
+- [OpenAI: What’s new](https://learn.chatgpt.com/docs/whats-new)
+- [OpenAI: Sandboxing](https://learn.chatgpt.com/docs/sandboxing)

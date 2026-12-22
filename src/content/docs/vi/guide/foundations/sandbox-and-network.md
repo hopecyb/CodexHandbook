@@ -3,10 +3,9 @@ title: "Sandbox và mạng"
 description: "Hiểu cô lập thực thi, truy cập mạng và ranh giới rủi ro."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "2cf2c46"
-translation_status: stale
+source_revision: '897c139'
+translation_status: draft
 translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
 sidebar:
   order: 80
 legacyVerification:

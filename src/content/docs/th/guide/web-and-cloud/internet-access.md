@@ -2,15 +2,14 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: การเข้าถึงอินเทอร์เน็ต
 description: แยกการเชื่อมต่อช่วงติดตั้งออกจากช่วง Agent และจำกัดความเสี่ยงด้วยโดเมนกับ HTTP method
 locale: th
 source_locale: zh-CN
-source_revision: "5bbb905"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: 2026-11-19
+source_revision: '9a009e4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
 ---
@@ -54,7 +53,7 @@ Cloud มีช่วงเชื่อมต่อเครือข่าย�
 
 ## ความสัมพันธ์สำคัญกับ Secret
 
-Cloud Secret จะถูกนำออกก่อนขั้น Agent ช่วยลดความเสี่ยงที่ Agent ส่ง setup Secret ออกโดยตรง แต่ตัวแปรสภาพแวดล้อมทั่วไป เนื้อหา repository และข้อมูลที่งานสร้างยังส่งออกได้ อย่าปลอมค่าที่อ่อนไหวเป็นตัวแปรทั่วไปเพื่อหลีกเลี่ยงวงจรชีวิตของ Secret
+ค่าจริงของ direct environment variable โปรแกรมในสภาพแวดล้อมอ่านได้ ส่วน network secret จะเปิดให้เห็นเป็น placeholder และ proxy จะแทนค่าจริงเฉพาะคำขอ HTTPS ที่ตรงกับโดเมนที่อนุญาต ทั้งสองแบบอาจมีผลในขั้นงาน จึงอย่าสมมติว่า secret จะหายไปเสมอก่อน Agent เริ่มทำงาน จำกัดโดเมน พอร์ต และ method ใช้ข้อมูลรับรองที่มีสิทธิ์น้อยที่สุด และตรวจ log กับเป้าหมายขาออก
 
 ## เช็กลิสต์ตรวจรับ
 
@@ -68,4 +67,4 @@ Cloud Secret จะถูกนำออกก่อนขั้น Agent ช่
 ## แหล่งข้อมูลทางการ
 
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)

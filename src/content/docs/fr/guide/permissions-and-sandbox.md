@@ -3,17 +3,16 @@ title: Autorisations et bac à sable
 description: Suivez une chaîne de décision unique pour comprendre le bac à sable, les approbations, l'accès au réseau et les limites d'exécution locale ou Cloud.
 locale: fr
 source_locale: zh-CN
-source_revision: '8fa3f8c'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: 2026-10-26
+source_revision: '493ddd4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 14
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
   basis: comparaison avec les recommandations actuelles de Codex sur le bac à sable, les approbations et la sécurité. Cette page distingue les limites du système d'exploitation, la politique d'approbation, les contraintes de tâche et la révision humaine, puis explique les modèles réseau différents en local et dans Cloud.
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 Pour utiliser Codex en toute sécurité, il faut distinguer deux niveaux de contrôle : **le bac à sable détermine la portée technique maximale, tandis que la politique d'approbation détermine si Codex doit vous consulter avant de franchir la limite actuelle.**
@@ -50,7 +49,14 @@ Le bac à sable limite également les processus enfants et les commandes lancés
 | Tâche locale dans App / CLI / IDE | Bac à sable du système d'exploitation et politique d'approbation actuelle | Une tâche locale ne doit pas supposer l'accès à Internet ; approuvez-le ou configurez-le explicitement | Périmètre du workspace, commande, chemin externe, motif de l'accès réseau |
 | Tâche Cloud | Conteneur isolé géré par OpenAI | La phase setup peut utiliser l'accès configuré ; l'accès de l'Agent est désactivé par défaut sauf activation explicite | Dépôt, environnement, domaines autorisés, diff renvoyé, preuves de vérification |
 
-Les Secrets Cloud servent pendant la phase setup et sont retirés avant la phase Agent. Appliquez le principe du moindre privilège et n'ajoutez pas d'identifiants de production sans rapport avec la tâche.
+Dans un environnement Cloud, les valeurs sensibles n'ont pas toutes le même cycle de vie :
+
+| Type | Ce que voient l'Agent et les programmes | Phases disponibles | Limite principale |
+|---|---|---|---|
+| Environment variable | Les programmes de l'environnement peuvent lire la valeur d'origine | setup et phase de tâche, selon la configuration de l'environnement | N'y placez que les valeurs réellement nécessaires à la tâche ; le code, les journaux et les processus enfants peuvent y accéder |
+| Network secret | L'Agent voit un placeholder ; le proxy ne substitue la vraie valeur que dans les requêtes correspondantes | Utilisable en setup comme en phase de tâche | Substitution uniquement dans les requêtes HTTPS vers les domaines autorisés ; la valeur d'origine ne peut pas être remise directement à un programme, et le risque de fuite n'est pas nul |
+
+Ne supposez plus que tous les secrets sont retirés avant le démarrage de l'Agent. Choisissez le type selon l'usage, restreignez les domaines et ports autorisés, évitez de placer des identifiants de production sans rapport dans l'environnement de la tâche et examinez les journaux, les sorties de build et les destinations réseau.
 
 ## Quatre contrôles face à une demande d'approbation
 
@@ -109,3 +115,8 @@ Ce prompt rend l'intention explicite, mais les limites d'exécution réelles pro
 - **Les Hooks remplacent le bac à sable :** les Hooks ajoutent des garde-fous et un audit ; ils ne remplacent pas l'isolation imposée par le système d'exploitation.
 
 Consultez [Approbations et bac à sable de la CLI](/fr/guide/cli/approvals-and-sandbox/) et [Paramètres de l'App de bureau](/fr/guide/desktop-app/settings/) pour les réglages des produits, ainsi que [Contraintes et limites](/fr/prompts/constraints-and-boundaries/) pour la formulation des tâches.
+
+## Sources officielles
+
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)

@@ -7,9 +7,8 @@ title: Skills
 description: Learn to use, write, test, and maintain Codex Skills.
 locale: en
 source_locale: zh-CN
-source_revision: '2871994'
-translation_status: stale
-reviewed_at: "2026-10-25"
+source_revision: '1f362ba'
+translation_status: draft
 translated_at: 2026-09-20
 ---
 

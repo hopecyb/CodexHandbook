@@ -3,10 +3,9 @@ title: Recuperação de falhas
 description: Quando a tarefa se desvia, os testes ficam vermelhos ou o contexto se esgota — como recuar com segurança e continuar.
 locale: pt
 source_locale: zh-CN
-source_revision: "847e22a"
-translation_status: stale
+source_revision: '73eafcb'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: 2026-10-26
 legacyVerification: {"status": "verified", "products": "App / CLI / IDE / Cloud", "basis": "Cruzado com os capítulos já verificados deste manual sobre transferência e retoma, diagnóstico, regras de comando e referência de erros; esta página descreve o método geral de contenção de falhas e avanço contínuo, sem transformar botões ou comandos de um cliente específico em regra fixa.", "checkedAt": "2026-07-26"}
 ---
 

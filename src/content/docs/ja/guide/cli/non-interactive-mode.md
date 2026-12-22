@@ -3,17 +3,16 @@ title: 非対話モード
 description: codex exec とスクリプトパイプライン連携——CI、定期実行、自動化パイプライン向け。
 locale: ja
 source_locale: zh-CN
-source_revision: "1f37961"
-translation_status: stale
-translated_at: 2026-08-26
+source_revision: '748356a'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
-reviewed_at: '2026-10-26'
 legacyVerification:
   status: verified
   products: CLI
   basis: 現在の公式 Non-interactive mode と照合し、`codex exec`、`--cd`、デフォルトの読み取り専用サンドボックス、進捗を `stderr`、最終回答を `stdout` に出力するパイプ動作を確認済みです。
-  checkedAt: '2026-08-26'
+  checkedAt: '2026-11-19'
 ---
 
 非対話モードでは、Codex が **TTY 会話なし** でタスクを完了できます。Agent をスクリプトや CI に接続する入口です。
@@ -53,11 +52,26 @@ legacyVerification:
 codex exec --cd . "main との diff からセキュリティリスクを列挙し、ファイルは変更しない"
 ```
 
-`codex exec` はデフォルトで読み取り専用サンドボックスを使います。実行中の進捗は `stderr`、Agent の最終回答は `stdout` に書き込まれるため、最終結果を下流へ安全にリダイレクトできます。
+`codex exec` はデフォルトで読み取り専用サンドボックスを使います。実行中の進捗は `stderr`、Agent の最終回答は `stdout` に書き込まれます。ただし shell は Codex の起動前に `>` の出力先ファイルを作成または切り詰めます。失敗した場合も空のファイルや書きかけが残ることがあるため、直接の上書きを「安全」と呼んではいけません。まず `-o` で一時的な新規ファイルに書き出し、終了コードと内容を確認してから正式なファイルと置き換える方法を優先してください。
 
 ```bash
-codex exec --cd . "直近 10 件のコミットからリリースノートを作成する" > release-notes.md
+tmp=$(mktemp ./release-notes.XXXXXX)
+if codex exec --cd . \
+  --output-last-message "$tmp" \
+  "直近 10 件のコミットからリリースノートを作成する" && test -s "$tmp"; then
+  mv "$tmp" release-notes.md || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+一時ファイルは出力先のディレクトリに置きます。そうすることで `mv` が同じファイルシステム内でアトミックに置き換えられます。置き換え自体が失敗した場合も、後片付けをして非ゼロの状態を返す必要があります。
 
 実践のコツ：
 

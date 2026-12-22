@@ -3,85 +3,125 @@ title: "Đầu ra có cấu trúc"
 description: "Để `exec` tạo kết quả máy parse được — cho bước sau, dashboard và cổng kiểm soát."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "e80b5d7"
-translation_status: stale
-translated_at: "2026-08-26"
+source_revision: '68a69d7'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
-reviewed_at: "2026-10-26"
 legacyVerification:
   status: "verified"
   products: "CLI / API"
-  basis: "Tài liệu mô hình/so sánh OpenAI API hiện tại vẫn liệt kê năng lực `Structured outputs`; nội dung trang giới hạn ở thực hành chung «thiết kế giao diện đầu ra ổn định cho Tác vụ không tương tác»; schema JSON, kiểm tra và hạ cấp trong ví dụ thuộc mô tả mẫu kỹ thuật."
-  checkedAt: "2026-07-26"
+  basis: "Đã đối chiếu Non-interactive mode và CLI reference hiện tại, xác minh công dụng của `--output-schema`, `-o/--output-last-message` và luồng sự kiện JSONL `--json`."
+  checkedAt: "2026-11-19"
 ---
 
-Nhiều người lần đầu tự động hóa mặc định để Codex xuất một đoạn «nghe hợp lý». Người đọc còn ổn; script thì không thân thiện.
+Nhiều người lần đầu làm tự động hóa mặc định để Codex xuất một đoạn “nghe có vẻ hợp lý”. Người đọc thì ổn, nhưng với script thì không thân thiện.
 
-Đầu ra có cấu trúc giải quyết vấn đề rất thẳng: để Codex trả kết quả đúng định dạng bạn quy định.
+Vấn đề mà đầu ra có cấu trúc giải quyết rất trực diện: để Codex trả kết quả đúng định dạng bạn quy định.
 
-Tác vụ không tương tác nếu chỉ xuất văn bản tự do, phía sau khó tự phán «đạt hay fail», «phát hiện bao nhiêu vấn đề», «mức nghiêm trọng thế nào». Đầu ra có cấu trúc khiến kết quả phù hợp hơn để máy tiếp tục xử lý.
+Tác vụ không tương tác nếu chỉ xuất văn bản tự do thì phía sau rất khó tự phán đoán “đạt hay không đạt”, “phát hiện bao nhiêu vấn đề”, “mức nghiêm trọng ra sao”. Đầu ra có cấu trúc khiến kết quả phù hợp hơn để máy tiếp tục xử lý.
 
 ## Nội dung trang này
 
-- Khi nào yêu cầu JSON / bảng Markdown / trường cố định
-- Cách định nghĩa schema trong Prompt
+- Khi nào nên yêu cầu JSON / bảng Markdown / trường cố định
+- Cách dùng `--output-schema` để gắn JSON Schema
 - Chiến lược hạ cấp khi parse thất bại
 
 ## Hiểu nhầm thường gặp
 
-### Đầu ra có cấu trúc để bước tiếp theo bắt được
+### Đầu ra có cấu trúc là để bước tiếp theo đón được
 
-Nhiều người hiểu JSON, schema như sự cầu toàn về kỹ thuật.
+Nhiều người hiểu những từ như JSON, schema là sự cầu toàn về kỹ thuật.
 
-Lý do thực tế hơn: nếu bước sau cần script phán thành bại, bot đăng bình luận, dashboard hiển thị kết quả, bạn cần định dạng ổn định, không phải để chương trình đoán bạn đang nói gì mỗi lần.
+Lý do thực tế hơn là: nếu bước sau phải dựa vào script để phán thành bại, dựa vào bot để đăng bình luận, dựa vào dashboard để hiển thị kết quả, thì bạn cần định dạng ổn định, chứ không phải để chương trình mỗi lần đoán xem bạn đang nói gì.
 
-### Định dạng ổn định ≠ kết luận đáng tin
+### Định dạng ổn định không có nghĩa kết luận đáng tin
 
-Đầu ra có cấu trúc chỉ đảm bảo «trông đúng như yêu cầu», không tự đảm bảo hiểu Tác vụ đúng.
+Đầu ra có cấu trúc chỉ đảm bảo “trông giống như bạn yêu cầu”, không tự đảm bảo tác vụ được hiểu đúng.
 
-Nó giải quyết giao diện đầu ra, không thay thế định nghĩa Tác vụ và Kiểm chứng kết quả.
+Vì vậy nó phù hợp để giải quyết vấn đề giao diện đầu ra, không thay thế việc định nghĩa tác vụ và kiểm chứng kết quả.
 
-## Một phân biệt trực tiếp
+## Một cách phân biệt trực tiếp
 
-- Văn bản tự do: phù hợp người đọc
-- Đầu ra có cấu trúc: phù hợp chương trình đọc
+- Văn bản tự do: phù hợp cho người đọc
+- Đầu ra có cấu trúc: phù hợp cho chương trình đọc
 
-Nếu bước sau là `jq`, script, dashboard, quy tắc cổng, bot bình luận tự động nhận kết quả, bạn không nên chỉ dựa vào ngôn ngữ tự nhiên tùy hứng.
+Nếu bước sau là `jq`, script, dashboard, quy tắc cổng kiểm soát hay bot bình luận tự động nhận kết quả, bạn không nên chỉ dựa vào một đoạn ngôn ngữ tự nhiên tùy hứng.
 
 ## Cách làm tối thiểu dùng được
 
-Cố định yêu cầu định dạng cuối Prompt:
+Trước hết lưu giao diện đầu ra thành một JSON Schema có quản lý phiên bản, ví dụ `schemas/review-output.json`:
 
-```text
-…(nội dung Tác vụ)…
-
-Yêu cầu đầu ra:
-- Chỉ xuất một đối tượng JSON, không hàng rào mã markdown
-- Trường: {"pass": boolean, "findings": [{"severity":"P0|P1|P2", "file":"", "message":""}]}
-- Nếu không có vấn đề, findings là mảng rỗng
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pass", "findings"],
+  "properties": {
+    "pass": { "type": "boolean" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "message"],
+        "properties": {
+          "severity": { "enum": ["P0", "P1", "P2"] },
+          "file": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}
 ```
 
-Parse shell (minh họa):
+Để CLI kiểm tra thông điệp cuối và ghi nó vào tệp, rồi phía sau xác minh điều kiện nghiệp vụ:
 
 ```bash
-result=$(codex exec --cd . "$(cat prompts/structured-review.md)")
-echo "$result" | jq -e '.pass == true'
+mkdir -p artifacts
+tmp=$(mktemp artifacts/.review.XXXXXX)
+if codex exec --cd . \
+    --output-schema schemas/review-output.json \
+    --output-last-message "$tmp" \
+    "$(cat prompts/structured-review.md)" \
+  && jq -e '.pass == true' "$tmp" >/dev/null; then
+  mv "$tmp" artifacts/review.json || {
+    status=$?
+    rm -f "$tmp"
+    exit "$status"
+  }
+else
+  status=$?
+  rm -f "$tmp"
+  exit "$status"
+fi
 ```
+
+Tệp tạm và artifact chính thức nằm cùng thư mục, chỉ khi lệnh, schema và điều kiện nghiệp vụ đều đạt mới thay thế nguyên tử. Khi thất bại, mã thoát khác 0 được giữ lại và artifact cũ cũng không bị coi là kết quả của lần này. Prompt vẫn nên mô tả ngữ nghĩa của các trường, nhưng ràng buộc định dạng lấy schema làm chuẩn.
+
+## Phân biệt ba loại đầu ra
+
+| Lối vào | Nhận được gì | Phù hợp |
+|---|---|---|
+| stdout mặc định | Thông điệp cuối cùng cho người đọc | Xem trên terminal, pipe đơn giản |
+| `-o` / `--output-last-message` | Chỉ ghi thông điệp cuối vào tệp chỉ định | artifact, kết hợp với `--output-schema` |
+| `--json` | Luồng sự kiện JSONL của quá trình thực thi | Xử lý tiến độ, lời gọi công cụ và telemetry; không phải một đối tượng JSON nghiệp vụ đơn lẻ |
 
 ## Bẫy thường gặp
 
-### 1. Chỉ nói «xuất JSON», không nói «chỉ được xuất JSON»
+### 1. Chỉ dựa vào prompt nói “xuất JSON”
 
-Kết quả mô hình mở đầu bằng lời giải thích rồi mới JSON — parse hỏng.
+Kết quả có thể lẫn lời giải thích hoặc trôi trường. CLI hiện tại nên ưu tiên `--output-schema`; cách chỉ dùng prompt chỉ là phương án tương thích với bản cũ.
 
 ### 2. Hôm nay một tên trường, mai một tên trường
 
-Script đã phụ thuộc trường nào thì phải bảo trì schema như giao diện, không sửa tùy tiện.
+Khi script đã phụ thuộc vào trường nào đó, hãy bảo trì schema như một giao diện, đừng sửa tùy tiện.
 
-### 3. Muốn đầu ra có cấu trúc giải quyết mọi mơ hồ
+### 3. Muốn đầu ra có cấu trúc giải quyết mọi sự mơ hồ
 
-Nó giải quyết «định dạng ổn định». Nếu Tác vụ vốn định nghĩa không rõ, JSON cũng chỉ ổn định xuất kết quả mơ hồ.
+Cái nó giải quyết được là “định dạng ổn định”. Nếu bản thân tác vụ định nghĩa không rõ, JSON cũng chỉ xuất ổn định ra kết quả mơ hồ.
 
 ## Quy trình khuyến nghị
 
@@ -89,42 +129,43 @@ Nó giải quyết «định dạng ổn định». Nếu Tác vụ vốn địn
 Định nghĩa schema (số phiên bản v1)
     → Prompt tham chiếu tệp schema @schemas/review-output.json
     → Chạy exec
-    → jq / validator tùy chỉnh kiểm tra
+    → Kiểm tra bằng jq / validator tùy chỉnh
     → Không đạt thì exit 1
 ```
 
-Đầu ra lớn có thể yêu cầu ghi đường dẫn tệp; Agent ghi vào `artifacts/`, CI upload artifact.
+Đầu ra lớn có thể yêu cầu ghi vào trường đường dẫn tệp; Agent ghi vào `artifacts/`, CI tải artifact lên.
 
 ## Cách phán đoán
 
-Nếu kết quả cần «chương trình bước sau» tiêu thụ tiếp, hãy cấu trúc hóa.
+Nếu kết quả cần được “chương trình bước sau” tiêu thụ tiếp, hãy cấu trúc hóa nó hết mức có thể.
 Nếu kết quả chủ yếu để người đọc và thảo luận, văn bản tự do thường tự nhiên hơn.
 
-Chỉ cần kết quả còn phải giao tiếp cho chương trình xử lý, hãy để Codex trả ổn định theo trường đã hẹn.
+Chỉ cần kết quả còn phải giao cho chương trình xử lý, hãy để Codex trả về ổn định theo các trường đã hẹn.
 
 ## So với SDK
 
-| | CLI + JSON prompt | SDK |
+| | CLI + output schema | SDK |
 |---|---|---|
 | Chi phí tích hợp | Thấp | Trung bình |
-| An toàn kiểu | Theo thỏa thuận + kiểm tra | Có thể dùng kiểu SDK |
+| An toàn kiểu | Dựa vào quy ước + kiểm tra | Dùng được kiểu của SDK |
 | Phù hợp | Script CI | Dịch vụ đa tenant |
 
 Xem [Tổng quan SDK](/vi/guide/developer-platform/sdk-overview/).
 
 ## Lỗi thường gặp
 
-- Đầu ra mô hình lẫn chữ giải thích khiến parse JSON fail — nhấn mạnh «chỉ JSON» trong Prompt
-- Đổi schema không tăng phiên bản, CI cũ parse sai
-- Đưa khóa bí mật vào trường JSON rồi ghi log
-- Không thiết kế hành vi thoát rõ khi parse fail
+- Chỉ dùng prompt để ràng buộc JSON, mô hình chen lời giải thích khiến parse thất bại
+- Đổi schema mà không tăng phiên bản, CI cũ parse sai
+- Đưa khóa bí mật vào trường JSON rồi trả về log
+- Không thiết kế hành vi thoát rõ ràng cho trường hợp parse thất bại
 
-## Checklist nghiệm thu
+## Danh sách nghiệm thu
 
-- [ ] Có tệp schema hoặc trường được ghi tài liệu
-- [ ] CI fail rõ ràng khi parse fail
-- [ ] Giữ mẫu đầu ra trong `fixtures/` để hồi quy
+- [ ] Có tệp schema hoặc các trường đã được ghi thành tài liệu
+- [ ] CI thất bại rõ ràng khi parse lỗi
+- [ ] Đầu ra mẫu được lưu trong `fixtures/` để hồi quy
 - [ ] Thống nhất với chiến lược [mã thoát](/vi/guide/developer-platform/non-interactive/exit-codes-and-retries/)
 
-## Nguồn tham chiếu
-- Thực hành chung OpenAI structured outputs (căn chỉnh khái niệm)
+## Nguồn tham khảo
+- [OpenAI: Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)
+- [OpenAI: CLI reference](https://learn.chatgpt.com/docs/cli/reference)

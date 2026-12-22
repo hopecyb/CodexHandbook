@@ -10,10 +10,9 @@ sidebar:
   order: 10
 locale: th
 source_locale: zh-CN
-source_revision: "47c5866"
-translation_status: stale
+source_revision: 'c35b67e'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 `AGENTS.md` คือ **คำสั่งโปรเจกต์ในรูปแบบ Markdown** ที่วางไว้ในรีโพซิทอรี (หรือไดเรกทอรีย่อย) Codex จะอ่านเมื่อเข้าสู่โปรเจกต์ เพื่อให้รูปแบบการเขียนโค้ด ข้อกำหนดการทดสอบ มาตรฐานการ commit และข้อห้ามสอดคล้องกัน

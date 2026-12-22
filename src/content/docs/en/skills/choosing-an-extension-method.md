@@ -8,10 +8,9 @@ title: Choose an extension method
 description: Choose prompts, AGENTS.md, Skills, MCP, Hooks, Plugins, or Scheduled tasks by what must persist.
 locale: en
 source_locale: zh-CN
-source_revision: 'ef86d5a'
-translation_status: stale
+source_revision: '07c52ee'
+translation_status: draft
 translated_at: 2026-08-26
-reviewed_at: "2026-10-25"
 ---
 
 The common mistake is selecting a technology name before identifying the problem. Ask first: **what must persist, or what should happen automatically?**
@@ -124,7 +123,7 @@ Match responsibility, minimize permission, and verify results.
 For pre-merge diff review:
 
 1. Run a prompt twice and record repeated checks.
-2. Put fixed repository commands and generated-file exclusions in `AGENTS.md`.
+2. Put fixed repository commands (for example `pnpm test`) and generated-file exclusions in `AGENTS.md`.
 3. Put review steps, severity, and output format in a `pr-review` Skill.
 4. Add MCP/Connector only for GitHub comments or CI state.
 5. Add Hook or Scheduled only for fixed automatic checks.

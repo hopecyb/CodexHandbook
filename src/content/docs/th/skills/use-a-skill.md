@@ -8,10 +8,9 @@ title: ใช้ Skill
 description: ทริกเกอร์ Skill แบบชัดเจนและโดยนัย พร้อมหลักการเขียน description ที่ดี
 locale: th
 source_locale: zh-CN
-source_revision: '5fd7e53'
-translation_status: stale
+source_revision: 'a3b6c04'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 ---
 
 เมื่อเพิ่งรู้จัก Skill ความเข้าใจผิดที่พบบ่อยคือ “ติดตั้งแล้วจะทำงานเอง” การใช้ Skill คือการให้ Codex ทำงานตามรูปแบบที่เขียนไว้ล่วงหน้า

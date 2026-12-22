@@ -3,19 +3,38 @@ title: Lộ trình ứng dụng AI
 description: Phân biệt bài nghiên cứu, công bố sản phẩm, bài kỹ thuật và gợi ý học tập của tác giả, rồi đi từ mỗi chủ đề đến thực hành.
 locale: vi
 source_locale: zh-CN
-source_revision: '1db64dd'
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-10-24
+source_revision: '95054c7'
+translation_status: draft
+translated_at: '2026-12-22'
 prev: false
 next:
   link: /vi/ai-roadmap/timeline/
   label: Chỉ mục sự kiện và chủ đề
+verification:
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: Các sự kiện trong lộ trình vẫn được sắp xếp theo nguồn sơ cấp; bổ sung cổng theo dõi thay đổi sản phẩm hiện tại để tránh nhầm lịch sử chủ đề với nhật ký cập nhật sản phẩm.
+  evidence:
+    - label: OpenAI Changelog
+      href: https://learn.chatgpt.com/docs/changelog
+    - label: OpenAI What's new
+      href: https://learn.chatgpt.com/docs/whats-new
 ---
 
 Bản đồ này tách các sự kiện công khai có thể kiểm chứng khỏi gợi ý học tập. **Ngày tháng chỉ nói đến bài nghiên cứu, thông báo hoặc bài viết liệt kê trong bảng. Chúng không tự động là ngày một khái niệm ra đời, được phổ biến trong ngành hay đạt độ chín về năng lực.** Các kỹ thuật khác nhau có thể dùng cùng lúc; thứ tự thời gian cũng không phải trình tự học bắt buộc.
 
 Mỗi trang chủ đề có nguồn sơ cấp, giới hạn áp dụng và bài tập trên trang. Đối chiếu nguồn không đồng nghĩa với chạy thử phần mềm. URL cũ được giữ lại, nên năm tháng trong URL có thể khác ngày sự kiện đã hiệu chỉnh. Hãy lấy nội dung bài làm chuẩn.
+
+## Cổng thay đổi sản phẩm hiện tại
+
+Trang này là lộ trình theo chủ đề và sự kiện công khai, **không phải nhật ký cập nhật sản phẩm năm 2026**. Tính đến 2026-11-19, sản phẩm hiện tại còn có các khả năng như GPT‑6.2 Sol/Astra, Hooks GA, Automations/Team Tasks được kích hoạt bởi sự kiện của App được hỗ trợ, Record & Replay, Appshots, annotations trên trình duyệt và điều khiển từ xa trên di động. Gói cước, khu vực, client và mức độ hoàn thiện của chúng khác nhau, nên không thể chỉ dựa vào lộ trình này để kết luận tài khoản của bạn có dùng được hay không.
+
+- Chọn mô hình: [Chọn mô hình ChatGPT và Codex thế nào](/vi/guide/reference/model-selection/)
+- Tự động hóa: [Scheduled tasks](/vi/skills/automations/)
+- Tin chính thức: [Changelog](https://learn.chatgpt.com/docs/changelog) · [What’s new](https://learn.chatgpt.com/docs/whats-new)
+- Trang chính thức về khả năng mới: [Hooks](https://learn.chatgpt.com/docs/hooks) · [Record & Replay](https://learn.chatgpt.com/docs/extend/record-and-replay) · [Appshots](https://learn.chatgpt.com/docs/appshots)
+
+Thông tin về sản phẩm nên được đối chiếu qua các cổng có ghi ngày ở trên; dòng thời gian bên dưới vẫn chỉ đảm nhiệm lịch sử chủ đề và định hướng học tập.
 
 ![Lộ trình kỹ thuật ứng dụng AI: Harness Engineering, Skills, kỹ thuật ngữ cảnh, phối hợp đa tác nhân, sử dụng công cụ, MCP, gọi hàm, kỹ thuật prompt và RAG theo thứ tự thời gian ngược, cùng ngày với bảng bên dưới](/illustrations/vi/roadmap-ai-application.webp)
 

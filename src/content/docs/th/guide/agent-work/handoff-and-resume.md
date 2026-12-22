@@ -8,10 +8,9 @@ title: การส่งต่องานและกลับมาทำต�
 description: ทำงานที่ยังไม่เสร็จต่อข้ามเซสชัน
 locale: th
 source_locale: zh-CN
-source_revision: "1ee17e9"
-translation_status: stale
+source_revision: '5e75df3'
+translation_status: draft
 translated_at: 2026-11-19
-reviewed_at: 2026-11-19
 sidebar:
   order: 40
 ---

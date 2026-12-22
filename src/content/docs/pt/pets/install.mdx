@@ -1,66 +1,72 @@
 ---
-title: Instalar um Codex Pet
-description: "Entenda a pasta de instalação, o fluxo de ativação e os limites de segurança dos Codex Pets."
+title: Ativar ou enviar um Codex Pet
+description: "Ative pets pelas entradas públicas atuais do app de desktop, do ChatGPT Web e da CLI e confira os arquivos e os limites de segurança."
 locale: pt
 source_locale: zh-CN
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: 2026-10-26
-source_revision: '5213444'
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: 'cda24c4'
 contentType: guide
-editorialStatus: review
+editorialStatus: verified
 verification:
-  kind: editorial
-  checkedAt: "2026-09-18"
-  summary: "Foram acrescentados os limites de formato e recuperação, mas ainda não foram testadas aqui a instalação, a animação ou a remoção com um cliente e pacote Pet específicos. Confira pastas e menus na versão de destino."
+  kind: source-checked
+  checkedAt: "2026-11-19"
+  summary: "Conferido com a documentação oficial de Pets e Commands, distinguindo a criação no desktop, o upload na Web e os comandos da CLI; a liberação por conta não foi verificada."
+  evidence:
+    - label: OpenAI Pets
+      href: https://learn.chatgpt.com/docs/pets
+    - label: OpenAI Commands
+      href: https://learn.chatgpt.com/docs/reference/commands
 ---
 
-Este site ainda não testou a compatibilidade de um cliente e pacote Pet específicos. Registre primeiro suas versões e origens; depois use o [registro de compatibilidade e recuperação](/pt/guide/reference/resource-compatibility/) para conferir os resultados reais. A figura apenas explica a estrutura; não estabelece um contrato de formato para todas as versões.
+O fluxo público atual é criar, enviar ou escolher o Pet na interface do produto. Não comece criando `~/.codex/pets/<id>/pet.json`: a documentação pública oficial não trata essa estrutura de diretórios como contrato geral de instalação.
 
+![Ilustração: inspecionar o pacote de recursos com uma lupa, colocá-lo num diretório em forma de gaveta e, depois de atualizar, o pet aparece na tela do notebook](/illustrations/pt/pets-install.webp)
 
-Instalar um Codex Pet significa colocar um pacote de recursos legível pelo cliente em uma pasta conhecida. Quando o cliente inicia ou atualiza as configurações, ele lê essa pasta, encontra os metadados e carrega os assets de animação correspondentes.
+## App de desktop
 
-![Ilustração: inspecionar um pacote de pet com uma lupa, guardá-lo numa pasta tipo gaveta e ver o pet aparecer na tela depois de atualizar](/illustrations/pt/pets-install.webp)
+O fluxo atual no app de desktop para macOS e Windows é:
 
-Um Pet costuma ser uma pasta local com pelo menos dois arquivos:
+1. Abra **Settings → Pets → Create pet**;
+2. O app instala a Skill integrada `hatch-pet`, recarrega as Skills e abre um novo chat;
+3. Descreva o Pet que você quer e envie;
+4. Quando a tarefa terminar, volte a **Settings → Pets**, selecione **Refresh** e depois escolha o novo Pet.
 
-```text
-~/.codex/pets/<pet-id>/
-  pet.json
-  spritesheet.webp
-```
+O Pet personalizado criado no desktop fica na máquina e não é sincronizado automaticamente com o ChatGPT Web. A entrada, os botões e o alcance da liberação ainda podem mudar conforme a versão, a conta e a política da organização; se você não vir a entrada, atualize primeiro o cliente e confira as configurações do espaço de trabalho, sem usar scripts desconhecidos para «forçar a instalação».
 
-`pet.json` descreve o nome, a descrição e o caminho da spritesheet. `spritesheet.webp` guarda os frames de animação. Os dois arquivos normalmente ficam na mesma pasta, e `spritesheetPath` deve apontar para um arquivo real.
+## ChatGPT Web
 
-## A lógica da instalação
+1. Abra **Settings → Personalization → Pet**.
+2. Selecione **Upload pet**.
+3. Envie um único arquivo de sprite sheet transparente que atenda aos requisitos atuais:
+   - 1536 × 1872 px;
+   - fundo transparente;
+   - PNG ou WebP;
+   - no máximo 20 MiB.
+4. Depois de salvar, confira na interface o redimensionamento, o recorte e as bordas transparentes.
 
-1. Obter o pacote: confirme que ele contém pelo menos `pet.json` e uma spritesheet.
-2. Colocar na pasta Pets: um caminho comum é `~/.codex/pets/<pet-id>/`.
-3. Fazer o cliente ler novamente: reinicie o Codex ou use a opção de atualizar na área de configurações de Pets.
-4. Procure a opção de seleção de Pets no cliente atual; o nome e a posição do menu variam conforme a versão. Se não houver essa opção, confira primeiro se a versão oferece suporte a Pets.
+Antes de enviar, os limites mostrados na interface são a referência final; se o produto recusar o arquivo, não tente contornar a validação só trocando a extensão.
 
-No Windows, a pasta costuma ficar em `.codex\pets\<pet-id>\` dentro do diretório do usuário. Se você usa `CODEX_HOME`, siga a pasta Pets exibida pelo cliente atual.
+## CLI
 
-## Por que a instalação falha
+Na CLI interativa do Codex, digite primeiro `/` para ver as sugestões:
 
-Se o pet não aparecer depois da instalação, verifique:
+- `/pets` ou `/pet`: abre o seletor;
+- `/pets <name>`: escolhe diretamente;
+- `/pets off`: desativa o Pet no terminal.
 
-- O nome da pasta corresponde ao `id` em `pet.json`.
-- `spritesheetPath` é um caminho relativo, como `spritesheet.webp`.
-- A spritesheet realmente está na mesma pasta.
-- O Codex foi reiniciado ou a opção de atualizar nas configurações de Pets foi usada.
-- Windows, WSL ou um `CODEX_HOME` personalizado não apontam para outro diretório.
+O terminal precisa ser o iTerm2 3.6 ou mais recente, ou ter suporte a Kitty graphics / Sixel; não funciona no tmux nem no Zellij. Se o comando não aparecer, verifique a versão da CLI e o suporte do terminal. A extensão de IDE não tem seletor de Pet nem Pet flutuante.
 
-Se caminhos e arquivos estiverem corretos, verifique também a versão do formato, o suporte do cliente e os erros reais de carregamento.
+## Segurança e recuperação
 
-## Atualizar e remover
+- Não execute `curl | sh`, instaladores ou scripts que modifiquem diretórios do cliente quando a origem for desconhecida.
+- Antes de enviar, verifique se o arquivo contém nomes, contas, telas de trabalho ou outras informações que não devam ser tornadas públicas.
+- Conserve a imagem original, a origem, a licença e o registro de alterações; antes de trocar de pet, anote a configuração atual.
+- Se a exibição estiver errada, volte primeiro à opção integrada/padrão na interface do produto e depois remova o conteúdo enviado.
 
-Antes de atualizar, faça backup da pasta antiga. Depois de confirmar que o novo pacote funciona, substitua `pet.json` e a spritesheet.
+Tutoriais antigos ou da comunidade podem usar `pet.json + spritesheet.webp`. Enquanto a versão de destino não tiver um schema público e instruções de recuperação, trate-o apenas como formato não verificado; ele não pode ser o caminho principal deste site.
 
-Antes de desativar um Pet personalizado, volte a um Pet integrado ou oculte os Pets. Depois mova o pacote personalizado para um local de backup fora da pasta examinada pelo cliente. Atualize ou reinicie e confirme que ele não aparece mais. Para restaurar, devolva o pacote original e verifique de novo. Apague o backup somente quando não for mais necessário. Este procedimento não foi testado aqui em uma versão de cliente registrada.
+## Fontes oficiais
 
-## Segurança
-
-Não execute diretamente comandos shell remotos de origem desconhecida. Um script de instalação pode escrever arquivos locais ou executar comandos adicionais. O caminho mais seguro é baixar o pacote, verificar `pet.json`, confirmar a origem e a licença dos assets e copiar manualmente para a pasta Pets.
-
-Entender a instalação como “copiar um pacote local de recursos” torna os limites mais claros: arquivos podem ser inspecionados, scripts precisam ser revisados, e origem e licença devem ser preservadas.
+- [OpenAI: Pets](https://learn.chatgpt.com/docs/pets)
+- [OpenAI: Commands](https://learn.chatgpt.com/docs/reference/commands)

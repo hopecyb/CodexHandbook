@@ -3,10 +3,9 @@ title: Agent の基礎
 description: Agent が目標を中心にツールを呼び出し、反復して進める仕組みを説明する。
 locale: ja
 source_locale: zh-CN
-source_revision: '14ab120'
-translation_status: stale
+source_revision: '6bffbed'
+translation_status: draft
 translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
 sidebar:
   order: 20
 legacyVerification:

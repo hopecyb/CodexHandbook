@@ -4,15 +4,14 @@ description: Phân biệt truy cập mạng khi cài đặt và khi Agent chạy
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 locale: vi
 source_locale: zh-CN
-source_revision: "5bbb905"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '9a009e4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 70
-reviewed_at: 2026-10-26
 ---
 
 Cloud có hai giai đoạn truy cập mạng khác nhau:
@@ -52,9 +51,9 @@ Một tác vụ cần xem tài liệu của API công khai:
 5. Chạy lại tác vụ và kiểm tra mọi yêu cầu mạng đi ra trong nhật ký.
 6. Khi xong, đánh giá xem có nên chuyển lại về Off không.
 
-## Mối liên hệ quan trọng với Secrets
+## Mối liên hệ then chốt với Secret
 
-Cloud Secrets bị gỡ trước giai đoạn Agent, giúp giảm nguy cơ Agent trực tiếp gửi Secret dùng ở setup ra ngoài. Tuy nhiên, biến môi trường thông thường, nội dung kho mã và dữ liệu do tác vụ tạo ra vẫn có thể bị gửi đi. Đừng ngụy trang giá trị nhạy cảm thành biến thông thường để né vòng đời của Secret.
+Giá trị gốc của direct environment variable có thể được chương trình trong môi trường đọc; network secret được để lộ dưới dạng placeholder và chỉ được proxy thay thế khi yêu cầu HTTPS khớp tên miền được phép. Cả hai đều có thể phát huy tác dụng ở giai đoạn tác vụ, không thể giả định secret luôn biến mất trước khi Agent bắt đầu. Hãy thu hẹp tên miền, cổng và phương thức, dùng thông tin xác thực với quyền tối thiểu, đồng thời kiểm tra nhật ký và đích đi ra.
 
 ## Danh sách nghiệm thu
 
@@ -68,4 +67,4 @@ Cloud Secrets bị gỡ trước giai đoạn Agent, giúp giảm nguy cơ Agent
 ## Nguồn chính thức
 
 - [Quyền truy cập Internet của Agent](https://learn.chatgpt.com/docs/cloud/internet-access)
-- [Môi trường Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Môi trường Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)

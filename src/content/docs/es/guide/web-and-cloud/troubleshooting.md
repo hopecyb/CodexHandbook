@@ -2,17 +2,16 @@
 legacyVerification:
   status: "verified"
   products: "Cloud"
-  checkedAt: "2026-08-26"
+  checkedAt: "2026-11-19"
 title: Solución de problemas de Cloud
 description: Localiza los fallos de Cloud en las capas de repositorio, setup, red, Agent y entrega.
 locale: es
 source_locale: zh-CN
-source_revision: '019fac1'
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '3d184ce'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 80
-reviewed_at: 2026-10-25
 ---
 
 Reintentar una tarea Cloud consume tiempo de nuevo, pero no soluciona por sí solo los permisos, las dependencias o la configuración de red que faltan. Primero identifica en qué etapa ocurre el fallo.
@@ -44,9 +43,9 @@ Este registro permite orientar directamente la corrección sin obligar al siguie
 
 ## Problemas frecuentes
 
-### El Secret está disponible en setup, pero vacío en el Agent
+### El programa lee un placeholder y la solicitud autenticada sigue fallando
 
-Es el comportamiento previsto: el Secret se elimina antes de la etapa del Agent. Realiza en setup la instalación que necesita credenciales; no lo conviertas en una variable de entorno normal para eludir la protección.
+Confirma primero que lo configurado es un network secret y comprueba si la solicitud es HTTPS, si el dominio y el puerto están dentro de lo permitido y si la herramienta de verdad pone el placeholder en el campo de autenticación que corresponde. El valor original de un network secret lo sustituye el proxy en las solicitudes que coinciden; no se entrega directamente al programa. Si el programa necesita leer el valor original, vuelve a evaluar el uso de una direct environment variable de alcance muy reducido, en lugar de tomar el placeholder por una credencial caducada.
 
 ### El setup tiene acceso a internet, pero el Agent no
 
@@ -77,6 +76,6 @@ Si el problema depende de un servicio del equipo o si dos intentos consecutivos 
 
 ## Fuentes oficiales
 
-- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - [Agent internet access](https://learn.chatgpt.com/docs/cloud/internet-access)
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud)

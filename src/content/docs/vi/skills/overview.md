@@ -3,15 +3,14 @@ legacyVerification:
   status: "verified"
   products: "App / CLI / IDE"
   basis: "Quy tắc nạp Skill của runtime Codex hiện tại (`SKILL.md`, đọc file kỹ năng đầy đủ khi cần) khớp định nghĩa Skill như workflow tái sử dụng trong OpenAI Help “Skills in ChatGPT”; trang này tập trung khái niệm và tổ chức thư mục, không phụ thuộc UI hay đổi."
-  checkedAt: "2026-07-26"
+  checkedAt: "2026-11-19"
 title: Tổng quan Skills
 description: Dùng SKILL.md để dạy Codex workflow tái sử dụng — viết một lần, gọi khi cần.
 locale: vi
 source_locale: zh-CN
-source_revision: "3147d2c"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: '725522c'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 **Skill** là một thư mục chứa `SKILL.md` (có thể kèm script và tài liệu tham chiếu), đóng gói một quy trình cố định thành năng lực mà Codex có thể **gọi tự động hoặc tường minh**.
@@ -42,8 +41,13 @@ Lưu ý: danh sách Skill có **ngân sách ký tự ban đầu** (một phần 
 my-skill/
 ├── SKILL.md          # bắt buộc
 ├── scripts/          # tùy chọn: bước xác định
-└── references/       # tùy chọn: tài liệu tham chiếu dài
+├── references/       # tùy chọn: tài liệu tham chiếu dài
+├── assets/           # tùy chọn: mẫu, hình ảnh và tài nguyên đầu ra
+└── agents/
+    └── openai.yaml   # tùy chọn: UI metadata, phụ thuộc và chính sách gọi
 ```
+
+`templates/` không phải tầng tiêu chuẩn theo quy ước chính thức; nếu nhóm giữ thư mục này, hãy ghi nó thành quy ước của dự án, hoặc đặt mẫu vào `assets/`. `agents/openai.yaml` có thể mô tả metadata giao diện, phụ thuộc MCP và việc có cho phép gọi ngầm hay không; các trường lấy schema chính thức hiện hành làm chuẩn.
 
 Ví dụ tối thiểu `SKILL.md`:
 
@@ -68,7 +72,7 @@ description: Review diff của nhánh hiện tại so với main, đánh dấu r
 | Skill người dùng | Thư mục skills của người dùng (xem tài liệu chính thức) | Cá nhân, đa dự án |
 | Tuyển chọn chính thức | Cài qua installer | Đường dẫn do installer quản lý; đừng lẫn với thư mục tự viết |
 
-**Đừng** copy đường dẫn sai hoặc trường `trigger:` hư cấu từ tutorial cũ; lấy [tài liệu Skills chính thức](https://developers.openai.com/codex/skills) làm chuẩn.
+**Đừng** copy đường dẫn sai hoặc trường `trigger:` hư cấu từ tutorial cũ; lấy [tài liệu Skills chính thức](https://learn.chatgpt.com/docs/build-skills) làm chuẩn.
 
 ## Cách kích hoạt
 
@@ -121,4 +125,4 @@ Skill không phải thứ bắt buộc lúc mới bắt đầu — phù hợp h�
 - Dùng script thay cho bước vốn có thể mô tả rõ bằng chữ, khó bảo trì
 
 ## Nguồn tham chiếu
-- Tài liệu OpenAI Codex Skills
+- [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills)
