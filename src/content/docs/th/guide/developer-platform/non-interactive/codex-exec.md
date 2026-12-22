@@ -8,7 +8,7 @@ title: "codex exec"
 description: "จุดเข้าแบบไม่โต้ตอบสำหรับส่งงานครบถ้วนครั้งเดียวในสคริปต์และ CI"
 locale: th
 source_locale: zh-CN
-source_revision: '6749824'
+source_revision: '6ef58f7'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -152,7 +152,7 @@ codex exec --cd . --sandbox workspace-write "แก้การทดสอบ�
 ## ขอบเขตความปลอดภัย
 
 - ไม่มีผู้เฝ้าดู = [การอนุมัติโดยมนุษย์](/th/cases/workflows/human-approval-patterns/) อ่อนลง จึงควรอ่านอย่างเดียวโดยค่าเริ่มต้น
-- ดู [credential ที่ปลอดภัย](/th/guide/developer-platform/ci-cd/code-review-automation/#สิทธิ์และความปลอดภัย) ซึ่งเป็นการอ้างอิงในบทเดียวกัน
+- [สิทธิ์และความปลอดภัย](/th/guide/developer-platform/ci-cd/code-review-automation/#สิทธิ์และความปลอดภัย)
 
 ## Checklist การตรวจรับ
 

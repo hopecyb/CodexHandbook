@@ -8,7 +8,7 @@ title: codex exec
 description: 비대화형 실행 명령으로 스크립트와 CI에서 완전한 작업을 한 번에 전달합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '6749824'
+source_revision: '6ef58f7'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -145,7 +145,7 @@ codex exec --cd . --sandbox workspace-write "실패한 테스트를 수정하되
 ## 보안 경계
 
 - 무인 실행에서는 [사람의 승인](/ko/cases/workflows/human-approval-patterns/)이 약해지므로 기본값은 읽기 전용으로 둡니다.
-- [안전한 자격 증명](/ko/guide/developer-platform/ci-cd/code-review-automation/#권한과-보안)을 참고하세요. 같은 장의 관련 설명입니다.
+- [권한과 보안](/ko/guide/developer-platform/ci-cd/code-review-automation/#권한과-보안)
 
 ## 검수 체크리스트
 

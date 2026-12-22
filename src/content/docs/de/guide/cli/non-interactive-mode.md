@@ -5,7 +5,7 @@ sidebar:
   order: 30
 locale: de
 source_locale: zh-CN
-source_revision: '748356a'
+source_revision: '5181d6d'
 translation_status: draft
 translated_at: '2026-12-22'
 legacyVerification:
@@ -92,7 +92,7 @@ Unbeaufsichtigt bedeutet: **Du bist nicht anwesend, um eine Aktion abzulehnen.**
 | Fester Prompt | Ungefilterter Text aus einer PR-Beschreibung wird wegen des Injection-Risikos nicht direkt angefügt |
 | Audit | Protokolle und Diff-Artefakte aufbewahren |
 
-Siehe [Muster für menschliche Genehmigungen](/de/cases/workflows/human-approval-patterns/) und den Pfad `08-developer-platform/non-interactive/` in der Roadmap.
+Siehe [Muster für menschliche Genehmigungen](/de/cases/workflows/human-approval-patterns/) und das [Kapitel zum nichtinteraktiven Modus](/de/guide/developer-platform/non-interactive/).
 
 ## Vergleich mit dem interaktiven Modus
 

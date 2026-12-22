@@ -9,7 +9,7 @@ sidebar:
   order: 13
 locale: de
 source_locale: zh-CN
-source_revision: '7bba6c1'
+source_revision: '1962a8b'
 translation_status: draft
 translated_at: '2026-12-22'
 ---
@@ -49,7 +49,7 @@ Lies zuerst [Lokal und Cloud](/de/guide/foundations/local-vs-cloud/), um die Aus
 
 1. [GitHub verbinden](/de/guide/web-and-cloud/connect-github/): Nur erforderliche Repositorys autorisieren.
 2. [Cloud-Umgebungen](/de/guide/web-and-cloud/cloud-environments/): Werkzeuge, Versionen und Setup fixieren.
-3. [Secrets und Umgebungsvariablen](/de/guide/web-and-cloud/secrets-and-variables/): Setup-Secret von einer Variable für Setup und Agent unterscheiden.
+3. [Secrets und Umgebungsvariablen](/de/guide/web-and-cloud/secrets-and-variables/): direkte Umgebungsvariablen von Network Secrets unterscheiden.
 4. [Internetzugriff](/de/guide/web-and-cloud/internet-access/): Netzwerk der Agent-Phase ist standardmäßig deaktiviert und wird minimal nach Domain und Methode geöffnet.
 5. [Delegieren und nachfassen](/de/guide/web-and-cloud/delegate-and-follow-up/): Aufgabe mit Ziel, Einschränkungen und Abnahmekriterien übergeben.
 6. [Pull Requests erstellen](/de/guide/web-and-cloud/create-pull-requests/) und [Code-Review](/de/guide/web-and-cloud/code-review/): Ergebnis in eine zusammenführbare Lieferung umwandeln.

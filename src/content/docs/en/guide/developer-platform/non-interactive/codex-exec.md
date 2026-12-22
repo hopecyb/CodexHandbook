@@ -8,7 +8,7 @@ title: codex exec
 description: Non-interactive execution entry—dispatch a complete task once in scripts and CI.
 locale: en
 source_locale: zh-CN
-source_revision: '6749824'
+source_revision: '6ef58f7'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -150,7 +150,7 @@ That is why many teams wire it behind `make review`, GitHub Actions, cron, or in
 ## Security boundaries
 
 - Unattended = weaker [human approval](/en/cases/workflows/human-approval-patterns/); default read-only
-- See [Security credentials](/en/guide/developer-platform/ci-cd/code-review-automation/#permissions-and-security) (cross-reference in same chapter)
+- [Permissions and security](/en/guide/developer-platform/ci-cd/code-review-automation/#permissions-and-security)
 
 ## Acceptance checklist
 

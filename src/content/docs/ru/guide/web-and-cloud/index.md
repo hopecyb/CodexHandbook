@@ -9,7 +9,7 @@ sidebar:
   order: 13
 locale: ru
 source_locale: zh-CN
-source_revision: '7bba6c1'
+source_revision: '1962a8b'
 translation_status: draft
 translated_at: '2026-12-22'
 ---
@@ -49,7 +49,7 @@ Codex Cloud выполняет задачи разработки в изолир
 
 1. [Подключение GitHub](/ru/guide/web-and-cloud/connect-github/): предоставьте доступ только к нужным репозиториям;
 2. [Среды Cloud](/ru/guide/web-and-cloud/cloud-environments/): зафиксируйте инструменты, версии и setup;
-3. [Secrets и переменные среды](/ru/guide/web-and-cloud/secrets-and-variables/): различайте Secret этапа установки и переменные времени выполнения;
+3. [Secrets и переменные среды](/ru/guide/web-and-cloud/secrets-and-variables/): различайте прямые переменные среды и network secret;
 4. [Доступ к интернету](/ru/guide/web-and-cloud/internet-access/): сеть для Agent по умолчанию отключена; открывайте только необходимые домены и методы;
 5. [Делегирование и follow-up](/ru/guide/web-and-cloud/delegate-and-follow-up/): задавайте цель, ограничения и критерии приёмки;
 6. [Создание Pull Request](/ru/guide/web-and-cloud/create-pull-requests/) и [Review кода](/ru/guide/web-and-cloud/code-review/): превращайте результат в материал, готовый к слиянию;

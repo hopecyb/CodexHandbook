@@ -8,7 +8,7 @@ legacyVerification:
   checkedAt: "2026-11-19"
 locale: ko
 source_locale: zh-CN
-source_revision: '748356a'
+source_revision: '5181d6d'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -91,7 +91,7 @@ fi
 | 고정된 프롬프트 | PR 설명의 검증되지 않은 텍스트를 그대로 이어 붙이지 않음(프롬프트 주입 위험) |
 | 감사 가능성 | 로그와 diff artifact를 보관 |
 
-[사람의 승인 패턴](/ko/cases/workflows/human-approval-patterns/)과 로드맵의 `08-developer-platform/non-interactive/`를 참고하세요.
+[사람의 승인 패턴](/ko/cases/workflows/human-approval-patterns/)과 [비대화형 모드 특집](/ko/guide/developer-platform/non-interactive/)을 참고하세요.
 
 ## 대화형 모드와 비교
 

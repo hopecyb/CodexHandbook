@@ -3,7 +3,7 @@ title: Mode non interactif
 description: Intégrez codex exec aux scripts et aux pipelines de CI, aux tâches planifiées et à l'automatisation.
 locale: fr
 source_locale: zh-CN
-source_revision: '748356a'
+source_revision: '5181d6d'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -89,7 +89,7 @@ Une exécution sans surveillance signifie que **vous n'êtes pas présent pour r
 | Prompt fixe | Ne concaténez pas directement du texte de PR non assaini dans le prompt |
 | Audit | Conservez les journaux et les artefacts de diff |
 
-Consultez les [modèles d'approbation humaine](/fr/cases/workflows/human-approval-patterns/) et la section `08-developer-platform/non-interactive/` de la feuille de route.
+Consultez les [modèles d’approbation humaine](/fr/cases/workflows/human-approval-patterns/) et le [dossier sur le mode non interactif](/fr/guide/developer-platform/non-interactive/).
 
 ## Comparaison avec le mode interactif
 

@@ -3,7 +3,7 @@ title: Web と Cloud（概要）
 description: リポジトリ接続、再現可能な環境、レビュー、Pull Request までのリモートタスクの流れを理解します。
 locale: ja
 source_locale: zh-CN
-source_revision: '7bba6c1'
+source_revision: '1962a8b'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -49,7 +49,7 @@ Cloud の価値は隔離、再現性、並行処理にあり、レビューを�
 
 1. [GitHub を接続する](/ja/guide/web-and-cloud/connect-github/)：必要なリポジトリだけを認可する。
 2. [Cloud 環境](/ja/guide/web-and-cloud/cloud-environments/)：ツール、バージョン、setup を固定する。
-3. [Secrets と環境変数](/ja/guide/web-and-cloud/secrets-and-variables/)：インストール時の Secret と実行時の変数を区別する。
+3. [Secrets と環境変数](/ja/guide/web-and-cloud/secrets-and-variables/)：直接の環境変数と network secret を区別する。
 4. [インターネットアクセス](/ja/guide/web-and-cloud/internet-access/)：Agent フェーズはデフォルトでオフライン。ドメインと HTTP メソッド を最小限だけ許可する。
 5. [委任と follow-up](/ja/guide/web-and-cloud/delegate-and-follow-up/)：目標、制約、検収基準を使ってタスクを依頼する。
 6. [Pull Request を作成する](/ja/guide/web-and-cloud/create-pull-requests/)と[コードレビュー](/ja/guide/web-and-cloud/code-review/)：結果を merge 可能な成果物にする。

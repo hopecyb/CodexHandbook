@@ -3,7 +3,7 @@ title: 非対話モード
 description: codex exec とスクリプトパイプライン連携——CI、定期実行、自動化パイプライン向け。
 locale: ja
 source_locale: zh-CN
-source_revision: '748356a'
+source_revision: '5181d6d'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -90,7 +90,7 @@ fi
 | 固定プロンプト | PR の説明から未処理のテキストを直接連結しない（注入リスク） |
 | 監査 | ログと diff artifact を保持 |
 
-[人間承認パターン](/ja/cases/workflows/human-approval-patterns/) とロードマップ `08-developer-platform/non-interactive/` を参照。
+[人間承認パターン](/ja/cases/workflows/human-approval-patterns/)と[非対話モードの特集](/ja/guide/developer-platform/non-interactive/)を参照。
 
 ## 対話モードとの比較
 

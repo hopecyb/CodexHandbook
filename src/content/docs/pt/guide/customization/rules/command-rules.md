@@ -1,9 +1,9 @@
 ---
 title: Regras de comandos
-description: Restringir shell e chamadas de ferramentas com allow/deny no nível do comando — mais executável que um combinado oral.
+description: "Controle quais comandos podem rodar fora do sandbox, quais precisam perguntar antes e quais são proibidos — mais executável que um combinado oral."
 locale: pt
 source_locale: zh-CN
-source_revision: '3430414'
+source_revision: '1a08970'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:

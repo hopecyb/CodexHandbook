@@ -1,9 +1,9 @@
 ---
 title: コマンドルール
-description: コマンドレベルの allow/deny で shell とツール呼び出しを制約——口頭約束より実行可能に。
+description: "どのコマンドをサンドボックス外で実行でき、どれは事前確認が必要で、どれを禁止するかを管理——口頭の約束より確実に守れます。"
 locale: ja
 source_locale: zh-CN
-source_revision: '3430414'
+source_revision: '1a08970'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:

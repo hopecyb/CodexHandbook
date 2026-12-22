@@ -4,7 +4,7 @@ title: Web e Cloud (visão geral)
 description: O percurso das tarefas remotas, da ligação ao repositório e do ambiente reproduzível à revisão e ao Pull Request.
 locale: pt
 source_locale: zh-CN
-source_revision: '7bba6c1'
+source_revision: '1962a8b'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -46,7 +46,7 @@ Leia primeiro [Execução local e na nuvem](/pt/guide/foundations/local-vs-cloud
 
 1. [Ligar o GitHub](/pt/guide/web-and-cloud/connect-github/): autorizar apenas os repositórios necessários;
 2. [Ambientes Cloud](/pt/guide/web-and-cloud/cloud-environments/): fixar ferramentas, versões e setup;
-3. [Secrets e variáveis de ambiente](/pt/guide/web-and-cloud/secrets-and-variables/): distinguir Secrets da instalação das variáveis usadas na execução;
+3. [Secrets e variáveis de ambiente](/pt/guide/web-and-cloud/secrets-and-variables/): distinguir variáveis de ambiente diretas de network secrets;
 4. [Acesso à Internet](/pt/guide/web-and-cloud/internet-access/): o Agent começa sem acesso à rede; abrir apenas os domínios e métodos necessários;
 5. [Delegar e acompanhar](/pt/guide/web-and-cloud/delegate-and-follow-up/): definir objetivo, restrições e critérios de aceitação;
 6. [Criar Pull Requests](/pt/guide/web-and-cloud/create-pull-requests/) e [Revisão de código](/pt/guide/web-and-cloud/code-review/): transformar o resultado num artefato pronto para integrar;

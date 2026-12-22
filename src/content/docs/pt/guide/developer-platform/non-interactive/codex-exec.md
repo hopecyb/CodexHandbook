@@ -4,7 +4,7 @@ description: Entrada de execução não interativa para entregar uma tarefa comp
 legacyVerification: {"status": "verified", "products": "CLI", "basis": "Comparado com as páginas oficiais atuais de Non-interactive mode e Developer commands para confirmar que `codex exec` é Stable, `--cd` / `-C`, a sandbox predefinida de leitura, `workspace-write`, a saída JSONL e a saída por schema.", "checkedAt": "2026-11-19"}
 locale: pt
 source_locale: zh-CN
-source_revision: '6749824'
+source_revision: '6ef58f7'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -145,7 +145,7 @@ Este fluxo continua em [Scripts e pipelines](/pt/guide/developer-platform/non-in
 ## Limites de segurança
 
 - Sem supervisão significa [aprovação humana](/pt/cases/workflows/human-approval-patterns/) mais fraca; use leitura como padrão.
-- Consulte [Credenciais de segurança](/pt/guide/developer-platform/ci-cd/code-review-automation/#permissões-e-segurança) (referência na secção correspondente).
+- [Permissões e segurança](/pt/guide/developer-platform/ci-cd/code-review-automation/#permissões-e-segurança)
 
 ## Lista de aceitação
 

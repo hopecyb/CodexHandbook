@@ -86,7 +86,7 @@ fi
 | 固定提示 | 禁止从 PR 描述直接拼接未消毒文本（注入风险） |
 | 审计 | 保留日志与 diff artifact |
 
-见 [人工审批模式](/cases/workflows/human-approval-patterns/) 与路线图 `08-developer-platform/non-interactive/`。
+见 [人工审批模式](/cases/workflows/human-approval-patterns/) 与[非交互模式专题](/guide/developer-platform/non-interactive/)。
 
 ## 与交互模式对比
 

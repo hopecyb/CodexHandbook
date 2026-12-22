@@ -8,7 +8,7 @@ title: Non-interactive mode
 description: Integrate codex exec with scripts and pipelines for CI, scheduled tasks, and automation.
 locale: en
 source_locale: zh-CN
-source_revision: '748356a'
+source_revision: '5181d6d'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -89,7 +89,7 @@ Unattended means **you are not present to deny an action**:
 | Fixed prompt | Do not concatenate unsanitized PR text directly into the prompt |
 | Audit | Preserve logs and diff artifacts |
 
-See [Human approval patterns](/en/cases/workflows/human-approval-patterns/) and the `08-developer-platform/non-interactive/` roadmap section.
+See [Human approval patterns](/en/cases/workflows/human-approval-patterns/) and the [non-interactive mode section](/en/guide/developer-platform/non-interactive/).
 
 ## Interactive comparison
 

@@ -5,10 +5,10 @@ legacyVerification:
   basis: "Checked against the current experimental Rules documentation; the examples use real Starlark `prefix_rule` syntax and provide the `codex execpolicy check` validation command."
   checkedAt: "2026-11-19"
 title: Command rules
-description: Constrain shell and tool calls with command-level allow/deny, which is more enforceable than verbal agreement.
+description: "Control which commands may run outside the sandbox, which must ask first, and which are forbidden — more enforceable than a verbal agreement."
 locale: en
 source_locale: zh-CN
-source_revision: '3430414'
+source_revision: '1a08970'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:

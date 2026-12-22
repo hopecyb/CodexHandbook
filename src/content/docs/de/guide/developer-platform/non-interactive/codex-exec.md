@@ -10,7 +10,7 @@ sidebar:
   order: 10
 locale: de
 source_locale: zh-CN
-source_revision: '6749824'
+source_revision: '6ef58f7'
 translation_status: draft
 translated_at: '2026-12-22'
 ---
@@ -150,7 +150,7 @@ Aus diesem Grund integrieren viele Teams den Befehl hinter `make review`, GitHub
 ## Sicherheitsgrenzen
 
 - Unbeaufsichtigte Ausführung schwächt [menschliche Genehmigungen](/de/cases/workflows/human-approval-patterns/); verwende standardmäßig Schreibschutz
-- Siehe [Berechtigungen und Sicherheit](/de/guide/developer-platform/ci-cd/code-review-automation/#berechtigungen-und-sicherheit) im selben Kapitel
+- [Berechtigungen und Sicherheit](/de/guide/developer-platform/ci-cd/code-review-automation/#berechtigungen-und-sicherheit)
 
 ## Abnahmecheckliste
 

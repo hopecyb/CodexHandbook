@@ -8,7 +8,7 @@ title: codex exec
 description: Точка входа для неинтерактивного выполнения — однократный запуск завершённой задачи в скриптах и CI.
 locale: ru
 source_locale: zh-CN
-source_revision: '6749824'
+source_revision: '6ef58f7'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -150,7 +150,7 @@ codex exec --cd . --sandbox workspace-write "Исправь падающий т�
 ## Границы безопасности
 
 - Выполнение без наблюдения означает ослабленное [подтверждение человеком](/ru/cases/workflows/human-approval-patterns/); по умолчанию используйте только чтение.
-- См. [учётные данные безопасности](/ru/guide/developer-platform/ci-cd/code-review-automation/#разрешения-и-безопасность) — перекрёстную ссылку в этой же главе.
+- [Разрешения и безопасность](/ru/guide/developer-platform/ci-cd/code-review-automation/#разрешения-и-безопасность)
 
 ## Контрольный список приёмки
 

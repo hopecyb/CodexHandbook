@@ -8,7 +8,7 @@ title: Modo no interactivo
 description: Integra codex exec con scripts y pipelines para CI, tareas programadas y automatización.
 locale: es
 source_locale: zh-CN
-source_revision: '748356a'
+source_revision: '5181d6d'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -91,7 +91,7 @@ Sin supervisión significa que **no estás presente para rechazar una acción**:
 | Prompt fijo | No concatenar directamente en el prompt texto de un PR sin sanear |
 | Auditoría | Conservar registros y artifacts del diff |
 
-Consulta [Patrones de aprobación humana](/es/cases/workflows/human-approval-patterns/) y la sección de la hoja de ruta `08-developer-platform/non-interactive/`.
+Consulta [Patrones de aprobación humana](/es/cases/workflows/human-approval-patterns/) y el [apartado sobre el modo no interactivo](/es/guide/developer-platform/non-interactive/).
 
 ## Comparación con el modo interactivo
 

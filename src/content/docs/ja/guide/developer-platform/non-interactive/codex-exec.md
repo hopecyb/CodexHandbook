@@ -3,7 +3,7 @@ title: codex exec
 description: 非対話実行入口——スクリプトと CI で単発タスクを一括投入。
 locale: ja
 source_locale: zh-CN
-source_revision: '6749824'
+source_revision: '6ef58f7'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -146,7 +146,7 @@ codex exec --cd . --sandbox workspace-write "失敗しているテストを修�
 ## セキュリティ境界
 
 - 無人運用＝[人による承認](/ja/cases/workflows/human-approval-patterns/) が弱まる。デフォルト読み取り専用
-- [セキュリティ資格情報](/ja/guide/developer-platform/ci-cd/code-review-automation/#権限とセキュリティ)（同章相互参照）
+- [権限とセキュリティ](/ja/guide/developer-platform/ci-cd/code-review-automation/#権限とセキュリティ)
 
 ## 受け入れチェックリスト
 

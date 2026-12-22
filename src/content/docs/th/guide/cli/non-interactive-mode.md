@@ -8,7 +8,7 @@ title: โหมดไม่โต้ตอบ
 description: เชื่อม `codex exec` กับ pipeline ของสคริปต์ เหมาะกับ CI งานตามกำหนดเวลา และระบบอัตโนมัติ
 locale: th
 source_locale: zh-CN
-source_revision: '748356a'
+source_revision: '5181d6d'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -91,7 +91,7 @@ fi
 | Prompt คงที่ | ห้ามนำข้อความที่ยังไม่ผ่านการกรองจากคำอธิบาย PR มาต่อโดยตรง (เสี่ยง injection) |
 | การตรวจสอบย้อนหลัง | เก็บ log และ diff artifact |
 
-ดู [รูปแบบการอนุมัติโดยมนุษย์](/th/cases/workflows/human-approval-patterns/) และ roadmap `08-developer-platform/non-interactive/`
+ดู [รูปแบบการอนุมัติโดยมนุษย์](/th/cases/workflows/human-approval-patterns/) และ[หมวดโหมดไม่โต้ตอบ](/th/guide/developer-platform/non-interactive/)
 
 ## เปรียบเทียบกับโหมดโต้ตอบ
 

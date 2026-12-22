@@ -8,7 +8,7 @@ title: codex exec
 description: Punto de entrada no interactivo para entregar una tarea completa de una sola vez en scripts y CI.
 locale: es
 source_locale: zh-CN
-source_revision: '6749824'
+source_revision: '6ef58f7'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -151,7 +151,7 @@ Por eso muchos equipos lo conectan a `make review`, GitHub Actions, cron o un bo
 ## Límites de seguridad
 
 - Sin supervisión, la [aprobación humana](/es/cases/workflows/human-approval-patterns/) se debilita; usa solo lectura de forma predeterminada.
-- Consulta [Credenciales de seguridad](/es/guide/developer-platform/ci-cd/code-review-automation/#permisos-y-seguridad) en el capítulo relacionado.
+- [Permisos y seguridad](/es/guide/developer-platform/ci-cd/code-review-automation/#permisos-y-seguridad)
 
 ## Lista de validación
 

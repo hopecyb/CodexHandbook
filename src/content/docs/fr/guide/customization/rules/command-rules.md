@@ -1,9 +1,9 @@
 ---
 title: Règles de commandes
-description: Allow/deny au niveau commande pour les appels shell et outils — plus exécutable qu'un accord verbal.
+description: "Décidez quelles commandes peuvent s’exécuter hors de la sandbox, lesquelles exigent une demande et lesquelles sont interdites — plus applicable qu’un accord verbal."
 locale: fr
 source_locale: zh-CN
-source_revision: '3430414'
+source_revision: '1a08970'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:

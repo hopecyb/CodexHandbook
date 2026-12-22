@@ -10,7 +10,7 @@ sidebar:
   order: 30
 locale: ru
 source_locale: zh-CN
-source_revision: '748356a'
+source_revision: '5181d6d'
 translation_status: draft
 translated_at: '2026-12-22'
 ---
@@ -91,7 +91,7 @@ fi
 | Фиксированный промпт | Не подставлять напрямую неочищенный текст из описания PR из-за риска инъекции |
 | Аудит | Сохранять журналы и artifact с diff |
 
-См. [Сценарии одобрения человеком](/ru/cases/workflows/human-approval-patterns/) и раздел дорожной карты `08-developer-platform/non-interactive/`.
+См. [Сценарии одобрения человеком](/ru/cases/workflows/human-approval-patterns/) и [раздел о неинтерактивном режиме](/ru/guide/developer-platform/non-interactive/).
 
 ## Сравнение с интерактивным режимом
 

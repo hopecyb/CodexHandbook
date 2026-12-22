@@ -1,10 +1,10 @@
 ---
 legacyVerification: {"status": "verified", "products": "CLI / App", "basis": "Đã đối chiếu tài liệu Rules đang thử nghiệm hiện tại; ví dụ dùng cú pháp Starlark `prefix_rule` thật và cung cấp lệnh kiểm tra `codex execpolicy check`.", "checkedAt": "2026-11-19"}
 title: Quy tắc lệnh
-description: Dùng allow/deny cấp lệnh để ràng buộc shell và gọi công cụ — thực thi được hơn ước định miệng.
+description: "Kiểm soát lệnh nào được chạy ngoài sandbox, lệnh nào phải hỏi trước và lệnh nào bị cấm — thực thi được hơn ước định miệng."
 locale: vi
 source_locale: zh-CN
-source_revision: '3430414'
+source_revision: '1a08970'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:

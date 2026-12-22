@@ -5,10 +5,10 @@ legacyVerification:
   basis: "ตรวจเทียบกับเอกสาร Rules ปัจจุบันที่ยังเป็นความสามารถทดลองแล้ว ตัวอย่างใช้ไวยากรณ์ Starlark `prefix_rule` จริง และมีคำสั่งตรวจสอบ `codex execpolicy check`"
   checkedAt: "2026-11-19"
 title: กฎคำสั่ง
-description: ควบคุม shell และการเรียกเครื่องมือด้วย allow/deny ระดับคำสั่ง ซึ่งบังคับใช้ได้จริงกว่าข้อตกลงด้วยวาจา
+description: "ควบคุมว่าคำสั่งใดรันนอก sandbox ได้ คำสั่งใดต้องถามก่อน และคำสั่งใดห้าม ซึ่งบังคับใช้ได้จริงกว่าข้อตกลงด้วยวาจา"
 locale: th
 source_locale: zh-CN
-source_revision: '3430414'
+source_revision: '1a08970'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:

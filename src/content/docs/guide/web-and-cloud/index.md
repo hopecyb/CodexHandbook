@@ -44,7 +44,7 @@ Cloud 的价值是隔离、可复现和并行，不是取消审查。
 
 1. [连接 GitHub](/guide/web-and-cloud/connect-github/)：只授权需要的仓库；
 2. [Cloud 环境](/guide/web-and-cloud/cloud-environments/)：锁定工具、版本和 setup；
-3. [Secrets 与环境变量](/guide/web-and-cloud/secrets-and-variables/)：区分安装期 Secret 与运行期变量；
+3. [Secrets 与环境变量](/guide/web-and-cloud/secrets-and-variables/)：区分直接环境变量与 network secret；
 4. [互联网访问](/guide/web-and-cloud/internet-access/)：Agent 阶段默认断网，按域名和方法最小开放；
 5. [委托与跟进](/guide/web-and-cloud/delegate-and-follow-up/)：用目标、约束和验收标准发任务；
 6. [创建 Pull Request](/guide/web-and-cloud/create-pull-requests/)与[代码审查](/guide/web-and-cloud/code-review/)：把结果变成可合并交付物；

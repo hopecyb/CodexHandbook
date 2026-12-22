@@ -5,12 +5,12 @@ legacyVerification:
   basis: "Страница сверена с текущей документацией по экспериментальным Rules: примеры используют настоящий синтаксис Starlark `prefix_rule` и приводят команду проверки `codex execpolicy check`."
   checkedAt: "2026-11-19"
 title: Правила команд
-description: Ограничивайте shell и вызовы инструментов через allow/deny на уровне команд — это практичнее устной договорённости.
+description: "Управляйте тем, какие команды можно запускать вне песочницы, какие требуют запроса, а какие запрещены — это надёжнее устной договорённости."
 sidebar:
   order: 20
 locale: ru
 source_locale: zh-CN
-source_revision: '3430414'
+source_revision: '1a08970'
 translation_status: draft
 translated_at: '2026-12-22'
 ---

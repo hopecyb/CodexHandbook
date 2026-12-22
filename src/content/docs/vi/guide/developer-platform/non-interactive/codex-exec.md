@@ -8,7 +8,7 @@ title: "codex exec"
 description: "Lối vào thực thi không tương tác, dùng để giao trọn một tác vụ trong script và CI."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: '6749824'
+source_revision: '6ef58f7'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -150,7 +150,7 @@ Xem tiếp [Script và pipeline](/vi/guide/developer-platform/non-interactive/sc
 ## Ranh giới an toàn
 
 - Không có người giám sát nghĩa là [phê duyệt của con người](/vi/cases/workflows/human-approval-patterns/) yếu đi; mặc định chỉ đọc
-- Xem [thông tin xác thực an toàn](/vi/guide/developer-platform/ci-cd/code-review-automation/#quyền-và-bảo-mật) (liên kết chéo trong cùng chương)
+- [Quyền và bảo mật](/vi/guide/developer-platform/ci-cd/code-review-automation/#quyền-và-bảo-mật)
 
 ## Danh sách nghiệm thu
 

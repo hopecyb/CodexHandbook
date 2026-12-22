@@ -1,9 +1,9 @@
 ---
 title: Reglas de comandos
-description: Restringe llamadas a shell y herramientas con allow/deny a nivel de comando — más ejecutable que un acuerdo oral.
+description: "Controla qué comandos pueden ejecutarse fuera del sandbox, cuáles deben preguntar antes y cuáles se prohíben: más exigible que un acuerdo verbal."
 locale: es
 source_locale: zh-CN
-source_revision: '3430414'
+source_revision: '1a08970'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:

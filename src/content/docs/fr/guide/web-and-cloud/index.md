@@ -3,7 +3,7 @@ title: Vue d'ensemble de Web et Cloud
 description: Parcourez le flux de tâches distantes, de la connexion du dépôt et d'un environnement reproductible jusqu'à la révision et à la pull request.
 locale: fr
 source_locale: zh-CN
-source_revision: '7bba6c1'
+source_revision: '1962a8b'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -49,7 +49,7 @@ Lisez [Exécution locale et Cloud](/fr/guide/foundations/local-vs-cloud/) avant 
 
 1. [Connecter GitHub](/fr/guide/web-and-cloud/connect-github/) : n'autoriser que les dépôts requis.
 2. [Environnements Cloud](/fr/guide/web-and-cloud/cloud-environments/) : fixer les outils, les versions et le setup.
-3. [Secrets et variables d'environnement](/fr/guide/web-and-cloud/secrets-and-variables/) : distinguer les Secrets de la phase d'installation et les variables de la phase d'exécution.
+3. [Secrets et variables d'environnement](/fr/guide/web-and-cloud/secrets-and-variables/) : distinguer les variables d’environnement directes des network secrets.
 4. [Accès à Internet](/fr/guide/web-and-cloud/internet-access/) : l'accès de l'Agent est désactivé par défaut ; n'ouvrir que les domaines et méthodes nécessaires.
 5. [Déléguer et poursuivre](/fr/guide/web-and-cloud/delegate-and-follow-up/) : fournir l'objectif, les contraintes et les critères d'acceptation.
 6. [Créer des pull requests](/fr/guide/web-and-cloud/create-pull-requests/) et [Révision de code](/fr/guide/web-and-cloud/code-review/) : transformer un résultat en livrable fusionnable.

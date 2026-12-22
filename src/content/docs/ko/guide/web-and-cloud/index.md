@@ -5,7 +5,7 @@ sidebar:
   order: 13
 locale: ko
 source_locale: zh-CN
-source_revision: '7bba6c1'
+source_revision: '1962a8b'
 translation_status: draft
 translated_at: '2026-12-22'
 legacyVerification:
@@ -49,7 +49,7 @@ Cloud의 장점은 격리, 재현 가능성, 병렬 실행입니다. 검토 과�
 
 1. [GitHub 연결](/ko/guide/web-and-cloud/connect-github/): 필요한 저장소에만 권한을 부여합니다.
 2. [Cloud 환경](/ko/guide/web-and-cloud/cloud-environments/): 도구, 버전, setup을 고정합니다.
-3. [Secrets와 환경 변수](/ko/guide/web-and-cloud/secrets-and-variables/): 설치 단계의 Secret과 실행 단계의 변수를 구분합니다.
+3. [Secrets와 환경 변수](/ko/guide/web-and-cloud/secrets-and-variables/): 직접 환경 변수와 network secret을 구분합니다.
 4. [인터넷 접근](/ko/guide/web-and-cloud/internet-access/): Agent 단계는 기본적으로 인터넷이 차단되므로 필요한 도메인과 메서드만 엽니다.
 5. [위임과 후속 작업](/ko/guide/web-and-cloud/delegate-and-follow-up/): 목표, 제약, 검수 기준을 포함해 작업을 맡깁니다.
 6. [Pull Request 만들기](/ko/guide/web-and-cloud/create-pull-requests/)와 [코드 검토](/ko/guide/web-and-cloud/code-review/): 결과를 병합 가능한 산출물로 만듭니다.

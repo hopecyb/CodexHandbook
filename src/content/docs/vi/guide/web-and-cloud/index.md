@@ -9,7 +9,7 @@ sidebar:
   order: 13
 locale: vi
 source_locale: zh-CN
-source_revision: '7bba6c1'
+source_revision: '1962a8b'
 translation_status: draft
 translated_at: '2026-12-22'
 ---
@@ -49,7 +49,7 @@ Hãy đọc [Cục bộ và Cloud](/vi/guide/foundations/local-vs-cloud/) trư�
 
 1. [Kết nối GitHub](/vi/guide/web-and-cloud/connect-github/): chỉ cấp quyền cho kho mã cần thiết.
 2. [Môi trường Cloud](/vi/guide/web-and-cloud/cloud-environments/): cố định công cụ, phiên bản và setup.
-3. [Secrets và biến môi trường](/vi/guide/web-and-cloud/secrets-and-variables/): phân biệt Secret ở bước cài đặt với biến ở bước chạy.
+3. [Secrets và biến môi trường](/vi/guide/web-and-cloud/secrets-and-variables/): phân biệt biến môi trường trực tiếp với network secret.
 4. [Truy cập internet](/vi/guide/web-and-cloud/internet-access/): bước Agent mặc định không có mạng; chỉ mở miền và phương thức cần thiết.
 5. [Giao việc và theo dõi](/vi/guide/web-and-cloud/delegate-and-follow-up/): gửi tác vụ kèm mục tiêu, giới hạn và tiêu chí nghiệm thu.
 6. [Tạo Pull Request](/vi/guide/web-and-cloud/create-pull-requests/) và [rà soát mã](/vi/guide/web-and-cloud/code-review/): biến kết quả thành phần bàn giao có thể hợp nhất.

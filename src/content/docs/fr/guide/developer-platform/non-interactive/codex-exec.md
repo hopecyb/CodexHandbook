@@ -3,7 +3,7 @@ title: Codex exec
 description: Point d'entrée d'exécution non interactive — dispatcher une tâche complète une fois dans scripts et CI.
 locale: fr
 source_locale: zh-CN
-source_revision: '6749824'
+source_revision: '6ef58f7'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -150,7 +150,7 @@ C'est pourquoi beaucoup d'équipes le câblent derrière `make review`, GitHub A
 ## Frontières de sécurité
 
 - Non surveillé = [approbation humaine](/fr/cases/workflows/human-approval-patterns/) plus faible ; lecture seule par défaut
-- Voir [Identifiants de sécurité](/fr/guide/developer-platform/ci-cd/code-review-automation/#permissions-et-sécurité) (référence croisée dans le même chapitre)
+- [Permissions et sécurité](/fr/guide/developer-platform/ci-cd/code-review-automation/#permissions-et-sécurité)
 
 ## Liste de contrôle d'acceptation
 

@@ -7,7 +7,7 @@ title: Web and Cloud overview
 description: The remote-task path from repository connection and reproducible environments to review and pull requests.
 locale: en
 source_locale: zh-CN
-source_revision: '7bba6c1'
+source_revision: '1962a8b'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -49,7 +49,7 @@ Read [Local and cloud execution](/en/guide/foundations/local-vs-cloud/) before c
 
 1. [Connect GitHub](/en/guide/web-and-cloud/connect-github/): authorize only required repositories.
 2. [Cloud environments](/en/guide/web-and-cloud/cloud-environments/): pin tools, versions, and setup.
-3. [Secrets and environment variables](/en/guide/web-and-cloud/secrets-and-variables/): separate setup-only Secrets from ordinary variables.
+3. [Secrets and environment variables](/en/guide/web-and-cloud/secrets-and-variables/): distinguish direct environment variables from network secrets.
 4. [Internet access](/en/guide/web-and-cloud/internet-access/): Agent access is off by default; open only required domains and methods.
 5. [Delegate and follow up](/en/guide/web-and-cloud/delegate-and-follow-up/): send goals, constraints, and acceptance criteria.
 6. [Create pull requests](/en/guide/web-and-cloud/create-pull-requests/) and [Code review](/en/guide/web-and-cloud/code-review/): turn a result into a mergeable deliverable.

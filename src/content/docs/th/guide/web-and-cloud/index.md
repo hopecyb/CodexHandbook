@@ -7,7 +7,7 @@ title: ภาพรวม Web และ Cloud
 description: เวิร์กโฟลว์งานระยะไกลตั้งแต่การเชื่อม repository และสภาพแวดล้อมที่ทำซ้ำได้ ไปจนถึงการ Review และ Pull Request
 locale: th
 source_locale: zh-CN
-source_revision: '7bba6c1'
+source_revision: '1962a8b'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -49,7 +49,7 @@ Codex Cloud ทำงานเขียนโค้ดในสภาพแว�
 
 1. [เชื่อมต่อ GitHub](/th/guide/web-and-cloud/connect-github/): อนุญาตเฉพาะ repository ที่จำเป็น
 2. [สภาพแวดล้อม Cloud](/th/guide/web-and-cloud/cloud-environments/): ตรึงเครื่องมือ เวอร์ชัน และ setup
-3. [Secrets และตัวแปรสภาพแวดล้อม](/th/guide/web-and-cloud/secrets-and-variables/): แยก Secret ช่วงติดตั้งออกจากตัวแปรช่วงรัน
+3. [Secrets และตัวแปรสภาพแวดล้อม](/th/guide/web-and-cloud/secrets-and-variables/): แยกตัวแปรสภาพแวดล้อมโดยตรงออกจาก network secret
 4. [การเข้าถึงอินเทอร์เน็ต](/th/guide/web-and-cloud/internet-access/): ขั้น Agent ปิดเครือข่ายโดยค่าเริ่มต้น และเปิดเฉพาะโดเมนกับวิธีที่จำเป็น
 5. [มอบหมายและติดตามงาน](/th/guide/web-and-cloud/delegate-and-follow-up/): ส่งงานด้วยเป้าหมาย ข้อจำกัด และเกณฑ์ตรวจรับ
 6. [สร้าง Pull Request](/th/guide/web-and-cloud/create-pull-requests/) และ [Code review](/th/guide/web-and-cloud/code-review/): เปลี่ยนผลลัพธ์เป็นงานส่งมอบที่ merge ได้

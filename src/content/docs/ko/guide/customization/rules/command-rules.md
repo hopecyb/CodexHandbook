@@ -1,9 +1,9 @@
 ---
 title: 명령 규칙
-description: 명령 수준의 allow/deny로 shell·도구 호출을 제약 — 구두 약속보다 실행 가능하게.
+description: "어떤 명령을 샌드박스 밖에서 실행할 수 있고, 무엇을 먼저 물어야 하며, 무엇을 금지할지 제어 — 구두 약속보다 실행력이 있습니다."
 locale: ko
 source_locale: zh-CN
-source_revision: '3430414'
+source_revision: '1a08970'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:

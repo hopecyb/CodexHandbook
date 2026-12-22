@@ -35,8 +35,6 @@ sidebar:
 - 不需要中途来回澄清
 - 希望以后反复稳定执行
 
-的场景。
-
 ## 它为什么存在
 
 你不会在 CI 里和 Codex 聊天，也不会指望它中途停下来问你十次。
@@ -147,7 +145,7 @@ codex exec --cd . --sandbox workspace-write "修复失败测试，只修改 src/
 ## 安全边界
 
 - 无人值守 = [人工审批](/cases/workflows/human-approval-patterns/) 弱化，默认只读
-- 见 [安全凭证](/guide/developer-platform/ci-cd/code-review-automation/#安全凭证)（同章交叉引用）
+- 见 [权限与安全](/guide/developer-platform/ci-cd/code-review-automation/#权限与安全)
 
 ## 验收清单
 

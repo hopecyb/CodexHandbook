@@ -5,7 +5,7 @@ legacyVerification:
   basis: "已对照当前实验性 Rules 文档，示例使用真实 Starlark `prefix_rule` 语法，并提供 `codex execpolicy check` 校验命令。"
   checkedAt: "2026-11-19"
 title: 命令规则
-description: 用命令级 allow/deny 约束 shell 与工具调用——比口头约定更可执行。
+description: 控制哪些命令可在沙盒外运行、哪些要先询问或直接禁止——比口头约定更可执行。
 sidebar:
   order: 20
 ---

@@ -1,9 +1,9 @@
 ---
 title: Befehlsregeln
-description: "Befehlsweises Allow/Deny für Shell und Werkzeugaufrufe — ausführbarer als mündliche Absprachen."
+description: "Steuern, welche Befehle außerhalb der Sandbox laufen dürfen, welche vorher fragen müssen und welche verboten sind – verbindlicher als mündliche Absprachen."
 locale: de
 source_locale: zh-CN
-source_revision: '3430414'
+source_revision: '1a08970'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:

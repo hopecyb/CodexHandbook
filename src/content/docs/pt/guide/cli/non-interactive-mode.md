@@ -3,7 +3,7 @@ title: Modo não interativo
 description: Integra o Codex com scripts e pipelines através de codex exec, para CI, tarefas agendadas e automação.
 locale: pt
 source_locale: zh-CN
-source_revision: '748356a'
+source_revision: '5181d6d'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -85,7 +85,7 @@ Sem supervisão significa **que você não está presente para recusar uma açã
 | Prompt fixo | Não concatenar diretamente texto não sanitizado da descrição de um PR, devido ao risco de injeção |
 | Auditoria | Conservar registros e artifacts de diff |
 
-Consulte [Padrões de aprovação humana](/pt/cases/workflows/human-approval-patterns/) e a seção `08-developer-platform/non-interactive/` do roteiro.
+Consulte [Padrões de aprovação humana](/pt/cases/workflows/human-approval-patterns/) e a [seção sobre o modo não interativo](/pt/guide/developer-platform/non-interactive/).
 
 ## Comparação com o modo interativo
 

@@ -8,7 +8,7 @@ title: Chế độ không tương tác
 description: Tích hợp codex exec vào script và pipeline, phù hợp với CI, tác vụ định kỳ và quy trình tự động.
 locale: vi
 source_locale: zh-CN
-source_revision: '748356a'
+source_revision: '5181d6d'
 translation_status: draft
 translated_at: '2026-12-22'
 sidebar:
@@ -91,7 +91,7 @@ Chạy không người giám sát nghĩa là **không có bạn ở đó để t
 | Lời nhắc cố định | Không nối trực tiếp văn bản PR chưa được xử lý an toàn vào lời nhắc vì có nguy cơ prompt injection |
 | Khả năng kiểm toán | Giữ lại nhật ký và artifact chứa diff |
 
-Xem [mẫu phê duyệt của con người](/vi/cases/workflows/human-approval-patterns/) và lộ trình `08-developer-platform/non-interactive/`.
+Xem [mẫu phê duyệt của con người](/vi/cases/workflows/human-approval-patterns/) và [chuyên mục chế độ không tương tác](/vi/guide/developer-platform/non-interactive/).
 
 ## So sánh với chế độ tương tác
 
