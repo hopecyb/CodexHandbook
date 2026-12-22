@@ -3,17 +3,18 @@ title: 완료 정의
 description: 팀과 개인이 공유하는 완료 체크리스트 사고방식.
 locale: ko
 source_locale: zh-CN
-source_revision: 'f55e9f7'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: 'd9fec34'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
-legacyVerification:
-  status: verified
-  products: App / CLI / IDE / Cloud
-  basis: 이 페이지는 완료 정의의 역할과 쓰기만 설명합니다. 개념·예시·체크리스트 표현을 재확인했으며, 본문은 쉽게 바뀌는 제품 사실에 의존하지 않습니다.
-  checkedAt: '2026-07-26'
+verification:
+  kind: editorial
+  checkedAt: "2026-11-30"
+  summary: "전달 판단 문제는 연습 회의의 M04 원문과 대조했으며, 두 선택지 모두 항목별 이유를 제공."
+  evidence:
+    - label: "회의 액션 아이템의 원본 기록"
+      href: /downloads/meeting-actions/starter/notes.md
 ---
 
 “완료 정의”의 뜻은 단순합니다. 어느 정도까지 해야 이번이 진짜 완료인지 미리 말하는 것입니다.
@@ -23,6 +24,41 @@ legacyVerification:
 - 당신은 아직 조금 부족하다고 느낌
 - Codex는 이미 끝났다고 느낌
 - 둘 다 틀리지 않았고, 기준만 맞지 않음
+
+<span id="delivery-verdict"></span>
+
+## 이 결과를 그대로 전달하시겠습니까?
+
+[회의 액션 아이템](/ko/cases/workflows/artifact-first-work/#meeting-actions)을 팀에 보내려고 합니다. 아래는 원문과 보낼 한 줄입니다. **먼저 판단을 고른 뒤 해당 선택지를 펼쳐 이유를 읽으세요.**
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/delivery-verdict.webp" srcset="/illustrations/en/delivery-verdict-560.webp 560w, /illustrations/en/delivery-verdict.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="아직 부치지 않은 봉투, 나란히 놓인 선택 카드 두 장, 아직 종이에 닿지 않은 펜." loading="lazy" decoding="async">
+  <figcaption>보낼 한 줄을 먼저 원문과 대조한 뒤 판단을 고르세요.</figcaption>
+</figure>
+
+> M04 陈屿：小卡如果要印，可能请林舟问印厂；他今天没来，还没答应。
+>
+> (천위: 작은 카드를 인쇄한다면 린저우에게 인쇄소에 물어봐 달라고 할 수도 있다. 린저우는 오늘 오지 않았고 아직 수락하지 않았다.)
+
+표의 머리글과 값은 중국어 그대로입니다. 事项(항목) 询问印厂은 "인쇄소에 문의", 状态(상태) 已承诺는 "약속됨", 负责人은 담당자 林舟, 期限(기한) 未定은 "미정", 依据는 근거입니다.
+
+| 事项 | 状态 | 负责人 | 期限 | 依据 |
+| --- | --- | --- | --- | --- |
+| 询问印厂 | 已承诺 | 林舟 | 未定 | M04 |
+
+<details name="delivery-choice">
+<summary>바로 전달한다. 이 줄에는 근거가 적혀 있다</summary>
+
+아직 보내지 마세요. 번호는 그 발언을 찾을 수 있다는 것만 증명할 뿐, 표의 판단이 맞다는 증거는 아닙니다. 천위는 "요청할 수도"라고 했고 린저우는 자리에 없었습니다. 이름을 "已承诺"에 넣으면 누군가 이미 인쇄소에 연락했다고 팀이 오해할 수 있습니다.
+
+</details>
+
+<details name="delivery-choice">
+<summary>돌려보낸다. 이 줄은 아직 약속으로 볼 수 없다</summary>
+
+원문이 당신의 판단을 뒷받침합니다. 상태를 "待确认"(확인 필요)으로 바꾸고 담당자와 기한은 모두 "未定", M04는 남깁니다. 다음 단계는 "인쇄를 결정하면 린저우에게 맡을지 확인한다"라고 씁니다. 단서를 지울 필요도, 대신 수락할 필요도 없습니다.
+
+</details>
 
 ## 왜 이 단계가 중요한가
 

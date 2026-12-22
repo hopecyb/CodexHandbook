@@ -14,10 +14,9 @@ title: 'Fallbeispiel: Bugfix mit Verifikation'
 description: Behebe einen ausführbaren Fehler in einer Rabattberechnung anhand einer roten Reproduktion, Ursachenanalyse, minimalen Korrektur, grünen Regressionstests und einer Diff-Prüfung.
 locale: de
 source_locale: zh-CN
-source_revision: "6562e47"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: "2026-11-30"
+source_revision: '7b2fd73'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Arbeite mit einer eigenen Kopie des Warenkorb-Beispiels aus dem Repository. Reproduziere zuerst den fehlgeschlagenen Test und zeige dann mit denselben Tests, dass deine Änderung den Fehler behebt.
@@ -30,7 +29,7 @@ Arbeite mit einer eigenen Kopie des Warenkorb-Beispiels aus dem Repository. Repr
 | Client | CLI oder IDE (lokales Repository) |
 | Geschätzte Dauer | 25–45 Minuten |
 | Vorkenntnisse | Einen Node.js-Befehl im Terminal ausführen und einfaches JavaScript lesen können |
-| Abhängigkeiten des Beispiels | Das integrierte Node.js-Modul `node:test`; keine Drittanbieterpakete erforderlich |
+| Abhängigkeiten | Node.js 22.16+ und Git (unter Windows genügt Git for Windows); keine npm-Pakete |
 | Früherer Prüflauf | [Testergebnisse für Ausgangscode und Musterlösung](/downloads/developer-path/run-record.json); prüfe deine Arbeitskopie separat. |
 
 ## 1. Ziel und Kontext
@@ -52,6 +51,8 @@ Arbeite mit einer eigenen Kopie des Warenkorb-Beispiels aus dem Repository. Repr
 
 Die beiden Rückwege im Diagramm sind entscheidend: Schlagen die relevanten Tests fehl, kehrst du zum minimalen Fix zurück. Schlägt die vollständige Regression oder die Diff-Prüfung fehl, gehst du zurück zur Ursachenanalyse. Entferne keine Assertions und vergrößere nicht den Änderungsumfang, nur um möglichst schnell grüne Tests zu erhalten.
 
+<a id="powershell-cart"></a>
+
 ## 2. Materialien vorbereiten
 
 Hole den Code aus dem [Übungsverzeichnis im Repository](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix). Wenn du im Stammverzeichnis des Repositorys beginnst, wechsle zuerst ins Übungsverzeichnis:
@@ -62,8 +63,26 @@ cd examples/complete-workflows/developer/verified-bug-fix
 
 Öffne dieses Verzeichnis in Codex; `brief.md` und `starter/` müssen sichtbar sein. Führe hier alle folgenden Befehle aus. Lege beim ersten Durchgang eine frische Arbeitskopie an. Hast du `work/` im [Entwickler-Lernpfad](/de/guide/learning-paths/developer/) bereits angelegt, verwende es weiter, ohne erneut zu kopieren.
 
-```sh
-test ! -e work && cp -R starter work
+**Bash (macOS / Linux):**
+
+```bash
+# Erster Versuch; existieren die Verzeichnisse schon, abbrechen und den letzten Stand prüfen.
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (im selben Terminal ausführen):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 | Verzeichnis | Zweck |
@@ -74,12 +93,29 @@ test ! -e work && cp -R starter work
 
 Lies zuerst `brief.md`. Wenn `work/` bereits Änderungen enthält und du neu anfangen willst, nimm eine frische Kopie des gesamten Übungsverzeichnisses und behalte deine bisherige Arbeit.
 
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/powershell-cart.webp" srcset="/illustrations/en/powershell-cart-560.webp 560w, /illustrations/en/powershell-cart.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Ein Warenkorbzeichen auf demselben Satz Testkarten; die Originale sind versiegelt, zwei Testfächer zeigen ein Kreuz und einen Haken." loading="lazy" decoding="async">
+  <figcaption>Rot und Grün müssen dieselbe Arbeitskopie testen; reichen Sie nicht die Musterlösung anstelle Ihrer Korrektur ein.</figcaption>
+</figure>
+
 ## 3. Schritt 1: Den roten Test reproduzieren
 
 Teste vom Übungsverzeichnis aus die noch unveränderte Arbeitskopie. Bewahre die Fehlerzusammenfassung aus dem Terminal auf:
 
+**Bash:**
+
 ```bash
-node --test work/cart.test.js
+node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
+```
+
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
 ```
 
 Erwartung: Der Befehl endet mit einem von null verschiedenen Status; 1 von 3 Tests schlägt fehl. Der entscheidende Nachweis sieht ungefähr so aus:
@@ -139,13 +175,42 @@ const discount = subtotal * (discountPercent / 100);
 
 Starte im selben Übungsverzeichnis erneut den zuvor fehlgeschlagenen Befehl und vergleiche die Dateien mit den Originalen:
 
-```sh
-node --test work/cart.test.js
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-Der erste Befehl sollte drei bestandene Tests und Exitcode 0 melden. Der erste Diff darf nur die Prozentumrechnung zeigen (Exitcode 1 bedeutet: Unterschiede gefunden). Der zweite sollte nichts ausgeben und mit 0 enden. Führe zum Schluss `node --test starter/cart.test.js` aus: Im Original müssen zwei Tests bestehen und einer fehlschlagen. Grüne Tests in `solution/` belegen nicht, dass deine Änderung funktioniert.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+Beide Wege lesen denselben Code. Grün heißt **3 bestanden, Exit 0**; das Implementierungs-Diff darf nur die Prozentumrechnung ändern (Exit 1 bedeutet Unterschiede), das Test-Diff bleibt leer mit Exit 0. Öffnen Sie `evidence/original.txt`: Das Original muss weiterhin **2 bestanden, 1 fehlgeschlagen, Exit 1** liefern, und die Fingerabdrücke beider Originale müssen den anfänglichen entsprechen. Nur auf vorhandene Dateien oder Exit-Codes zu schauen, ohne Assertions und Diffs zu lesen, gilt nicht als bestanden.
+
+**Prüfumfang:** Der Autor hat diese Kette unter macOS/Bash ausgeführt, nicht unter Windows. Unter Windows können Sie im Wurzelverzeichnis der Übung `.\verify-windows.ps1` ausführen (PowerShell, Node und Git nötig). Es wendet die Referenzänderung in einem neuen temporären Verzeichnis an und prüft Rot, Grün, Diffs und Original-Fingerabdrücke einzeln; ein erfolgreiches Skript bedeutet nicht, dass Ihre eigene Korrektur bestanden hat, behalten Sie also die manuellen Aufzeichnungen.
 
 Die Verifikationsaufzeichnung muss mindestens Folgendes enthalten:
 

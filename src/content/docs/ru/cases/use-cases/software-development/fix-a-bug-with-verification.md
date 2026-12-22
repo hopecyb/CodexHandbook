@@ -14,10 +14,9 @@ title: Пример — исправление бага с проверкой
 description: На запускаемом примере ошибки расчёта скидки воспроизведите красный тест, найдите первопричину, внесите минимальное исправление, получите зелёный тест, выполните регрессионную проверку и Review diff.
 locale: ru
 source_locale: zh-CN
-source_revision: "6562e47"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: "2026-11-30"
+source_revision: '7b2fd73'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Работайте с собственной копией примера корзины из репозитория. Сначала воспроизведите падение теста, а затем той же проверкой подтвердите, что именно ваше исправление устраняет ошибку.
@@ -30,7 +29,7 @@ reviewed_at: "2026-11-30"
 | Клиент | CLI или IDE — локальный репозиторий |
 | Расчётное время | 25–45 минут |
 | Предварительные знания | Умение выполнить одну команду Node.js в терминале и прочитать простой JavaScript |
-| Зависимости примера | Встроенный в Node.js модуль `node:test`; сторонние пакеты устанавливать не нужно |
+| Зависимости | Node.js 22.16+ и Git (в Windows подойдёт Git for Windows); пакеты npm не нужны |
 | Предыдущая проверка | [Результаты для исходного кода и эталонного решения](/downloads/developer-path/run-record.json); свою рабочую копию проверьте отдельно. |
 
 ## 1. Цель и контекст
@@ -52,6 +51,8 @@ reviewed_at: "2026-11-30"
 
 На схеме особенно важны два обратных перехода: если связанный тест не проходит, вернитесь к минимальному исправлению; если не проходит полная регрессионная проверка или Review diff, вернитесь к анализу первопричины. Не удаляйте утверждения и не расширяйте область изменений только ради скорейшего зелёного результата.
 
+<a id="powershell-cart"></a>
+
 ## 2. Подготовьте материалы
 
 Возьмите код из [каталога упражнения в репозитории](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix). Если вы находитесь в корне репозитория, сначала перейдите в каталог упражнения:
@@ -62,8 +63,26 @@ cd examples/complete-workflows/developer/verified-bug-fix
 
 Откройте этот каталог в Codex: в нём должны быть видны `brief.md` и `starter/`. Все дальнейшие команды выполняйте здесь. При первом прохождении создайте рабочую копию. Если вы уже создали `work/` на [учебном маршруте разработчика](/ru/guide/learning-paths/developer/), используйте её, не копируя файлы повторно.
 
-```sh
-test ! -e work && cp -R starter work
+**Bash (macOS / Linux):**
+
+```bash
+# Первая попытка; если каталоги уже есть, остановитесь и проверьте прошлую запись.
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (выполняйте в одном терминале):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 | Каталог | Назначение |
@@ -74,12 +93,29 @@ test ! -e work && cp -R starter work
 
 Сначала прочитайте `brief.md`. Если в `work/` уже есть изменения и вы хотите начать заново, возьмите новую копию всего каталога упражнения, сохранив прежнюю работу.
 
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/powershell-cart.webp" srcset="/illustrations/en/powershell-cart-560.webp 560w, /illustrations/en/powershell-cart.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Значок корзины на одном и том же наборе тестовых карточек; оригиналы запечатаны, в двух тестовых ячейках крестик и галочка." loading="lazy" decoding="async">
+  <figcaption>Красный и зелёный прогоны должны проверять одну рабочую копию; не сдавайте эталонный ответ вместо своего исправления.</figcaption>
+</figure>
+
 ## 3. Шаг первый — воспроизведите красный тест
 
 Из корня упражнения проверьте ещё не изменённую рабочую копию и сохраните сводку о сбое из терминала:
 
+**Bash:**
+
 ```bash
-node --test work/cart.test.js
+node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
+```
+
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
 ```
 
 Ожидаемый результат: команда завершается с ненулевым кодом, падает 1 из 3 тестов. Ключевой фрагмент вывода выглядит примерно так:
@@ -139,13 +175,42 @@ const discount = subtotal * (discountPercent / 100);
 
 В том же корне упражнения повторите команду, которая вернула ошибку, и сравните файлы с исходными:
 
-```sh
-node --test work/cart.test.js
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-Первая команда должна показать 3 пройденных теста и вернуть код 0. Первое сравнение должно выявить только изменение формулы перевода процентов (код 1 означает, что есть различия), а второе — ничего не вывести и вернуть 0. В конце запустите `node --test starter/cart.test.js`: в исходном варианте по-прежнему должны проходить 2 теста и падать 1. Успех тестов в `solution/` не подтверждает ваше исправление.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+Оба пути читают один и тот же код. Зелёный прогон — **3 пройдено, код 0**; diff реализации должен менять только пересчёт процентов (код 1 — есть различия), diff тестов ничего не выводит, код 0. Откройте `evidence/original.txt`: повторный прогон оригинала по-прежнему даёт **2 пройдено, 1 провален, код 1**, а отпечатки обоих оригиналов совпадают с начальными. Смотреть только на наличие файлов или коды выхода, не читая проверки и различия, не считается прохождением.
+
+**Что проверено:** автор выполнил эту цепочку в macOS/Bash; в Windows она не запускалась. В Windows можно выполнить `.\verify-windows.ps1` из корня упражнения (нужны PowerShell, Node и Git). Скрипт применяет эталонную правку в новом временном каталоге и по очереди проверяет красный и зелёный прогоны, diff и отпечатки оригиналов; успех скрипта не означает, что прошло ваше исправление, поэтому сохраняйте ручные записи выше.
 
 Журнал проверки должен как минимум содержать:
 

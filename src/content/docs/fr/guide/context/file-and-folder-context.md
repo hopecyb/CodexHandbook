@@ -1,24 +1,54 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "App / CLI / IDE / Cloud"
-  basis: "Cette page explique uniquement comment limiter la portée des fichiers et dossiers ; les exemples et les notions ont été vérifiés, et elle ne dépend pas de faits changeants sur les versions, prix ou interfaces du produit."
-  checkedAt: "2026-07-26"
+verification:
+  kind: run-tested
+  checkedAt: "2026-11-30"
+  environment: "macOS arm64 / Python 3.12.11 ; échantillon local fourni."
+  summary: "L'aperçu n'écrit rien ; une copie temporaire répète les déplacements, le retour arrière élément par élément et le refus en cas de conflit."
+  evidence:
+    - label: "Échantillon, critères de validation et relance"
+      href: /downloads/file-organizer/README.md
+assets:
+  - path: /downloads/file-organizer/file-organizer-1.0.0.zip
+    purpose: "Aperçu de 6 fichiers, 3 déplacements approuvés et retour arrière sur une copie"
+    license: CC0-1.0
+    version: 1.0.0
 title: Contexte des fichiers et dossiers
 description: Indiquer les fichiers pertinents et éviter les informations sans rapport.
 locale: fr
 source_locale: zh-CN
-source_revision: 'e9148a3'
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: '102caf2'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
-reviewed_at: '2026-10-26'
 ---
 
 Ne dites pas seulement « modifie ceci ». Indiquez aussi à Codex quels fichiers consulter et lesquels laisser de côté.
 
 Vous savez peut-être que le problème se trouve dans un dossier précis. Sans périmètre clair, Codex risque d'inclure des fichiers sans rapport.
+
+<span id="organize-files"></span>
+
+## Ranger des fichiers en désordre : d'abord un aperçu
+
+Votre bureau contient deux reçus de même nom, l'un de 36 yuans, l'autre de 30. Vous voulez classer les documents, pas que Codex devine lequel garder. [Télécharger l'exercice de rangement (ZIP)](/downloads/file-organizer/file-organizer-1.0.0.zip), décompressez-le et ouvrez le dossier fourni. Entraînez-vous sur ses 6 fichiers, pas sur votre dossier de téléchargements. Noms et contenus sont en chinois simplifié.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/organize-files.webp" srcset="/illustrations/en/organize-files-560.webp 560w, /illustrations/en/organize-files.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Deux reçus portant le même cachet rond sont à des endroits différents, sur le bureau et dans un casier, près d'une liste de tri modifiable." loading="lazy" decoding="async">
+  <figcaption>Un même nom n'autorise pas à écraser. Notez d'abord l'emplacement actuel des deux dans l'aperçu, puis décidez quoi déplacer.</figcaption>
+</figure>
+
+Le paquet a deux règles de nommage : `纪要-*.md` (comptes rendus) va dans `会议`, `票据-*.csv` (reçus) dans `账单`. Faites correspondre les noms d'origine sans convertir les caractères.
+
+**Lecture seule d'abord ; envoyez ceci à Codex :**
+
+```text
+Lis d'abord les règles de classement de README.md, puis lis seulement starter/inbox et liste pour chaque fichier son emplacement actuel, la destination proposée et la raison. Les deux règles de préfixe ne valent que pour la racine ; garde les noms de dossiers cibles tels qu'ils figurent dans le paquet ; ne touche pas aux fichiers déjà dans des sous-dossiers. En cas de doublon de nom ou d'usage incertain, laisse le fichier en place et indique la question à me poser. Mets l'aperçu dans la conversation et arrête-toi : ne déplace, ne crée et ne supprime rien.
+```
+
+**Vous approuvez :** comparez avec `solution/preview.csv` : 3 fichiers peuvent être déplacés ; les reçus de même nom, le reçu déjà classé et la note d'usage incertain restent en place. Si l'un des reçus homonymes est marqué « écraser » ou « dédoublonner », renvoyez la liste sans rien exécuter.
+
+Après vérification, envoyez : **« J'approuve ces 3 éléments. Lance `python3 scripts/organize.py rehearse --approve` à la racine du paquet et montre-moi les déplacements réels et le résultat du retour arrière. »** Le script n'organise qu'une copie temporaire créée pour l'occasion. Vérifiez deux points : seuls les 3 éléments de la liste ont été déplacés ; après retour arrière, chemins, dossiers et contenus sont identiques au départ.
 
 ## Pourquoi le périmètre compte
 

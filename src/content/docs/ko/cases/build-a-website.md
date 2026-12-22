@@ -10,25 +10,30 @@ outputs: [html, markdown]
 editorialStatus: review
 verification:
   kind: run-tested
-  checkedAt: '2026-09-18'
-  environment: Python 3.12.11 / Darwin arm64; Codex 내장 브라우저(정확한 엔진 버전은 알 수 없음), 1280×720 및 375×812 뷰포트.
-  summary: 참고 페이지를 데스크톱과 좁은 화면에서 확인하고 버튼과 키보드도 점검했습니다. 끊어진 링크를 실제로 재현하고 수정했습니다. 이는 브라우저 간 호환성, 모델 성능 또는 독자의 완료를 입증하지 않습니다.
+  checkedAt: "2026-11-30"
+  environment: "원래 참고 페이지: Python 3.12.11 / Darwin arm64, Codex 내장 브라우저, 데스크톱과 좁은 화면. 키보드 연습: Playwright 1.62.1 / Chromium 153.0.8010.12, 1280 × 720."
+  summary: "원래 참고 페이지와 링크 장애는 9월에 확인. 11월에 추가한 키보드 연습은 같은 키 순서로 수정 전후를 실측. 브라우저 간 호환성, 접근성 준수, 독자의 완료를 뜻하지 않음."
   evidence:
-    - label: 브라우저 검토와 실제 시각적 수정
+    - label: "브라우저 재확인과 실제 화면 수정"
       href: /downloads/reading-event/validation/browser-review.md
-    - label: 링크 오류와 수정 기록
+    - label: "링크 장애와 수정 로그"
       href: /downloads/reading-event/validation/recovery.json
+    - label: "키보드 장애와 수정 후의 키별 기록"
+      href: /downloads/keyboard-event/validation/record.md
 assets:
   - path: /downloads/reading-event/reading-event-1.0.0.zip
-    purpose: 고정된 요구 사항, 가상의 사실, 시작 HTML, 참고 페이지, 오류 예제, 검수 양식, 검증 스크립트
+    purpose: "고정 요구사항, 가상 사실, 시작 HTML, 참고 페이지, 오류 샘플, 검수 양식, 검증 스크립트"
+    license: CC0-1.0
+    version: 1.0.0
+  - path: /downloads/keyboard-event/keyboard-event-1.0.0.zip
+    purpose: "같은 가상 행사의 키보드 장애 페이지, 수정 페이지, 검수표, 브라우저 포커스 궤적"
     license: CC0-1.0
     version: 1.0.0
 locale: ko
 source_locale: zh-CN
-translation_status: stale
-translated_at: 2026-09-20
-source_revision: "55fd86a"
-reviewed_at: "2026-10-26"
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '9931f4a'
 ---
 
 행사 자료를 브라우저에서 열 수 있는 한 페이지 웹사이트로 만듭니다. 결과물은 로컬 정적 페이지와 검수 기록입니다. 행사와 장소는 가상이며 신청 방법은 아직 정해지지 않았습니다.
@@ -82,6 +87,38 @@ python3 validation/reproduce.py
 재현 스크립트는 임시 디렉터리에서 오류 페이지를 검사한 뒤 종료 코드 1과 `missing-fragment`를 보고합니다. 이어서 `href`만 교체해 다시 검사하고 종료 코드 0으로 끝납니다. 원본 fixture는 그대로 둡니다. [저장된 로그](/downloads/reading-event/validation/recovery.json)에 두 검사 결과가 있습니다.
 
 버튼을 삭제하거나 검사를 무시해서 “수정”하지 마세요. 대상 링크만 고친 뒤 실제로 클릭해 확인하세요. 링크 스크립트는 디자인, 사실, 키보드 사용성을 판단하지 못하므로 각각 따로 확인해야 합니다.
+
+<span id="keyboard-event"></span>
+
+## 마우스 없이 행사 페이지 검수하기
+
+이번에는 링크 주소가 맞지만, 키보드만 쓰는 사람이 거기에 닿을 수 있을까요? [키보드 검수 연습 패키지 내려받기](/downloads/keyboard-event/keyboard-event-1.0.0.zip). 같은 가상 발표회를 쓰되 다른 장애를 넣었습니다. 앞 절의 페이지를 고칠 필요는 없고, 실제 신청 창구도 없습니다. 자료는 중국어 간체입니다.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/keyboard-event.webp" srcset="/illustrations/en/keyboard-event-560.webp 560w, /illustrations/en/keyboard-event.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="키보드의 Tab 키가 행사 페이지와 연결되어 있고, 페이지의 링크 하나를 포커스 테두리가 감싸고 있다." loading="lazy" decoding="async">
+  <figcaption>다음 키를 누르기 전에 포커스 테두리를 보세요. 그림은 실측 화면이 아니므로 실제 위치는 연습 페이지를 따릅니다.</figcaption>
+</figure>
+
+**먼저 방문자가 되어 보세요.** `starter/`를 `work/`로 복사하고 [검수표](/downloads/keyboard-event/review.md)를 따로 저장합니다. 데스크톱 브라우저의 새 탭에서 `#` 조각이 없는 주소로 `work/index.html`을 엽니다. 처음부터 끝까지 마우스를 쓰지 말고, "다음 키가 어디에 작용할지"를 보여 주는 포커스 테두리를 보세요.
+
+| 연속 입력 | 정상이라면 눈앞에서 무엇이 일어나야 할까요? |
+|---|---|
+| `Tab` → `Tab` | "跳到主要内容"(본문으로 건너뛰기)이 먼저 나타나고, 두 번째에는 "查看参与说明"(참여 안내 보기)에 포커스 테두리가 보여야 합니다. |
+| `Shift+Tab` → `Tab` | "跳到主要内容"으로 물러났다가 다시 주 링크로 나아갈 수 있고, 건너뛰거나 갇히지 않습니다. |
+| `Enter` | 포커스가 "参与说明" 구역으로 옮겨 가고 주소가 `#participation`으로 끝납니다. 여기에는 여전히 신청 방법이 미정이라고 쓰여 있습니다. |
+| `Tab` → `Enter` | 테두리가 "回到活动标题"(행사 제목으로 돌아가기)로 옮겨 가고, 실행하면 포커스가 제목으로 돌아가며 주소가 `#event-title`로 끝납니다. |
+
+장애 페이지에서는 **두 번째 Tab이 주 링크를 건너뛰어** 아래의 "回到活动标题"에 떨어집니다. 처음 어긋난 키와 실제 위치를 적은 뒤 Codex에게 넘기세요. "버튼이 고장 났다"고만 하면 원래 맞던 주소를 고치러 갈 수 있습니다.
+
+```text
+work/index.html만 수정해 주세요. 페이지 처음에서 Tab을 두 번 누르면 포커스가 "查看参与说明"을 건너뛰고 "回到活动标题"에 떨어집니다.
+기존 href, 행사 정보, 포커스 테두리는 유지하고, 신청 양식을 추가하거나 네트워크에 연결하거나 전송하지 마세요.
+주 링크를 Tab 순서에서 빼는 속성을 찾아 주세요. 고친 뒤 다시 시험할 키를 나열하고, 실제로 확인하지 않은 결과는 비워 두세요.
+```
+
+**수정한 뒤에는 처음부터 다시 걸어 보세요.** [참고 수정본](/downloads/keyboard-event/solution/index.html)은 주 링크의 `tabindex="-1"`만 제거해, `href`가 있는 링크가 정상 Tab 순서를 되찾게 합니다. 페이지 전체를 찾아 바꾸지 마세요. 목적지 구역은 이 속성을 유지해야 페이지 내 이동 때 포커스를 받으면서 Tab 칸을 더 차지하지 않습니다. 새 탭을 하나 더 열어 표의 일곱 키를 다시 누르고, 두 번의 실제 위치를 나란히 적으세요.
+
+[실측 기록](/downloads/keyboard-event/validation/record.md)에는 같은 Chromium에서 수정 전후 각 단계의 포커스와 주소가 있습니다. 첫 Tab에 브라우저 도구 모음으로 들어간다면 웹페이지에 포커스가 있는지, 브라우저가 Tab으로 링크 이동을 허용하는지 확인하고 환경 차이를 기록하세요. 이 경로 하나를 통과했다고 해서 스크린 리더, 모든 브라우저, 사이트 전체의 접근성 검수를 한 것은 아닙니다.
 
 ## 실제 시각적 수정과 검증 범위
 

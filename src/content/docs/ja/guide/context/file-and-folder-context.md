@@ -3,22 +3,52 @@ title: ファイルとディレクトリのコンテキスト
 description: 関連ファイルを指定し、無関係なノイズを避ける。
 locale: ja
 source_locale: zh-CN
-source_revision: "e9148a3"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: '102caf2'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
-legacyVerification:
-  status: verified
-  products: App / CLI / IDE / Cloud
-  basis: 本ページはファイルとディレクトリの範囲指定方法のみを説明する。例の書き方と概念表現は再確認済みであり、本文は製品バージョン、価格、UI など変わりやすい事実に依存しない。
-  checkedAt: '2026-07-26'
+verification:
+  kind: run-tested
+  checkedAt: "2026-11-30"
+  environment: "macOS arm64 / Python 3.12.11。同梱のローカルサンプル。"
+  summary: "プレビューは書き込まない。一時コピーで移動、項目ごとの巻き戻し、衝突時の拒否を練習。"
+  evidence:
+    - label: "サンプル、検収基準、再実行方法"
+      href: /downloads/file-organizer/README.md
+assets:
+  - path: /downloads/file-organizer/file-organizer-1.0.0.zip
+    purpose: "6 ファイルのプレビュー、承認した 3 件の移動、コピーでの巻き戻し"
+    license: CC0-1.0
+    version: 1.0.0
 ---
 
 「直して」と言うだけでなく、Codex にどのファイルを見るべきか、どれを見てはいけないかも伝えてください。
 
 問題が特定のディレクトリにあることは分かっていても、範囲を説明しないと、Codex は無関係なファイルまで引き込む可能性があります。
+
+<span id="organize-files"></span>
+
+## 散らかったファイルの整理：まずプレビュー一覧を出させる
+
+デスクトップに同じ名前の伝票が 2 枚あり、一方は 36 元、もう一方は 30 元です。やりたいのは資料の分類で、どちらを残すかを Codex に推測させることではありません。[ファイル整理の演習パック（ZIP）をダウンロード](/downloads/file-organizer/file-organizer-1.0.0.zip)して展開し、中のフォルダーを開きます。自分のダウンロードフォルダーではなく、同梱の 6 ファイルで練習してください。ファイル名と内容は簡体字中国語です。
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/organize-files.webp" srcset="/illustrations/en/organize-files-560.webp 560w, /illustrations/en/organize-files.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="同じ丸印の押された 2 枚の伝票が机と書類棚に分かれて置かれ、調整できる整理リストが机にある。" loading="lazy" decoding="async">
+  <figcaption>名前が同じでも上書きする理由にはなりません。2 件の現在地をまずプレビューに書き、それから何を移すか決めます。</figcaption>
+</figure>
+
+命名規則は 2 つです。`纪要-*.md`（議事録）は `会议` へ、`票据-*.csv`（伝票）は `账单` へ入れます。元のファイル名で照合し、字体は変換しません。
+
+**まず読み取り専用で、次を Codex に送ります。**
+
+```text
+まず README.md の分類ルールを読み、次に starter/inbox を読むだけにして、各ファイルの現在の場所、移動先の案、理由を列挙してください。2 つの接頭辞ルールはルート直下にのみ適用し、移動先ディレクトリ名はパック内の原文のままにし、サブディレクトリの既存ファイルは動かさないでください。名前の重複や用途不明のものは元の場所に残し、私に確認すべき点を示してください。プレビューを会話に出したらそこで止め、移動、新規作成、削除はしないでください。
+```
+
+**承認するのはあなたです。** パック内の `solution/preview.csv` と照合します。移動できるのは 3 件。同名の伝票、すでに分類済みの伝票、用途不明のメモは元の場所に残ります。同名の伝票のどちらかに「上書き」や「重複削除」と付いていたら、一覧を差し戻して実行しません。
+
+確認できたら次を送ります。**「この 3 件を承認します。パックのルートで `python3 scripts/organize.py rehearse --approve` を実行し、実際の移動と巻き戻しの結果を見せてください。」** スクリプトは新しく作る一時コピーだけを整理します。検収は 2 点です。移動したのが一覧の 3 件だけであること。巻き戻し後、すべてのパス、ディレクトリ、ファイル内容が開始時と一致すること。
 
 ## なぜ範囲が重要か
 

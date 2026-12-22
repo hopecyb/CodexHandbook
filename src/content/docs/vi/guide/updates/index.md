@@ -9,13 +9,51 @@ verification:
   summary: Tổng hợp từ nội dung kho mã và nhật ký chạy hiện tại. Đây là lịch sử thay đổi của cẩm nang, không phải thông báo sản phẩm OpenAI hay bằng chứng rằng website đã triển khai công khai.
 locale: vi
 source_locale: zh-CN
-source_revision: '7e55511'
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: "2026-11-30"
+source_revision: 'dc211fe'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Trang này ghi cẩm nang đã thay đổi gì, tác vụ nào bị ảnh hưởng và đã xác minh đến đâu. Ngày tháng là ngày chuẩn bị nội dung; tình trạng xuất bản thực tế phụ thuộc vào phiên bản website bạn đang xem. Với thay đổi khả năng sản phẩm, hãy xem nguồn chính thức được dẫn trong bài hướng dẫn tương ứng.
+
+<span id="twelve-topics"></span>
+
+## 2026-11-30: đọc 12 mục mới thế nào?
+
+Không cần đọc từ đầu đến cuối. Mới bắt đầu thì xem ba mục đầu; đã có tệp cần xử lý thì chọn theo bài. Sáu gói bài tập mới nằm trong bài tương ứng, không cần đăng nhập hay tải tài liệu của mình lên.
+
+| Loại | Vấn đề bạn gặp | Đọc hoặc làm xong có gì |
+|---|---|---|
+| Sơ đồ nguyên lý | [Đóng cuộc trò chuyện rồi, còn lại gì?](/vi/guide/foundations/threads-tasks-and-projects/#state-after-close) | Một hình phân biệt lịch sử chat, thư mục làm việc, commit Git và kết quả trên đám mây |
+| Hướng dẫn quyết định | [Giao Codex, viết script, hay tự làm?](/vi/guide/start-here/what-is-codex/#choose-human-script-or-codex) | Tách bước cần giao theo hậu quả, khả năng kiểm chứng và tần suất |
+| Tra cứu phiên bản | [Trước đây dùng thế này, giờ có phải đổi?](/vi/guide/updates/#migration-quick-reference) | Cách nói cũ, client áp dụng và cách xác nhận không cần chạy việc thật |
+| Phát triển | [Sửa lỗi giỏ hàng trên Windows](/vi/cases/use-cases/software-development/fix-a-bug-with-verification/#powershell-cart) | Kiểm tra đỏ và xanh trên bản làm việc bằng PowerShell |
+| Tài liệu | [Bản dịch cũ, liên kết hỏng, hay nghĩa đã đổi?](/vi/cases/use-cases/content-creation/refactor-docs-with-review/#translation-drift) | Bản ghi sửa đổi tách kiểm tra máy và phán đoán của người |
+| Đọc | [Hai bản PDF, điều khoản nào thực sự đổi?](/vi/guide/files-and-artifacts/pdf-and-documents/#pdf-change-review) | Liệt kê riêng thay đổi thật, chỉ đổi trang và thiếu bằng chứng |
+| Chuyển đổi | [Từ Claude Code hoặc Cursor sang Codex](/vi/guide/choose-your-client/#agent-import) | Chuyển một mục và kiểm tra nó có hiệu lực ở client mới |
+| Bài tập tệp | [Dọn tệp, gặp trùng tên thì sao?](/vi/guide/context/file-and-folder-context/#organize-files) | Phương án xem trước được, không ghi đè, kèm bước khôi phục |
+| Bài tập cộng tác | [Biến lời nói trong họp thành việc cần làm](/vi/cases/workflows/artifact-first-work/#meeting-actions) | Phân biệt cam kết, đề xuất, việc bỏ ngỏ; không nhận thay người khác |
+| Bài tập nghiên cứu | [20 phản hồi là của ai?](/vi/cases/use-cases/research-and-learning/#feedback-evidence) | Khử trùng theo người dùng, giữ phản hồi cùng lời khác nguyên nhân và ý thiểu số |
+| Bài tập web | [Nghiệm thu trang sự kiện không dùng chuột](/vi/cases/build-a-website/#keyboard-event) | Đường đi bàn phím lặp lại được và ghi chép tiêu điểm trước, sau khi sửa |
+| Phán đoán bàn giao | [Bạn có bàn giao kết quả này ngay không?](/vi/guide/quality/definition-of-done/#delivery-verdict) | Quyết định trước, rồi đối chiếu các trường chính với nguyên văn |
+
+<span id="migration-quick-reference"></span>
+
+## Trước đây dùng thế này, giờ có phải đổi?
+
+Trước hết xem thay đổi đến từ **phiên bản sản phẩm** hay **đính chính của sổ tay**. Bảng dưới được đối chiếu tính đến 2026-11-30; không có nghĩa mọi tính năng ra mắt hôm đó. Với CLI, chạy `codex --version` rồi so với phần trợ giúp của client. Chỉ để tra cách dùng thì không cần gửi việc hay đổi quyền.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/migration-quick-reference.webp" srcset="/illustrations/en/migration-quick-reference-560.webp 560w, /illustrations/en/migration-quick-reference.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Hai bản vẽ cơ khí khác phiên bản đặt cạnh nhau, bên tay là dưỡng đo để đối chiếu bản mới." loading="lazy" decoding="async">
+  <figcaption>Đối chiếu phiên bản như soát bản vẽ: tách riêng cách nói cũ, cách dùng mới và môi trường của bạn.</figcaption>
+</figure>
+
+| Cách dùng hoặc cách nói cũ | Giờ làm thế nào | Lối vào bị ảnh hưởng | Cách xác nhận |
+|---|---|---|---|
+| Script cũ viết `codex exec --full-auto` | CLI 0.147.0 đã bỏ tham số này. Cần ghi trong workspace thì dùng `--sandbox workspace-write` theo ghi chú phát hành; chính sách phê duyệt kiểm tra riêng, đừng đổi sang bỏ qua phê duyệt. | Script CLI không tương tác; ứng dụng desktop không có dòng lệnh để chép. | Xem tùy chọn sandbox trong `codex exec --help` tại môi trường chạy thật, không truyền việc. Xem [ghi chú 0.147.0](https://github.com/openai/codex/releases/tag/rust-v0.147.0). |
+| Đổi công cụ thì phải chuyển tay toàn bộ cấu hình | Phiên bản hỗ trợ nhập cho phép chỉ chọn mục cần; thử trước một quy tắc không chứa thông tin nhạy cảm. | Import của ứng dụng desktop và `/import` của CLI không phải cùng một giao diện. | Xem nguồn và loại trong bản xem trước khi nhập; không có lối vào thì giữ cấu hình cũ. Xem [cập nhật ngày 11/8](https://learn.chatgpt.com/docs/changelog) và [các bước chuyển đổi](/vi/guide/choose-your-client/#agent-import). |
+| “Đổi tên chat bằng `/title`”, “xem hàng đợi bằng `codex queue`” | Lệnh đầu đặt tiêu đề terminal, tên chat dùng `/rename`; lệnh sau gửi tin nhắn đến phiên đã có, không phải truy vấn chỉ đọc. | Lệnh tương tác CLI và lệnh con terminal; không phải nút trên web. **Đây là đính chính của sổ tay.** | Gõ `/` trong ô nhập để đọc mô tả; ở terminal chỉ xem `--thread` và `--message` trong `codex queue --help`, đừng gửi thử. Xem [bảng lệnh chính thức](https://learn.chatgpt.com/docs/developer-commands?surface=cli). |
+| Chờ hộp phê duyệt để làm bằng chứng tệp đã ghi | Workspace và cấu hình quyền quyết định có cần phê duyệt thêm không. Hãy xem tệp hoặc diff thật, đừng phán đoán qua hộp thoại. | CLI cục bộ / ứng dụng desktop; môi trường được quản lý còn theo chính sách tổ chức. **Đây cũng là đính chính.** | Xem chế độ và thư mục hiện tại trước; xong việc thì xem tệp đích ở chế độ chỉ đọc. Xem [tài liệu phê duyệt chính thức](https://learn.chatgpt.com/docs/agent-approvals-security) và [việc đầu tiên](/vi/guide/getting-started/run-your-first-task/). |
 
 ## 2026-11-30 · Phê duyệt, thư mục thực hành và bảng so sánh tính năng
 

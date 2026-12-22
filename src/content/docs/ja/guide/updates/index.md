@@ -9,13 +9,51 @@ verification:
   summary: 現在のリポジトリ内容と実行記録から整理しました。これはハンドブックの変更履歴であり、OpenAI 製品のリリース記録でも、公開サイトへのデプロイ完了を示すものでもありません。
 locale: ja
 source_locale: zh-CN
-source_revision: '7e55511'
-translation_status: stale
-translated_at: "2026-09-20"
-reviewed_at: "2026-11-30"
+source_revision: 'dc211fe'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 このページには、ハンドブックの変更点、影響する操作、検証した範囲を記録します。日付は内容を整理した日です。実際の公開状況は、閲覧中のサイトの版を基準にしてください。製品機能の変更は、対応するチュートリアルにある公式の出典を確認してください。
+
+<span id="twelve-topics"></span>
+
+## 2026-11-30：追加した 12 項目の読み方
+
+最初から通読する必要はありません。使い始めなら最初の 3 つ、扱うファイルがすでにあるなら課題で選んでください。新しい演習パック 6 つは各本文にあり、ログインも自分の資料のアップロードも不要です。
+
+| 種類 | あなたの困りごと | 読む・試すと得られるもの |
+|---|---|---|
+| 原理図解 | [チャットを閉じた後、何が残る？](/ja/guide/foundations/threads-tasks-and-projects/#state-after-close) | 会話履歴、作業ディレクトリ、Git コミット、クラウドの結果を区別する 1 枚の図 |
+| 判断ガイド | [Codex に任せる、スクリプトを書く、自分でやる？](/ja/guide/start-here/what-is-codex/#choose-human-script-or-codex) | 影響、検証しやすさ、繰り返し頻度で任せる部分を切り分ける |
+| バージョン早見 | [以前はこうしていた。今は変える必要がある？](/ja/guide/updates/#migration-quick-reference) | 旧表現、対象クライアント、実タスクを走らせない確認方法 |
+| 開発 | [Windows で買い物カゴのバグを直す](/ja/cases/use-cases/software-development/fix-a-bug-with-verification/#powershell-cart) | PowerShell の作業コピーで赤と緑のテストを確認 |
+| 文書 | [翻訳が古い、リンク切れ、それとも意味の変化？](/ja/cases/use-cases/content-creation/refactor-docs-with-review/#translation-drift) | 機械チェックと人の判断を分けた改訂記録 |
+| 読解 | [PDF の 2 版で実際に変わった条項はどれ？](/ja/guide/files-and-artifacts/pdf-and-documents/#pdf-change-review) | 実質的な変更、ページ移動のみ、根拠不足を分けて列挙 |
+| 移行 | [Claude Code や Cursor から Codex へ移る](/ja/guide/choose-your-client/#agent-import) | 1 項目を移行し、新しいクライアントで効くか確認 |
+| ファイル演習 | [ファイル整理で名前が重なったら？](/ja/guide/context/file-and-folder-context/#organize-files) | プレビューでき、同名を上書きしない整理案と復元手順 |
+| 協働演習 | [会議の発言を行動項目にする](/ja/cases/workflows/artifact-first-work/#meeting-actions) | 約束、提案、未決を区別し、他人の分を勝手に引き受けない |
+| 調査演習 | [20 件のフィードバックは誰の声？](/ja/cases/use-cases/research-and-learning/#feedback-evidence) | ユーザー単位で重複排除し、同じ言葉で原因が違う声と少数意見を残す |
+| Web 演習 | [マウスなしでイベントページを検収する](/ja/cases/build-a-website/#keyboard-event) | 再現できるキーボード経路と修正前後のフォーカス記録 |
+| 納品判断 | [この結果をそのまま納品しますか？](/ja/guide/quality/definition-of-done/#delivery-verdict) | 先に納品を判断し、原文で重要項目を照合 |
+
+<span id="migration-quick-reference"></span>
+
+## 以前はこうしていた。今は変える必要がある？
+
+まず、変化が**製品のバージョン**によるものか**ハンドブックの訂正**かを見ます。下の表は 2026-11-30 時点で照合したもので、全機能がその日に公開されたという意味ではありません。CLI は `codex --version` を実行してから自分のクライアントのヘルプと比べます。使い方を調べるだけならタスク送信も権限変更も不要です。
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/migration-quick-reference.webp" srcset="/illustrations/en/migration-quick-reference-560.webp 560w, /illustrations/en/migration-quick-reference.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="版の違う機械図面 2 枚が並び、手元のゲージで新しい図を照合している。" loading="lazy" decoding="async">
+  <figcaption>図面の校正のように版を照合します。旧い説明、新しい使い方、自分の環境は分けて見ます。</figcaption>
+</figure>
+
+| 旧い使い方・説明 | 今のやり方 | 影響する入口 | 確認方法 |
+|---|---|---|---|
+| 古いスクリプトが `codex exec --full-auto` を使う | CLI 0.147.0 でこの引数は削除されました。ワークスペース書き込みが必要なら、リリースノートに従い `--sandbox workspace-write` を使います。承認ポリシーは別に確認し、承認スキップに変えないでください。 | 非対話の CLI スクリプト。デスクトップアプリには写すべきコマンドラインがありません。 | スクリプトが実際に動く環境で、タスクを渡さず `codex exec --help` のサンドボックス項目を見ます。[0.147.0 リリースノート](https://github.com/openai/codex/releases/tag/rust-v0.147.0)参照。 |
+| ツールを替えるには設定を全部手で移すしかない | インポート対応版では必要な項目だけ選べます。まず機密情報を含まないルール 1 件で試します。 | デスクトップの Import と CLI の `/import` は同じ画面ではありません。 | インポートのプレビューで出所と種類を確認し、入口がなければ元の設定を残します。[8 月 11 日の更新](https://learn.chatgpt.com/docs/changelog)と[移行手順](/ja/guide/choose-your-client/#agent-import)参照。 |
+| 「`/title` でチャット名を変える」「`codex queue` でキューを見る」 | 前者は端末タイトルの設定で、チャット名は `/rename`。後者は既存セッションへメッセージを送るもので、読み取り専用の照会ではありません。 | CLI の対話コマンドと端末サブコマンド。Web のボタンではありません。**ハンドブックの訂正です。** | 入力欄で `/` を打って説明を見ます。端末では `codex queue --help` の `--thread` と `--message` を読むだけにし、試し送りはしません。[公式コマンド一覧](https://learn.chatgpt.com/docs/developer-commands?surface=cli)参照。 |
+| 承認ダイアログが出れば書き込まれた証拠だと待つ | 追加の承認が必要かはワークスペースと権限設定で決まります。ダイアログではなく実際のファイルや差分を見ます。 | ローカル CLI / デスクトップアプリ。管理環境では組織ポリシーにも従います。**これもハンドブックの訂正です。** | まず現在のモードとディレクトリを確認し、タスク後に対象ファイルを読み取り専用で見ます。[公式の承認説明](https://learn.chatgpt.com/docs/agent-approvals-security)と[最初のタスク](/ja/guide/getting-started/run-your-first-task/)参照。 |
 
 ## 2026-11-30 · 承認、演習ディレクトリ、機能比較表
 

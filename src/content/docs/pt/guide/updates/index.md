@@ -9,13 +9,51 @@ verification:
   summary: Organizado a partir do conteúdo atual do repositório e dos registros de execução. É um histórico de mudanças do manual, não um anúncio de produto da OpenAI nem prova de publicação do site.
 locale: pt
 source_locale: zh-CN
-source_revision: '7e55511'
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: "2026-11-30"
+source_revision: 'dc211fe'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Esta página registra o que mudou no manual, quais operações foram afetadas e até onde chegou a verificação. As datas indicam a preparação do conteúdo; para saber o estado real da publicação, confira a versão do site que está acessando. Mudanças em recursos do produto devem ser verificadas nas fontes oficiais citadas nos tutoriais correspondentes.
+
+<span id="twelve-topics"></span>
+
+## 2026-11-30: como ler as 12 novidades
+
+Não precisa ler tudo. Se está começando, veja as três primeiras; se já tem arquivos para tratar, escolha pela tarefa. Os seis novos pacotes de exercícios ficam nas próprias páginas, sem login nem envio do seu material.
+
+| Tipo | Seu problema | O que você leva |
+|---|---|---|
+| Diagrama | [Ao fechar o chat, o que fica?](/pt/guide/foundations/threads-tasks-and-projects/#state-after-close) | Uma figura que separa histórico, diretório de trabalho, commits Git e resultados na nuvem |
+| Guia de decisão | [Passar ao Codex, escrever um script ou fazer você mesmo?](/pt/guide/start-here/what-is-codex/#choose-human-script-or-codex) | Separar a etapa a delegar por consequência, verificabilidade e repetição |
+| Referência de versões | [Eu fazia assim: preciso mudar?](/pt/guide/updates/#migration-quick-reference) | Formulação antiga, clientes afetados e como confirmar sem rodar tarefa real |
+| Desenvolvimento | [Corrigir um bug de carrinho no Windows](/pt/cases/use-cases/software-development/fix-a-bug-with-verification/#powershell-cart) | Conferir vermelho e verde numa cópia de trabalho no PowerShell |
+| Documentação | [Tradução vencida, link quebrado ou sentido mudado?](/pt/cases/use-cases/content-creation/refactor-docs-with-review/#translation-drift) | Um registro que separa checagens automáticas e julgamento humano |
+| Leitura | [Dois PDFs: quais cláusulas mudaram de fato?](/pt/guide/files-and-artifacts/pdf-and-documents/#pdf-change-review) | Mudanças reais, só troca de página e falta de evidência, separadas |
+| Migração | [Do Claude Code ou Cursor para o Codex](/pt/guide/choose-your-client/#agent-import) | Migrar um item e conferir se vale no novo cliente |
+| Arquivos | [Arrumar arquivos: e nomes repetidos?](/pt/guide/context/file-and-folder-context/#organize-files) | Um plano com prévia, sem sobrescrever, e passos de recuperação |
+| Colaboração | [Transformar falas da reunião em ações](/pt/cases/workflows/artifact-first-work/#meeting-actions) | Separar compromissos, sugestões e pendências sem assumir por outros |
+| Pesquisa | [Quem disse os 20 feedbacks?](/pt/cases/use-cases/research-and-learning/#feedback-evidence) | Deduplicar por usuário; manter causas diferentes e opiniões minoritárias |
+| Web | [Validar uma página de evento sem mouse](/pt/cases/build-a-website/#keyboard-event) | Um caminho de teclado repetível e o registro do foco antes e depois |
+| Julgamento de entrega | [Você entregaria este resultado assim?](/pt/guide/quality/definition-of-done/#delivery-verdict) | Decidir primeiro e depois conferir os campos-chave com as palavras originais |
+
+<span id="migration-quick-reference"></span>
+
+## Eu fazia assim: preciso mudar?
+
+Veja primeiro se a mudança vem de uma **versão do produto** ou de uma **correção do manual**. A tabela foi conferida em 2026-11-30; não quer dizer que tudo saiu nesse dia. Na CLI, rode `codex --version` e compare com a ajuda do seu cliente. Para consultar um uso não é preciso enviar tarefa nem mudar permissões.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/migration-quick-reference.webp" srcset="/illustrations/en/migration-quick-reference-560.webp 560w, /illustrations/en/migration-quick-reference.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Dois desenhos mecânicos de versões diferentes lado a lado, com um calibre para conferir o novo." loading="lazy" decoding="async">
+  <figcaption>Confira versões como quem revisa desenhos: separe a frase antiga, o uso novo e o seu ambiente.</figcaption>
+</figure>
+
+| Uso ou frase antiga | O que fazer agora | Entradas afetadas | Como confirmar |
+|---|---|---|---|
+| Scripts antigos usam `codex exec --full-auto` | A CLI 0.147.0 removeu o parâmetro. Se precisa gravar no workspace, use `--sandbox workspace-write` conforme as notas; confira à parte a política de aprovação e não passe a pulá-las. | Scripts CLI não interativos; o app de desktop não tem linha de comando para copiar. | Veja as opções de sandbox em `codex exec --help` no ambiente real do script, sem passar tarefa. Veja as [notas da 0.147.0](https://github.com/openai/codex/releases/tag/rust-v0.147.0). |
+| Trocar de ferramenta exige mover toda a configuração à mão | Versões com importação deixam escolher só o necessário; teste antes uma regra sem informação sensível. | O Import do desktop e o `/import` da CLI não são a mesma interface. | Confira origens e tipos na prévia da importação; sem a entrada, mantenha a configuração original. Veja a [atualização de 11 de agosto](https://learn.chatgpt.com/docs/changelog) e os [passos de migração](/pt/guide/choose-your-client/#agent-import). |
+| “Renomear o chat com `/title`”, “ver a fila com `codex queue`” | O primeiro define o título do terminal; o chat se renomeia com `/rename`. O segundo envia mensagem a uma sessão existente; não é consulta somente leitura. | Comandos interativos da CLI e subcomandos de terminal; não são botões da web. **Correção do manual.** | Digite `/` na caixa de entrada e leia as descrições; no terminal, só leia `--thread` e `--message` em `codex queue --help`, sem envios de teste. Veja a [lista oficial](https://learn.chatgpt.com/docs/developer-commands?surface=cli). |
+| Esperar uma janela de aprovação como prova de gravação | O workspace e as permissões decidem se há aprovação extra. Veja o arquivo ou o diff real, não a janela. | CLI local / app de desktop; ambientes gerenciados seguem também a política da organização. **Também é correção do manual.** | Confira modo e diretório; depois da tarefa, veja o arquivo em modo somente leitura. Veja a [documentação oficial](https://learn.chatgpt.com/docs/agent-approvals-security) e a [primeira tarefa](/pt/guide/getting-started/run-your-first-task/). |
 
 ## 2026-11-30 · Aprovações, pastas de exercícios e tabela de comparação
 

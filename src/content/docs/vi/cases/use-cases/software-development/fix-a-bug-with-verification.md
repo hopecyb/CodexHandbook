@@ -14,10 +14,9 @@ title: "Tình huống: sửa lỗi có kiểm chứng"
 description: Dùng lỗi tính chiết khấu có thể chạy thử để tái hiện phép thử thất bại, tìm nguyên nhân, sửa tối thiểu, chạy kiểm thử hồi quy và xem xét diff.
 locale: vi
 source_locale: zh-CN
-source_revision: "6562e47"
-translation_status: stale
-reviewed_at: "2026-11-30"
-translated_at: 2026-09-20
+source_revision: '7b2fd73'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Hãy thực hành trên bản sao của ví dụ giỏ hàng trong kho mã. Trước tiên, tái hiện phép thử thất bại; sau đó dùng chính bộ kiểm thử ấy để chứng minh bản sửa của bạn khắc phục được lỗi.
@@ -30,7 +29,7 @@ Hãy thực hành trên bản sao của ví dụ giỏ hàng trong kho mã. Trư
 | Công cụ | CLI hoặc IDE (kho lưu trữ trên máy) |
 | Thời gian dự kiến | 25–45 phút |
 | Kiến thức cần có | Chạy được một lệnh Node.js trong terminal và đọc được JavaScript cơ bản |
-| Phụ thuộc của ví dụ | `node:test` tích hợp trong Node.js; không cần cài gói bên thứ ba |
+| Phụ thuộc | Node.js 22.16+, Git (Windows dùng Git for Windows được); không cần cài gói npm |
 | Hồ sơ của ví dụ gốc | [Kết quả kiểm thử trước đây của mã ban đầu và lời giải tham khảo](/downloads/developer-path/run-record.json); bạn cần kiểm chứng riêng bản sao của mình. |
 
 ## 1. Mục tiêu và bối cảnh
@@ -52,6 +51,8 @@ Hãy thực hành trên bản sao của ví dụ giỏ hàng trong kho mã. Trư
 
 Hai đường quay lại trong sơ đồ là quan trọng nhất: nếu phép thử liên quan vẫn thất bại, quay lại bản sửa tối thiểu; nếu kiểm thử hồi quy toàn bộ hoặc bước xem xét diff thất bại, quay lại phân tích nguyên nhân gốc. Đừng xóa các khẳng định kiểm thử hoặc mở rộng phạm vi sửa đổi chỉ để sớm có kết quả xanh.
 
+<a id="powershell-cart"></a>
+
 ## 2. Chuẩn bị tài liệu
 
 Lấy mã từ [thư mục bài tập trong kho](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix). Nếu đang ở thư mục gốc của kho, hãy chuyển vào thư mục bài tập:
@@ -62,8 +63,26 @@ cd examples/complete-workflows/developer/verified-bug-fix
 
 Mở thư mục này bằng Codex; bạn sẽ thấy `brief.md` và `starter/`. Chạy mọi lệnh dưới đây tại đây. Trong lần đầu, hãy tạo bản sao để thực hành. Nếu đã tạo `work/` trong [lộ trình cho lập trình viên](/vi/guide/learning-paths/developer/), hãy dùng lại, đừng sao chép lần nữa.
 
-```sh
-test ! -e work && cp -R starter work
+**Bash (macOS / Linux):**
+
+```bash
+# Lần tập đầu; nếu thư mục đã tồn tại, dừng lại và kiểm tra ghi chép lần trước.
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (thực hiện trong cùng một terminal):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 | Thư mục | Mục đích |
@@ -74,12 +93,29 @@ test ! -e work && cp -R starter work
 
 Đọc `brief.md` trước. Nếu `work/` đã có thay đổi và bạn muốn làm lại từ đầu, hãy lấy một bản mới của toàn bộ thư mục bài tập để giữ nguyên phần đã làm.
 
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/powershell-cart.webp" srcset="/illustrations/en/powershell-cart-560.webp 560w, /illustrations/en/powershell-cart.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Dấu giỏ hàng xuất hiện trên cùng một bộ thẻ kiểm thử; bản gốc được niêm phong, hai khe kiểm thử hiện dấu chéo và dấu tích." loading="lazy" decoding="async">
+  <figcaption>Đỏ và xanh phải kiểm thử cùng một bản làm việc; đừng lấy đáp án tham khảo nộp thay cho bản sửa của mình.</figcaption>
+</figure>
+
 ## 3. Bước 1: tái hiện phép thử thất bại
 
 Từ thư mục gốc của bài tập, chạy kiểm thử trên bản sao chưa chỉnh sửa và lưu lại phần tóm tắt lỗi trong terminal:
 
+**Bash:**
+
 ```bash
-node --test work/cart.test.js
+node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
+```
+
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
 ```
 
 Kết quả mong đợi: lệnh thoát với mã khác 0; trong 3 phép thử có 1 phép thử thất bại. Bằng chứng chính có dạng:
@@ -139,13 +175,42 @@ const discount = subtotal * (discountPercent / 100);
 
 Vẫn ở thư mục gốc của bài tập, chạy lại lệnh vừa thất bại và đối chiếu các tệp với bản gốc:
 
-```sh
-node --test work/cart.test.js
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-Lệnh đầu tiên phải cho kết quả cả 3 phép thử đều đạt, mã thoát 0. Lần so sánh mã triển khai chỉ được cho thấy thay đổi ở phép đổi phần trăm (mã thoát 1 nghĩa là có khác biệt); lần so sánh mã kiểm thử không in gì và trả về 0. Cuối cùng chạy `node --test starter/cart.test.js`: bản gốc vẫn phải có 2 phép thử đạt và 1 thất bại. Kết quả đạt trong `solution/` không chứng minh được bản sửa của bạn.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+Hai lộ trình đọc cùng một mã. Xanh phải là **3 đạt, mã thoát 0**; diff phần cài đặt chỉ đổi phép quy đổi phần trăm (mã 1 nghĩa là có khác biệt), diff kiểm thử không in gì và thoát 0. Mở `evidence/original.txt`: chạy lại bản gốc vẫn phải **2 đạt 1 lỗi, mã 1**, dấu vân tay của hai tệp gốc cũng phải giống lúc đầu. Chỉ thấy tệp tồn tại hay nhìn mã thoát mà không đọc khẳng định và khác biệt thì chưa tính là đạt.
+
+**Phạm vi kiểm chứng:** tác giả chạy chuỗi trên bằng macOS/Bash, chưa chạy trên Windows. Người dùng Windows có thể chạy `.\verify-windows.ps1` ở thư mục gốc bài tập (cần PowerShell, Node và Git). Script áp thay đổi tham khảo trong một thư mục tạm mới và kiểm lần lượt đỏ, xanh, diff và dấu vân tay bản gốc; script thành công không có nghĩa bản sửa của bạn đã đạt, vẫn phải giữ ghi chép thủ công ở trên.
 
 Bản ghi kiểm chứng tối thiểu cần có:
 

@@ -14,10 +14,9 @@ title: "Caso: corrección de bugs con verificación"
 description: Usa un bug ejecutable en el cálculo de descuentos para reproducir el rojo, localizar la causa raíz, aplicar la reparación mínima, verificar el verde, ejecutar la regresión y revisar el diff.
 locale: es
 source_locale: zh-CN
-source_revision: "6562e47"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: "2026-11-30"
+source_revision: '7b2fd73'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Trabaja en tu propia copia del carrito del repositorio. Primero reproduce el fallo de la prueba y luego demuestra, con las mismas pruebas, que tu cambio corrige el error.
@@ -30,7 +29,7 @@ Trabaja en tu propia copia del carrito del repositorio. Primero reproduce el fal
 | Cliente | CLI o IDE con un repositorio local |
 | Tiempo estimado | 25-45 minutos |
 | Requisito previo | Saber ejecutar un comando de Node.js y leer JavaScript sencillo |
-| Dependencia | `node:test` integrado; ningún paquete de terceros |
+| Dependencias | Node.js 22.16+ y Git (en Windows sirve Git for Windows); sin paquetes npm |
 | Registro del caso original | [Resultados anteriores del código inicial y la solución de referencia](/downloads/developer-path/run-record.json); verifica tu copia por separado. |
 
 ## 1. Objetivo y contexto
@@ -52,6 +51,8 @@ Trabaja en tu propia copia del carrito del repositorio. Primero reproduce el fal
 
 Las dos rutas de retorno son importantes: si falla una prueba relacionada, se vuelve a la reparación mínima; si falla la regresión o la revisión del diff, se vuelve al análisis de la causa raíz. Nunca elimines aserciones ni amplíes los cambios solo para llegar al verde.
 
+<a id="powershell-cart"></a>
+
 ## 2. Preparar los materiales
 
 Obtén el código en el [directorio del ejercicio](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix). Si empiezas en la raíz del repositorio, entra primero en ese directorio:
@@ -62,8 +63,26 @@ cd examples/complete-workflows/developer/verified-bug-fix
 
 Abre este directorio en Codex: deberías ver `brief.md` y `starter/`. Ejecuta aquí todos los comandos siguientes. En el primer intento, crea una copia de trabajo limpia. Si ya creaste `work/` en la [ruta para desarrolladores](/es/guide/learning-paths/developer/), úsala sin repetir la copia.
 
-```sh
-test ! -e work && cp -R starter work
+**Bash (macOS / Linux):**
+
+```bash
+# Primer intento; si las carpetas ya existen, detente y revisa el registro anterior.
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (hazlo en una misma terminal):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 | Directorio | Función |
@@ -74,12 +93,29 @@ test ! -e work && cp -R starter work
 
 Lee primero `brief.md`. Si ya modificaste `work/` y quieres empezar de nuevo, toma una copia limpia del directorio completo del ejercicio para no perder tu trabajo.
 
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/powershell-cart.webp" srcset="/illustrations/en/powershell-cart-560.webp 560w, /illustrations/en/powershell-cart.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="La marca de un carrito aparece en un mismo juego de tarjetas de prueba; los originales están sellados y dos ranuras de prueba muestran una cruz y una marca de verificación." loading="lazy" decoding="async">
+  <figcaption>El rojo y el verde deben probar la misma copia de trabajo; no entregues la solución de referencia en lugar de tu arreglo.</figcaption>
+</figure>
+
 ## 3. Reproducir el rojo
 
 Desde la raíz del ejercicio, prueba la copia sin modificar y guarda el resumen del fallo que muestra el terminal:
 
+**Bash:**
+
 ```bash
-node --test work/cart.test.js
+node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
+```
+
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
 ```
 
 Resultado esperado: salida con estado distinto de cero y un fallo de tres pruebas. La evidencia principal se parece a:
@@ -139,13 +175,42 @@ Cambiar el valor esperado `36` por `-360` solo reescribe la expectativa; no corr
 
 En la misma raíz del ejercicio, vuelve a ejecutar el comando que falló y compara los archivos con los originales:
 
-```sh
-node --test work/cart.test.js
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-El primer comando debe dar 3 pruebas superadas y código de salida 0. La primera comparación debe mostrar solo la conversión del porcentaje (el código 1 indica diferencias); la segunda no debe imprimir nada y debe terminar con 0. Por último, ejecuta `node --test starter/cart.test.js`: en el original deben seguir pasando 2 pruebas y fallando 1. Un resultado verde en `solution/` no valida tu corrección.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+Las dos rutas leen el mismo código. El verde debe dar **3 superadas, salida 0**; el diff de implementación solo debe cambiar la conversión del porcentaje (salida 1 indica diferencias) y el de pruebas no debe mostrar nada, salida 0. Abre `evidence/original.txt`: el original debe seguir dando **2 superadas y 1 fallida, salida 1**, y las huellas de los dos originales deben coincidir con las del inicio. Mirar solo que existan archivos o los códigos de salida, sin leer aserciones ni diferencias, no cuenta como superado.
+
+**Alcance de la verificación:** el autor ejecutó esta cadena en macOS/Bash; no en Windows. En Windows puedes ejecutar `.\verify-windows.ps1` desde la raíz del ejercicio (requiere PowerShell, Node y Git). Aplica el cambio de referencia en un directorio temporal nuevo y comprueba uno a uno rojo, verde, diffs y huellas originales; que el script termine bien no significa que tu arreglo haya pasado, así que conserva los registros manuales anteriores.
 
 Conserva al menos:
 

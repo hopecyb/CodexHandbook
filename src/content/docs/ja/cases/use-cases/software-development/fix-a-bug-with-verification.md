@@ -17,10 +17,9 @@ title: 事例：検証付き Bug 修正
 description: 実行可能な割引計算の Bug で、RED の再現、根本原因、最小修正、GREEN、回帰、diff レビューを行います。
 locale: ja
 source_locale: zh-CN
-source_revision: "6562e47"
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: "2026-11-30"
+source_revision: '7b2fd73'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 リポジトリにある買い物かごのコードをコピーして使います。まず手元のコピーでテストの失敗を再現し、自分の修正後に同じテストが通ることを確かめます。
@@ -33,7 +32,7 @@ reviewed_at: "2026-11-30"
 | クライアント | CLI または IDE（ローカルリポジトリ） |
 | 想定時間 | 25〜45 分 |
 | 前提知識 | ターミナルで Node.js コマンドを 1 つ実行し、簡単な JavaScript を読めること |
-| サンプルの依存関係 | Node.js 組み込みの `node:test`。外部パッケージは不要 |
+| 依存関係 | Node.js 22.16+、Git（Windows は Git for Windows で可）。npm パッケージは不要 |
 | 過去の検証記録 | [初期コードと参考解答のテスト結果](/downloads/developer-path/run-record.json)。自分のコピーは別途検証してください。 |
 
 ## 1. 目標と背景
@@ -55,6 +54,8 @@ reviewed_at: "2026-11-30"
 
 図で重要なのは 2 つの戻り経路です。関連テストが失敗したら最小修正へ戻り、全回帰または diff レビューが失敗したら根本原因分析へ戻ります。早く GREEN にするためにアサーションを削除したり、変更範囲を広げたりしないでください。
 
+<a id="powershell-cart"></a>
+
 ## 2. 準備する資料
 
 [リポジトリの演習ディレクトリ](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)からコードを入手します。リポジトリのルートにいる場合は、先に演習ディレクトリへ移動します。
@@ -65,8 +66,26 @@ cd examples/complete-workflows/developer/verified-bug-fix
 
 このディレクトリを Codex で開き、`brief.md` と `starter/` が見えることを確認します。以降のコマンドはすべてここで実行します。初回は作業用コピーを作ります。[開発者向け学習パス](/ja/guide/learning-paths/developer/)で `work/` を作成済みなら、コピーし直さずそのまま使ってください。
 
-```sh
-test ! -e work && cp -R starter work
+**Bash (macOS / Linux):**
+
+```bash
+# 初回の練習。ディレクトリがすでにあれば中止して、前回の記録を確認する。
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (同じターミナルで実行):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 | ディレクトリ | 用途 |
@@ -77,12 +96,29 @@ test ! -e work && cp -R starter work
 
 まず `brief.md` を読みます。以前の `work/` に変更があり、最初からやり直したい場合は、演習ディレクトリ全体を別に用意し、既存の成果を残してください。
 
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/powershell-cart.webp" srcset="/illustrations/en/powershell-cart-560.webp 560w, /illustrations/en/powershell-cart.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="同じテストカードの組にショッピングカートの印があり、原本は封印され、二つのテスト枠に×と✓が表示されている。" loading="lazy" decoding="async">
+  <figcaption>赤も緑も同じ作業コピーをテストします。参考解答を自分の修正の代わりに提出しないでください。</figcaption>
+</figure>
+
 ## 3. 第 1 歩：RED を再現する
 
 演習ディレクトリのルートから未変更の作業用コピーをテストし、端末に出る失敗の概要を控えます。
 
+**Bash:**
+
 ```bash
-node --test work/cart.test.js
+node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
+```
+
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
 ```
 
 期待される結果：コマンドは非ゼロで終了し、3 件中 1 件が失敗します。重要な証拠は次のようになります。
@@ -142,13 +178,42 @@ const discount = subtotal * (discountPercent / 100);
 
 演習ディレクトリのルートで先ほど失敗したコマンドをもう一度実行し、元のファイルと比較します。
 
-```sh
-node --test work/cart.test.js
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-最初のコマンドでは 3 件すべて成功し、終了コードは 0 です。実装の差分は百分率の換算だけ（差分ありは終了コード 1）、テストの差分は出力なしで終了コード 0 のはずです。最後に `node --test starter/cart.test.js` を実行し、元のコードは依然として 2 件成功・1 件失敗であることを確認します。`solution/` の成功は自分の修正の証拠になりません。
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+どちらの経路も同じコードを読みます。緑は **3 件成功、終了コード 0**、実装の diff は百分率の換算だけ（終了コード 1 は差分あり）、テストの diff は出力なしで終了コード 0 になるはずです。`evidence/original.txt` を開くと、原本の再実行はなお **2 件成功 1 件失敗、終了コード 1** で、原本 2 つの指紋も開始時と同じはずです。ファイルの存在や終了コードだけを見て、アサーションと差分を読まなければ合格とは言えません。
+
+**検証範囲：** 著者はこの一連を macOS/Bash で実行しました。Windows では実行していません。Windows の読者は演習ルートで `.\verify-windows.ps1` を実行できます（PowerShell、Node、Git が必要）。新しい一時ディレクトリで参考の変更を適用し、赤、緑、diff、原本の指紋を一つずつ検証します。スクリプトの成功はあなた自身の修正の合格ではないので、上の手作業の記録は残してください。
 
 検証記録には少なくとも次を含めます。
 

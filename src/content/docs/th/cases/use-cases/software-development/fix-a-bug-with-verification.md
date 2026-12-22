@@ -14,10 +14,9 @@ title: กรณีศึกษา แก้ Bug พร้อมการยื�
 description: ใช้ Bug การคำนวณส่วนลดที่รันได้ เพื่อทำซ้ำไฟแดง หาสาเหตุต้นตอ แก้ให้น้อยที่สุด ตรวจไฟเขียวและ regression แล้วตรวจ diff
 locale: th
 source_locale: zh-CN
-source_revision: "6562e47"
-translation_status: stale
-translated_at: 2026-11-19
-reviewed_at: "2026-11-30"
+source_revision: '7b2fd73'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 ฝึกกับสำเนาโค้ดตะกร้าสินค้าจาก repository เริ่มจากทำให้เห็นเทสต์ที่ล้มเหลว แล้วใช้เทสต์ชุดเดิมตรวจว่าการแก้โค้ดของคุณทำให้ปัญหาหายไปจริง
@@ -30,7 +29,7 @@ reviewed_at: "2026-11-30"
 | ไคลเอนต์ | CLI หรือ IDE (repository ในเครื่อง) |
 | เวลาโดยประมาณ | 25–45 นาที |
 | ความรู้เบื้องต้น | รันคำสั่ง Node.js หนึ่งคำสั่งใน terminal ได้ และอ่าน JavaScript พื้นฐานได้ |
-| dependency ของตัวอย่าง | `node:test` ที่มากับ Node.js ไม่ต้องติดตั้งแพ็กเกจภายนอก |
+| สิ่งที่ต้องมี | Node.js 22.16+ และ Git (บน Windows ใช้ Git for Windows ได้) ไม่ต้องติดตั้งแพ็กเกจ npm |
 | บันทึกการตรวจครั้งก่อน | [ผลทดสอบโค้ดตั้งต้นและคำตอบอ้างอิง](/downloads/developer-path/run-record.json) ส่วนสำเนาที่คุณแก้ต้องทดสอบเอง |
 
 ## 1. เป้าหมายและบริบท
@@ -52,6 +51,8 @@ reviewed_at: "2026-11-30"
 
 สิ่งสำคัญที่สุดในภาพคือเส้นทางย้อนกลับสองเส้น: เมื่อการทดสอบที่เกี่ยวข้องล้มเหลว ให้กลับไปแก้ขั้นต่ำ เมื่อ regression ทั้งชุดหรือการตรวจ diff ล้มเหลว ให้กลับไปวิเคราะห์สาเหตุต้นตอ อย่าลบ assertion หรือขยายการแก้เพียงเพื่อให้เขียวเร็วขึ้น
 
+<a id="powershell-cart"></a>
+
 ## 2. สื่อเตรียมพร้อม
 
 นำโค้ดมาจาก[ไดเรกทอรีแบบฝึกหัดใน repository](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix) หากเริ่มที่รากของ repository ให้เข้าไปในไดเรกทอรีแบบฝึกหัดก่อน:
@@ -62,8 +63,26 @@ cd examples/complete-workflows/developer/verified-bug-fix
 
 เปิดไดเรกทอรีนี้ใน Codex โดยต้องเห็น `brief.md` และ `starter/` แล้วรันคำสั่งที่เหลือทั้งหมดที่นี่ ถ้าฝึกครั้งแรกให้สร้างสำเนาสำหรับทำงาน หากสร้าง `work/` ไว้แล้วใน[เส้นทางสำหรับนักพัฒนา](/th/guide/learning-paths/developer/) ให้ใช้ต่อโดยไม่ต้องคัดลอกซ้ำ
 
-```sh
-test ! -e work && cp -R starter work
+**Bash (macOS / Linux):**
+
+```bash
+# ฝึกครั้งแรก ถ้าไดเรกทอรีมีอยู่แล้วให้หยุดและตรวจบันทึกครั้งก่อน
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (ทำในเทอร์มินัลเดียวกัน):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 | ไดเรกทอรี | ใช้ทำอะไร |
@@ -74,12 +93,29 @@ test ! -e work && cp -R starter work
 
 อ่าน `brief.md` ก่อน หาก `work/` มีงานที่แก้ไว้แล้วและต้องการเริ่มใหม่ ให้ใช้ไดเรกทอรีแบบฝึกหัดชุดใหม่ทั้งชุดเพื่อเก็บงานเดิมไว้
 
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/powershell-cart.webp" srcset="/illustrations/en/powershell-cart-560.webp 560w, /illustrations/en/powershell-cart.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="ตราตะกร้าสินค้าปรากฏบนการ์ดทดสอบชุดเดียวกัน ต้นฉบับถูกผนึกไว้ ช่องทดสอบสองช่องแสดงกากบาทและเครื่องหมายถูก" loading="lazy" decoding="async">
+  <figcaption>ทั้งไฟแดงและไฟเขียวต้องทดสอบสำเนาทำงานชุดเดียวกัน อย่าเอาเฉลยมาส่งแทนการแก้ของตัวเอง</figcaption>
+</figure>
+
 ## 3. ขั้นแรก: ทำซ้ำไฟแดง
 
 รันเทสต์จากรากของแบบฝึกหัดกับสำเนาที่ยังไม่ได้แก้ เก็บสรุปความล้มเหลวที่แสดงในเทอร์มินัลไว้:
 
+**Bash:**
+
 ```bash
-node --test work/cart.test.js
+node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
+```
+
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
 ```
 
 ผลที่คาด: คำสั่งออกด้วยสถานะไม่เป็นศูนย์ และการทดสอบ 1 จาก 3 รายการล้มเหลว หลักฐานสำคัญมีลักษณะดังนี้:
@@ -139,13 +175,42 @@ const discount = subtotal * (discountPercent / 100);
 
 ที่รากของแบบฝึกหัดเดิม ให้รันคำสั่งที่ล้มเหลวเมื่อครู่อีกครั้ง แล้วเปรียบเทียบไฟล์กับต้นฉบับ:
 
-```sh
-node --test work/cart.test.js
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-คำสั่งแรกควรผ่านทั้ง 3 เทสต์และคืนรหัส 0 การเปรียบเทียบโค้ดควรพบเฉพาะจุดแปลงเปอร์เซ็นต์ (รหัส 1 หมายถึงพบความต่าง) ส่วนการเปรียบเทียบไฟล์เทสต์ควรไม่มีเอาต์พุตและคืนรหัส 0 สุดท้ายรัน `node --test starter/cart.test.js` ต้นฉบับควรยังผ่าน 2 เทสต์และล้มเหลว 1 เทสต์ ผลผ่านใน `solution/` ไม่ได้ยืนยันว่าสำเนาของคุณแก้ถูก
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+ทั้งสองเส้นทางอ่านโค้ดชุดเดียวกัน ไฟเขียวควรเป็น **ผ่าน 3 รายการ exit 0** diff ของโค้ดควรเปลี่ยนเฉพาะการแปลงเปอร์เซ็นต์ (exit 1 แปลว่ามีความต่าง) ส่วน diff ของเทสต์ไม่ควรมีผลลัพธ์และ exit 0 เปิด `evidence/original.txt`: รันต้นฉบับซ้ำยังต้อง **ผ่าน 2 ไม่ผ่าน 1 exit 1** และลายนิ้วมือของต้นฉบับทั้งสองต้องเหมือนตอนเริ่ม ดูแค่ว่าไฟล์มีอยู่หรือดู exit code โดยไม่อ่าน assertion และความต่าง ไม่ถือว่าผ่าน
+
+**ขอบเขตการยืนยัน:** ผู้เขียนรันลำดับนี้บน macOS/Bash ไม่ได้รันบน Windows ผู้ใช้ Windows รัน `.\verify-windows.ps1` ที่รากแบบฝึกหัดได้ (ต้องมี PowerShell, Node และ Git) สคริปต์ใช้การแก้อ้างอิงในไดเรกทอรีชั่วคราวใหม่ แล้วตรวจไฟแดง ไฟเขียว diff และลายนิ้วมือต้นฉบับทีละข้อ สคริปต์ผ่านไม่ได้แปลว่าการแก้ของคุณผ่าน จึงยังต้องเก็บบันทึกด้วยมือข้างต้น
 
 บันทึกการยืนยันควรมีอย่างน้อย:
 

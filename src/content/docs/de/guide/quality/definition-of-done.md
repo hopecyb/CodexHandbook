@@ -1,17 +1,18 @@
 ---
-legacyVerification:
-  status: "verified"
-  products: "App / CLI / IDE / Cloud"
-  basis: "Diese Seite erklärt nur Rolle und Schreibweise der Definition of Done; Konzepte, Beispiele und Listen wurden geprüft, der Text hängt nicht von volatilen Produktfakten ab."
-  checkedAt: "2026-07-26"
+verification:
+  kind: editorial
+  checkedAt: "2026-11-30"
+  summary: "Die Abnahmefrage wurde mit dem Wortlaut von M04 aus der Übungsbesprechung abgeglichen; beide Optionen sind Punkt für Punkt begründet."
+  evidence:
+    - label: "Ursprüngliches Protokoll zu den Aufgaben der Besprechung"
+      href: /downloads/meeting-actions/starter/notes.md
 title: Definition of Done
 description: Gemeinsame Fertigstellungs-Checkliste für Teams und Einzelpersonen.
 locale: de
 source_locale: zh-CN
-source_revision: "f55e9f7"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'd9fec34'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 ---
@@ -23,6 +24,41 @@ Ohne diesen Schritt passiert oft:
 - Sie finden, es fehlt noch etwas
 - Codex findet, es sei erledigt
 - Beide haben nicht Unrecht — die Standards waren nicht ausgerichtet
+
+<span id="delivery-verdict"></span>
+
+## Würden Sie dieses Ergebnis so abliefern?
+
+Sie wollen dem Team die [Aufgaben aus der Besprechung](/de/cases/workflows/artifact-first-work/#meeting-actions) schicken. Unten stehen der Originalsatz und eine versandfertige Zeile. **Wählen Sie zuerst ein Urteil und klappen Sie dann die Option auf, um die Begründung zu lesen.**
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/delivery-verdict.webp" srcset="/illustrations/en/delivery-verdict-560.webp 560w, /illustrations/en/delivery-verdict.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Ein noch nicht abgeschickter Umschlag, zwei Auswahlkarten nebeneinander und ein Stift, der das Papier noch nicht berührt." loading="lazy" decoding="async">
+  <figcaption>Erst die zu sendende Zeile mit dem Originalwortlaut abgleichen, dann entscheiden.</figcaption>
+</figure>
+
+> M04 陈屿：小卡如果要印，可能请林舟问印厂；他今天没来，还没答应。
+>
+> (Chen Yu: Falls die Kärtchen gedruckt werden, bitten wir vielleicht Lin Zhou, bei der Druckerei nachzufragen; Lin Zhou war heute nicht da und hat noch nicht zugesagt.)
+
+Die Zeile behält die chinesischen Überschriften und Werte: 事项 (Aufgabe) 询问印厂 „Druckerei fragen“, 状态 (Status) 已承诺 „zugesagt“, 负责人 (zuständig) 林舟, 期限 (Frist) 未定 „offen“, 依据 (Beleg).
+
+| 事项 | 状态 | 负责人 | 期限 | 依据 |
+| --- | --- | --- | --- | --- |
+| 询问印厂 | 已承诺 | 林舟 | 未定 | M04 |
+
+<details name="delivery-choice">
+<summary>Abschicken: Die Zeile nennt ja den Beleg</summary>
+
+Noch nicht abschicken. Die Nummer belegt nur, dass der Satz auffindbar ist, nicht dass die Einordnung in der Tabelle stimmt. Chen Yu sagte „vielleicht bitten“, und Lin Zhou war nicht da; steht der Name unter „已承诺“, glaubt das Team womöglich, die Druckerei sei schon kontaktiert.
+
+</details>
+
+<details name="delivery-choice">
+<summary>Zurückgeben: Die Zeile ist noch keine Zusage</summary>
+
+Der Originalwortlaut stützt Ihr Urteil. Setzen Sie den Status auf „待确认“ (zu klären), Zuständigkeit und Frist jeweils auf „未定“ und behalten Sie M04; als nächsten Schritt notieren Sie „Falls gedruckt wird, bei Lin Zhou nachfragen, ob eine Übernahme möglich ist“. Den Hinweis muss man nicht löschen, und zusagen darf man nicht für Lin Zhou.
+
+</details>
 
 ## Warum dieser Schritt zählt
 

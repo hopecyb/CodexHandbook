@@ -10,25 +10,30 @@ outputs: [html, markdown]
 editorialStatus: review
 verification:
   kind: run-tested
-  checkedAt: '2026-09-18'
-  environment: Python 3.12.11 / Darwin arm64; navegador integrado do Codex (versão exata do motor desconhecida), janelas de 1280×720 e 375×812.
-  summary: A página de referência foi conferida no navegador em telas larga e estreita, incluindo botão e teclado. Um link quebrado foi reproduzido e corrigido. Isso não comprova compatibilidade entre navegadores, desempenho do modelo nem conclusão por leitores.
+  checkedAt: "2026-11-30"
+  environment: "Página de referência original: Python 3.12.11 / Darwin arm64, navegador embutido do Codex, desktop e tela estreita; exercício de teclado: Playwright 1.62.1 / Chromium 153.0.8010.12, 1280 × 720."
+  summary: "A página de referência e a falha de link foram conferidas em setembro; o exercício de teclado, incluído em novembro, foi medido antes e depois da correção com a mesma sequência de teclas. Isso não representa compatibilidade entre navegadores, conformidade de acessibilidade nem conclusão por leitores."
   evidence:
-    - label: Revisão no navegador e ajuste visual real
+    - label: "Revisão no navegador e correções visuais reais"
       href: /downloads/reading-event/validation/browser-review.md
-    - label: Registro da falha do link e da correção
+    - label: "Falha de link e registro do conserto"
       href: /downloads/reading-event/validation/recovery.json
+    - label: "Registro tecla a tecla da falha de teclado e da correção"
+      href: /downloads/keyboard-event/validation/record.md
 assets:
   - path: /downloads/reading-event/reading-event-1.0.0.zip
-    purpose: Requisitos fixos, fatos fictícios, HTML inicial, página de referência, exemplo quebrado, modelo de aceite e script de validação
+    purpose: "Requisitos fixos, fatos fictícios, HTML inicial, página de referência, amostra com erro, modelo de aceite e scripts de verificação"
+    license: CC0-1.0
+    version: 1.0.0
+  - path: /downloads/keyboard-event/keyboard-event-1.0.0.zip
+    purpose: "Página com falha de teclado, página corrigida, ficha de aceite e rastro de foco do mesmo evento fictício"
     license: CC0-1.0
     version: 1.0.0
 locale: pt
 source_locale: zh-CN
-translation_status: stale
-reviewed_at: 2026-10-26
-translated_at: 2026-09-20
-source_revision: "55fd86a"
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '9931f4a'
 ---
 
 Transforme os materiais de um evento em um site de uma página que possa ser aberto no navegador. Entregue uma página estática local e um registro de aceite. O evento e o local são fictícios; a forma de inscrição ainda não foi definida.
@@ -83,6 +88,38 @@ python3 validation/reproduce.py
 O reprodutor verifica a página quebrada em uma pasta temporária, sai com código 1 e informa `missing-fragment`. Depois altera apenas o `href`, verifica de novo e sai com código 0. O fixture original fica inalterado. O [registro salvo](/downloads/reading-event/validation/recovery.json) contém as duas verificações.
 
 Não “corrija” apagando o botão ou ignorando o teste. Mude apenas o link de destino e clique para conferir. O script de links não avalia design, fatos nem experiência com teclado; verifique esses aspectos separadamente.
+
+<span id="keyboard-event"></span>
+
+## Validar a página do evento sem mouse
+
+Desta vez o endereço do link está certo, mas quem usa só o teclado consegue chegar lá? [Baixar o exercício de aceite por teclado](/downloads/keyboard-event/keyboard-event-1.0.0.zip). Ele usa o mesmo encontro fictício com outra falha; não é preciso mudar a página da seção anterior, e não há inscrição real. Os materiais estão em chinês simplificado.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/keyboard-event.webp" srcset="/illustrations/en/keyboard-event-560.webp 560w, /illustrations/en/keyboard-event.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="A tecla Tab de um teclado ligada à página de um evento, com um contorno de foco em um dos links." loading="lazy" decoding="async">
+  <figcaption>Olhe o contorno de foco antes de apertar a próxima tecla. A ilustração não é uma captura real; siga a página de prática.</figcaption>
+</figure>
+
+**Primeiro, seja um visitante.** Copie `starter/` para `work/` e salve à parte a [ficha de aceite](/downloads/keyboard-event/review.md). Abra `work/index.html` numa nova aba de um navegador de desktop, a partir de um endereço sem fragmento `#`. Não use o mouse em nenhum momento; observe o contorno de foco, que mostra onde a próxima tecla vai agir.
+
+| Teclas em sequência | O que deve aparecer se estiver tudo certo? |
+|---|---|
+| `Tab` → `Tab` | Primeiro aparece “跳到主要内容” (ir ao conteúdo); no segundo toque, o contorno deve estar em “查看参与说明” (ver como participar). |
+| `Shift+Tab` → `Tab` | Dá para voltar ao link de salto e avançar de novo ao principal, sem pular nem prender. |
+| `Enter` | O foco vai para a seção “参与说明” e o endereço termina em `#participation`; ali ainda consta que a forma de inscrição não foi definida. |
+| `Tab` → `Enter` | O contorno vai para “回到活动标题” (voltar ao título); ao acionar, o foco volta ao título e o endereço termina em `#event-title`. |
+
+Na página com falha, **o segundo Tab pula o link principal** e cai em “回到活动标题”, mais abaixo. Anote a primeira tecla que desviou e onde caiu de fato, e passe isso ao Codex; dizer só “o botão quebrou” pode levá-lo a consertar um endereço que já estava certo.
+
+```text
+Corrija apenas work/index.html: apertando Tab duas vezes a partir do topo, o foco pula “查看参与说明” e cai em “回到活动标题”.
+Mantenha os href, os dados do evento e o contorno de foco; não adicione formulário de inscrição, não acesse a rede nem envie nada.
+Encontre o atributo que tira o link principal da ordem de Tab. Depois de alterar, liste as teclas a retestar e deixe em branco o que não tiver conferido de fato.
+```
+
+**Depois de corrigir, percorra tudo de novo.** A [correção de referência](/downloads/keyboard-event/solution/index.html) só remove `tabindex="-1"` do link principal, e o link com `href` volta à ordem normal de Tab. Não faça localizar e substituir na página toda: a seção de destino mantém o atributo para receber o foco nos saltos internos sem ocupar mais uma parada de Tab. Abra outra aba, repita as sete teclas da tabela e anote os dois resultados lado a lado.
+
+O [registro medido](/downloads/keyboard-event/validation/record.md) traz o foco e o endereço de cada passo, antes e depois, no mesmo Chromium. Se o primeiro Tab for para a barra do navegador, confira se a página tem o foco e se o navegador permite tabular pelos links; anote a diferença de ambiente. Passar por esse único caminho não é uma validação de acessibilidade com leitor de tela, em todos os navegadores ou de um site inteiro.
 
 ## Ajuste visual real e limites da verificação
 

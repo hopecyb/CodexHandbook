@@ -3,22 +3,52 @@ title: 파일과 폴더 컨텍스트
 description: 관련 파일을 지정하고 불필요한 노이즈를 피합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: 'e9148a3'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: '102caf2'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 20
-legacyVerification:
-  status: verified
-  products: App / CLI / IDE / Cloud
-  basis: 이 페이지는 파일·디렉터리 범위를 한정하는 방법만 설명합니다. 예시 표현와 개념 서술을 재검토했으며, 본문은 제품 버전·가격·UI 등 변동하기 쉬운 사실에 의존하지 않습니다.
-  checkedAt: '2026-07-26'
+verification:
+  kind: run-tested
+  checkedAt: "2026-11-30"
+  environment: "macOS arm64 / Python 3.12.11. 함께 제공되는 로컬 샘플."
+  summary: "미리보기는 쓰기를 하지 않음. 임시 사본에서 이동, 항목별 되돌리기, 충돌 시 거부를 연습."
+  evidence:
+    - label: "샘플, 검수 기준, 재실행 방법"
+      href: /downloads/file-organizer/README.md
+assets:
+  - path: /downloads/file-organizer/file-organizer-1.0.0.zip
+    purpose: "파일 6개 미리보기, 승인한 이동 3건, 사본에서의 되돌리기"
+    license: CC0-1.0
+    version: 1.0.0
 ---
 
 “조금만 고쳐 줘”라고만 하지 말고, Codex가 어떤 파일을 보고 어떤 파일을 보지 말아야 하는지도 말하세요.
 
 문제가 어떤 디렉터리에 있는지는 이미 알 수 있지만, 범위를 밝히지 않으면 Codex가 관련 없는 파일까지 끌어올 수 있습니다.
+
+<span id="organize-files"></span>
+
+## 어지러운 파일 정리: 미리보기 목록부터 받기
+
+바탕화면에 이름이 같은 영수증이 두 장 있는데, 하나는 36위안, 하나는 30위안입니다. 원하는 것은 자료 분류이지, 어느 것을 남길지 Codex가 추측하는 것이 아닙니다. [파일 정리 연습 패키지(ZIP) 내려받기](/downloads/file-organizer/file-organizer-1.0.0.zip) 후 압축을 풀고 안의 폴더를 여세요. 내 다운로드 폴더가 아니라 패키지의 파일 6개로 연습합니다. 파일 이름과 내용은 중국어 간체입니다.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/organize-files.webp" srcset="/illustrations/en/organize-files-560.webp 560w, /illustrations/en/organize-files.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="같은 원형 도장이 찍힌 영수증 두 장이 책상과 서류함에 나뉘어 있고, 책상에는 조정할 수 있는 정리 목록이 있다." loading="lazy" decoding="async">
+  <figcaption>이름이 같다고 덮어쓸 이유는 없습니다. 두 파일의 현재 위치를 먼저 미리보기에 적고, 그다음 무엇을 옮길지 정합니다.</figcaption>
+</figure>
+
+명명 규칙은 두 가지입니다. `纪要-*.md`(회의록)는 `会议`로, `票据-*.csv`(영수증)는 `账单`으로 보냅니다. 원래 파일 이름으로 맞추고 글자체는 변환하지 않습니다.
+
+**먼저 읽기 전용으로, 다음을 Codex에게 보내세요.**
+
+```text
+먼저 README.md의 분류 규칙을 읽고, starter/inbox는 읽기만 해서 파일마다 현재 위치, 옮길 위치 안, 이유를 나열해 주세요. 두 접두어 규칙은 루트 디렉터리에만 적용하고, 대상 디렉터리 이름은 패키지의 원문을 그대로 쓰며, 하위 디렉터리의 기존 파일은 건드리지 마세요. 이름이 겹치거나 용도가 불분명하면 원래 자리에 두고 저에게 물어볼 점을 표시하세요. 미리보기를 대화에 먼저 올리고 거기서 멈추세요. 이동, 생성, 삭제는 하지 마세요.
+```
+
+**승인은 당신 몫입니다.** 패키지의 `solution/preview.csv`와 대조하세요. 옮길 수 있는 것은 3건이고, 이름이 같은 영수증, 이미 보관된 영수증, 용도가 불분명한 쪽지는 그대로 둡니다. 동명 영수증 중 하나라도 "덮어쓰기"나 "중복 제거"로 표시되면 목록을 돌려보내고 실행하지 않습니다.
+
+확인이 끝나면 보내세요. **"이 3건을 승인합니다. 패키지 루트에서 `python3 scripts/organize.py rehearse --approve`를 실행하고 실제 이동과 되돌리기 결과를 보여 주세요."** 스크립트는 새로 만든 임시 사본만 정리합니다. 검수할 것은 두 가지입니다. 옮겨진 것이 정확히 목록의 3건인지, 되돌린 뒤 모든 경로, 디렉터리, 파일 내용이 시작점과 같은지.
 
 ## 범위가 중요한 이유
 

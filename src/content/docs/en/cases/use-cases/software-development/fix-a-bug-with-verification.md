@@ -14,10 +14,9 @@ title: "Case: verified bug fixing"
 description: Use a runnable discount-calculation bug to reproduce red, locate the root cause, make the smallest fix, verify passing tests, run regression checks, and review the diff.
 locale: en
 source_locale: zh-CN
-source_revision: "6562e47"
-translation_status: stale
-reviewed_at: "2026-11-30"
-translated_at: 2026-09-20
+source_revision: '7b2fd73'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Run the repository’s shopping-cart example in your own copy. First reproduce the failing test; then use the same tests to show that your change, not the author’s reference answer, fixes the bug.
@@ -30,7 +29,7 @@ Run the repository’s shopping-cart example in your own copy. First reproduce t
 | Client | CLI or IDE with a local repository |
 | Estimated time | 25–45 minutes |
 | Prerequisite | Run one Node.js command and read simple JavaScript |
-| Dependency | Built-in `node:test`; no third-party package |
+| Dependency | Node.js 22.16+ and Git (Git for Windows works on Windows); no npm packages |
 | Original case record | [Earlier test results for the starter and reference solution](/downloads/developer-path/run-record.json); verify your own copy separately. |
 
 ## 1. Goal and background
@@ -52,6 +51,8 @@ Run the repository’s shopping-cart example in your own copy. First reproduce t
 
 The two return paths matter: a related-test failure returns to the minimal repair; regression or diff failure returns to root-cause analysis. Never delete assertions or broaden changes only to reach green.
 
+<a id="powershell-cart"></a>
+
 ## 2. Prepare material
 
 Get the code from the [exercise in the handbook repository](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix). If you start at the repository root, change to the exercise directory:
@@ -62,8 +63,26 @@ cd examples/complete-workflows/developer/verified-bug-fix
 
 Open this directory in Codex; you should see `brief.md` and `starter/`. Run every command below here. On your first attempt, make a fresh working copy. If you already created `work/` on the [developer path](/en/guide/learning-paths/developer/), use it rather than copying again.
 
-```sh
-test ! -e work && cp -R starter work
+**Bash (macOS / Linux):**
+
+```bash
+# First attempt; if the directories already exist, stop and check the previous record.
+if [ ! -e work ] && [ ! -e evidence ]; then
+  cp -R starter work && mkdir evidence &&
+    git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-before.txt
+else
+  echo 'work or evidence already exists; keep the previous run'
+fi
+```
+
+**Windows PowerShell (complete it in the same terminal):**
+
+```powershell
+if ((Test-Path work) -or (Test-Path evidence)) { throw "Keep the previous run; choose a fresh exercise folder." }
+Copy-Item -LiteralPath starter -Destination work -Recurse -ErrorAction Stop
+New-Item -ItemType Directory -Path evidence -ErrorAction Stop | Out-Null
+$original = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+$original.Hash | Set-Content evidence/starter-before.txt
 ```
 
 | Directory | Purpose |
@@ -74,12 +93,29 @@ test ! -e work && cp -R starter work
 
 Read `brief.md` first. To start over when `work/` already contains edits, take a fresh copy of the whole exercise directory and keep your previous work.
 
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/powershell-cart.webp" srcset="/illustrations/en/powershell-cart-560.webp 560w, /illustrations/en/powershell-cart.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="A shopping-cart mark appears on one set of test cards; the originals are sealed, and two test slots show a cross and a tick." loading="lazy" decoding="async">
+  <figcaption>Red and green must test the same working copy; do not let the reference answer stand in for your fix.</figcaption>
+</figure>
+
 ## 3. Reproduce red
 
 From the exercise root, test the untouched working copy. Keep the failure summary from the terminal:
 
+**Bash:**
+
 ```bash
-node --test work/cart.test.js
+node --test work/cart.test.js > evidence/red.txt 2>&1
+echo "red exit=$?"
+cat evidence/red.txt
+```
+
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/red.txt
+"red exit=$LASTEXITCODE"
+Get-Content evidence/red.txt
 ```
 
 Expected: non-zero exit, one failure out of three. Key evidence resembles:
@@ -139,13 +175,42 @@ Changing expected `36` to `-360` only rewrites the expectation; it does not repa
 
 From the same exercise root, rerun the command that failed and compare your files with the originals:
 
-```sh
-node --test work/cart.test.js
+**Bash:**
+
+```bash
+node --test work/cart.test.js > evidence/green.txt 2>&1
+echo "green exit=$?"
+cat evidence/green.txt
 diff -u starter/cart.js work/cart.js
+echo "implementation diff exit=$?"
 diff -u starter/cart.test.js work/cart.test.js
+echo "test diff exit=$?"
+node --test starter/cart.test.js > evidence/original.txt 2>&1
+echo "original exit=$?"
+git hash-object --no-filters starter/cart.js starter/cart.test.js > evidence/starter-after.txt
+cmp evidence/starter-before.txt evidence/starter-after.txt && echo 'original unchanged'
 ```
 
-The first command should report 3 passing tests and exit 0. The implementation diff should show only the percentage conversion (exit 1 means differences were found); the test diff should print nothing and exit 0. Finally run `node --test starter/cart.test.js`: the original should still have 2 passes and 1 failure. A passing `solution/` is not evidence for your fix.
+**Windows PowerShell:**
+
+```powershell
+node --test work/cart.test.js *> evidence/green.txt
+"green exit=$LASTEXITCODE"
+Get-Content evidence/green.txt
+git --no-pager diff --no-index -- starter/cart.js work/cart.js
+"implementation diff exit=$LASTEXITCODE"
+git --no-pager diff --no-index -- starter/cart.test.js work/cart.test.js
+"test diff exit=$LASTEXITCODE"
+node --test starter/cart.test.js *> evidence/original.txt
+"original exit=$LASTEXITCODE"
+$after = Get-FileHash starter/cart.js, starter/cart.test.js -Algorithm SHA256
+if (Compare-Object (Get-Content evidence/starter-before.txt) $after.Hash -SyncWindow 0) { throw "Original changed" }
+"original unchanged"
+```
+
+Both routes read the same code. Green should be **3 passed, exit 0**; the implementation diff should change only the percentage conversion (exit 1 means differences), and the test diff should print nothing and exit 0. Open `evidence/original.txt`: rerunning the original should still give **2 passes, 1 failure, exit 1**, and the fingerprints of both originals should match the ones taken at the start. Checking only that files exist or looking at exit codes, without reading assertions and diffs, does not count as passing.
+
+**Verification scope:** the author ran this chain on macOS/Bash; it was not run on Windows. Windows readers can run `.\verify-windows.ps1` from the exercise root (PowerShell, Node, and Git required). It applies the reference change in a fresh temporary directory and asserts red, green, diffs, and original fingerprints one by one; the script succeeding does not mean your own fix passed, so keep the manual records above.
 
 Keep at least:
 

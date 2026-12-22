@@ -3,17 +3,18 @@ title: 完了の定義
 description: チームと個人で共有する完了チェックリストの考え方。
 locale: ja
 source_locale: zh-CN
-source_revision: "f55e9f7"
-translation_status: stale
-translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
+source_revision: 'd9fec34'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
-legacyVerification:
-  status: verified
-  products: App / CLI / IDE / Cloud
-  basis: 本ページは完了の定義の役割と書き方のみを説明する。概念、例、チェックリスト表現は再確認済みであり、本文は変わりやすい製品事実に依存しない。
-  checkedAt: "2026-07-26"
+verification:
+  kind: editorial
+  checkedAt: "2026-11-30"
+  summary: "納品判断の問題は練習会議の M04 の原文と照合済み。2 つの選択肢にそれぞれ理由を示す。"
+  evidence:
+    - label: "会議の行動項目の元記録"
+      href: /downloads/meeting-actions/starter/notes.md
 ---
 
 「完了の定義」は、そのまま「どの程度までできたら、今回は本当に完了か」を事前に説明することです。
@@ -23,6 +24,41 @@ legacyVerification:
 - あなたはまだ少し足りないと感じる
 - Codex はすでに完了したと思っている
 - 双方が間違っているのではなく、基準が揃っていない
+
+<span id="delivery-verdict"></span>
+
+## この結果をそのまま納品しますか？
+
+[会議の行動項目](/ja/cases/workflows/artifact-first-work/#meeting-actions)をチームに送ろうとしています。下は原文と送信予定の 1 行です。**先に判断を選んでから、その選択肢を開いて理由を読んでください。**
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/delivery-verdict.webp" srcset="/illustrations/en/delivery-verdict-560.webp 560w, /illustrations/en/delivery-verdict.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="まだ投函していない封筒、並んだ 2 枚の選択カード、まだ紙に触れていないペン。" loading="lazy" decoding="async">
+  <figcaption>送る予定の 1 行をまず原文と照合してから、判断を選びます。</figcaption>
+</figure>
+
+> M04 陈屿：小卡如果要印，可能请林舟问印厂；他今天没来，还没答应。
+>
+> （陳嶼：小カードを印刷するなら、林舟さんに印刷所へ聞いてもらうかもしれない。林舟さんは今日来ておらず、まだ引き受けていない。）
+
+表の見出しと値は中国語のままです。事项（項目）询问印厂は「印刷所に問い合わせる」、状态（状態）已承诺は「約束済み」、负责人は担当者、期限の未定は「未定」、依据は根拠です。
+
+| 事项 | 状态 | 负责人 | 期限 | 依据 |
+| --- | --- | --- | --- | --- |
+| 询问印厂 | 已承诺 | 林舟 | 未定 | M04 |
+
+<details name="delivery-choice">
+<summary>そのまま送る。この行には根拠が書いてある</summary>
+
+まだ送らないでください。番号はその発言が見つかることを示すだけで、表の判断が正しい証明にはなりません。陳嶼さんは「頼むかもしれない」と言っただけで、林舟さんは欠席していました。名前を「已承诺」に入れると、誰かがもう印刷所に連絡したとチームが誤解しかねません。
+
+</details>
+
+<details name="delivery-choice">
+<summary>差し戻す。この行はまだ約束とは扱えない</summary>
+
+その判断は原文が裏づけています。状態を「待确认」（要確認）にし、担当者と期限はどちらも「未定」、M04 は残します。次の一手は「印刷すると決まったら、引き受けられるか林舟さんに確認する」と書きます。手がかりを消す必要も、代わりに引き受ける必要もありません。
+
+</details>
 
 ## なぜこのステップが重要か
 

@@ -1,19 +1,28 @@
 ---
+contentType: guide
+editorialStatus: review
 title: "PDF và tài liệu"
 description: "Phạm vi, công cụ và điểm nghiệm thu khi để Codex đọc, tóm tắt hoặc tạo tài liệu dạng PDF."
 locale: "vi"
 source_locale: "zh-CN"
-source_revision: "1f4f82b"
-translation_status: stale
-translated_at: "2026-07-28"
-reviewed_at: "2026-10-26"
+source_revision: 'e0deba4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
-legacyVerification:
-  status: "verified"
-  products: "App / CLI / IDE / Cloud"
-  basis: "Đã đối chiếu chéo với các chương ngữ cảnh tệp và thư mục, kiểm chứng artifact, ngữ cảnh nhạy cảm và xử lý ảnh/tệp đã kiểm chứng trong sổ tay; trang này chỉ xác nhận nguyên tắc xử lý ổn định “PDF nên giới hạn phạm vi, cảnh giác sai OCR/bố cục, sau khi tạo phải mở thật để nghiệm thu”."
-  checkedAt: "2026-07-26"
+verification:
+  kind: run-tested
+  checkedAt: "2026-11-30"
+  environment: "macOS arm64, Python 3.12.14, Poppler 26.11.0, pdfplumber 0.11.9."
+  summary: "Đã kết xuất cả bốn trang của hai mẫu giả định, đối chiếu ba trích dẫn, vị trí giữa các trang và vùng khuyết trong ảnh; đây không phải phép thử với PDF khác hay tỷ lệ nhận dạng của bất kỳ client nào."
+  evidence:
+    - label: "Ghi chép tạo mẫu, kết xuất từng trang và trích xuất"
+      href: /downloads/pdf-change-review/validation/record.md
+assets:
+  - path: /downloads/pdf-change-review/pdf-change-review-1.0.0.zip
+    purpose: "Hai phiên bản thông báo bàn giao giả định, phiếu đối chiếu trống, đáp án từng mục và tài liệu thử thực tế"
+    license: CC0-1.0（原创材料）；OFL-1.1（嵌入字体）
+    version: 1.0.0
 ---
 
 PDF thường dùng cho quy chuẩn, bài báo, bản quét và báo cáo xuất. Khác văn bản thuần, PDF **cấu trúc phức tạp, dung lượng lớn, khó diff**, cần ước định cách làm tác vụ riêng.
@@ -23,6 +32,7 @@ Khi giao PDF cho Codex, vấn đề phổ biến nhất là hiểu cấu trúc k
 ## Nội dung trang này
 
 - Làm sao để Agent «đọc» đúng nội dung PDF
+- [Đối chiếu hai tệp PDF từng điều khoản](#pdf-change-review)
 - Quy ước định dạng và đường dẫn khi tạo hoặc sửa PDF
 - Khi nghiệm thu tránh «trông như có tệp nhưng mở không được»
 
@@ -52,6 +62,30 @@ Vậy càng nói rõ “xem đoạn nào, cần kết quả gì”, hiệu quả
 - PDF bản quét có thể cần OCR; cần kiểm tra mẫu thủ công vì kết quả có thể sai
 - Bố cục phức tạp, nhiều cột, chú thích dễ mất cấu trúc
 - PDF rất lớn đừng nhét cả tệp vào một tác vụ; xử lý từng đoạn, hoặc chuyển trước thành dàn ý Markdown
+
+<span id="pdf-change-review"></span>
+
+## Hai phiên bản PDF, điều khoản nào thực sự thay đổi?
+
+Trước khi dựng triển lãm, bạn nhận hai phiên bản “Lưu ý bàn giao hiện vật” (《展品交接须知》). Người nhận cần biết “có phải sửa lịch làm việc và nhãn thùng không”, chứ không phải hai bản tóm tắt bản nào cũng trôi chảy. Dùng [gói bài tập ngoại tuyến](/downloads/pdf-change-review/pdf-change-review-1.0.0.zip) để lập phiếu đối chiếu ba dòng; sự kiện và tài liệu là giả định, viết bằng tiếng Trung giản thể.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/pdf-change-review.webp" srcset="/illustrations/en/pdf-change-review-560.webp 560w, /illustrations/en/pdf-change-review.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Hai bản in thử đặt cạnh nhau, dấu nằm ở các trang khác nhau, dưới kính lúp là một vết in không rõ." loading="lazy" decoding="async">
+  <figcaption>Tìm đúng cùng một điều khoản trước rồi mới so câu chữ; hình minh họa không phải bản gốc bài tập, hãy căn cứ vào hai tệp PDF.</figcaption>
+</figure>
+
+1. **Nhận phiên bản.** Mở cạnh nhau [bản in thử A (cũ)](/downloads/pdf-change-review/input/old.pdf) và [bản in thử B (mới)](/downloads/pdf-change-review/input/new.pdf), mỗi bản 2 trang. Sao chép [phiếu trống](/downloads/pdf-change-review/starter/review.md), chỉ kiểm điều một đến điều ba, không coi dấu phiên bản hay chân trang là điều khoản.
+2. **Tìm theo số điều, không ép theo trang.** Chép số trang cũ và câu gốc, rồi tìm điều tương ứng ở bản mới. Khi một câu biến mất khỏi trang 1 cũ, hãy lật trang 2 mới trước. Nếu câu gốc không đổi một chữ, thứ thay đổi là số trang dẫn chiếu chứ không phải cách tiếp nhận.
+3. **Quay lại mặt giấy.** Phóng to “第三条　签收” (điều ba, ký nhận) ở trang 2 bản mới. Tiêu đề bôi chọn được, phần thân là ảnh; chỉ chép chữ nhìn rõ, chỗ khuyết thì đặt ngoặc vuông. Công cụ trích xuất không đọc được không có nghĩa là điều đó đã bị xóa, và con số của bản cũ cũng không thể trả lời thay bản mới.
+
+```text
+Đối chiếu input/old.pdf và input/new.pdf, chỉ điền phiếu của tôi, không sửa bản gốc.
+Mỗi mục ghi số trang cũ + câu gốc, số trang mới + câu gốc, phán định (nội dung thay đổi / chỉ đổi trang / cần xác minh) và ảnh hưởng.
+Trước hết tìm chỗ tương ứng theo số điều, rồi xem trang thực tế; chỗ không đọc được thì đánh dấu phần thiếu và cho biết còn cần tài liệu nào.
+Dùng hai câu báo cho người tiếp nhận: bây giờ sửa gì, việc gì phải chờ xác nhận.
+```
+
+**Nghiệm thu:** che cột “phán định”, một người đọc khác có thể tự kiểm tra chỉ bằng hai số trang không? Điều một phải chỉ ra được ngày đổi còn giờ không đổi; điều hai phải tìm đủ hai chỗ có câu giống nhau; điều ba phải nêu trường nào bị thiếu và hỏi ai để lấy bản gốc rõ. Viết xong mới xem [đáp án từng mục](/downloads/pdf-change-review/solution/review.md) và [ghi chép thực tế bốn trang](/downloads/pdf-change-review/validation/record.md). Bảng này chỉ trả lời những khác biệt chứng minh được trên giấy, không phán đoán hiệu lực của hợp đồng thật.
 
 ## Hiểu lầm thường gặp
 

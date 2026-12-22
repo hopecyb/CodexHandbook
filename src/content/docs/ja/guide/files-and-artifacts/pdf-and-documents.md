@@ -1,19 +1,28 @@
 ---
+contentType: guide
+editorialStatus: review
 title: PDF とドキュメント
 description: Codex に PDF 系ドキュメントを読み取り、要約または生成させるときの範囲、ツール、検証の要点。
 locale: ja
 source_locale: zh-CN
-source_revision: "1f4f82b"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: 'e0deba4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 30
-legacyVerification:
-  status: verified
-  products: App / CLI / IDE / Cloud
-  basis: 本ハンドブックで検証済みのファイルとディレクトリのコンテキスト、成果物検証、機密コンテキスト、画像/ファイル処理関連章と突き合わせて再確認済み。本ページは「PDF は範囲を限定し、OCR/レイアウト誤差に注意し、生成後は実際に開いて検証する」という安定した処理原則のみを確認する。
-  checkedAt: '2026-07-26'
+verification:
+  kind: run-tested
+  checkedAt: "2026-11-30"
+  environment: "macOS arm64、Python 3.12.14、Poppler 26.11.0、pdfplumber 0.11.9。"
+  summary: "2 つの合成サンプルの全 4 ページをレンダリングし、3 つの引用、ページをまたぐ位置、画像の欠損部分を確認。他の PDF やクライアントの認識率を試験したものではない。"
+  evidence:
+    - label: "サンプル作成、ページごとのレンダリングと抽出の記録"
+      href: /downloads/pdf-change-review/validation/record.md
+assets:
+  - path: /downloads/pdf-change-review/pdf-change-review-1.0.0.zip
+    purpose: "架空の引き渡し案内 2 版、空の確認表、項目ごとの参考解答、実測資料"
+    license: CC0-1.0（原创材料）；OFL-1.1（嵌入字体）
+    version: 1.0.0
 ---
 
 PDF は仕様書、論文、スキャン、エクスポートレポートでよく使われます。プレーンテキストと違い、PDF は **構造が複雑でサイズが大きく、diff しにくい** ため、タスクの進め方を別途決める必要があります。
@@ -23,6 +32,7 @@ Codex に PDF を渡すとき、よくある問題は構造理解の欠落か、
 ## 本ページの内容
 
 - Agent に PDF 内容を正しく「読ませる」方法
+- [2 つの PDF を条項ごとに照合する](#pdf-change-review)
 - PDF の生成・更新時の形式とパス約束
 - 検証で「ファイルはあるが開けない」を避ける方法
 
@@ -52,6 +62,30 @@ PDF はテキストファイルより扱いが難しく、次が混在するこ�
 - スキャン版 PDF は OCR が必要な場合があり、誤認識は人による抜き取り確認 が必要
 - 複雑なレイアウト、多段組、脚注で構造が失われやすい
 - 超大容量 PDF は一度のタスクに丸ごと入れない。分割するか、先に Markdown 骨子に変換する
+
+<span id="pdf-change-review"></span>
+
+## PDF の 2 つの版で、実際に変わった条項はどれ？
+
+展示の設営前に、『展示品引き渡し案内』（《展品交接须知》）の 2 版を受け取りました。受け取り担当が知りたいのは「作業カレンダーと箱ラベルを直すべきか」であって、それぞれ読みやすい 2 つの要約ではありません。[オフライン演習パック](/downloads/pdf-change-review/pdf-change-review-1.0.0.zip)で 3 行の確認表を作ります。イベントと資料は架空で、簡体字中国語です。
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/pdf-change-review.webp" srcset="/illustrations/en/pdf-change-review-560.webp 560w, /illustrations/en/pdf-change-review.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="2 枚の校正刷りが並び、印が別々のページにあり、虫眼鏡の下に不鮮明な印影がある。" loading="lazy" decoding="async">
+  <figcaption>まず同じ条項を探してから文言を比べます。図は演習の原本ではないので、判断と引用は 2 つの PDF に従ってください。</figcaption>
+</figure>
+
+1. **版を見分ける。** [校正 A（旧）](/downloads/pdf-change-review/input/old.pdf)と[校正 B（新）](/downloads/pdf-change-review/input/new.pdf)を並べて開きます。各 2 ページです。[空の確認表](/downloads/pdf-change-review/starter/review.md)をコピーし、第 1〜3 条だけを調べます。版の表示やフッターを条項に数えません。
+2. **ページではなく条番号で探す。** 旧版のページ番号と原文を写してから、新版で同じ条を探します。旧 1 ページの文が消えていたら、まず新 2 ページをめくります。原文が一字も変わっていなければ、変わったのはページの参照で、受け入れ方ではありません。
+3. **紙面に戻る。** 新版 2 ページの「第三条　签收」（第 3 条 受領）を拡大します。見出しは選択できますが本文は画像です。はっきり読める字だけを写し、欠けた部分には角括弧を付けます。抽出ツールが読めなかったからといって削除されたわけではなく、旧版の数字が新版の代わりに答えることもできません。
+
+```text
+input/old.pdf と input/new.pdf を照合し、私の確認表だけを記入してください。原本は変更しないでください。
+各項目に、旧ページ番号＋原文、新ページ番号＋原文、判定（内容変更／ページ移動のみ／要確認）、影響を記してください。
+まず条番号で対応箇所を探し、次に実際のページを見てください。判読できない箇所は欠落を示し、どの資料がまだ必要かを説明してください。
+受け取り担当に二文で伝えてください。今何を変えるか、何は確認待ちか。
+```
+
+**検収：** 「判定」列を隠して、別の読者が 2 つのページ番号だけで独立に確認できますか。第 1 条は日付が変わり時刻は変わっていないことを指摘でき、第 2 条は同じ原文のある 2 か所を揃え、第 3 条はどの項目が欠けていて誰に鮮明な原本を頼むかを示せるはずです。書き終えてから[項目ごとの参考解答](/downloads/pdf-change-review/solution/review.md)と[4 ページの実測記録](/downloads/pdf-change-review/validation/record.md)を見ます。この表は紙面で立証できる差分に答えるだけで、実際の契約の効力は判断しません。
 
 ## よくある誤解
 

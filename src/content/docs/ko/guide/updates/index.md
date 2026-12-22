@@ -9,13 +9,51 @@ verification:
   summary: 현재 저장소 내용과 실행 기록을 바탕으로 정리했습니다. 안내서의 변경 기록이지 OpenAI 제품 출시 기록이나 사이트 배포 완료를 뜻하지 않습니다.
 locale: ko
 source_locale: zh-CN
-source_revision: '7e55511'
-translation_status: stale
-translated_at: 2026-09-20
-reviewed_at: "2026-11-30"
+source_revision: 'dc211fe'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 이 페이지는 안내서에서 무엇이 바뀌었고 어떤 작업에 영향을 주며 어디까지 검증했는지 기록합니다. 날짜는 내용을 정리한 날입니다. 실제 게시 상황은 지금 방문 중인 사이트 버전을 기준으로 확인하세요. 제품 기능의 변화는 관련 튜토리얼에 연결된 공식 출처를 확인하세요.
+
+<span id="twelve-topics"></span>
+
+## 2026-11-30: 이번에 추가한 12개 항목 읽는 법
+
+처음부터 다 읽을 필요는 없습니다. 막 시작했다면 앞의 세 개를, 처리할 파일이 있다면 과제를 골라 보세요. 새 연습 패키지 6개는 각 본문에 있으며 로그인이나 자료 업로드가 필요 없습니다.
+
+| 유형 | 겪는 문제 | 읽거나 해 보면 얻는 것 |
+|---|---|---|
+| 원리 도해 | [채팅을 닫은 뒤 무엇이 남나?](/ko/guide/foundations/threads-tasks-and-projects/#state-after-close) | 대화 기록, 작업 디렉터리, Git 커밋, 클라우드 결과를 구분하는 그림 |
+| 결정 가이드 | [Codex에게 맡길까, 스크립트를 쓸까, 직접 할까?](/ko/guide/start-here/what-is-codex/#choose-human-script-or-codex) | 영향, 검증 가능성, 반복 빈도로 맡길 단계를 나누기 |
+| 버전 요약 | [예전엔 이렇게 썼는데 지금 바꿔야 하나?](/ko/guide/updates/#migration-quick-reference) | 옛 표현, 해당 클라이언트, 실제 작업 없이 확인하는 방법 |
+| 개발 | [Windows에서 장바구니 버그 고치기](/ko/cases/use-cases/software-development/fix-a-bug-with-verification/#powershell-cart) | PowerShell 작업 사본에서 빨강·초록 테스트 확인 |
+| 문서 | [번역이 낡았나, 링크가 깨졌나, 뜻이 바뀌었나?](/ko/cases/use-cases/content-creation/refactor-docs-with-review/#translation-drift) | 기계 검사와 사람 판단을 분리한 수정 기록 |
+| 읽기 | [PDF 두 버전에서 실제로 바뀐 조항은?](/ko/guide/files-and-artifacts/pdf-and-documents/#pdf-change-review) | 실질 변경, 쪽 이동, 근거 부족을 따로 정리 |
+| 이전 | [Claude Code나 Cursor에서 Codex로 옮기기](/ko/guide/choose-your-client/#agent-import) | 한 항목을 옮기고 새 클라이언트에서 적용되는지 확인 |
+| 파일 연습 | [파일 정리 중 이름이 겹치면?](/ko/guide/context/file-and-folder-context/#organize-files) | 미리보기 가능하고 동명 파일을 덮어쓰지 않는 방안과 복구 절차 |
+| 협업 연습 | [회의 발언을 액션 아이템으로](/ko/cases/workflows/artifact-first-work/#meeting-actions) | 약속, 제안, 미결을 구분하고 남의 일을 대신 떠맡지 않기 |
+| 조사 연습 | [피드백 20건은 누가 말했나?](/ko/cases/use-cases/research-and-learning/#feedback-evidence) | 사용자 단위 중복 제거, 원인이 다른 의견과 소수 의견 보존 |
+| 웹 연습 | [마우스 없이 행사 페이지 검수](/ko/cases/build-a-website/#keyboard-event) | 반복 가능한 키보드 경로와 수정 전후 포커스 기록 |
+| 전달 판단 | [이 결과를 그대로 전달하시겠습니까?](/ko/guide/quality/definition-of-done/#delivery-verdict) | 먼저 결정하고 원문으로 핵심 항목 대조 |
+
+<span id="migration-quick-reference"></span>
+
+## 예전엔 이렇게 썼는데 지금 바꿔야 하나?
+
+먼저 변화가 **제품 버전** 때문인지 **핸드북 정정**인지 보세요. 아래 표는 2026-11-30 기준으로 대조했으며 모든 기능이 그날 출시됐다는 뜻은 아닙니다. CLI는 `codex --version`을 실행한 뒤 자신의 클라이언트 도움말과 비교하세요. 사용법만 확인할 때는 작업을 보내거나 권한을 바꿀 필요가 없습니다.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/migration-quick-reference.webp" srcset="/illustrations/en/migration-quick-reference-560.webp 560w, /illustrations/en/migration-quick-reference.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="버전이 다른 기계 도면 두 장이 나란히 있고, 곁의 게이지로 새 도면을 대조한다." loading="lazy" decoding="async">
+  <figcaption>도면을 교정하듯 버전을 확인하세요. 옛 설명, 새 사용법, 내 환경은 나눠서 봅니다.</figcaption>
+</figure>
+
+| 옛 사용법 또는 설명 | 지금 하는 방법 | 영향받는 진입점 | 확인 방법 |
+|---|---|---|---|
+| 옛 스크립트가 `codex exec --full-auto`를 사용 | CLI 0.147.0에서 이 인자가 제거되었습니다. 작업 공간 쓰기가 필요하면 릴리스 노트대로 `--sandbox workspace-write`를 쓰고, 승인 정책은 따로 확인하며 승인 생략으로 바꾸지 마세요. | 비대화형 CLI 스크립트. 데스크톱 앱에는 베낄 명령줄이 없습니다. | 스크립트가 실제 도는 환경에서 작업 없이 `codex exec --help`의 샌드박스 옵션을 봅니다. [0.147.0 릴리스 노트](https://github.com/openai/codex/releases/tag/rust-v0.147.0) 참고. |
+| 도구를 바꾸면 설정을 전부 손으로 옮겨야 함 | 가져오기를 지원하는 버전은 필요한 항목만 고를 수 있습니다. 민감 정보 없는 규칙 하나로 먼저 시험하세요. | 데스크톱의 Import와 CLI의 `/import`는 같은 화면이 아닙니다. | 가져오기 미리보기의 출처와 유형을 확인하고, 진입점이 없으면 원래 설정을 유지합니다. [8월 11일 업데이트](https://learn.chatgpt.com/docs/changelog)와 [이전 절차](/ko/guide/choose-your-client/#agent-import) 참고. |
+| "`/title`로 채팅 이름 변경", "`codex queue`로 대기열 보기" | 앞의 것은 터미널 제목 설정이며 채팅 이름은 `/rename`입니다. 뒤의 것은 기존 세션에 메시지를 보내며 읽기 전용 조회가 아닙니다. | CLI 대화형 명령과 터미널 하위 명령. 웹 버튼이 아닙니다. **핸드북 정정입니다.** | 입력창에 `/`를 쳐 설명을 보고, 터미널에서는 `codex queue --help`의 `--thread`와 `--message`만 읽고 시험 전송은 하지 마세요. [공식 명령 목록](https://learn.chatgpt.com/docs/developer-commands?surface=cli) 참고. |
+| 승인 창이 뜨면 파일이 써졌다는 증거로 기다림 | 추가 승인이 필요한지는 작업 공간과 권한 설정이 정합니다. 창이 아니라 실제 파일이나 diff를 보세요. | 로컬 CLI / 데스크톱 앱. 관리 환경은 조직 정책도 따릅니다. **이것도 핸드북 정정입니다.** | 현재 모드와 디렉터리를 먼저 보고, 작업 후 대상 파일을 읽기 전용으로 확인합니다. [공식 승인 설명](https://learn.chatgpt.com/docs/agent-approvals-security)과 [첫 작업](/ko/guide/getting-started/run-your-first-task/) 참고. |
 
 ## 2026-11-30 · 승인, 실습 디렉터리, 기능 비교표
 

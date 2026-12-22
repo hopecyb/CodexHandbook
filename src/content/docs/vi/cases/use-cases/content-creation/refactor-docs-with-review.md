@@ -2,18 +2,31 @@
 caseCategory: development
 directoryOrder: 75
 contentType: case
-legacyVerification: {"status": "verified", "products": "CLI / IDE", "basis": "Đã đối chiếu chéo các chương Artifact nội dung, EPXV, nghiệm thu build và mẫu case đã kiểm chứng của sổ tay; nội dung trang giới hạn ở case kỹ thuật nội dung ổn định “sửa site tài liệu nhiều tệp từng bước nhỏ, kiểm chứng build và phục hồi thất bại”.", "checkedAt": "2026-07-26"}
+verification:
+  kind: run-tested
+  checkedAt: "2026-11-30"
+  environment: "Darwin arm64, thư viện chuẩn Python 3.12.11."
+  summary: "Chỉ chạy bài tập lệch bản dịch. Ví dụ lỗi thoát mã 1, sau khi rà từng trang thoát mã 0; ba kiểm thử hồi quy đạt. Các bước build trang tài liệu chỉ là ví dụ; chưa thẩm định bản dịch độc lập hay đo thực tế trên client."
+  evidence:
+    - label: "Lệnh kiểm tra ngoại tuyến, lỗi dự kiến và kết quả thực tế"
+      href: /downloads/translation-drift/validation/run.md
+assets:
+  - path: /downloads/translation-drift/translation-drift-1.0.0.zip
+    purpose: "Một trang tiếng Trung, hai bản dịch cố ý sai, script kiểm tra ngoại tuyến và tham chiếu rà soát từng trang"
+    license: CC0-1.0
+    version: 1.0.0
 title: Refactor site tài liệu kèm review
-description: "Case: cập nhật hàng loạt liên kết và chương trong dự án tài liệu Astro/Starlight — diff nhỏ từng bước, kiểm chứng bằng build."
+description: "Tái cấu trúc trang tài liệu Astro/Starlight theo từng bước nhỏ; dùng một trang tiếng Trung và hai bản dịch để tập đánh dấu lỗi thời, sửa nội dung và kiểm tra tệp tải dùng chung."
 locale: vi
 source_locale: zh-CN
-source_revision: "db44ca3"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: '6873734'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 Case này minh họa tác vụ **kỹ thuật nội dung**: Markdown nhiều tệp, cấu hình sidebar, kiểm chứng build. Tech stack giống sổ tay này, nhưng kịch bản chuyển được sang mọi static site.
+
+Chỉ muốn tập cập nhật bản dịch? Đến thẳng [bài thực hành ngoại tuyến một trang hai bản dịch](#translation-drift), không cần dựng trang tài liệu trước.
 
 ## Siêu dữ liệu
 
@@ -62,6 +75,46 @@ Bước: Sửa config trước, rồi viết md, cuối cùng cập nhật 12-re
 - [ ] Mỗi mục sidebar có tệp tương ứng với slug
 - [ ] Liên kết trong site theo quy ước đường dẫn tương đối
 - [ ] Log build không có cảnh báo Starlight (nếu nhóm yêu cầu zero warning)
+
+<a id="translation-drift"></a>
+
+## Sửa bản gốc tiếng Trung rồi, làm sao để ngôn ngữ khác không còn dạy bước cũ?
+
+Giáo trình giỏ hàng tiếng Trung vừa đổi “sửa tệp gốc” thành “sao chép trước, chỉ sửa bản sao”, danh sách tải về cũng lên v2. Người đọc tiếng Anh vẫn sẽ làm hỏng tệp gốc, người đọc tiếng Nhật thì ở bước cuối bấm vào một danh sách không tồn tại. Cả hai trang đều build được; bản dịch ghi `reviewed` chỉ nghĩa là lần trước đã có người xem.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/translation-drift.webp" srcset="/illustrations/en/translation-drift-560.webp 560w, /illustrations/en/translation-drift.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Ba tấm thẻ mang dấu khác nhau, nối dây tới thư mục nguồn và khay tải xuống; kính lúp đang soi dọc các đường nối." loading="lazy" decoding="async">
+  <figcaption>Dấu phiên bản nhắc bạn đi kiểm; người đọc sửa tệp nào, tải ở đâu thì phải dò trong nội dung.</figcaption>
+</figure>
+
+[Tải bài tập ngoại tuyến một trang hai bản dịch (ZIP, v1.0.0)](/downloads/translation-drift/translation-drift-1.0.0.zip). Giải nén rồi mở terminal tại thư mục có `drift.py`; chỉ cần Python 3.10+, khoảng 20–30 phút. Chạy từng lệnh một; trên Windows có thể thay `python3` bằng `py -3`. Các trang trong bài tập viết bằng tiếng Trung, tiếng Anh và tiếng Nhật.
+
+```sh
+python3 drift.py init
+python3 drift.py check
+python3 drift.py mark-stale
+```
+
+Lệnh đầu chỉ tạo `work/` mới, giữ nguyên đầu vào. Lệnh thứ hai phải thoát mã **1**: bản tiếng Anh báo `EDIT_TARGET`, bản tiếng Nhật báo `DOWNLOAD`, cả hai báo `REVIEW`. So `input/zh-before.md.txt` với `work/zh.md`, phân biệt “đổi đối tượng cần sửa” với “đổi danh sách”. Lệnh thứ ba đánh dấu hai bản dịch quá hạn là `stale` và **giữ `source_revision` cũ**; đổi nhãn không phải là sửa bản dịch.
+
+| Sửa trang nào | Trong bản sao chỉ sửa chỗ này | Cách rà soát |
+|---|---|---|
+| `work/en.md` | Ở bước 2, `starter/cart.js` → `work/cart.js` | Đọc lại bản dịch: có phải sao chép trước rồi chỉ sửa bản sao không? Đừng bỏ chữ “chỉ”, càng không được ghi tệp gốc là đối tượng sửa. |
+| `work/ja.md` | Đích tải `/ja/downloads/cart-check-v2.txt` → `/downloads/cart-check-v2.txt` | Tệp dùng chung không thêm tiền tố ngôn ngữ. Mở `work/public/downloads/cart-check-v2.txt` để xác nhận đúng là danh sách mới. |
+
+Sửa tiếng Anh trước, chạy `python3 drift.py check`: lỗi đích biến mất nhưng `stale` phải còn. Sau khi đối chiếu từng câu, mỗi lần chỉ xác nhận một ngôn ngữ; ngày ghi theo ngày rà soát thực tế:
+
+```sh
+python3 drift.py review en --date 2026-11-30
+python3 drift.py check
+# Đến lúc này mới sửa tiếng Nhật, và mở danh sách để rà soát.
+python3 drift.py review ja --date 2026-11-30
+python3 drift.py check
+```
+
+Giữa chừng phải thấy `en: OK`, tiếng Nhật vẫn đỏ, mã thoát **1**; cuối cùng mới là `en: OK`, `ja: OK`, mã **0**. Mỗi lần duyệt cập nhật `source_revision`, `translation_status` và `reviewed_at`. Lưu đầu ra đỏ, xanh và hai chỗ khác biệt trong nội dung. Chưa sửa mà chạy `review` sẽ thất bại, cũng không nên “xóa đỏ” bằng cách làm mới hàng loạt số phiên bản.
+
+**Đừng để đèn xanh đọc bản dịch thay bạn.** Nếu “only” bị đổi thành “never”, đường dẫn không đổi nên trình kiểm tra vẫn có thể cho qua. Nó chỉ đối chiếu đường dẫn, liên kết và ghi chép rà soát của bài tập này. `reference/` trong gói có hai kết quả tham chiếu; `python3 test_drift.py` diễn lại độc lập trong thư mục tạm, không đụng vào bản sao của bạn. Khi áp dụng về trang của mình, hãy mang theo quy trình “liệt kê trang bị ảnh hưởng → đánh dấu lỗi thời → sửa nội dung và người rà soát → xác nhận từng ngôn ngữ”, chứ đừng lấy script bài tập đóng dấu cho mọi bản dịch.
 
 ## Phục hồi thất bại
 

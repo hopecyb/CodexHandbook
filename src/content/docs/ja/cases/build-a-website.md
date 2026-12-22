@@ -10,25 +10,30 @@ outputs: [html, markdown]
 editorialStatus: review
 verification:
   kind: run-tested
-  checkedAt: '2026-09-18'
-  environment: Python 3.12.11 / Darwin arm64。Codex内蔵ブラウザー（エンジンの正確なバージョンは不明）、1280×720と375×812のビューポート。
-  summary: 参照ページをデスクトップと狭い画面で開き、ボタンとキーボード操作を確認しました。リンクの不具合は実際に再現して修正しました。これはブラウザー間の互換性、モデルの性能、読者の完了を保証するものではありません。
+  checkedAt: "2026-11-30"
+  environment: "元の参考ページ：Python 3.12.11 / Darwin arm64、Codex 内蔵ブラウザー、デスクトップと狭い画面。キーボード演習：Playwright 1.62.1 / Chromium 153.0.8010.12、1280 × 720。"
+  summary: "元の参考ページとリンク不具合は 9 月に確認。11 月に追加したキーボード演習は、同じキー操作で修正前後を実測した。ブラウザー間の互換性、アクセシビリティ適合、読者の達成を示すものではない。"
   evidence:
-    - label: ブラウザーでの確認と実際の表示修正
+    - label: "ブラウザー確認と実際の見た目の修正"
       href: /downloads/reading-event/validation/browser-review.md
-    - label: リンク不具合と修正のログ
+    - label: "リンク不具合と修復のログ"
       href: /downloads/reading-event/validation/recovery.json
+    - label: "キーボード不具合と修正後の 1 キーごとの記録"
+      href: /downloads/keyboard-event/validation/record.md
 assets:
   - path: /downloads/reading-event/reading-event-1.0.0.zip
-    purpose: 固定要件、架空の事実、初期HTML、参照ページ、不具合サンプル、受け入れ確認テンプレート、検証スクリプト
+    purpose: "固定要件、架空の事実、開始用 HTML、参考ページ、不具合サンプル、検収テンプレート、検証スクリプト"
+    license: CC0-1.0
+    version: 1.0.0
+  - path: /downloads/keyboard-event/keyboard-event-1.0.0.zip
+    purpose: "同じ架空イベントのキーボード不具合ページ、修正ページ、検収表、ブラウザーのフォーカス軌跡"
     license: CC0-1.0
     version: 1.0.0
 locale: ja
 source_locale: zh-CN
-translation_status: stale
-translated_at: 2026-09-20
-source_revision: "55fd86a"
-reviewed_at: "2026-10-26"
+translation_status: draft
+translated_at: '2026-12-22'
+source_revision: '9931f4a'
 ---
 
 イベント資料を、ブラウザーで開ける1ページのWebサイトにします。成果物はローカルの静的ページと受け入れ確認記録です。イベントと会場は架空で、申し込み方法は未定です。
@@ -82,6 +87,38 @@ python3 validation/reproduce.py
 再現スクリプトは一時ディレクトリで不具合ページを検査し、`missing-fragment`を報告して終了コード1で終わります。次に`href`だけを置き換えて再検査し、終了コード0で終わります。元のfixtureは変更しません。[保存されたログ](/downloads/reading-event/validation/recovery.json)に両方の結果があります。
 
 ボタンを削除したり検査を無視したりして「修正」しないでください。リンク先だけを直し、実際にクリックして確認します。リンク検査スクリプトはデザイン、事実、キーボード体験を判断できないため、別々に確認してください。
+
+<span id="keyboard-event"></span>
+
+## マウスを使わずにイベントページを検収する
+
+今回はリンク先は正しいのですが、キーボードだけを使う人はそこにたどり着けるでしょうか。[キーボード検収演習パックをダウンロード](/downloads/keyboard-event/keyboard-event-1.0.0.zip)してください。同じ架空の勉強会を使い、別の不具合を仕込んであります。前の節のページは直す必要がなく、実際の申込先もありません。資料は簡体字中国語です。
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/keyboard-event.webp" srcset="/illustrations/en/keyboard-event-560.webp 560w, /illustrations/en/keyboard-event.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="キーボードの Tab キーがイベントページにつながり、ページ上の一つのリンクをフォーカス枠が囲んでいる。" loading="lazy" decoding="async">
+  <figcaption>次のキーを押す前にフォーカス枠を見ます。図は実測のスクリーンショットではないので、位置は演習ページに従ってください。</figcaption>
+</figure>
+
+**まず訪問者になってみます。** `starter/` を `work/` にコピーし、[検収表](/downloads/keyboard-event/review.md)を別に保存します。デスクトップブラウザーの新しいタブで `work/index.html` を、`#` フラグメントのないアドレスから開きます。最後までマウスは使いません。フォーカス枠、つまり「次のキー操作がどこに効くか」を示す輪郭を見てください。
+
+| 続けて押すキー | 正常なら目の前で何が起こる？ |
+|---|---|
+| `Tab` → `Tab` | まず「跳到主要内容」（本文へ移動）が現れ、2 回目で「查看参与说明」（参加案内を見る）にフォーカス枠が出ます。 |
+| `Shift+Tab` → `Tab` | 「跳到主要内容」に戻り、また主リンクへ進めます。飛ばされず、閉じ込められません。 |
+| `Enter` | フォーカスが「参与说明」の区画に移り、アドレスの末尾が `#participation` になります。ここには申込方法は未定と書かれたままです。 |
+| `Tab` → `Enter` | 枠が「回到活动标题」（イベント名に戻る）へ移り、実行するとフォーカスが見出しに戻って、アドレスの末尾が `#event-title` になります。 |
+
+不具合ページでは、**2 回目の Tab が主リンクを飛び越し**、下の「回到活动标题」に着きます。最初にずれたキーと実際の着地点を記録してから Codex に渡してください。「ボタンが壊れている」とだけ言うと、もともと正しいアドレスを直しに行くかもしれません。
+
+```text
+work/index.html だけを直してください。ページ先頭から Tab を 2 回押すと、フォーカスが「查看参与说明」を飛び越して「回到活动标题」に着きます。
+既存の href、イベント情報、フォーカス枠は維持し、申込フォームを追加せず、ネット接続や送信もしないでください。
+主リンクを Tab の順序から外している属性を見つけてください。修正後は再テストするキーを列挙し、実際に確認していない結果は空欄にしてください。
+```
+
+**修正後は最初からもう一度たどります。** [参考の修正](/downloads/keyboard-event/solution/index.html)は、主リンクの `tabindex="-1"` を削除するだけで、`href` のあるリンクが通常の Tab 順序に戻ります。ページ全体の一括置換はしないでください。移動先の区画はこの属性を残すことで、ページ内移動でフォーカスを受け取りつつ、Tab の停止位置を増やしません。別の新しいタブで表の 7 つのキーをもう一度押し、2 回の実際の着地点を並べて書きます。
+
+[実測記録](/downloads/keyboard-event/validation/record.md)には、同じ Chromium で修正前後の各段階のフォーカスとアドレスがあります。最初の Tab でブラウザーのツールバーに入る場合は、ページにフォーカスがあるか、ブラウザーが Tab でのリンク移動を許可しているかを確認し、環境の違いを記録してください。この一つの経路が通っても、スクリーンリーダー、全ブラウザー、サイト全体のアクセシビリティ検収をしたことにはなりません。
 
 ## 実際の表示修正と検証範囲
 

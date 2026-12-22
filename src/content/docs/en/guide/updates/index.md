@@ -9,15 +9,53 @@ verification:
   summary: Compiled from the current repository content and run records. This is a handbook change log, not an OpenAI product release log or a claim that the site has been deployed.
 locale: en
 source_locale: zh-CN
-source_revision: '7e55511'
-translation_status: stale
-reviewed_at: "2026-11-30"
-translated_at: 2026-09-20
+source_revision: 'dc211fe'
+translation_status: draft
+translated_at: '2026-12-22'
 ---
 
 This page records what changed in the handbook, which tasks are affected, and what has been verified. Dates refer to content preparation. For actual publication status, check the version of the site you are visiting. For changes to product capabilities, follow the official sources linked from the relevant tutorials.
 
 The linked downloads and historical run records are shared source materials and may contain Chinese text; this English page does not imply that those files have been translated.
+
+<span id="twelve-topics"></span>
+
+## 2026-11-30: how to read the 12 additions
+
+No need to read from start to finish. If you are just starting, look at the first three; if you already have files to handle, pick by task. The six new exercise packages sit in their pages; no sign-in and no uploading your own material.
+
+| Type | Your problem | What you take away |
+|---|---|---|
+| Diagram | [After you close the chat, what remains?](/en/guide/foundations/threads-tasks-and-projects/#state-after-close) | One picture separating chat history, working directory, Git commits, and cloud results |
+| Decision guide | [Hand it to Codex, write a script, or do it yourself?](/en/guide/start-here/what-is-codex/#choose-human-script-or-codex) | Split off the step to hand over by consequence, verifiability, and repetition |
+| Version reference | [I used to do it this way; must I change now?](/en/guide/updates/#migration-quick-reference) | Old wording, which clients it affects, and how to confirm without running a real task |
+| Development | [Fix a shopping-cart bug on Windows](/en/cases/use-cases/software-development/fix-a-bug-with-verification/#powershell-cart) | Check red and green tests on a working copy in PowerShell |
+| Documentation | [Outdated translation, broken link, or changed meaning?](/en/cases/use-cases/content-creation/refactor-docs-with-review/#translation-drift) | A revision record that keeps machine checks and human judgement apart |
+| Reading | [Two PDF versions: which clauses actually changed?](/en/guide/files-and-artifacts/pdf-and-documents/#pdf-change-review) | Real changes, page moves only, and missing evidence, listed separately |
+| Migration | [Moving from Claude Code or Cursor to Codex](/en/guide/choose-your-client/#agent-import) | Migrate one item and check that it takes effect in the new client |
+| File exercise | [Tidying files: what about duplicate names?](/en/guide/context/file-and-folder-context/#organize-files) | A previewable plan that never overwrites same-named files, with recovery steps |
+| Collaboration | [Turn meeting remarks into action items](/en/cases/workflows/artifact-first-work/#meeting-actions) | Commitments, suggestions, and open questions kept apart; nothing claimed for others |
+| Research | [Who said the 20 pieces of feedback?](/en/cases/use-cases/research-and-learning/#feedback-evidence) | Deduplicate by user; keep same-words-different-cause feedback and minority views |
+| Web | [Check an event page without a mouse](/en/cases/build-a-website/#keyboard-event) | A repeatable keyboard path and focus records before and after the fix |
+| Delivery judgement | [Would you ship this result as it is?](/en/guide/quality/definition-of-done/#delivery-verdict) | Decide first, then check the key fields against the original words |
+
+<span id="migration-quick-reference"></span>
+
+## I used to do it this way; must I change now?
+
+First see whether the change comes from a **product version** or a **handbook correction**. The table was checked as of 2026-11-30; it does not mean every feature shipped that day. For the CLI, run `codex --version` and compare with your own client's help. To look up usage you need not send a task or change permissions.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/migration-quick-reference.webp" srcset="/illustrations/en/migration-quick-reference-560.webp 560w, /illustrations/en/migration-quick-reference.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Two mechanical drawings of different versions side by side, with a gauge at hand for checking the new one." loading="lazy" decoding="async">
+  <figcaption>Check versions like proofreading drawings: keep the old claim, the new usage, and your own environment apart.</figcaption>
+</figure>
+
+| Old usage or claim | What to do now | Affected entry points | How to confirm |
+|---|---|---|---|
+| Old scripts use `codex exec --full-auto` | CLI 0.147.0 removed the flag. If you need workspace writes, use `--sandbox workspace-write` as the release notes say; check the approval policy separately and do not switch to skipping approvals. | Non-interactive CLI scripts; the desktop app has no command line to copy. | Look at the sandbox options in `codex exec --help` where the script really runs, without passing a task. See the [0.147.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.147.0). |
+| Switching tools means moving all settings by hand | Versions that support import let you pick only what you need; try one rule with no sensitive information first. | Import in the desktop app and `/import` in the CLI are different interfaces. | Check the sources and types listed in the import preview; if there is no entry point, keep the original setup. See the [August 11 update](https://learn.chatgpt.com/docs/changelog) and the [migration steps](/en/guide/choose-your-client/#agent-import). |
+| "Rename a chat with `/title`", "view the queue with `codex queue`" | The former sets the terminal title; rename chats with `/rename`. The latter delivers a message to an existing session and is not a read-only query. | CLI interactive commands and terminal subcommands; not web buttons. **This is a handbook correction.** | Type `/` in the composer to read command descriptions; in the terminal only read `--thread` and `--message` in `codex queue --help`, without trial sends. See the [official command list](https://learn.chatgpt.com/docs/developer-commands?surface=cli). |
+| Waiting for an approval prompt as proof a file was written | Workspace and permission settings decide whether extra approval is needed. Look at the actual file or diff instead of judging by a prompt. | Local CLI / desktop app; managed environments also follow organization policy. **This is also a handbook correction.** | Check the current mode and directory first; after the task, view the target file read-only. See [official approval docs](https://learn.chatgpt.com/docs/agent-approvals-security) and [your first task](/en/guide/getting-started/run-your-first-task/). |
 
 ## 2026-11-30 · Approvals, exercise directories and a feature comparison
 
