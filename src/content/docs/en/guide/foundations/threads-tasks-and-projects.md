@@ -2,18 +2,17 @@
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
-  basis: This page only explains the three levels of project, thread, and task. Its internal links and concepts have been reviewed; the body does not depend on changing product facts.
-  checkedAt: '2026-07-26'
+  basis: "Checked the CLI's local help for resuming sessions and the official Cloud documentation; local files, commits, and remote results are accepted separately."
+  checkedAt: '2026-11-30'
 title: Threads, tasks, and projects
 description: Understand how conversations, tasks, and project workspaces relate.
 locale: en
 source_locale: zh-CN
-source_revision: 'c360452'
-translation_status: stale
-translated_at: '2026-09-20'
+source_revision: '46569b4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
-reviewed_at: 2026-10-25
 ---
 
 Different products may use slightly different terms. This handbook uses:
@@ -41,6 +40,34 @@ The project determines where Codex works, the thread determines which conversati
 One project can have many threads.
 One thread can contain more than one task.
 Problems often start when the task changes but the thread still carries the old context.
+
+<span id="state-after-close"></span>
+
+## What is left after you close the chat?
+
+Suppose you and Codex edited an event notice, you closed the window, and the next day a colleague says “I never got it”. Do not ask Codex to do it all again yet. **Closing a window does not undo what was written to disk, and saving on your machine does not send anything to a colleague.** Follow what you actually did yesterday:
+
+<figure class="state-map">
+  <figcaption><strong>One notice, four places to look for a record</strong> · Every arrow needs a matching action; these are not four copies that sync automatically.</figcaption>
+  <img src="/illustrations/en/state-after-close.webp" srcset="/illustrations/en/state-after-close-560.webp 560w, /illustrations/en/state-after-close.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="A speech bubble, a folder, and a bound stack of cards on a desk, with a separate cloud-shaped tray hanging apart." loading="lazy" decoding="async">
+  <ol>
+    <li><strong>Discussed in a session</strong><span aria-hidden="true"> → </span>Chat history: you can recover what was asked; text saying “done” is not a file.</li>
+    <li><strong>Written to a file</strong><span aria-hidden="true"> → </span>The actual working directory: open the notice to check what reached the disk.</li>
+    <li><strong>Selected changes and committed</strong><span aria-hidden="true"> → </span>Local Git history: a commit records the selected changes, which may not include this notice.</li>
+    <li><strong>Delegated separately to Cloud</strong><span aria-hidden="true"> → </span>The cloud task page: check the remote diff; viewing it does not update your local directory.</li>
+  </ol>
+</figure>
+
+| After reopening, what are you looking for? | Look here first | What counts as found? |
+|---|---|---|
+| The deadline agreed yesterday | The original session in the original client; in the CLI, `codex resume` lets you pick from saved sessions | You find that sentence. Starting a blank chat is not the same as restoring the old one. |
+| The notice edited yesterday | The folder you ran the task in; if you used a separate worktree, look in that worktree, not only the main directory | Open the actual file and check the date. In a Git repository, `git status --short` shows uncommitted state; no output does not mean the file does not exist. |
+| A version you can hand to someone else | For a `notice.md` at the repository root: run `git show HEAD:notice.md` on the target branch to read that version; for other files use the path relative to the repository root | Body and date are as expected. Note the version with `git rev-parse --short HEAD`; if a colleague will fetch it from the remote, also check the commit of the remote branch or PR. |
+| Background work started on the web | The corresponding Cloud task: status first, then logs and diff | “Waiting for input”, “completed”, and “merged” are different states. To use the result locally you still have to fetch or apply the changes through the flow you chose. |
+
+**One-minute self-test:** in a practice directory you just created, ask Codex to write a single line of a made-up notice without committing. Note the path, close the chat view, and reopen the file with your file manager. Reading that line proves only that the file was saved; it does not prove it was committed or pushed, or that some background task is still running. An unsaved editor buffer is not on disk either.
+
+To resume in the CLI, check `codex resume --help` first; for where cloud tasks run, see [OpenAI's Cloud documentation](https://learn.chatgpt.com/docs/cloud). For someone else to take over tomorrow, give them **the file location, the version, and the next unverified item**, not “see yesterday's chat”.
 
 ## Practical advice
 

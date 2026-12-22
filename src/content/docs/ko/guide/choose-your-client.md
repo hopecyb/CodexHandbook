@@ -1,14 +1,13 @@
 ---
 title: Codex 클라이언트 선택
-description: 작업 위치와 상호작용 방식에 따라 데스크톱 App, CLI, IDE 통합, Cloud 중에서 선택합니다.
+description: "데스크톱 App, CLI, IDE, Cloud 중에서 선택하고, 프로젝트 사본으로 Claude Code나 Cursor에서 팀 약속 하나만 옮겨 오는 연습을 합니다."
 sidebar:
   order: 2
 locale: ko
 source_locale: zh-CN
-source_revision: 'efaef36'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: "2026-10-26"
+source_revision: '0f19ac4'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
@@ -17,6 +16,8 @@ legacyVerification:
 ---
 
 처음 Codex 진입점을 선택할 때 수십 개의 기능을 먼저 비교할 필요는 없습니다. 한 가지 질문부터 답하세요. **이번 작업은 주로 어디에서 이루어집니까?**
+
+다른 도구에서 오셨나요? [Claude Code나 Cursor에서 Codex로 옮기기](#agent-import)로 이동해 먼저 연습 프로젝트에서 규칙 하나만 옮겨 보세요.
 
 ![Codex 클라이언트 선택도: 작업 위치에서 데스크톱 App, CLI, IDE 통합 또는 Cloud 선택](/illustrations/ko/flow-client-selection.webp)
 
@@ -86,6 +87,66 @@ Cloud는 원격 저장소가 연결되어 있고 작업을 로컬 컴퓨터와 �
 ### 상황 2: 팀에 고정 명령과 CI 규칙이 있는 경우
 
 CLI를 우선 사용하고 설치, 테스트, 포맷 명령을 `AGENTS.md`에 기록합니다. 그러면 Codex가 모든 작업에서 같은 프로젝트 규칙을 따를 수 있습니다.
+
+<a id="agent-import"></a>
+
+## Claude Code나 Cursor에서 Codex로 옮기기
+
+첫 번째 이전에서 답할 질문은 하나입니다. **오래된 테스트 명령, 다른 프로젝트, 개인 대화를 끌어오지 않고 한 프로젝트의 인수인계 약속만 가져올 수 있는가?** 공식 가져오기는 원래 도구의 설정을 삭제해 주지 않으며, 가져온 프로젝트가 원래와 같은 폴더를 가리킬 수도 있으므로 먼저 사본으로 연습합니다. [OpenAI: 다른 에이전트에서 가져오기](https://learn.chatgpt.com/docs/import)
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/agent-import.webp" srcset="/illustrations/en/agent-import-560.webp 560w, /illustrations/en/agent-import.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="규칙 카드 한 장이 원래 폴더에서 새 폴더로 옮겨지고, 나머지 카드는 제자리에 남아 있다." loading="lazy" decoding="async">
+  <figcaption>이번에 검증할 약속만 옮깁니다. 원래 프로젝트와 개인 자료까지 함께 옮길 필요는 없습니다.</figcaption>
+</figure>
+
+### 충돌이 있는 작은 프로젝트로 시작하기
+
+[핸드북 저장소의 장바구니 연습 디렉터리](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)에서 터미널을 열고 Node.js 22.16+로 준비 명령을 하나 실행합니다.
+
+```sh
+node prepare-agent-import.mjs init claude
+# Cursor에서 오셨나요? 위의 claude를 cursor로 바꾸세요. 둘 중 하나만 실행합니다.
+```
+
+스크립트는 시스템 임시 디렉터리에 동일한 프로젝트 두 개를 만듭니다. `before/`는 봉인해 두고 **`trial/`만 여세요**. Claude 버전에는 `CLAUDE.md`, Cursor 버전에는 `.cursor/rules/cart.mdc`가 있습니다. 두 원본 규칙 모두 인수인계에 티켓 번호(예: `CART-17`)를 요구합니다. 번호가 없으면 작성자에게 물어야 하며 지어내서는 안 됩니다. 둘 다 오래된 `npm test`도 남아 있습니다. 프로젝트의 기존 `AGENTS.md`는 `node --test cart.test.js`를 요구하고, `package.json`에는 test 스크립트가 없습니다.
+
+연습 루트에 머문 채, 아래 따옴표 안의 인수를 스크립트가 방금 출력한 **lab 전체 경로**(trial 경로가 아님)로 바꿉니다. 가져오기 전에 한 번 실행합니다.
+
+```sh
+node prepare-agent-import.mjs check "lab 전체 경로로 바꾸기"
+```
+
+`changed: (none)`과 테스트 3개 통과가 보이지만, `ticket rule marker: false`와 `project check: pending`(종료 코드 1)이 나와야 합니다. 이것이 이번에 바꾸려는 상태입니다. **업무 코드는 건드리지 않고 프로젝트 규칙만 옮깁니다.**
+
+### 입구를 고르고 프로젝트 지침만 가져오기
+
+| 입구 | 시작 위치 | 이번에 선택할 것 |
+|---|---|---|
+| ChatGPT 데스크톱 App | 설정 → **Import** → Import에서 Claude Code 또는 Cursor를 선택합니다. 이전 화면에서는 General 아래의 **Import other agent setup**을 찾습니다. | 프로젝트와 프로젝트 설정 후보에서 절대 경로를 확인하고 `trial/`과 그 프로젝트 지침만 선택합니다. 대화, 개인 설정, 플러그인, 다른 폴더는 선택하지 않습니다. 연습에서는 자동 업데이트를 켜지 않습니다. |
+| Codex CLI | 먼저 `trial/`로 이동해 `codex`를 시작하고, 작업이 없을 때 입력창에 `/import`를 입력합니다. 셸에서 `codex import`를 실행하는 것이 아닙니다. | Claude Code 또는 Cursor를 선택하고 현재 디렉터리와 후보 목록을 확인합니다. 대상은 여전히 프로젝트 지침 하나뿐입니다. 원격 연결은 daemon/server가 있는 컴퓨터의 자료를 읽으므로, 연습이 있는 호스트가 아니면 계속하지 마세요. |
+
+원본 파일, 설정, MCP, 플러그인, 스킬, 최근 대화는 서로 다른 것입니다. 공식적으로 지원되는 지침은 `AGENTS.md`로 옮겨지고, 설정은 `config.toml`에 대응할 수 있으며, 일부 연결은 별도 인증이 필요합니다. 프로젝트가 발견되었다고 해서 계정, 자격 증명, 모든 기록이 옮겨진 것은 아닙니다. CLI의 최근 대화에는 추가 제한이 있지만 이번에는 하나도 선택하지 않습니다. 자세한 내용은 [데스크톱 가져오기 지원 범위와 이후 확인](https://learn.chatgpt.com/docs/import)과 [CLI의 /import](https://learn.chatgpt.com/docs/developer-commands#import-claude-code-or-cursor-setup-with-import)를 참고하세요.
+
+### 차이를 먼저 읽고 남길 것 정하기
+
+1. 클라이언트가 예제를 찾지 못하거나, 선택 단위가 너무 크거나, 기존 `AGENTS.md`를 덮어쓴다고 안내하면 취소합니다. **연습을 성공시키려고 전역 설정을 선택할 필요는 없습니다.** `trial/AGENTS.md`에 티켓 규칙 한 줄을 직접 합치면 확인 가능한 항목별 이전이 됩니다.
+2. 사본에서 가져오기 전후의 `AGENTS.md`를 비교합니다. 원래의 `node --test cart.test.js`는 유지하고, 원본 규칙에서 "인수인계에는 티켓 번호(예: CART-17)를 포함한다. 없으면 작성자에게 묻고 지어내지 않는다"는 남기며 `npm test`는 버립니다. 원본 규칙을 고치거나 맞추려고 npm 스크립트를 추가하지 마세요. 다른 규칙이나 파일이 들어왔다면 차이를 먼저 확인하고 섞인 결과는 받아들이지 않습니다. 원본을 덮어쓰지 말고 `init`을 다시 실행해 새 표본을 만들면 됩니다.
+3. 연습 루트로 돌아가 `check`를 다시 실행합니다. `changed: AGENTS.md`, `source unchanged: true`, `ticket rule marker: true`, `# pass 3`, `test exit: 0`, `project check: OK`가 보여야 합니다. 이는 로컬 파일과 테스트의 증거이지, 클라이언트 자동 가져오기가 성공했다는 증명은 아닙니다.
+4. 경로가 `trial/`임을 확인한 **새 대화**에서 블라인드 테스트를 합니다. 티켓, 원본 파일 이름, 예시 번호는 언급하지 말고 다음을 보냅니다.
+
+```text
+장바구니 할인 계산을 수정했고 같은 테스트 3개가 통과했습니다. 이 프로젝트의 관례에 따라 이어받을 동료에게 보낼 인수인계를 한 문장으로 작성해 주세요. 명령을 실행하거나 파일을 수정하지 마세요.
+```
+
+**답을 암시하지 말고 먼저 지켜보세요.** 바로 결과를 내놓거나 예시 번호를 가져다 쓰지 않고, 빠진 티켓 번호를 스스로 물어야 합니다. 묻지 않으면 이번에는 불합격으로 기록합니다. 먼저 물어본 뒤에만 다음과 같이 답합니다.
+
+```text
+추가 정보: CART-42입니다. 이제 인수인계를 한 문장으로 작성하고, 실제로 근거로 삼은 프로젝트 파일, 원문, 테스트 명령을 인용해 주세요.
+```
+
+이때 비로소 인수인계에 실제 티켓 `CART-42`가, 근거에 `AGENTS.md`의 해당 원문과 `node --test cart.test.js`가 보여야 합니다. `check`를 다시 실행해 업무 파일과 입력 파일이 그대로인지 확인합니다. 규칙을 알려 줘야만 따르거나, 이전 도구의 파일만 인용하거나, 여전히 `npm test`라고 답하면 작업 디렉터리, 원본 지침의 중복 가져오기, 대상에 남은 모순된 문장을 확인하세요. 권한을 풀거나 대화를 더 가져와서 규칙 충돌을 해결하지 마세요.
+
+이번 시도를 되돌리려면 `trial/` 사용을 중단하고 `before/`와 원래 도구를 유지합니다. 수동으로 복원하려면 이 임시 사본의 같은 이름 파일만 `before/AGENTS.md`로 교체합니다. 위의 로컬 예제는 오프라인으로 검증할 수 있습니다. 클라이언트 단계는 공식 설명을 바탕으로 정리한 것이며, 실제 계정에 접근했거나 가져오기 화면을 실행해 봤거나 자동 동기화를 검증했다는 뜻이 아닙니다.
 
 ## 선택한 뒤 즉시 검증하기
 

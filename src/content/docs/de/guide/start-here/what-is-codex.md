@@ -8,10 +8,9 @@ title: Was ist Codex
 description: "Erklärt in verständlicher Sprache, was Codex kann, was nicht, und welche Einstiege es gibt."
 locale: de
 source_locale: zh-CN
-source_revision: "0f376b6"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'fd73011'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 2
 ---
@@ -40,6 +39,33 @@ Gewöhnliche Chat-Tools bleiben bei der Antwort; Codex greift in dem von dir erl
 Wenn eine Aufgabe mehr braucht als „darüber reden“ — Material lesen, etwas ändern, Schritte ausführen, Ergebnisse liefern — eignet sie sich gut für Codex.
 
 Geht es nur um ein Konzept, einen Impuls oder einen allgemeinen Rat, reicht oft auch gewöhnliche Chat-KI.
+
+<span id="choose-human-script-or-codex"></span>
+
+## An Codex geben, ein Skript schreiben oder selbst machen?
+
+Angenommen, morgen geht eine Veranstaltungsankündigung raus. Das Datum von Mittwoch auf Donnerstag ändern, doppelte Nummern in der Anmeldeliste finden und aus zehn Interviews eine Vorstellung machen: Alles sieht nach „Textarbeit“ aus, doch was sich abzugeben lohnt, ist verschieden.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/choose-human-script-or-codex.webp" srcset="/illustrations/en/choose-human-script-or-codex-560.webp 560w, /illustrations/en/choose-human-script-or-codex.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Drei Arbeitsplätze: ein Blatt von Hand beschreiben, mit fester Schablone stempeln und verschiedene Materialien zu einem Entwurf zusammensetzen." loading="lazy" decoding="async">
+  <figcaption>Eine kleine Änderung machen Sie selbst, eine wiederkehrende Regel passt in ein Skript, und ein Entwurf mit Abwägungen geht zur Prüfung an einen Menschen.</figcaption>
+</figure>
+
+| Der Reihe nach fragen | Wenn die Antwort „ja“ lautet | Womit abnehmen |
+|---|---|---|
+| ① Wirkt ein Fehler nach außen, oder lässt sich richtig und falsch nicht verlässlich beurteilen? | **Ein Mensch entscheidet.** Codex darf Belege herausziehen oder entwerfen, aber weder Daten festlegen noch zusagen oder Ankündigungen versenden. | Die verantwortliche Person prüft Originalaussagen und Empfänger; was nicht prüfbar ist, bleibt offen und wird nicht veröffentlicht. |
+| ② Ist die Regel klar und wird sie wiederholt gebraucht? | **Die Regel als Skript schreiben.** Etwa die tägliche Dublettenprüfung nach Anmeldenummer; Codex kann beim Schreiben helfen, statt die Regel täglich neu zu raten. | Zwei gleiche, eine andere und eine leere Nummer vorbereiten und mit vorab notierten Erwartungen vergleichen; zuerst an einer Kopie eine Liste erzeugen. |
+| ③ Ist die Regel schwer aufzuzählen, aber lassen sich Belege benennen und Änderungen zurücknehmen? | **Codex einen prüfbaren Entwurf machen lassen.** Etwa drei Punkte aus zehn Interviews, jeweils mit Absatznummer. | Die Absätze selbst öffnen, Sinn und fehlende Gegenbeispiele prüfen; Originale behalten. |
+| ④ Nichts davon, oder dauern Erklären und Prüfen länger als selbst machen? | **Selbst machen.** Für ein bestätigtes Datum braucht es keine Automatisierung. | Die Zeile vor Veröffentlichung in der Vorschau mit Kalender oder Ablaufplan vergleichen. |
+
+**Auch ein einziges Ergebnis lässt sich aufteilen.** Ein Skript bereinigt die Teilnehmerzahl nach Nummer; Codex schreibt dazu einen Absatz und markiert leere Nummern; die verantwortliche Person entscheidet, ob diese zählen und ob versendet wird. So bleiben „Ist es prüfbar?“ und „Wer darf entscheiden?“ getrennt: Auch eine richtige Zahl berechtigt nicht, für jemanden eine Ankündigung zu versenden.
+
+Für den Codex-Anteil können Sie schreiben:
+
+```text
+Lies nur die Anmeldeübersicht und die Interviewauszüge und entwirf eine Veranstaltungsvorstellung. Nenne zu jeder Zahl die Tabellenzeile und zu jeder Aussage die Absatznummer.
+Leere Nummern oder widersprüchliches Material listest du unter „Zu klären“ auf und entscheidest nicht für mich. Speichere den Entwurf separat, überschreibe keine Originale und versende nichts.
+```
 
 ## Wofür du es nutzen kannst
 

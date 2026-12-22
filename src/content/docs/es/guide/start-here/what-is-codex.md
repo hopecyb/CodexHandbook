@@ -8,10 +8,9 @@ title: Qué es Codex
 description: Explica en lenguaje sencillo qué puede y qué no puede hacer Codex, y cuáles son sus entradas principales.
 locale: es
 source_locale: zh-CN
-source_revision: '0f376b6'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-25
+source_revision: 'fd73011'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 2
 ---
@@ -40,6 +39,33 @@ Las herramientas de chat se quedan sobre todo en la respuesta; Codex, dentro de 
 Si una tarea, además de «hablar», necesita leer material, cambiar cosas, ejecutar pasos y producir un resultado, encaja bien con Codex.
 
 Si solo preguntas un concepto, pides una idea suelta o un consejo genérico, un chat de IA normal también sirve.
+
+<span id="choose-human-script-or-codex"></span>
+
+## ¿Se lo das a Codex, escribes un script o lo haces tú?
+
+Imagina que mañana sale el aviso de un evento. Cambiar la fecha de miércoles a jueves, encontrar identificadores duplicados en la lista de inscripción y convertir diez entrevistas en una presentación parecen todos «tratar texto», pero lo que merece delegarse es distinto.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/choose-human-script-or-codex.webp" srcset="/illustrations/en/choose-human-script-or-codex-560.webp 560w, /illustrations/en/choose-human-script-or-codex.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Tres puestos de trabajo: escribir a mano en una hoja, estampar con una plantilla fija y montar materiales distintos en un borrador." loading="lazy" decoding="async">
+  <figcaption>Un cambio pequeño puedes hacerlo tú, una regla repetida encaja en un script y un borrador que exige criterio vuelve a una persona para revisarlo.</figcaption>
+</figure>
+
+| Pregúntate en orden | Si la respuesta es «sí» | Cómo validar |
+|---|---|---|
+| ① ¿Un error tendría efecto externo, o no hay forma fiable de saber si está bien? | **Decide una persona.** Codex puede extraer pruebas o redactar un borrador, pero no fija fechas, promete ni envía avisos por ti. | El responsable comprueba el texto original y los destinatarios; si no puede verificarse, deja la duda abierta y no publiques. |
+| ② ¿La regla está clara y se usará repetidamente? | **Conviértela en script.** Por ejemplo, buscar duplicados a diario por número de inscripción; Codex puede ayudar a escribirlo, sin volver a adivinar la regla cada día. | Prepara dos números iguales, uno distinto y uno vacío, y compara con lo esperado escrito de antemano; primero genera la lista sobre una copia. |
+| ③ ¿La regla es difícil de enumerar, pero puedes señalar qué cuenta como prueba y deshacer el cambio? | **Que Codex haga un borrador revisable.** Por ejemplo, tres ideas de diez entrevistas, cada una con su número de párrafo. | Abre tú esos párrafos, comprueba que se respeta el sentido y que no falta ningún contraejemplo; conserva los originales. |
+| ④ ¿Ninguna de las anteriores, o explicar y revisar cuesta más que hacerlo? | **Hazlo tú.** Cambiar una fecha confirmada no justifica automatizar. | Previsualiza esa línea antes de publicar y contrástala con el calendario o la programación. |
+
+**Un mismo entregable también puede dividirse.** Un script deduplica los inscritos por número; Codex redacta un párrafo con el resultado y señala los números vacíos; el responsable decide si cuentan y después si se envía. Así se separa «si puede verificarse» de «quién tiene autoridad para decidir»: aunque la cifra sea correcta, no autoriza a enviar un aviso en nombre de nadie.
+
+Para la parte de Codex puedes escribir:
+
+```text
+Usando solo el resumen de inscripciones y los extractos de entrevistas, redacta una presentación del evento. Indica la fila de la tabla en cada cifra y el número de párrafo en cada afirmación.
+Si hay identificadores vacíos o materiales contradictorios, anótalos en «Por confirmar» y no decidas por mí. Guarda el borrador aparte, sin sobrescribir los originales y sin enviar nada.
+```
 
 ## En qué cosas puedes usarlo
 

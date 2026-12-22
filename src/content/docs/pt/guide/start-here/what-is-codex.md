@@ -8,10 +8,9 @@ title: O que é o Codex
 description: Explica em linguagem simples o que o Codex pode e não pode fazer, e as principais entradas de uso.
 locale: pt
 source_locale: zh-CN
-source_revision: "0f376b6"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'fd73011'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 2
 ---
@@ -40,6 +39,33 @@ ferramentas de chat comuns ficam sobretudo na resposta; o Codex, dentro do que v
 Se a tarefa, além de «conversar», precisa ler material, alterar coisas, rodar passos e produzir resultado, combina bem com o Codex.
 
 Se você só quer um conceito, uma frase de inspiração ou uma sugestão genérica, um chat de IA comum também resolve.
+
+<span id="choose-human-script-or-codex"></span>
+
+## Passar ao Codex, escrever um script ou fazer você mesmo?
+
+Digamos que um aviso de evento sai amanhã. Mudar a data de quarta para quinta, achar números repetidos na lista de inscrição e transformar dez entrevistas numa apresentação parecem todos “mexer com texto”, mas o que vale a pena delegar é diferente.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/choose-human-script-or-codex.webp" srcset="/illustrations/en/choose-human-script-or-codex-560.webp 560w, /illustrations/en/choose-human-script-or-codex.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Três postos de trabalho: escrever à mão numa folha, carimbar com um molde fixo e montar materiais diferentes num rascunho." loading="lazy" decoding="async">
+  <figcaption>Uma mudança pequena você faz, uma regra repetida combina com script, e um rascunho que exige julgamento volta para revisão humana.</figcaption>
+</figure>
+
+| Pergunte-se em ordem | Se a resposta for “sim” | Como validar |
+|---|---|---|
+| ① Um erro teria efeito externo, ou não há forma confiável de saber se está certo? | **Uma pessoa decide.** O Codex pode extrair evidências ou rascunhar, mas não define data, não promete nem envia avisos por você. | O responsável confere o texto original e os destinatários; se não der para verificar, deixe a questão em aberto e não publique. |
+| ② A regra é clara e será usada repetidamente? | **Transforme em script.** Por exemplo, checar duplicidade todo dia pelo número de inscrição; o Codex pode ajudar a escrever, sem adivinhar a regra de novo a cada dia. | Prepare dois números iguais, um diferente e um vazio e compare com o esperado anotado antes; gere primeiro a lista numa cópia. |
+| ③ A regra é difícil de enumerar, mas dá para apontar as evidências e desfazer a mudança? | **Peça ao Codex um rascunho revisável.** Por exemplo, três pontos de dez entrevistas, cada um com o número do parágrafo. | Abra você mesmo os parágrafos, veja se o sentido foi mantido e se nenhum contraexemplo sumiu; guarde os originais. |
+| ④ Nenhuma das anteriores, ou explicar e conferir demora mais que fazer? | **Faça você mesmo.** Alterar uma data já confirmada não pede automação. | Pré-visualize a linha antes de publicar e compare com o calendário ou a programação. |
+
+**Uma mesma entrega também pode ser dividida.** Um script remove duplicatas da contagem pelo número; o Codex escreve um parágrafo com o resultado e sinaliza números vazios; o responsável decide se eles contam e depois se envia. Assim se separa “dá para verificar” de “quem tem autoridade para decidir”: mesmo com o número certo, isso não autoriza enviar um aviso por alguém.
+
+Para a parte do Codex, você pode escrever:
+
+```text
+Usando só o resumo das inscrições e os trechos de entrevistas, redija uma apresentação do evento. Indique a linha da tabela em cada número e o número do parágrafo em cada afirmação.
+Números vazios ou materiais conflitantes vão para “A confirmar”; não decida por mim. Salve o rascunho à parte, sem sobrescrever os originais e sem enviar nada.
+```
 
 ## Em que situações dá para usar
 

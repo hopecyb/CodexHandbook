@@ -3,17 +3,16 @@ title: 스레드·작업·프로젝트
 description: 세션·작업·프로젝트 작업 공간의 관계를 정리합니다.
 locale: ko
 source_locale: zh-CN
-source_revision: 'c360452'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: '46569b4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
-  basis: 이 페이지는 프로젝트·스레드·작업 세 층 관계만 설명합니다. 사이트 내 링크와 개념 표현을 재확인했으며, 본문은 쉽게 변하는 제품 사실에 의존하지 않습니다.
-  checkedAt: '2026-07-26'
+  basis: "CLI의 세션 재개 관련 로컬 도움말과 Cloud 공식 설명을 확인했습니다. 로컬 파일, 커밋, 원격 결과는 각각 따로 검수합니다."
+  checkedAt: '2026-11-30'
 ---
 
 제품마다 표현이 조금 다를 수 있습니다. 이 핸드북에서는 이렇게 통일합니다.
@@ -41,6 +40,34 @@ legacyVerification:
 같은 프로젝트에 스레드가 많을 수 있습니다.  
 같은 스레드에서 작업이 둘 이상일 수도 있습니다.  
 문제는 종종 여기서 납니다. 작업은 바뀌었는데 스레드는 옛 컨텍스트를 짊어지고 있습니다.
+
+<span id="state-after-close"></span>
+
+## 대화를 닫으면 무엇이 남을까?
+
+Codex와 행사 안내문을 고치고 창을 닫았는데, 다음 날 동료가 "못 받았어요"라고 한다고 가정해 봅시다. 아직 Codex에게 다시 시키지 마세요. **창을 닫는다고 디스크에 쓴 내용이 취소되지 않고, 내 컴퓨터에 저장한다고 동료에게 보내지는 것도 아닙니다.** 어제 실제로 한 동작을 따라가 보세요.
+
+<figure class="state-map">
+  <figcaption><strong>안내문 하나, 기록을 찾을 수 있는 네 곳</strong> · 모든 화살표에는 해당 동작이 필요합니다. 자동 동기화되는 사본 네 개가 아닙니다.</figcaption>
+  <img src="/illustrations/en/state-after-close.webp" srcset="/illustrations/en/state-after-close-560.webp 560w, /illustrations/en/state-after-close.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="책상 위의 말풍선, 폴더, 묶인 카드와 따로 매달린 구름 모양 쟁반." loading="lazy" decoding="async">
+  <ol>
+    <li><strong>세션에서 논의함</strong><span aria-hidden="true"> → </span>대화 기록: 당시의 요청을 찾을 수 있습니다. "완료했습니다"라는 글은 파일이 아닙니다.</li>
+    <li><strong>내용을 파일에 씀</strong><span aria-hidden="true"> → </span>실제 작업 디렉터리: 안내문을 열어야 저장된 내용을 확인할 수 있습니다.</li>
+    <li><strong>변경을 골라 커밋함</strong><span aria-hidden="true"> → </span>로컬 Git 기록: 커밋은 선택한 변경을 기록하며, 이 안내문이 꼭 포함되는 것은 아닙니다.</li>
+    <li><strong>Cloud에 따로 위임함</strong><span aria-hidden="true"> → </span>클라우드 작업 페이지: 원격 diff를 확인합니다. diff를 본다고 로컬 디렉터리가 갱신되지는 않습니다.</li>
+  </ol>
+</figure>
+
+| 다시 열었을 때 무엇을 찾나요? | 먼저 볼 곳 | 무엇이 보여야 찾은 것인가요? |
+|---|---|---|
+| 어제 정한 마감일 | 원래 클라이언트의 원래 세션. CLI에서는 `codex resume`으로 저장된 세션 중에서 선택할 수 있습니다 | 그 약속 문장을 찾으면 됩니다. 빈 대화를 새로 여는 것은 이전 대화를 복원하는 것이 아닙니다. |
+| 어제 고친 안내문 | 작업을 실행한 폴더. 별도 워크트리를 썼다면 메인 디렉터리만 보지 말고 그 워크트리를 봅니다 | 실제 파일을 열어 날짜를 확인합니다. Git 저장소에서는 `git status --short`로 커밋되지 않은 상태를 볼 수 있습니다. 출력이 없다고 파일이 없는 것은 아닙니다. |
+| 다른 사람에게 넘길 수 있는 버전 | 예를 들어 저장소 루트의 `notice.md`라면 대상 브랜치에서 `git show HEAD:notice.md`를 실행해 그 버전을 읽습니다. 다른 파일은 루트 기준 상대 경로로 바꿉니다 | 본문과 날짜가 예상과 일치해야 합니다. `git rev-parse --short HEAD`로 버전을 기록하고, 동료가 원격에서 가져간다면 원격 브랜치나 PR의 커밋 번호도 대조합니다. |
+| 웹에서 시작한 백그라운드 작업 | 해당 Cloud 작업. 상태를 먼저, 그다음 로그와 diff를 봅니다 | "입력 대기", "완료", "병합됨"은 서로 다른 상태입니다. 결과를 로컬에서 쓰려면 선택한 흐름에 따라 가져오거나 변경을 적용해야 합니다. |
+
+**1분 자가 점검:** 새로 만든 연습 디렉터리에서 Codex에게 가상의 안내문 한 줄만 커밋 없이 쓰게 합니다. 경로를 적고 대화 화면을 닫은 뒤 파일 관리자로 다시 엽니다. 그 줄이 읽힌다는 것은 파일이 저장되었다는 증명일 뿐, 커밋이나 푸시가 되었거나 어떤 백그라운드 작업이 아직 실행 중이라는 증명은 아닙니다. 저장하지 않은 편집기 버퍼도 디스크에 쓴 것이 아닙니다.
+
+CLI에서 재개하려면 먼저 `codex resume --help`로 확인할 수 있습니다. 클라우드 실행 위치는 [OpenAI의 Cloud 설명](https://learn.chatgpt.com/docs/cloud)을 참고하세요. 다른 사람이 내일 이어받게 하려면 "어제 대화를 보세요"가 아니라 **파일 위치, 버전, 다음 미확인 항목**을 전달하세요.
 
 ## 실무 제안
 

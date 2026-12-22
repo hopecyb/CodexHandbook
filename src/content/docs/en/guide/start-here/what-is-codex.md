@@ -8,12 +8,11 @@ title: What is Codex?
 description: A plain-language introduction to what Codex can and cannot do and where to use it.
 locale: en
 source_locale: zh-CN
-source_revision: '0f376b6'
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: 'fd73011'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 2
-reviewed_at: 2026-10-25
 ---
 
 Codex is OpenAI's **AI coding and work agent**. Give it a goal, and it can use project files, tools, and your approvals to read and change content, run commands, and produce a result. It then shows you the process and changes for review.
@@ -40,6 +39,33 @@ Ordinary chat tools mainly respond. Codex can act directly within the boundaries
 If a task requires more than discussion—reading materials, changing something, executing steps, or producing a result—Codex can help.
 
 If you only need a concept explained, a brief idea, or general advice, an ordinary chat AI may suffice.
+
+<span id="choose-human-script-or-codex"></span>
+
+## Hand it to Codex, write a script, or do it yourself?
+
+Say an event notice goes out tomorrow. Changing the date from Wednesday to Thursday, finding duplicate IDs in the sign-up sheet, and turning ten interviews into an event introduction all look like “working with text”, but what is worth handing over differs.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/choose-human-script-or-codex.webp" srcset="/illustrations/en/choose-human-script-or-codex-560.webp 560w, /illustrations/en/choose-human-script-or-codex.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Three workstations: writing on a single sheet by hand, stamping with a fixed template, and assembling different materials into a draft." loading="lazy" decoding="async">
+  <figcaption>A small one-off change you can make yourself, a rule that runs again and again suits a script, and a draft that needs judgement goes back to a person for review.</figcaption>
+</figure>
+
+| Ask yourself in order | If the answer is “yes” | How to accept the result |
+|---|---|---|
+| ① Would a mistake take effect externally, or is there no reliable way to tell right from wrong? | **A person decides.** You may ask Codex to extract evidence or draft, but it does not set dates, make promises, or send notices for you. | The owner checks the original wording and recipients; if it cannot be verified, leave the question open and do not publish. |
+| ② Is the rule clear and will it be used repeatedly? | **Write the rule as a script.** For example, a daily duplicate check by sign-up ID; Codex can help write it, so the rule is not guessed anew each day. | Prepare two identical IDs, one different, and one empty; compare with expectations written beforehand; produce a list from a copy first. |
+| ③ Is the rule hard to enumerate, yet you can point to what counts as evidence and undo the change? | **Have Codex make a reviewable draft.** For example, three points from ten interviews, each with its paragraph number. | Open those paragraphs yourself and check the meaning is preserved and no counterexample was dropped; keep the originals. |
+| ④ None of the above, or explaining and checking takes longer than doing it? | **Do it yourself.** Changing one confirmed date needs no automation. | Preview that line before publishing and compare it with the calendar or event plan. |
+
+**One deliverable can also be split.** A script deduplicates the head count by ID; Codex writes a paragraph from the result and flags empty IDs; the owner decides whether empty IDs count, then whether to send. This separates “can it be verified” from “who has the authority to decide”: even a correct number does not authorize sending a notice for someone.
+
+For the part you give Codex, you could write:
+
+```text
+Using only the sign-up summary and interview excerpts, draft an event introduction. Cite the table row for every number and the paragraph number for every claim.
+For empty IDs or conflicting material, list them under “To confirm” and do not decide for me. Save the draft separately, do not overwrite the originals, and do not send anything.
+```
 
 ## What can you use it for?
 

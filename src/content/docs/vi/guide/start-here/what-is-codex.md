@@ -8,10 +8,9 @@ title: Codex là gì
 description: Giải thích bằng ngôn ngữ đời thường Codex làm được gì, không làm được gì, và các lối vào chính.
 locale: vi
 source_locale: zh-CN
-source_revision: "0f376b6"
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: 2026-10-26
+source_revision: 'fd73011'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 2
 ---
@@ -40,6 +39,33 @@ Công cụ chat thông thường chủ yếu dừng ở trả lời; Codex trong
 Nếu một tác vụ ngoài «trò chuyện» còn cần đọc tài liệu, sửa thứ gì đó, chạy các bước, tạo ra kết quả — rất phù hợp để làm cùng Codex.
 
 Nếu chỉ hỏi một khái niệm, cần một câu cảm hứng, hay một lời khuyên chung chung, AI dạng chat thông thường cũng đủ.
+
+<span id="choose-human-script-or-codex"></span>
+
+## Việc này nên giao Codex, viết script, hay tự làm?
+
+Giả sử ngày mai phải gửi thông báo sự kiện. Đổi ngày từ thứ Tư sang thứ Năm, tìm mã trùng trong bảng đăng ký, và biên soạn mười đoạn phỏng vấn thành lời giới thiệu trông đều là “xử lý chữ”, nhưng phần đáng giao đi lại khác nhau.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/choose-human-script-or-codex.webp" srcset="/illustrations/en/choose-human-script-or-codex-560.webp 560w, /illustrations/en/choose-human-script-or-codex.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Ba bàn làm việc: viết tay lên một tờ giấy, đóng dấu theo khuôn cố định, và ghép các nguyên liệu khác nhau thành bản nháp." loading="lazy" decoding="async">
+  <figcaption>Chỉnh sửa nhỏ thì tự làm, quy tắc chạy lặp lại hợp với script, còn bản nháp cần cân nhắc thì để người rà soát.</figcaption>
+</figure>
+
+| Tự hỏi theo thứ tự | Nếu câu trả lời là “có” | Nghiệm thu bằng gì |
+|---|---|---|
+| ① Sai thì có hiệu lực ra bên ngoài, hoặc không có cách đáng tin để biết đúng sai? | **Con người quyết định.** Có thể nhờ Codex trích bằng chứng hoặc soạn nháp, không để nó thay bạn chốt ngày, hứa hẹn hay gửi thông báo. | Người phụ trách đối chiếu lời gốc và người nhận; không xác minh được thì để ngỏ, không công bố. |
+| ② Quy tắc rõ ràng và sẽ dùng lặp lại? | **Viết quy tắc thành script.** Ví dụ ngày nào cũng lọc trùng theo mã đăng ký; Codex có thể giúp viết, khỏi phải đoán lại quy tắc mỗi ngày. | Chuẩn bị hai mã giống nhau, một mã khác và một mã trống, so với kỳ vọng đã viết sẵn; xuất danh sách trên bản sao trước. |
+| ③ Quy tắc khó liệt kê hết, nhưng chỉ ra được tài liệu nào là bằng chứng và hoàn tác được? | **Để Codex làm bản nháp rà soát được.** Ví dụ rút ba ý từ mười đoạn phỏng vấn, mỗi ý kèm số đoạn. | Tự mở các đoạn đó, kiểm tra có đúng ý gốc, có bỏ sót phản ví dụ không; giữ bản gốc. |
+| ④ Không thuộc loại nào, hoặc giải thích và kiểm tra còn lâu hơn tự làm? | **Tự làm.** Chỉ sửa một ngày đã xác nhận thì không cần dựng tự động hóa. | Xem trước dòng đó trước khi công bố, đối chiếu lịch hoặc kế hoạch sự kiện. |
+
+**Cùng một sản phẩm cũng có thể chia ra.** Số người đăng ký do script lọc trùng theo mã; Codex viết một đoạn theo kết quả và đánh dấu mã trống; người phụ trách quyết định có tính mã trống không, rồi có gửi không. Cách này tách “có kiểm chứng được không” khỏi “ai có quyền quyết định”: số liệu đúng cũng không đồng nghĩa được phép gửi thông báo thay người khác.
+
+Phần giao cho Codex có thể viết như sau:
+
+```text
+Chỉ đọc bảng tổng hợp đăng ký và trích đoạn phỏng vấn, soạn một đoạn giới thiệu sự kiện. Mỗi con số ghi dòng trong bảng, mỗi ý kiến ghi số đoạn.
+Gặp mã trống hoặc tài liệu mâu thuẫn thì liệt kê vào “Cần xác nhận”, không quyết định thay tôi. Lưu bản nháp riêng, không ghi đè bản gốc và không gửi đi.
+```
 
 ## Có thể dùng cho những việc gì
 

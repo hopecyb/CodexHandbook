@@ -8,12 +8,11 @@ title: Qu'est-ce que Codex ?
 description: Une présentation simple de ce que Codex peut faire, de ses limites et de ses points d'accès.
 locale: fr
 source_locale: zh-CN
-source_revision: "0f376b6"
-translation_status: stale
-translated_at: 2026-09-20
+source_revision: 'fd73011'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 2
-reviewed_at: 2026-10-26
 ---
 
 Codex est l'**agent de programmation et de travail IA d'OpenAI**. Donnez-lui un objectif : il peut utiliser les fichiers du projet, des outils et vos approbations pour lire et modifier du contenu, exécuter des commandes et produire un résultat. Il vous présente ensuite le processus et les changements pour vérification.
@@ -40,6 +39,33 @@ Les outils conversationnels répondent surtout. Codex peut agir directement dans
 Si une tâche demande plus qu'une discussion — lire des documents, modifier quelque chose, exécuter des étapes ou produire un résultat — Codex peut vous aider.
 
 Si vous souhaitez seulement une explication, une idée courte ou un conseil général, une IA conversationnelle classique peut suffire.
+
+<span id="choose-human-script-or-codex"></span>
+
+## Confier à Codex, écrire un script ou le faire soi-même ?
+
+Imaginons qu'un avis d'événement doive partir demain. Passer la date de mercredi à jeudi, repérer les identifiants en double dans la liste d'inscription et tirer une présentation de dix entretiens ressemblent tous à « traiter du texte », mais ce qui vaut la peine d'être délégué n'est pas le même.
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/choose-human-script-or-codex.webp" srcset="/illustrations/en/choose-human-script-or-codex-560.webp 560w, /illustrations/en/choose-human-script-or-codex.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="Trois postes de travail : écrire à la main sur une feuille, tamponner avec un gabarit fixe, et assembler divers matériaux en un brouillon." loading="lazy" decoding="async">
+  <figcaption>Une petite retouche se fait soi-même, une règle répétée convient à un script, et un brouillon qui demande des arbitrages revient à un humain pour relecture.</figcaption>
+</figure>
+
+| Posez-vous les questions dans l'ordre | Si la réponse est « oui » | Comment valider |
+|---|---|---|
+| ① Une erreur aurait-elle un effet externe, ou n'existe-t-il aucun moyen fiable de juger ? | **Un humain décide.** Codex peut extraire des éléments ou rédiger un brouillon, mais il ne fixe pas la date, ne promet rien et n'envoie pas l'avis à votre place. | Le responsable vérifie les propos d'origine et les destinataires ; si c'est invérifiable, laissez la question ouverte et ne publiez pas. |
+| ② La règle est-elle claire et réutilisée souvent ? | **Écrivez-la en script.** Par exemple, un dédoublonnage quotidien par identifiant d'inscription ; Codex peut aider à l'écrire, sans redeviner la règle chaque jour. | Préparez deux identifiants identiques, un différent et un vide, comparez à l'attendu écrit d'avance ; produisez d'abord la liste sur une copie. |
+| ③ La règle est difficile à énumérer, mais on peut désigner les preuves et annuler la modification ? | **Demandez à Codex un brouillon relisible.** Par exemple trois points tirés de dix entretiens, chacun avec son numéro de paragraphe. | Ouvrez vous-même ces paragraphes, vérifiez le sens et qu'aucun contre-exemple n'est omis ; gardez les originaux. |
+| ④ Aucun de ces cas, ou expliquer et vérifier prend plus de temps que faire ? | **Faites-le vous-même.** Modifier une date confirmée ne justifie aucune automatisation. | Prévisualisez la ligne avant publication et comparez avec le calendrier ou le programme. |
+
+**Un même livrable peut aussi être découpé.** Un script dédoublonne les inscrits par identifiant ; Codex rédige un paragraphe à partir du résultat et signale les identifiants vides ; le responsable décide s'ils comptent, puis s'il faut envoyer. On sépare ainsi « peut-on vérifier » de « qui a le droit de décider » : un chiffre juste ne vaut pas autorisation d'envoyer un avis à la place de quelqu'un.
+
+Pour la part confiée à Codex, vous pouvez écrire :
+
+```text
+À partir du seul récapitulatif des inscriptions et des extraits d'entretiens, rédige une présentation de l'événement. Indique la ligne du tableau pour chaque chiffre et le numéro de paragraphe pour chaque affirmation.
+En cas d'identifiant vide ou de sources contradictoires, liste-les sous « À confirmer » sans trancher à ma place. Enregistre le brouillon à part, sans écraser les originaux et sans rien envoyer.
+```
 
 ## À quoi peut-il servir ?
 

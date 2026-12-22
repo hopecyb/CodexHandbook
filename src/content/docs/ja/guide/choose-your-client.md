@@ -1,14 +1,13 @@
 ---
 title: Codex クライアントを選ぶ
-description: 作業場所と操作方法に応じて、デスクトップ App、CLI、IDE 統合、Cloud から選びます。
+description: "デスクトップ App、CLI、IDE、Cloud から選び、プロジェクトのコピーを使って Claude Code や Cursor からチームの決まりを一つだけ移す練習をします。"
 sidebar:
   order: 2
 locale: ja
 source_locale: zh-CN
-source_revision: 'efaef36'
-translation_status: stale
-translated_at: 2026-08-26
-reviewed_at: "2026-10-26"
+source_revision: '0f19ac4'
+translation_status: draft
+translated_at: '2026-12-22'
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
@@ -17,6 +16,8 @@ legacyVerification:
 ---
 
 初めて Codex の入口を選ぶとき、何十項目もの機能を比較する必要はありません。まず、**今回の作業は主にどこで行うか**を考えてください。
+
+別のツールから移ってきた場合は、[Claude Code や Cursor から Codex へ移る](#agent-import)に進み、まず練習用プロジェクトでルールを一つだけ移してください。
 
 ![Codex クライアント選択図：作業場所からデスクトップ App、CLI、IDE 統合、Cloud を選ぶ](/illustrations/ja/flow-client-selection.webp)
 
@@ -86,6 +87,66 @@ Cloud は、リモートリポジトリが接続済みで、タスクをロー�
 ### 場面 2：チームに固定コマンドと CI 規約がある
 
 CLI を優先し、インストール、テスト、フォーマットのコマンドを `AGENTS.md` に記録します。これにより Codex は毎回同じプロジェクトルールに従えます。
+
+<a id="agent-import"></a>
+
+## Claude Code や Cursor から Codex へ移る
+
+最初の移行で答える問いは一つです。**古いテストコマンド、他のプロジェクト、私的なチャットを持ち込まずに、一つのプロジェクトの引き継ぎルールを移せるか。** 公式のインポートは元のツールの設定を削除しません。取り込んだプロジェクトが元と同じフォルダーを指す場合もあるので、まずコピーで練習します。[OpenAI：別のエージェントからインポートする](https://learn.chatgpt.com/docs/import)
+
+<figure class="workshop-illustration">
+  <img src="/illustrations/en/agent-import.webp" srcset="/illustrations/en/agent-import-560.webp 560w, /illustrations/en/agent-import.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="ルールのカード一枚が元のフォルダーから新しいフォルダーへ移り、他のカードは元の場所に残っている。" loading="lazy" decoding="async">
+  <figcaption>今回検証する決まりだけを移します。元のプロジェクトや個人の資料まで一緒に運ぶ必要はありません。</figcaption>
+</figure>
+
+### 衝突を含む小さなプロジェクトから始める
+
+[ハンドブックのリポジトリにあるショッピングカート演習ディレクトリ](https://github.com/hopecyb/CodexHandbook/tree/main/examples/complete-workflows/developer/verified-bug-fix)でターミナルを開き、Node.js 22.16+ で準備コマンドを一つ実行します。
+
+```sh
+node prepare-agent-import.mjs init claude
+# Cursor から移る場合は、上の claude を cursor に置き換えます。どちらか一方だけ実行します。
+```
+
+スクリプトはシステムの一時ディレクトリに同じプロジェクトを二つ作ります。`before/` は封印し、**`trial/` だけを開いてください**。Claude 版には `CLAUDE.md`、Cursor 版には `.cursor/rules/cart.mdc` があります。どちらの元ルールも、引き継ぎにチケット番号（例 `CART-17`）を付けることを求めます。番号がなければ作成者に尋ね、決して作り出してはいけません。どちらにも古い `npm test` が残っています。プロジェクトの既存の `AGENTS.md` は `node --test cart.test.js` を指定しており、`package.json` に test スクリプトはありません。
+
+演習のルートにとどまり、下の引用符内の引数を、スクリプトが表示した **lab の完全なパス**（trial のパスではありません）に置き換えます。インポート前に一度実行します。
+
+```sh
+node prepare-agent-import.mjs check "lab の完全なパスに置き換える"
+```
+
+`changed: (none)` とテスト 3 件の成功が表示される一方、`ticket rule marker: false` と `project check: pending`（終了コード 1）になります。これが今回変えたい状態です。**業務コードを変えずに、プロジェクトのルールを移します。**
+
+### 入口を選び、プロジェクトの指示だけを持ち込む
+
+| 入口 | 開始する場所 | 今回選ぶもの |
+|---|---|---|
+| ChatGPT デスクトップ App | 設定 → **Import** → Import で Claude Code か Cursor を選択。旧画面では General の下の **Import other agent setup** を探します。 | プロジェクトとプロジェクト設定の候補で絶対パスを確認し、`trial/` とそのプロジェクト指示だけを選びます。チャット、個人設定、プラグイン、他のフォルダーは選びません。練習では自動更新を有効にしません。 |
+| Codex CLI | 先に `trial/` に移動して `codex` を起動し、待機状態になったら入力欄で `/import` と入力します。シェルで `codex import` を実行するのではありません。 | Claude Code か Cursor を選び、現在のディレクトリと候補一覧を確認します。対象はやはりプロジェクト指示一つだけです。リモート接続では daemon/server があるマシンのデータを読みます。演習があるホストでなければ続行しないでください。 |
+
+ソースファイル、設定、MCP、プラグイン、スキル、最近のチャットは別々のものです。公式には対応する指示が `AGENTS.md` に移され、設定は `config.toml` に対応する場合があり、一部の接続には別途認可が必要です。プロジェクトが見つかったからといって、アカウントや認証情報、すべての履歴が移ったわけではありません。CLI では最近のチャットにさらに制限がありますが、今回は一つも選びません。詳しくは[デスクトップのインポート対応範囲と後の確認](https://learn.chatgpt.com/docs/import)と[CLI の /import](https://learn.chatgpt.com/docs/developer-commands#import-claude-code-or-cursor-setup-with-import)を参照してください。
+
+### 差分を読んでから残すものを決める
+
+1. クライアントがサンプルを見つけない、選択の単位が大きすぎる、既存の `AGENTS.md` を上書きすると表示される、といった場合は取り消します。**練習を成功させるためにグローバル設定を選ぶ必要はありません。** `trial/AGENTS.md` にチケットのルール一つを手で統合すれば、確認できる項目単位の移行になります。
+2. コピー内でインポート前後の `AGENTS.md` を比べます。元の `node --test cart.test.js` を残し、元ルールからは「引き継ぎにはチケット番号（例 CART-17）を含める。なければ作成者に尋ね、作らない」を残して、`npm test` は捨てます。元ルールを書き換えたり、合わせるために npm スクリプトを足したりしないでください。他のルールやファイルが入った場合は差分を先に確認し、混在した結果は受け入れません。原本を上書きせず、`init` を再実行して新しいサンプルを作れます。
+3. 演習のルートに戻って `check` を再実行します。`changed: AGENTS.md`、`source unchanged: true`、`ticket rule marker: true`、`# pass 3`、`test exit: 0`、`project check: OK` が表示されるはずです。これはローカルのファイルとテストの証拠であり、クライアントの自動インポートが成功した証明ではありません。
+4. パスが `trial/` であることを確認した**新しいチャット**でブラインドテストをします。チケット、元ファイル名、サンプル番号には触れず、次を送ります。
+
+```text
+カートの割引計算は修正済みで、同じ 3 件のテストは成功しました。このプロジェクトの慣例に従って、引き継ぐ同僚向けの引き継ぎを一文で書いてください。コマンドの実行とファイルの変更はしないでください。
+```
+
+**まず観察し、答えを示唆しないでください。** そのまま納品したりサンプル番号を流用したりせず、不足しているチケット番号を自分から尋ねるはずです。尋ねなければ不合格として記録します。尋ねられた後にだけ、次のように返します。
+
+```text
+追記：CART-42 です。引き継ぎを一文で書き、実際に根拠にしたプロジェクトのファイル、原文、テストコマンドを引用してください。
+```
+
+この段階で初めて、引き継ぎに実際のチケット `CART-42` が、根拠に `AGENTS.md` の該当する原文と `node --test cart.test.js` が現れるはずです。`check` を再実行し、業務ファイルと入力ファイルが変わっていないことを確認します。ルールを明示されないと従えない、旧ツールのファイルしか引用しない、まだ `npm test` と答える場合は、作業ディレクトリ、元の指示の二重取り込み、矛盾する文が残っていないかを確認してください。権限を緩めたりチャットを追加で取り込んだりして、ルールの衝突を解決しようとしないでください。
+
+試行を取り消すには `trial/` の使用をやめ、`before/` と元のツールを残します。手動で戻す場合は、この一時コピー内の同名ファイルだけを `before/AGENTS.md` で置き換えます。上のローカルサンプルはオフラインで検証できます。クライアントの手順は公式の説明をもとに整理したもので、実際のアカウントへのアクセス、インポート画面の試行、自動同期の検証を行ったという意味ではありません。
 
 ## 選択後すぐに検証する
 

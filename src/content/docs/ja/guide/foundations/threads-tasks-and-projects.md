@@ -3,17 +3,16 @@ title: スレッド、タスクとプロジェクト
 description: セッション、タスク、プロジェクト作業領域の関係を整理する。
 locale: ja
 source_locale: zh-CN
-source_revision: 'c360452'
-translation_status: stale
-translated_at: 2026-07-28
-reviewed_at: '2026-10-26'
+source_revision: '46569b4'
+translation_status: draft
+translated_at: '2026-12-22'
 sidebar:
   order: 60
 legacyVerification:
   status: verified
   products: App / CLI / IDE / Cloud
-  basis: 本ページはプロジェクト、スレッド、タスクの三層関係のみを説明。サイト内リンクと概念表現を再確認済み。本文に変わりやすい製品事実への依存はない。
-  checkedAt: '2026-07-26'
+  basis: "CLI のセッション再開に関するローカルヘルプと Cloud の公式説明を確認しました。ローカルファイル、コミット、リモートの結果は別々に検収します。"
+  checkedAt: '2026-11-30'
 ---
 
 製品によって用語は少し異なる場合がありますが、本ハンドブックでは次のように統一します。
@@ -41,6 +40,34 @@ legacyVerification:
 同じプロジェクトの中に複数のスレッドを持てます。  
 同じスレッドの中で複数のタスクをこなすこともあります。  
 問題はしばしば、タスクは変わったのにスレッドが古いコンテキストを背負い続けることです。
+
+<span id="state-after-close"></span>
+
+## チャットを閉じた後、何が残る？
+
+Codex と一緒にイベントのお知らせを直してウィンドウを閉じたら、翌日同僚に「受け取っていない」と言われたとします。まだ Codex にやり直させないでください。**ウィンドウを閉じてもディスクへの書き込みは取り消されず、自分の端末に保存しても同僚には送られません。** 昨日実際に行った操作をたどります。
+
+<figure class="state-map">
+  <figcaption><strong>一つのお知らせ、記録を探せる四つの場所</strong> · どの矢印にも対応する操作が必要です。自動同期される四つのコピーではありません。</figcaption>
+  <img src="/illustrations/en/state-after-close.webp" srcset="/illustrations/en/state-after-close-560.webp 560w, /illustrations/en/state-after-close.webp 960w" sizes="(max-width: 42rem) calc(100vw - 3rem), 38rem" width="960" height="540" alt="机の上の吹き出し、フォルダー、綴じたカードと、離れて吊るされた雲の形のトレイ。" loading="lazy" decoding="async">
+  <ol>
+    <li><strong>セッションで相談した</strong><span aria-hidden="true"> → </span>チャット履歴：当時の依頼を確認できます。「完了しました」という文章はファイルではありません。</li>
+    <li><strong>内容をファイルに書いた</strong><span aria-hidden="true"> → </span>実際の作業ディレクトリ：お知らせを開いて、書き込まれた内容を確認します。</li>
+    <li><strong>変更を選んでコミットした</strong><span aria-hidden="true"> → </span>ローカルの Git 履歴：記録されるのは選んだ変更で、このお知らせが含まれるとは限りません。</li>
+    <li><strong>別途 Cloud に委任した</strong><span aria-hidden="true"> → </span>クラウドのタスク画面：リモートの差分を確認します。差分を見てもローカルは更新されません。</li>
+  </ol>
+</figure>
+
+| 開き直して何を探しますか？ | 最初に見る場所 | 何が見えれば見つかったと言える？ |
+|---|---|---|
+| 昨日決めた締め切り日 | 元のクライアントの元のセッション。CLI では `codex resume` で保存済みセッションから選べます | その約束の一文が見つかること。空の新しいチャットを開いても、古いチャットは復元されません。 |
+| 昨日直したお知らせ | タスクを実行したフォルダー。別のワークツリーを使ったなら、メインだけでなくそのワークツリーを見ます | 実際のファイルを開いて日付を確認します。Git リポジトリなら `git status --short` で未コミットの状態を確認できます。出力がなくてもファイルがないとは限りません。 |
+| 他の人に渡せる版 | たとえばリポジトリ直下の `notice.md` なら、対象ブランチで `git show HEAD:notice.md` を実行してその版を読みます。他のファイルはルートからの相対パスに置き換えます | 本文も日付も想定どおりであること。`git rev-parse --short HEAD` で版を控え、同僚がリモートから取得するならリモートブランチや PR のコミット番号も照合します。 |
+| Web で開始したバックグラウンド作業 | 該当する Cloud タスク。まず状態、次にログと diff | 「入力待ち」「完了」「マージ済み」は別の状態です。結果をローカルで使うには、選んだ流れで取り込むか変更を適用する必要があります。 |
+
+**1 分のセルフテスト：** 新しく作った練習ディレクトリで、架空のお知らせを一行だけコミットせずに Codex に書かせます。パスを控え、チャット画面を閉じて、ファイルマネージャーでファイルを開き直します。その一行が読めることは保存された証明にすぎず、コミットやプッシュ、バックグラウンドタスクが動き続けていることの証明ではありません。未保存のエディターのバッファーもディスクには書かれていません。
+
+CLI で再開するときは、まず `codex resume --help` で確認できます。クラウドでの実行場所は [OpenAI の Cloud の説明](https://learn.chatgpt.com/docs/cloud)を参照してください。別の人に翌日引き継ぐなら、「昨日のチャットを見て」ではなく、**ファイルの場所、版、次の未確認事項**を渡してください。
 
 ## 実践上の提案
 
